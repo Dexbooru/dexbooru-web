@@ -20,6 +20,14 @@ jobs:
       - name: Setup Node and pnpm
         uses: ./.github/actions/setup-node-pnpm
 
+      - name: Validate branch name
+        env:
+          GITHUB_HEAD_REF: ${{ github.head_ref }}
+        run: pnpm branch:validate
+
+      - name: Validate changelog
+        run: pnpm changelog:validate
+
       - name: Run lint
         run: pnpm lint
 

@@ -1,0 +1,59 @@
+repositoryUrl: https://github.com/Dexbooru/dexbooru-web
+releases:
+  - version: 1.0.0
+    date: '2026-12-18'
+    title: 'Dexbooru Web 1.0.0 Baseline Release'
+    summary: 'Initial versioned release establishing SemVer tracking, SauceNAO source suggestions, responsive mobile navigation, and instance administration tools.'
+    entries:
+      - category: feature
+        audience: all
+        description: 'Added SauceNAO automatic source suggestions during post uploads.'
+        commit: ff78ffa
+        pr: 32
+      - category: feature
+        audience: all
+        description: 'Added responsive mobile navigation and filter drawers with improved mobile spacing across pages.'
+        commit: 9c754bf
+        pr: 29
+      - category: feature
+        audience: all
+        description: 'Added one-click copy to clipboard buttons for post, user, and collection IDs.'
+        commit: 05cb2dd
+      - category: feature
+        audience: all
+        description: 'Added asynchronous upload queue handling for posts, collections, and user profile pictures.'
+        commit: c4ffaae
+        pr: 18
+      - category: feature
+        audience: admin
+        description: 'Added startup preflight checks for S3 buckets and worker thread modules, plus post image similarity configuration.'
+        commit: 11119b6
+      - category: feature
+        audience: admin
+        description: 'Added custom data migration tooling for database backfills and stricter username length validation in instance configuration.'
+        commit: 934c78c
+      - category: patch
+        audience: admin
+        description: 'Added SauceNAO index links in Instance Configuration and scoped index controls to the SauceNAO tab.'
+        commit: 34b958f
+      - category: fix
+        audience: all
+        description: 'Fixed form submit buttons remaining visually disabled after required fields were filled.'
+        commit: 5624dd3
+      - category: fix
+        audience: all
+        description: 'Fixed undefined comment IDs in the UI and restored post thumbnail rendering on notification items.'
+        commit: 1cc493e
+      - category: security
+        audience: all
+        description: 'Hardened full-text search against SQL injection and restricted search results to appropriate post moderation statuses.'
+        commit: ec08a6a
+      - category: patch
+        audience: moderator
+        description: 'Improved responsiveness of virtualized lists in moderation and post decision tabs.'
+        commit: d463f93
+      - category: patch
+        audience: admin
+        description: 'Upgraded project dependencies to the latest patch releases.'
+        commit: 9c4781b
+        pr: 31

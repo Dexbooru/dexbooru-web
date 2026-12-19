@@ -51,6 +51,9 @@ model ApplicationConfiguration {
 
   sauceNaoMinimumSimilarity Float @default(70)
 
+  autoOpenChangelogModalForUsers  Boolean @default(true)
+  autoOpenChangelogModalForGuests Boolean @default(false)
+
   createdAt DateTime @default(now())
   updatedAt DateTime @default(now())
 }

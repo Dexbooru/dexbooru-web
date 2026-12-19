@@ -26,3 +26,4 @@ export const COMMENT_PAGINATION_DATA_CONTEXT_KEY = 'commentPaginationData';
 export const FRIEND_DATA_CONTEXT_KEY = 'userFriendsData';
 export const UPDATED_POST_CONTEXT_KEY = 'updatedPost';
 export const MODERATION_PAGINATION_DATA_CONTEXT_KEY = 'moderationPaginationData';
+export const CHANGELOG_CONTEXT_KEY = 'changelog';

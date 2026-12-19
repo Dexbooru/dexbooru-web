@@ -59,6 +59,7 @@ export const NULLABLE_USER_USER_PREFERENCES: UserPreference = {
 	hidePostMetadataOnPreview: true,
 	hideCollectionMetadataOnPreview: false,
 	hideImageCarousel: false,
+	lastSeenChangelogVersion: null,
 	blacklistedArtists: [],
 	blacklistedTags: [],
 	createdAt: new Date(),

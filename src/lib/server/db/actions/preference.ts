@@ -12,26 +12,32 @@ export const findUserPreferences = async (userId: string) => {
 	return preferences ?? NULLABLE_USER_USER_PREFERENCES;
 };
 
-export const createUserPreferences = async (userId: string) => {
+export const createUserPreferences = async (
+	userId: string,
+	initialOverrides?: Partial<Omit<Prisma.UserPreferenceCreateInput, 'user' | 'userId'>>,
+) => {
 	await prisma.userPreference.create({
 		data: {
 			userId,
+			...(initialOverrides ?? {}),
 		},
 	});
 };
 
 export const updateUserPreferences = async (
 	userId: string,
-	data: Prisma.UserPreferenceUpdateInput | Prisma.UserPreferenceCreateInput,
+	data: Prisma.UserPreferenceUpdateInput | Prisma.UserPreferenceUncheckedCreateInput,
 ) => {
+	const createData: Prisma.UserPreferenceUncheckedCreateInput = {
+		...NULLABLE_USER_USER_PREFERENCES,
+		...(data as Partial<Prisma.UserPreferenceUncheckedCreateInput>),
+		userId,
+	};
 	await prisma.userPreference.upsert({
 		where: {
 			userId,
 		},
-		create: {
-			...NULLABLE_USER_USER_PREFERENCES,
-			userId,
-		},
+		create: createData,
 		update: data,
 	});
 };

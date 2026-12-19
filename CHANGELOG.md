@@ -1,0 +1,33 @@
+<!-- AUTO-GENERATED FILE: Do not edit directly. Update changelog.yaml and run `pnpm changelog:render`. -->
+
+# Changelog
+
+All notable changes to Dexbooru Web are documented here. This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [1.0.0] - 2026-12-18 — Dexbooru Web 1.0.0 Baseline Release
+
+Initial versioned release establishing SemVer tracking, SauceNAO source suggestions, responsive mobile navigation, and instance administration tools.
+
+### Security
+
+- Hardened full-text search against SQL injection and restricted search results to appropriate post moderation statuses. ([`ec08a6a`](https://github.com/Dexbooru/dexbooru-web/commit/ec08a6a))
+
+### Features
+
+- Added SauceNAO automatic source suggestions during post uploads. ([`ff78ffa`](https://github.com/Dexbooru/dexbooru-web/commit/ff78ffa)) ([#32](https://github.com/Dexbooru/dexbooru-web/pull/32))
+- Added responsive mobile navigation and filter drawers with improved mobile spacing across pages. ([`9c754bf`](https://github.com/Dexbooru/dexbooru-web/commit/9c754bf)) ([#29](https://github.com/Dexbooru/dexbooru-web/pull/29))
+- Added one-click copy to clipboard buttons for post, user, and collection IDs. ([`05cb2dd`](https://github.com/Dexbooru/dexbooru-web/commit/05cb2dd))
+- Added asynchronous upload queue handling for posts, collections, and user profile pictures. ([`c4ffaae`](https://github.com/Dexbooru/dexbooru-web/commit/c4ffaae)) ([#18](https://github.com/Dexbooru/dexbooru-web/pull/18))
+- **[Admin]** Added startup preflight checks for S3 buckets and worker thread modules, plus post image similarity configuration. ([`11119b6`](https://github.com/Dexbooru/dexbooru-web/commit/11119b6))
+- **[Admin]** Added custom data migration tooling for database backfills and stricter username length validation in instance configuration. ([`934c78c`](https://github.com/Dexbooru/dexbooru-web/commit/934c78c))
+
+### Bug Fixes
+
+- Fixed form submit buttons remaining visually disabled after required fields were filled. ([`5624dd3`](https://github.com/Dexbooru/dexbooru-web/commit/5624dd3))
+- Fixed undefined comment IDs in the UI and restored post thumbnail rendering on notification items. ([`1cc493e`](https://github.com/Dexbooru/dexbooru-web/commit/1cc493e))
+
+### Patches & Improvements
+
+- **[Admin]** Added SauceNAO index links in Instance Configuration and scoped index controls to the SauceNAO tab. ([`34b958f`](https://github.com/Dexbooru/dexbooru-web/commit/34b958f))
+- **[Moderator]** Improved responsiveness of virtualized lists in moderation and post decision tabs. ([`d463f93`](https://github.com/Dexbooru/dexbooru-web/commit/d463f93))
+- **[Admin]** Upgraded project dependencies to the latest patch releases. ([`9c4781b`](https://github.com/Dexbooru/dexbooru-web/commit/9c4781b)) ([#31](https://github.com/Dexbooru/dexbooru-web/pull/31))

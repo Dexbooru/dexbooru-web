@@ -6,6 +6,7 @@ import {
 	OAUTH_TEMPORARY_PASSWORD_EMAIL_SUBJECT,
 } from '../../constants/email';
 import { findUserFromPlatformNameAndId } from '../../db/actions/linkedAccount';
+import { getCurrentAppVersion } from '$lib/server/changelog/load';
 import { createUserPreferences, findUserPreferences } from '../../db/actions/preference';
 import { createUser } from '../../db/actions/user';
 import { createErrorResponse, validateAndHandleRequest } from '../../helpers/controllers';
@@ -141,7 +142,9 @@ export const handleOauthChallenge = async (event: RequestEvent) => {
 							true,
 						);
 
-						await createUserPreferences(newUser.id);
+						await createUserPreferences(newUser.id, {
+							lastSeenChangelogVersion: getCurrentAppVersion(),
+						});
 						await handleAccountLink(newUser.id, platformName, oauthUserData, matchingApplication);
 
 						sendEmail({

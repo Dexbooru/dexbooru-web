@@ -49,6 +49,7 @@ RUN apk add --no-cache bash \
 COPY --from=build --chown=node:node /app/build ./build
 COPY --from=build --chown=node:node /app/node_modules ./node_modules
 COPY --from=build --chown=node:node /app/package.json ./package.json
+COPY --from=build --chown=node:node /app/changelog.yaml ./changelog.yaml
 COPY --from=build --chown=node:node /app/pnpm-lock.yaml ./pnpm-lock.yaml
 COPY --from=build --chown=node:node /app/.npmrc ./.npmrc
 COPY --from=build --chown=node:node /app/prisma ./prisma

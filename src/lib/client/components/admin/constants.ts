@@ -108,4 +108,23 @@ export const INSTANCE_CONFIGURATION_SECTIONS: TSection[] = [
 			},
 		],
 	},
+	{
+		name: 'Changelog',
+		fields: [
+			{
+				key: 'autoOpenChangelogModalForUsers',
+				label: "Auto-open What's New modal for signed-in users",
+				inputType: 'boolean',
+				description:
+					'Automatically display unseen release notes in a modal when authenticated users visit after an update.',
+			},
+			{
+				key: 'autoOpenChangelogModalForGuests',
+				label: "Auto-open What's New modal for guests",
+				inputType: 'boolean',
+				description:
+					'Automatically display the latest release notes to unauthenticated visitors who have not dismissed this version.',
+			},
+		],
+	},
 ];

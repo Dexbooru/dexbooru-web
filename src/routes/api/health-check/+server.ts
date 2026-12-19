@@ -1,4 +1,5 @@
 import awsS3 from '$lib/server/aws/s3';
+import { getCurrentAppVersion } from '$lib/server/changelog/load';
 import { AWS_BUCKET_NAMES } from '$lib/server/constants/aws';
 import prisma from '$lib/server/db/prisma';
 import redis from '$lib/server/db/redis';
@@ -17,6 +18,7 @@ export const GET: RequestHandler = async (request) => {
 	return (await validateAndHandleRequest(request, 'api-route', GetHealthCheckSchema, async () => {
 		try {
 			const servicesStatus = {
+				version: getCurrentAppVersion(),
 				primaryPostgresDatabaseActive: false,
 				primaryRedisCacheActive: false,
 				primaryObjectStorageActive: false,

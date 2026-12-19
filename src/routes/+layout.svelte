@@ -4,6 +4,7 @@
 	import DeleteCollectionConfirmationModal from '$lib/client/components/collections/card/DeleteCollectionConfirmationModal.svelte';
 	import EditCollectionModal from '$lib/client/components/collections/card/EditCollectionModal.svelte';
 	import CollectionsPostUpdateModal from '$lib/client/components/collections/CollectionPostUpdateModal.svelte';
+	import ChangelogModal from '$lib/client/components/changelog/ChangelogModal.svelte';
 	import DeleteCommentConfirmationModal from '$lib/client/components/comments/DeleteCommentConfirmationModal.svelte';
 	import EditCommentModal from '$lib/client/components/comments/EditCommentModal.svelte';
 	import ImagePreviewModal from '$lib/client/components/images/ImagePreviewModal.svelte';
@@ -19,12 +20,17 @@
 	import EditPostModal from '$lib/client/components/posts/card/EditPostModal.svelte';
 	import HiddenPostModal from '$lib/client/components/posts/container/HiddenPostModal.svelte';
 	import GlobalSearchModal from '$lib/client/components/search/GlobalSearchModal.svelte';
+	import { CHANGELOG_MODAL_NAME } from '$lib/client/constants/layout';
 	import { SUCCESS_TOAST_OPTIONS, TOAST_DEFAULT_OPTIONS } from '$lib/client/constants/toasts';
+	import { getStoredLastSeenChangelogVersion } from '$lib/client/helpers/changelogStorage';
 	import {
 		getActiveModal,
 		getApplicationConfiguration,
+		getChangelog,
 		initLayoutContexts,
 	} from '$lib/client/helpers/context';
+	import { NULLABLE_USER } from '$lib/shared/constants/auth';
+	import { compareSemver } from '$lib/shared/helpers/semver';
 	import { setAuthenticatedUserForFetch } from '$lib/client/stores/authenticatedUserForFetch';
 	import '$lib/client/fetchWrapper';
 	import {
@@ -51,9 +57,78 @@
 	// svelte-ignore state_referenced_locally
 	initLayoutContexts(data);
 	const applicationConfiguration = getApplicationConfiguration();
+	const activeModal = getActiveModal();
+	const changelog = getChangelog();
+
+	const CHANGELOG_AUTO_OPEN_EXCLUDED_PATHS = [
+		'/login',
+		'/register',
+		'/forgot-password',
+		'/recover-account',
+		'/profile/logout',
+		'/changelog',
+	];
+
+	let lastSyncedChangelogKey = '';
+	let evaluatedAutoOpenKey = '';
 
 	$effect(() => {
 		setAuthenticatedUserForFetch(data.user);
+	});
+
+	$effect(() => {
+		const syncKey = `${data.user.id}:${data.changelog.currentVersion}:${data.changelog.hasUnread}:${data.userPreferences.lastSeenChangelogVersion ?? ''}`;
+		if (syncKey !== lastSyncedChangelogKey) {
+			lastSyncedChangelogKey = syncKey;
+			changelog.set(data.changelog);
+		}
+	});
+
+	$effect(() => {
+		if (typeof window === 'undefined') return;
+
+		const pathname = page.url.pathname;
+		const isExcludedPath = CHANGELOG_AUTO_OPEN_EXCLUDED_PATHS.some(
+			(excluded) => pathname === excluded || pathname.startsWith(`${excluded}/`),
+		);
+		if (isExcludedPath) return;
+
+		const evalKey = `${data.user.id}:${data.changelog.currentVersion}`;
+		if (evaluatedAutoOpenKey === evalKey) return;
+		evaluatedAutoOpenKey = evalKey;
+
+		const isAuthenticated = data.user.id !== NULLABLE_USER.id;
+		const config = $applicationConfiguration;
+
+		if (isAuthenticated) {
+			if (
+				data.changelog.hasUnread &&
+				data.changelog.unseenReleases.length > 0 &&
+				config.autoOpenChangelogModalForUsers &&
+				!$activeModal.isOpen
+			) {
+				activeModal.set({ isOpen: true, focusedModalName: CHANGELOG_MODAL_NAME });
+			}
+			return;
+		}
+
+		const latestGuestVersion = data.changelog.latestRelease?.version ?? null;
+		if (!latestGuestVersion) return;
+
+		const storedVersion = getStoredLastSeenChangelogVersion();
+		const guestHasUnread = !storedVersion || compareSemver(latestGuestVersion, storedVersion) > 0;
+		if (!guestHasUnread) return;
+
+		changelog.update((current) => ({
+			...current,
+			hasUnread: true,
+			totalUnseenCount: current.latestRelease ? 1 : 0,
+			unseenReleases: current.latestRelease ? [current.latestRelease] : [],
+		}));
+
+		if (config.autoOpenChangelogModalForGuests && !$activeModal.isOpen) {
+			activeModal.set({ isOpen: true, focusedModalName: CHANGELOG_MODAL_NAME });
+		}
 	});
 
 	let applicationConfigurationSource: EventSource | null = null;
@@ -146,3 +221,4 @@
 <DeleteCollectionConfirmationModal />
 <LabelMetadataModal />
 <PromoteModModal />
+<ChangelogModal />

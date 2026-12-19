@@ -74,4 +74,29 @@ describe('application configuration YAML helpers', () => {
 			}),
 		).toThrow('Expected a number, received string');
 	});
+
+	it('parses and nests boolean changelog auto-open configuration values', () => {
+		const flattened = flattenApplicationConfigurationYaml({
+			changelog: {
+				autoOpenChangelogModalForUsers: false,
+				autoOpenChangelogModalForGuests: true,
+			},
+		});
+
+		expect(flattened.autoOpenChangelogModalForUsers).toBe(false);
+		expect(flattened.autoOpenChangelogModalForGuests).toBe(true);
+
+		const nested = nestApplicationConfiguration(buildDefaultApplicationConfiguration());
+		expect(nested.changelog.autoOpenChangelogModalForUsers).toBe(true);
+		expect(nested.changelog.autoOpenChangelogModalForGuests).toBe(false);
+	});
+
+	it('rejects non-boolean values for boolean keys', () => {
+		expect(() =>
+			flattenApplicationConfigurationYaml({
+				// eslint-disable-next-line @typescript-eslint/no-explicit-any
+				changelog: { autoOpenChangelogModalForUsers: 1 as any },
+			}),
+		).toThrow('Expected a boolean, received number');
+	});
 });

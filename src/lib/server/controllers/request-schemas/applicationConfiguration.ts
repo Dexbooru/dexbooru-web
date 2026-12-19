@@ -45,6 +45,8 @@ const ApplicationConfigurationUpdateSchema = {
 			likePostRateLimitMax: OptionalNumber.optional(),
 			likePostRateLimitWindowMs: OptionalNumber.optional(),
 			sauceNaoMinimumSimilarity: z.number().finite().min(1).max(100).optional(),
+			autoOpenChangelogModalForUsers: z.boolean().optional(),
+			autoOpenChangelogModalForGuests: z.boolean().optional(),
 		})
 		.refine((body) => Object.keys(body).length > 0, {
 			message: 'At least one configuration field must be provided.',

@@ -5,6 +5,7 @@
 	import Label from 'flowbite-svelte/Label.svelte';
 	import TabItem from 'flowbite-svelte/TabItem.svelte';
 	import Tabs from 'flowbite-svelte/Tabs.svelte';
+	import Toggle from 'flowbite-svelte/Toggle.svelte';
 	import { updateApplicationConfiguration } from '$lib/client/api/applicationConfiguration';
 	import SauceNaoIndexSettings from '$lib/client/components/admin/SauceNaoIndexSettings.svelte';
 	import { INSTANCE_CONFIGURATION_SECTIONS } from '$lib/client/components/admin/constants';
@@ -18,7 +19,7 @@
 		buildSearchableSyncWarningMessage,
 		getSearchableSyncImpactFromUpdates,
 	} from '$lib/shared/applicationConfiguration';
-	import type { TSection } from './types';
+	import type { TField, TSection } from './types';
 
 	type Props = {
 		initialConfiguration: TApplicationConfiguration;
@@ -40,16 +41,27 @@
 
 	const getTabLabel = (section: TSection) => section.tabLabel ?? section.name;
 
+	const getNumericFieldValue = (key: TField['key']): number | '' => {
+		const value = formValues[key];
+		return typeof value === 'number' ? value : '';
+	};
+
 	const configKeyLabels = Object.fromEntries(
 		sections.flatMap((section) => section.fields.map((field) => [field.key, field.label])),
 	);
 
 	const getChangedFields = () => {
 		const changedFields: TPartialApplicationConfiguration = {};
+		const mutableChangedFields = changedFields as Record<string, number | boolean>;
 		for (const section of sections) {
 			for (const field of section.fields) {
-				if (formValues[field.key] !== currentConfiguration[field.key]) {
-					changedFields[field.key] = Number(formValues[field.key]);
+				if (field.inputType === 'boolean') {
+					const nextValue = Boolean(formValues[field.key]);
+					if (nextValue !== Boolean(currentConfiguration[field.key])) {
+						mutableChangedFields[field.key] = nextValue;
+					}
+				} else if (Number(formValues[field.key]) !== Number(currentConfiguration[field.key])) {
+					mutableChangedFields[field.key] = Number(formValues[field.key]);
 				}
 			}
 		}
@@ -83,6 +95,9 @@
 	const hasNetNewChangesSincePageLoad = $derived.by(() => {
 		return sections.some((section) =>
 			section.fields.some((field) => {
+				if (field.inputType === 'boolean') {
+					return Boolean(formValues[field.key]) !== Boolean(pageLoadConfiguration[field.key]);
+				}
 				return Number(formValues[field.key]) !== Number(pageLoadConfiguration[field.key]);
 			}),
 		);
@@ -163,16 +178,41 @@
 					<div class="grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
 						{#each section.fields as field (field.key)}
 							<div class="space-y-2">
-								<Label class="text-sm font-medium text-gray-700 dark:text-gray-300">
-									{field.label}
-								</Label>
-								<Input
-									type="number"
-									class="w-full"
-									bind:value={formValues[field.key]}
-									min={1}
-									step={field.step ?? 1}
-								/>
+								{#if field.inputType === 'boolean'}
+									<Toggle
+										checked={Boolean(formValues[field.key])}
+										onchange={(event) => {
+											(formValues as Record<string, number | boolean>)[field.key] = (
+												event.currentTarget as HTMLInputElement
+											).checked;
+										}}
+									>
+										<span class="text-sm font-medium text-gray-700 dark:text-gray-300">
+											{field.label}
+										</span>
+									</Toggle>
+									{#if field.description}
+										<p class="text-xs text-gray-500 dark:text-gray-400">
+											{field.description}
+										</p>
+									{/if}
+								{:else}
+									<Label class="text-sm font-medium text-gray-700 dark:text-gray-300">
+										{field.label}
+									</Label>
+									<Input
+										type="number"
+										class="w-full"
+										value={getNumericFieldValue(field.key)}
+										oninput={(event) => {
+											(formValues as Record<string, number | boolean>)[field.key] = Number(
+												(event.currentTarget as HTMLInputElement).value,
+											);
+										}}
+										min={1}
+										step={field.step ?? 1}
+									/>
+								{/if}
 							</div>
 						{/each}
 					</div>

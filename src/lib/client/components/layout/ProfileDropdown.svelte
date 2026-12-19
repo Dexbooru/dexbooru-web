@@ -1,6 +1,7 @@
 <script lang="ts">
 	import DefaultProfilePicture from '$lib/client/assets/default_profile_picture.webp';
-	import { getAuthenticatedUser } from '$lib/client/helpers/context';
+	import { CHANGELOG_MODAL_NAME } from '$lib/client/constants/layout';
+	import { getActiveModal, getAuthenticatedUser, getChangelog } from '$lib/client/helpers/context';
 	import { clearPostDraft } from '$lib/client/helpers/drafts';
 	import { notificationStore } from '$lib/client/notifications/notificationStore';
 	import { authenticateNotificationSession } from '$lib/client/api/notificationApi';
@@ -18,6 +19,13 @@
 	let dropdownOpen: boolean = $state(false);
 
 	const user = getAuthenticatedUser();
+	const activeModal = getActiveModal();
+	const changelog = getChangelog();
+
+	const openChangelogModal = () => {
+		dropdownOpen = false;
+		activeModal.set({ isOpen: true, focusedModalName: CHANGELOG_MODAL_NAME });
+	};
 
 	const onImageError = (event: Event) => {
 		const target = event.target as HTMLImageElement;
@@ -68,30 +76,44 @@
 		</Button>
 
 		<Dropdown simple bind:isOpen={dropdownOpen} class="w-44 list-none bg-white dark:bg-gray-700">
-			<DropdownItem href="/profile/{$user?.username}" class="text-gray-900 dark:text-white"
-				>Your Profile</DropdownItem
+			<DropdownItem href="/profile/{$user?.username}" class="text-gray-900 dark:text-white">
+				Your Profile
+			</DropdownItem>
+			<DropdownItem href="/posts/uploaded" class="text-gray-900 dark:text-white">
+				Your Posts
+			</DropdownItem>
+			<DropdownItem href="/collections/created" class="text-gray-900 dark:text-white">
+				Your Collections
+			</DropdownItem>
+			<DropdownItem href="/comments/created" class="text-gray-900 dark:text-white">
+				Your Comments
+			</DropdownItem>
+			<DropdownItem href="/friends" class="text-gray-900 dark:text-white">
+				Your Friends
+			</DropdownItem>
+			<DropdownItem href="/posts/liked" class="text-gray-900 dark:text-white">
+				Liked Posts
+			</DropdownItem>
+			<DropdownItem href="/profile/settings" class="text-gray-900 dark:text-white">
+				Settings
+			</DropdownItem>
+			<DropdownItem
+				id="profile-dropdown-changelog"
+				onclick={openChangelogModal}
+				class="flex items-center justify-between text-gray-900 dark:text-white"
 			>
-			<DropdownItem href="/posts/uploaded" class="text-gray-900 dark:text-white"
-				>Your Posts</DropdownItem
-			>
-			<DropdownItem href="/collections/created" class="text-gray-900 dark:text-white"
-				>Your Collections</DropdownItem
-			>
-			<DropdownItem href="/comments/created" class="text-gray-900 dark:text-white"
-				>Your Comments</DropdownItem
-			>
-			<DropdownItem href="/friends" class="text-gray-900 dark:text-white">Your Friends</DropdownItem
-			>
-			<DropdownItem href="/posts/liked" class="text-gray-900 dark:text-white"
-				>Liked Posts</DropdownItem
-			>
-			<DropdownItem href="/profile/settings" class="text-gray-900 dark:text-white"
-				>Settings</DropdownItem
-			>
+				<span>What's New</span>
+				{#if $changelog.hasUnread}
+					<span
+						class="h-2 w-2 rounded-full bg-blue-600 dark:bg-blue-400"
+						aria-label="Unread changelog updates"
+					></span>
+				{/if}
+			</DropdownItem>
 			{#if $user && isOwnerRole($user.role)}
-				<DropdownItem href="/admin/instance-configuration" class="text-gray-900 dark:text-white"
-					>Instance Configuration</DropdownItem
-				>
+				<DropdownItem href="/admin/instance-configuration" class="text-gray-900 dark:text-white">
+					Instance Configuration
+				</DropdownItem>
 			{/if}
 			<DropdownDivider />
 			<DropdownItem
@@ -100,8 +122,10 @@
 				data-sveltekit-reload
 				data-sveltekit-preload-data="off"
 				class="text-gray-900 dark:text-white"
-				onclick={clearPostDraft}>Sign out</DropdownItem
+				onclick={clearPostDraft}
 			>
+				Sign out
+			</DropdownItem>
 		</Dropdown>
 	</div>
 {/if}

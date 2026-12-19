@@ -37,7 +37,7 @@ export const getOrCreateApplicationConfiguration = async (): Promise<TApplicatio
 	};
 };
 
-const getFieldUpdateExpression = (key: string, value: number) =>
+const getFieldUpdateExpression = (key: string, value: number | boolean) =>
 	Prisma.sql`${Prisma.raw(`"${key}"`)} = ${value}`;
 
 export const updateApplicationConfiguration = async (
