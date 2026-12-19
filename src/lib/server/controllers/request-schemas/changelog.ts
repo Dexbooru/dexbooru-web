@@ -21,6 +21,14 @@ export const GetChangelogSchema = {
 	}),
 } satisfies TRequestSchema;
 
+export const GetChangelogPageSchema = {
+	urlSearchParams: z.object({
+		page: z.coerce.number().int().min(1).catch(1),
+		category: z.enum(CHANGELOG_CATEGORIES).optional().catch(undefined),
+		audience: z.enum(CHANGELOG_AUDIENCES).optional().catch(undefined),
+	}),
+} satisfies TRequestSchema;
+
 export const MarkChangelogSeenSchema = {
 	body: z.object({
 		version: z.string().trim().regex(SEMVER_REGEX, {

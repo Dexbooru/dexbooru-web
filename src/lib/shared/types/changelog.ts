@@ -45,3 +45,9 @@ export type TChangelogPaginatedResponse = {
 	totalReleases: number;
 	totalPages: number;
 };
+
+export type TChangelogPageData = TChangelogPaginatedResponse & {
+	selectedCategory: TChangelogCategory | null;
+	selectedAudience: TChangelogAudience | null;
+	allowedAudiences: TChangelogAudience[];
+};

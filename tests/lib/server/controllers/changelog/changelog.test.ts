@@ -1,12 +1,17 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { handleGetChangelog, handleMarkChangelogSeen } from '$lib/server/controllers/changelog';
 import {
+	handleGetChangelog,
+	handleGetChangelogPage,
+	handleMarkChangelogSeen,
+} from '$lib/server/controllers/changelog';
+import {
+	GetChangelogPageSchema,
 	GetChangelogSchema,
 	MarkChangelogSeenSchema,
 } from '$lib/server/controllers/request-schemas/changelog';
 import { clearChangelogCache } from '$lib/server/changelog/load';
 import { NULLABLE_USER, NULLABLE_USER_USER_PREFERENCES } from '$lib/shared/constants/auth';
-import type { TChangelogPaginatedResponse } from '$lib/shared/types/changelog';
+import type { TChangelogPageData, TChangelogPaginatedResponse } from '$lib/shared/types/changelog';
 import {
 	mockControllerHelpers,
 	mockPreferenceActions,
@@ -52,6 +57,73 @@ describe('changelog request schemas & controllers', () => {
 			expect(MarkChangelogSeenSchema.body.safeParse({ version: '1.0.0' }).success).toBe(true);
 			expect(MarkChangelogSeenSchema.body.safeParse({ version: 'v1.0.0' }).success).toBe(false);
 			expect(MarkChangelogSeenSchema.body.safeParse({}).success).toBe(false);
+		});
+
+		it('safely falls back on invalid query params for GetChangelogPageSchema', () => {
+			const fallback = GetChangelogPageSchema.urlSearchParams.parse({
+				page: '0',
+				category: 'unknown',
+				audience: 'superuser',
+			});
+			expect(fallback).toEqual({
+				page: 1,
+				category: undefined,
+				audience: undefined,
+			});
+		});
+	});
+
+	describe('handleGetChangelogPage', () => {
+		it('ignores disallowed audience filter for guests and clamps out-of-range page numbers', async () => {
+			mockControllerHelpers.validateAndHandleRequest.mockImplementation(
+				async (_event, _type, _schema, callback) => {
+					return await callback({
+						urlSearchParams: { page: 99, audience: 'admin', category: undefined },
+					});
+				},
+			);
+
+			const event = { locals: { user: NULLABLE_USER } } as never;
+			const result = (await handleGetChangelogPage(
+				event,
+				'page-server-load',
+			)) as TMockApiResult<TChangelogPageData>;
+
+			expect(result.data.selectedAudience).toBeNull();
+			expect(result.data.allowedAudiences).toEqual(['all']);
+			expect(result.data.page).toBe(1);
+			expect(result.data.releases[0]?.entries.every((e) => e.audience === 'all')).toBe(true);
+		});
+
+		it('allows OWNER users to filter by admin audience and returns allowedAudiences', async () => {
+			mockUserActions.findUserById.mockResolvedValue({
+				id: 'owner-1',
+				role: 'OWNER',
+			});
+			mockControllerHelpers.validateAndHandleRequest.mockImplementation(
+				async (_event, _type, _schema, callback) => {
+					return await callback({
+						urlSearchParams: { page: 1, audience: 'admin', category: 'feature' },
+					});
+				},
+			);
+
+			const event = {
+				locals: { user: { ...NULLABLE_USER, id: 'owner-1', role: 'OWNER' } },
+			} as never;
+			const result = (await handleGetChangelogPage(
+				event,
+				'page-server-load',
+			)) as TMockApiResult<TChangelogPageData>;
+
+			expect(result.data.selectedAudience).toBe('admin');
+			expect(result.data.selectedCategory).toBe('feature');
+			expect(result.data.allowedAudiences).toEqual(['all', 'moderator', 'admin']);
+			expect(
+				result.data.releases[0]?.entries.every(
+					(e) => e.audience === 'admin' && e.category === 'feature',
+				),
+			).toBe(true);
 		});
 	});
 

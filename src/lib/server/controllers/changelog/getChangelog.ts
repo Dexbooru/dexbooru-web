@@ -7,14 +7,18 @@ import {
 	validateAndHandleRequest,
 } from '$lib/server/helpers/controllers';
 import logger from '$lib/server/logging/logger';
+import type { TControllerHandlerVariant } from '$lib/server/types/controllers';
 import { NULLABLE_USER } from '$lib/shared/constants/auth';
 import { filterChangelogReleasesByRole } from '$lib/shared/helpers/changelog';
 import type { TChangelogPaginatedResponse } from '$lib/shared/types/changelog';
 import type { RequestEvent } from '@sveltejs/kit';
 import { GetChangelogSchema } from '../request-schemas/changelog';
 
-export const handleGetChangelog = async (event: RequestEvent) => {
-	return await validateAndHandleRequest(event, 'api-route', GetChangelogSchema, async (data) => {
+export const handleGetChangelog = async (
+	event: RequestEvent,
+	handlerType: TControllerHandlerVariant = 'api-route',
+) => {
+	return await validateAndHandleRequest(event, handlerType, GetChangelogSchema, async (data) => {
 		try {
 			const document = loadChangelogDocument();
 			const user =
@@ -44,14 +48,14 @@ export const handleGetChangelog = async (event: RequestEvent) => {
 			};
 
 			return createSuccessResponse(
-				'api-route',
+				handlerType,
 				'Successfully fetched changelog releases.',
 				payload,
 			);
 		} catch (error) {
 			logger.error('Failed to fetch changelog releases', error);
 			return createErrorResponse(
-				'api-route',
+				handlerType,
 				500,
 				'An unexpected error occurred while fetching changelog releases.',
 			);
