@@ -39,6 +39,8 @@ export type TApplicationConfiguration = {
 	likePostRateLimitMax: number;
 	likePostRateLimitWindowMs: number;
 	sauceNaoMinimumSimilarity: number;
+	autoOpenChangelogModalForUsers: boolean;
+	autoOpenChangelogModalForGuests: boolean;
 	createdAt: Date;
 	updatedAt: Date;
 };
@@ -47,6 +49,12 @@ export type TCoreApplicationConfiguration = Omit<
 	TApplicationConfiguration,
 	'id' | 'createdAt' | 'updatedAt'
 >;
+
+export type TNumericApplicationConfigurationKey = {
+	[K in keyof TCoreApplicationConfiguration]: TCoreApplicationConfiguration[K] extends number
+		? K
+		: never;
+}[keyof TCoreApplicationConfiguration];
 
 export type TApplicationConfigurationSection = {
 	labels: Pick<
@@ -108,6 +116,10 @@ export type TApplicationConfigurationSection = {
 		'likePostRateLimitMax' | 'likePostRateLimitWindowMs'
 	>;
 	sauceNao: Pick<TCoreApplicationConfiguration, 'sauceNaoMinimumSimilarity'>;
+	changelog: Pick<
+		TCoreApplicationConfiguration,
+		'autoOpenChangelogModalForUsers' | 'autoOpenChangelogModalForGuests'
+	>;
 };
 
 export type TApplicationConfigurationSectionKey = keyof TApplicationConfigurationSection;

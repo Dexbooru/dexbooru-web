@@ -1,5 +1,6 @@
 import { building } from '$app/environment';
 import { assertS3BucketsReachable } from '../aws/actions/s3';
+import { assertChangelogReady } from '../changelog/load';
 import logger from '../logging/logger';
 import { assertWorkerModulesReady } from '../workers/workerModules';
 
@@ -21,5 +22,6 @@ export const runStartupPreflightChecks = async (): Promise<void> => {
 	logger.info('Running startup preflight checks');
 	await assertS3BucketsReachable();
 	await assertWorkerModulesReady();
+	assertChangelogReady();
 	logger.info('Startup preflight checks passed');
 };

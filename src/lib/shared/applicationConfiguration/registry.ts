@@ -2,11 +2,12 @@ import type {
 	TApplicationConfiguration,
 	TApplicationConfigurationKey,
 	TApplicationConfigurationSectionKey,
+	TNumericApplicationConfigurationKey,
 } from './types';
 
 type TVarcharFieldMapping = {
 	type: 'varchar';
-	configKey: TApplicationConfigurationKey;
+	configKey: TNumericApplicationConfigurationKey;
 	section: TApplicationConfigurationSectionKey;
 	table: string;
 	column: string;
@@ -37,6 +38,7 @@ export const APPLICATION_CONFIGURATION_SECTIONS = [
 	'pagination',
 	'rateLimit',
 	'sauceNao',
+	'changelog',
 ] as const satisfies TApplicationConfigurationSectionKey[];
 
 export const APPLICATION_CONFIGURATION_VARCHAR_FIELD_MAPPINGS: TConfigurationSchemaFieldMapping[] =

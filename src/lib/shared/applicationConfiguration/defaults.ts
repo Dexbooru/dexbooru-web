@@ -43,6 +43,8 @@ export const APPLICATION_CONFIGURATION_DEFAULTS: TCoreApplicationConfiguration =
 	likePostRateLimitMax: 10,
 	likePostRateLimitWindowMs: 60000,
 	sauceNaoMinimumSimilarity: DEFAULT_SAUCENAO_MINIMUM_SIMILARITY,
+	autoOpenChangelogModalForUsers: true,
+	autoOpenChangelogModalForGuests: false,
 };
 
 export const buildDefaultApplicationConfiguration = (): TApplicationConfiguration => {

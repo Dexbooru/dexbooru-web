@@ -11,6 +11,7 @@ import {
 	findUserById,
 	findUserByNameOrEmail,
 } from '../../db/actions/user';
+import { getCurrentAppVersion } from '$lib/server/changelog/load';
 import { createUserPreferences } from '../../db/actions/preference';
 import { createErrorResponse, validateAndHandleRequest } from '../../helpers/controllers';
 import { buildCookieOptions, clearSessionIdCookie } from '../../helpers/cookies';
@@ -149,7 +150,9 @@ export const handleCreateUser = async (event: RequestEvent) => {
 			);
 
 			logger.info('Creating user preferences', { userId: newUser.id });
-			await createUserPreferences(newUser.id);
+			await createUserPreferences(newUser.id, {
+				lastSeenChangelogVersion: getCurrentAppVersion(),
+			});
 
 			if (dev) {
 				logger.info('Skipping verification email in development mode', { userId: newUser.id });

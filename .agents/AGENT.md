@@ -45,6 +45,10 @@ pnpm test:e2e:ui      # Playwright UI mode
 pnpm e2e:install      # download Chromium if postinstall was skipped
 pnpm lint             # prettier + eslint
 pnpm lint:fix         # auto-fix
+pnpm changelog:render   # regenerate CHANGELOG.md from changelog.yaml
+pnpm changelog:validate # validate changelog.yaml, package.json version parity, and CHANGELOG.md sync
+pnpm release:prepare    # draft next SemVer release from first-parent commits on main
+pnpm branch:validate    # validate current branch name against prefix conventions
 ```
 
 ### Database (Prisma)
@@ -399,14 +403,60 @@ For automated review of changes, invoke the **security-audit** subagent (see `.a
 
 ---
 
+## Branching, Versioning & Changelog
+
+### Branch Naming Convention
+
+All working branches must match `<prefix>/<kebab-case-slug>` (validated by `pnpm branch:validate`, `.husky/pre-push`, and `.github/workflows/pr-lint.yml`):
+
+| Prefix | Use When | Default SemVer Bump | Default Changelog Category |
+|--------|----------|---------------------|----------------------------|
+| `feat/` | New user- or admin-facing feature | `minor` (`major` if breaking) | `feature` (or `breaking`) |
+| `fix/` | Bug fix | `patch` | `fix` |
+| `security/` | Security fix or hardening | `patch` | `security` |
+| `perf/` | Performance optimization | `patch` | `patch` |
+| `refactor/` | Internal refactor | none / `patch` | omitted (or `patch`) |
+| `chore/` | Dependencies, tooling, release commits | `patch` / none | `patch` (or omitted) |
+| `docs/` | Documentation and agent guides only | none | omitted |
+| `test/` | Unit or E2E test additions only | none | omitted |
+| `ci/` | GitHub Actions, Docker, deploy scripts | none / `patch` | `patch` (`audience: admin`) |
+| `revert/` | Reverting an earlier merge commit | `patch` | `fix` |
+
+Exempt branches: `main`, `develop`, `dependabot/*`, `release/vX.Y.Z`.
+
+Prefer Conventional Commit prefixes on squash-merge PR titles (`feat:`, `fix:`, `security:`, `perf:`, `chore:`, `feat!:`) so release drafting infers SemVer bumps and categories automatically.
+
+### Changelog Architecture & SemVer Rules
+
+- **Canonical source**: `changelog.yaml` at repo root (parsed with `yaml`, validated by Zod in `src/lib/server/changelog/schema.ts`, cached in memory by `src/lib/server/changelog/load.ts`, and checked at startup in `src/lib/server/preflight/index.ts`).
+- **Generated Markdown**: `CHANGELOG.md` is auto-generated from `changelog.yaml` via `pnpm changelog:render`. **Never hand-edit `CHANGELOG.md`.**
+- **Version parity**: `package.json` `"version"` must always match the top release in `changelog.yaml` (enforced by `pnpm changelog:validate` in CI).
+- **Entry schema**: each release has `version` (strict SemVer, strictly descending), `date` (`YYYY-MM-DD`), optional `title`/`summary`, and `entries[]` with:
+  - `category`: `'feature' | 'fix' | 'patch' | 'security' | 'breaking'`
+  - `audience`: `'all' | 'moderator' | 'admin'` (defaults to `'all'`; role-filtered for in-app UI presentation so admin-only releases do not trigger empty modals for normal users — note that `changelog.yaml`, `CHANGELOG.md`, and GitHub Releases remain repository-readable, so never put secrets or sensitive operational details in entries)
+  - `description`: plain text (no raw HTML)
+  - `commit`: 7–40 char lowercase hex SHA of the merge/squash commit on `main`
+  - `pr` (optional): positive integer PR number
+- **Merge-commit workflow**: never invent unmerged commit SHAs inside a feature PR. Releases are drafted on `main` after PRs merge using `pnpm release:prepare --bump=auto|patch|minor|major` (which reads `git log <lastTag>..HEAD --first-parent`), curated in `changelog.yaml`, rendered with `pnpm changelog:render`, validated with `pnpm changelog:validate`, committed as `chore(release): vX.Y.Z`, and tagged `vX.Y.Z`.
+- **UI & Read-State Tracking**:
+  - Authenticated users persist `UserPreference.lastSeenChangelogVersion` via `POST /api/users/self/changelog-seen` (monotonic forward-only SemVer update).
+  - Guests fall back to `localStorage` (`dexbooru:lastSeenChangelogVersion`).
+  - Instance owners control modal auto-opening via `ApplicationConfiguration.autoOpenChangelogModalForUsers` (default `true`) and `autoOpenChangelogModalForGuests` (default `false`) in `/admin/instance-configuration` or `instance-configuration.yaml`.
+  - Full history is available on `/changelog` and via `GET /api/changelog`.
+
+For step-by-step release cutting, read `.agents/skills/release-changelog/SKILL.md`.
+
+---
+
 ## Agent Subagents
 
-Specialized review agents live in `.agents/subagents/`. Symlinked into `.cursor/skills/`, `.claude/skills/`, and `.gemini/skills/`.
+Specialized review agents and workflow skills live in `.agents/subagents/` and `.agents/skills/`. Symlinked into `.cursor/skills/`, `.claude/skills/`, and `.gemini/skills/`.
 
-| Subagent | Purpose | Invoke when |
+| Skill / Subagent | Purpose | Invoke when |
 |----------|---------|-------------|
 | `security-audit` | Dependency vulnerabilities + app-level security | Before merging auth, crypto, or API changes |
 | `code-performance` | Indexes, rate limits, memory/CPU tradeoffs | Before merging DB queries, list endpoints, or hot paths |
+| `release-changelog` | SemVer bumping, `changelog.yaml` curation, `CHANGELOG.md` rendering, and tagging | Cutting a release or updating changelog entries on `main` |
 
 **Default scope:** staged changes (`git diff --cached`). User may request branch diff or full codebase scan explicitly.
 
@@ -431,6 +481,8 @@ When working on Svelte/SvelteKit:
 - [ ] Minimal comments
 - [ ] Zod validation on server inputs
 - [ ] Tests for major, minor, and edge cases
+- [ ] Branch name matches `<prefix>/<kebab-case-slug>` (`pnpm branch:validate`)
+- [ ] `pnpm changelog:validate` passes (and `CHANGELOG.md` was never hand-edited)
 - [ ] `pnpm test` and `pnpm check` pass
 - [ ] `pnpm test:e2e` when changing user-visible auth or navigation
 - [ ] Svelte components validated with autofixer

@@ -59,7 +59,13 @@ const SECTION_CONFIGURATION_KEYS = {
 	pagination: ['maximumTagsPerPage', 'maximumArtistsPerPage'],
 	rateLimit: ['likePostRateLimitMax', 'likePostRateLimitWindowMs'],
 	sauceNao: ['sauceNaoMinimumSimilarity'],
+	changelog: ['autoOpenChangelogModalForUsers', 'autoOpenChangelogModalForGuests'],
 } as const satisfies TSectionConfigurationMap;
+
+const BOOLEAN_CONFIGURATION_KEYS = new Set<TApplicationConfigurationKey>([
+	'autoOpenChangelogModalForUsers',
+	'autoOpenChangelogModalForGuests',
+]);
 
 const SECTION_CONFIGURATION_KEY_SETS = Object.fromEntries(
 	APPLICATION_CONFIGURATION_SECTIONS.map((section) => [
@@ -103,12 +109,14 @@ export const flattenApplicationConfigurationYaml = (
 		assertKnownSectionKeys(section, sectionValue);
 
 		for (const [key, value] of Object.entries(sectionValue)) {
-			if (typeof value !== 'number') {
+			const configKey = key as TApplicationConfigurationKey;
+			const expectedType = BOOLEAN_CONFIGURATION_KEYS.has(configKey) ? 'boolean' : 'number';
+			if (typeof value !== expectedType) {
 				throw new Error(
-					`Invalid value for "${section}.${key}". Expected a number, received ${typeof value}.`,
+					`Invalid value for "${section}.${key}". Expected a ${expectedType}, received ${typeof value}.`,
 				);
 			}
-			flattened[key as TApplicationConfigurationKey] = value;
+			(flattened as Record<string, number | boolean>)[configKey] = value;
 		}
 	}
 
@@ -120,7 +128,7 @@ export const nestApplicationConfiguration = (
 ): TApplicationConfigurationSection => {
 	const nested: Partial<TApplicationConfigurationSection> = {};
 	for (const section of APPLICATION_CONFIGURATION_SECTIONS) {
-		const sectionData: Record<string, number> = {};
+		const sectionData: Record<string, number | boolean> = {};
 		for (const key of SECTION_CONFIGURATION_KEYS[section]) {
 			sectionData[key] = configuration[key];
 		}

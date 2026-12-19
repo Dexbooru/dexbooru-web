@@ -294,7 +294,9 @@ describe('oauth controllers', () => {
 			await expect(handleOauthChallenge(mockEvent)).rejects.toEqual({ status: 302 });
 
 			expect(mockUserActions.createUser).toHaveBeenCalled();
-			expect(mockPreferenceActions.createUserPreferences).toHaveBeenCalledWith('u2');
+			expect(mockPreferenceActions.createUserPreferences).toHaveBeenCalledWith('u2', {
+				lastSeenChangelogVersion: expect.any(String),
+			});
 			expect(mockEmailHelpers.sendEmail).toHaveBeenCalled();
 			expect(redirect).toHaveBeenCalledWith(
 				302,

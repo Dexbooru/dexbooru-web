@@ -145,7 +145,10 @@ async function main() {
 		const updates = Object.entries(flattenedOverrides);
 		if (updates.length > 0) {
 			const updateExpressions = Prisma.join(
-				updates.map(([key, value]) => Prisma.sql`${Prisma.raw(`"${key}"`)} = ${Number(value)}`),
+				updates.map(
+					([key, value]) =>
+						Prisma.sql`${Prisma.raw(`"${key}"`)} = ${typeof value === 'boolean' ? value : Number(value)}`,
+				),
 				', ',
 			);
 

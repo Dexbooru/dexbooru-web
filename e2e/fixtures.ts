@@ -1,3 +1,3 @@
 import { createBdd } from 'playwright-bdd';
 
-export const { Given, When, Then } = createBdd();
+export const { Given, When, Then, After } = createBdd();

@@ -1,6 +1,6 @@
 {
 	"name": "dexbooru-web",
-	"version": "0.0.1",
+	"version": "1.0.0",
 	"author": "Tanish Shah",
 	"private": true,
 	"type": "module",
@@ -25,6 +25,10 @@
 		"datamigration:run": "dotenv -e .env -o -- tsx scripts/dataMigrations/runDataMigrations.ts",
 		"datamigration:run-one": "dotenv -e .env -o -- tsx scripts/dataMigrations/runSingleDataMigration.ts",
 		"appconfig:sync": "dotenv -e .env -o -- tsx scripts/syncApplicationConfiguration.ts",
+		"changelog:render": "tsx scripts/changelog/renderMarkdown.ts",
+		"changelog:validate": "tsx scripts/changelog/validateChangelog.ts",
+		"release:prepare": "tsx scripts/changelog/prepareRelease.ts",
+		"branch:validate": "tsx scripts/git/validateBranchName.ts",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"test": "vitest run",

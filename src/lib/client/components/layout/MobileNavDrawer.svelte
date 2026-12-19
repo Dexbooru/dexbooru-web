@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
-	import { GLOBAL_SEARCH_MODAL_NAME } from '$lib/client/constants/layout';
-	import { getActiveModal, getAuthenticatedUser } from '$lib/client/helpers/context';
+	import { CHANGELOG_MODAL_NAME, GLOBAL_SEARCH_MODAL_NAME } from '$lib/client/constants/layout';
+	import { getActiveModal, getAuthenticatedUser, getChangelog } from '$lib/client/helpers/context';
 	import { clearPostDraft } from '$lib/client/helpers/drafts';
 	import { isModerationRole, isOwnerRole } from '$lib/shared/helpers/auth/role';
 	import CloseOutline from 'flowbite-svelte-icons/CloseOutline.svelte';
@@ -16,6 +16,7 @@
 
 	const user = getAuthenticatedUser();
 	const activeModal = getActiveModal();
+	const changelog = getChangelog();
 
 	const closeDrawer = () => {
 		open = false;
@@ -40,6 +41,11 @@
 	const openSearch = () => {
 		closeDrawer();
 		activeModal.set({ isOpen: true, focusedModalName: GLOBAL_SEARCH_MODAL_NAME });
+	};
+
+	const openChangelog = () => {
+		closeDrawer();
+		activeModal.set({ isOpen: true, focusedModalName: CHANGELOG_MODAL_NAME });
 	};
 
 	const onKeydown = (event: KeyboardEvent) => {
@@ -107,6 +113,22 @@
 				<a class={linkClass('/comments')} href="/comments">Comments</a>
 				<a class={linkClass('/collections')} href="/collections">Collections</a>
 				<a class={linkClass('/analytics')} href="/analytics">Analytics</a>
+				<a class={linkClass('/changelog')} href="/changelog">
+					Changelog (v{$changelog.currentVersion})
+				</a>
+				<button
+					type="button"
+					class="{linkClass('/whats-new')} flex w-full items-center justify-between text-left"
+					onclick={openChangelog}
+				>
+					<span>What's New</span>
+					{#if $changelog.hasUnread}
+						<span
+							class="h-2 w-2 rounded-full bg-blue-600 dark:bg-blue-400"
+							aria-label="Unread changelog updates"
+						></span>
+					{/if}
+				</button>
 			</section>
 
 			{#if $user}
@@ -125,13 +147,13 @@
 					>
 						Account
 					</h3>
-					<a class={linkClass(`/profile/${$user.username}`)} href="/profile/{$user.username}"
-						>Your Profile</a
-					>
+					<a class={linkClass(`/profile/${$user.username}`)} href="/profile/{$user.username}">
+						Your Profile
+					</a>
 					<a class={linkClass('/posts/uploaded')} href="/posts/uploaded">Your Posts</a>
-					<a class={linkClass('/collections/created')} href="/collections/created"
-						>Your Collections</a
-					>
+					<a class={linkClass('/collections/created')} href="/collections/created">
+						Your Collections
+					</a>
 					<a class={linkClass('/comments/created')} href="/comments/created">Your Comments</a>
 					<a class={linkClass('/friends')} href="/friends">Your Friends</a>
 					<a class={linkClass('/posts/liked')} href="/posts/liked">Liked Posts</a>
@@ -142,8 +164,10 @@
 						data-sveltekit-reload
 						data-sveltekit-preload-data="off"
 						rel="external"
-						onclick={clearPostDraft}>Sign out</a
+						onclick={clearPostDraft}
 					>
+						Sign out
+					</a>
 				</section>
 
 				{#if isModerationRole($user.role) || isOwnerRole($user.role)}
@@ -154,15 +178,17 @@
 							Staff
 						</h3>
 						{#if isModerationRole($user.role)}
-							<a id="moderation-link-mobile" class={linkClass('/moderation')} href="/moderation"
-								>Moderation</a
-							>
+							<a id="moderation-link-mobile" class={linkClass('/moderation')} href="/moderation">
+								Moderation
+							</a>
 						{/if}
 						{#if isOwnerRole($user.role)}
 							<a
 								class={linkClass('/admin/instance-configuration')}
-								href="/admin/instance-configuration">Instance Configuration</a
+								href="/admin/instance-configuration"
 							>
+								Instance Configuration
+							</a>
 						{/if}
 					</section>
 				{/if}

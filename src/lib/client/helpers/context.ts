@@ -11,6 +11,7 @@ import type { TComment, TCommentPaginationData } from '$lib/shared/types/comment
 import type { TFriendData } from '$lib/shared/types/friends';
 import type { TModerationPaginationData } from '$lib/shared/types/moderation';
 import type { TUserNotifications } from '$lib/shared/types/notifcations';
+import type { TLayoutChangelogData } from '$lib/shared/types/changelog';
 import type { THiddenPagePostData, TPost, TPostPaginationData } from '$lib/shared/types/posts';
 import type { TUser } from '$lib/shared/types/users';
 import { getContext, setContext } from 'svelte';
@@ -20,6 +21,7 @@ import {
 	APPLICATION_CONFIGURATION_CONTEXT_KEY,
 	ACTIVE_MODAL_CONTEXT_KEY,
 	BLACKLISTED_POST_PAGE_CONTEXT_KEY,
+	CHANGELOG_CONTEXT_KEY,
 	CHANGE_PASSWORD_AUTH_REQUIREMENTS_CONTEXT_KEY,
 	CHANGE_USERNAME_AUTH_REQUIREMENTS_CONTEXT_KEY,
 	COLLECTIONS_PAGE_CONTEXT_KEY,
@@ -57,6 +59,7 @@ export const initLayoutContexts = (data: LayoutData) => {
 		data.user.id === NULLABLE_USER.id ? NULLABLE_USER_USER_PREFERENCES : data.userPreferences,
 	);
 	updateApplicationConfiguration(data.applicationConfiguration);
+	updateChangelog(data.changelog);
 	updatePostPagination(null);
 	updatePostsPage([]);
 	updateOriginalPostsPage([]);
@@ -237,6 +240,11 @@ export const updateApplicationConfiguration = (
 	setContext(APPLICATION_CONFIGURATION_CONTEXT_KEY, updatedConfiguration);
 };
 
+export const updateChangelog = (changelog: TLayoutChangelogData) => {
+	const updatedChangelog = writable(changelog);
+	setContext(CHANGELOG_CONTEXT_KEY, updatedChangelog);
+};
+
 export const getModerationPaginationData = () => {
 	return getContext<Writable<TModerationPaginationData | null>>(
 		MODERATION_PAGINATION_DATA_CONTEXT_KEY,
@@ -361,4 +369,8 @@ export const getCommentTree = () => {
 
 export const getFooter = () => {
 	return getContext<Writable<TFooterStoreData>>(FOOTER_CONTEXT_KEY);
+};
+
+export const getChangelog = () => {
+	return getContext<Writable<TLayoutChangelogData>>(CHANGELOG_CONTEXT_KEY);
 };

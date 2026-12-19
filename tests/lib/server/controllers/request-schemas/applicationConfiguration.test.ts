@@ -28,4 +28,24 @@ describe('application configuration update schema', () => {
 		expect(low.success).toBe(false);
 		expect(high.success).toBe(false);
 	});
+
+	it('accepts boolean changelog modal auto-open settings', () => {
+		const result = ApplicationConfigurationUpdateSchema.body.safeParse({
+			autoOpenChangelogModalForUsers: false,
+			autoOpenChangelogModalForGuests: true,
+		});
+
+		expect(result.success).toBe(true);
+		if (!result.success) return;
+		expect(result.data.autoOpenChangelogModalForUsers).toBe(false);
+		expect(result.data.autoOpenChangelogModalForGuests).toBe(true);
+	});
+
+	it('rejects non-boolean changelog modal auto-open settings', () => {
+		const result = ApplicationConfigurationUpdateSchema.body.safeParse({
+			autoOpenChangelogModalForUsers: 'true',
+		});
+
+		expect(result.success).toBe(false);
+	});
 });
