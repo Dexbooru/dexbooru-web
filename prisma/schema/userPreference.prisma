@@ -8,7 +8,7 @@ model UserPreference {
   hidePostMetadataOnPreview       Boolean  @default(true)
   hideCollectionMetadataOnPreview Boolean  @default(false)
   hideImageCarousel               Boolean  @default(false)
-  lastSeenChangelogVersion        String?  @db.VarChar(32)
+  lastSeenChangelogVersion        String?  @db.Text
   user                            User?    @relation(name: "user profile preferences", fields: [userId], references: [id], onDelete: Cascade)
   userId                          String   @unique
   createdAt                       DateTime @default(now())

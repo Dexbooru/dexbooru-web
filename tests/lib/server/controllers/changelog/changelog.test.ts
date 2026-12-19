@@ -1,4 +1,7 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
 	handleGetChangelog,
 	handleGetChangelogPage,
@@ -10,7 +13,7 @@ import {
 	MarkChangelogSeenSchema,
 } from '$lib/server/controllers/request-schemas/changelog';
 import { clearChangelogCache } from '$lib/server/changelog/load';
-import { NULLABLE_USER, NULLABLE_USER_USER_PREFERENCES } from '$lib/shared/constants/auth';
+import { NULLABLE_USER } from '$lib/shared/constants/auth';
 import type { TChangelogPageData, TChangelogPaginatedResponse } from '$lib/shared/types/changelog';
 import {
 	mockControllerHelpers,
@@ -25,7 +28,62 @@ type TMockApiResult<T = unknown> = {
 	data: T;
 };
 
+const FIXTURE_CHANGELOG_YAML = `repositoryUrl: https://github.com/Dexbooru/dexbooru-web
+releases:
+  - version: 1.1.0
+    date: "2026-12-20"
+    title: "Fixture Minor Release"
+    entries:
+      - category: feature
+        audience: all
+        description: "Added public fixture feature."
+        commit: abcdef1
+        pr: 40
+      - category: feature
+        audience: admin
+        description: "Added admin fixture control."
+        commit: abcdef2
+      - category: security
+        audience: all
+        description: "Patched fixture security issue."
+        commit: abcdef3
+  - version: 1.0.0
+    date: "2026-12-18"
+    title: "Fixture Baseline Release"
+    entries:
+      - category: fix
+        audience: all
+        description: "Fixed baseline issue."
+        commit: "1234567"
+      - category: patch
+        audience: moderator
+        description: "Improved moderation queue."
+        commit: "1234568"
+`;
+
 describe('changelog request schemas & controllers', () => {
+	let tempDir: string;
+	let originalChangelogYamlPath: string | undefined;
+
+	beforeAll(() => {
+		tempDir = mkdtempSync(path.join(tmpdir(), 'dexbooru-changelog-controller-'));
+		const fixturePath = path.join(tempDir, 'changelog.yaml');
+		writeFileSync(fixturePath, FIXTURE_CHANGELOG_YAML, 'utf8');
+		originalChangelogYamlPath = process.env.CHANGELOG_YAML_PATH;
+		process.env.CHANGELOG_YAML_PATH = fixturePath;
+		clearChangelogCache();
+	});
+
+	afterAll(() => {
+		if (originalChangelogYamlPath === undefined) {
+			delete process.env.CHANGELOG_YAML_PATH;
+		} else {
+			process.env.CHANGELOG_YAML_PATH = originalChangelogYamlPath;
+		}
+		clearChangelogCache();
+		rmSync(tempDir, { recursive: true, force: true });
+	});
+
 	beforeEach(() => {
 		vi.clearAllMocks();
 		clearChangelogCache();
@@ -54,8 +112,11 @@ describe('changelog request schemas & controllers', () => {
 		});
 
 		it('validates POST /api/users/self/changelog-seen body', () => {
-			expect(MarkChangelogSeenSchema.body.safeParse({ version: '1.0.0' }).success).toBe(true);
-			expect(MarkChangelogSeenSchema.body.safeParse({ version: 'v1.0.0' }).success).toBe(false);
+			expect(MarkChangelogSeenSchema.body.safeParse({ version: '1.1.0' }).success).toBe(true);
+			expect(MarkChangelogSeenSchema.body.safeParse({ version: 'v1.1.0' }).success).toBe(false);
+			expect(
+				MarkChangelogSeenSchema.body.safeParse({ version: `1.0.0-${'a'.repeat(130)}` }).success,
+			).toBe(false);
 			expect(MarkChangelogSeenSchema.body.safeParse({}).success).toBe(false);
 		});
 
@@ -89,10 +150,14 @@ describe('changelog request schemas & controllers', () => {
 				'page-server-load',
 			)) as TMockApiResult<TChangelogPageData>;
 
+			expect(result.data.currentVersion).toBe('1.1.0');
 			expect(result.data.selectedAudience).toBeNull();
 			expect(result.data.allowedAudiences).toEqual(['all']);
 			expect(result.data.page).toBe(1);
-			expect(result.data.releases[0]?.entries.every((e) => e.audience === 'all')).toBe(true);
+			expect(result.data.releases).toHaveLength(2);
+			expect(
+				result.data.releases.every((release) => release.entries.every((e) => e.audience === 'all')),
+			).toBe(true);
 		});
 
 		it('allows OWNER users to filter by admin audience and returns allowedAudiences', async () => {
@@ -119,6 +184,7 @@ describe('changelog request schemas & controllers', () => {
 			expect(result.data.selectedAudience).toBe('admin');
 			expect(result.data.selectedCategory).toBe('feature');
 			expect(result.data.allowedAudiences).toEqual(['all', 'moderator', 'admin']);
+			expect(result.data.releases).toHaveLength(1);
 			expect(
 				result.data.releases[0]?.entries.every(
 					(e) => e.audience === 'admin' && e.category === 'feature',
@@ -143,8 +209,8 @@ describe('changelog request schemas & controllers', () => {
 			)) as TMockApiResult<TChangelogPaginatedResponse>;
 
 			expect(result.status).toBe(200);
-			expect(result.data.currentVersion).toBe('1.0.0');
-			expect(result.data.releases.length).toBeGreaterThan(0);
+			expect(result.data.currentVersion).toBe('1.1.0');
+			expect(result.data.releases).toHaveLength(2);
 
 			for (const release of result.data.releases) {
 				for (const entry of release.entries) {
@@ -174,7 +240,7 @@ describe('changelog request schemas & controllers', () => {
 			)) as TMockApiResult<TChangelogPaginatedResponse>;
 
 			expect(result.status).toBe(200);
-			expect(result.data.releases.length).toBeGreaterThan(0);
+			expect(result.data.releases).toHaveLength(1);
 			expect(result.data.releases[0]?.entries.every((entry) => entry.audience === 'admin')).toBe(
 				true,
 			);
@@ -195,6 +261,7 @@ describe('changelog request schemas & controllers', () => {
 			)) as TMockApiResult<TChangelogPaginatedResponse>;
 
 			expect(result.status).toBe(200);
+			expect(result.data.releases).toHaveLength(1);
 			expect(result.data.releases[0]?.entries.every((entry) => entry.category === 'security')).toBe(
 				true,
 			);
@@ -234,7 +301,7 @@ describe('changelog request schemas & controllers', () => {
 
 			expect(result.status).toBe(400);
 			expect(result.message).toContain('Unknown changelog version');
-			expect(mockPreferenceActions.updateUserPreferences).not.toHaveBeenCalled();
+			expect(mockPreferenceActions.advanceLastSeenChangelogVersion).not.toHaveBeenCalled();
 		});
 
 		it('returns 429 when rate limit is exceeded', async () => {
@@ -242,7 +309,7 @@ describe('changelog request schemas & controllers', () => {
 			mockRedis.pTTL.mockResolvedValue(30_000);
 			mockControllerHelpers.validateAndHandleRequest.mockImplementation(
 				async (_event, _type, _schema, callback) => {
-					return await callback({ body: { version: '1.0.0' } });
+					return await callback({ body: { version: '1.1.0' } });
 				},
 			);
 
@@ -252,15 +319,14 @@ describe('changelog request schemas & controllers', () => {
 			expect(result.status).toBe(429);
 		});
 
-		it('persists lastSeenChangelogVersion when moving forward', async () => {
-			mockPreferenceActions.findUserPreferences.mockResolvedValue({
-				...NULLABLE_USER_USER_PREFERENCES,
-				userId: 'u1',
-				lastSeenChangelogVersion: null,
+		it('atomically advances lastSeenChangelogVersion when moving forward', async () => {
+			mockPreferenceActions.advanceLastSeenChangelogVersion.mockResolvedValue({
+				lastSeenChangelogVersion: '1.1.0',
+				updated: true,
 			});
 			mockControllerHelpers.validateAndHandleRequest.mockImplementation(
 				async (_event, _type, _schema, callback) => {
-					return await callback({ body: { version: '1.0.0' } });
+					return await callback({ body: { version: '1.1.0' } });
 				},
 			);
 
@@ -270,17 +336,18 @@ describe('changelog request schemas & controllers', () => {
 			}>;
 
 			expect(result.status).toBe(200);
-			expect(result.data.lastSeenChangelogVersion).toBe('1.0.0');
-			expect(mockPreferenceActions.updateUserPreferences).toHaveBeenCalledWith('u1', {
-				lastSeenChangelogVersion: '1.0.0',
-			});
+			expect(result.message).toBe('Changelog version marked as seen.');
+			expect(result.data.lastSeenChangelogVersion).toBe('1.1.0');
+			expect(mockPreferenceActions.advanceLastSeenChangelogVersion).toHaveBeenCalledWith(
+				'u1',
+				'1.1.0',
+			);
 		});
 
-		it('does not regress lastSeenChangelogVersion when an older or equal version is submitted', async () => {
-			mockPreferenceActions.findUserPreferences.mockResolvedValue({
-				...NULLABLE_USER_USER_PREFERENCES,
-				userId: 'u1',
-				lastSeenChangelogVersion: '2.0.0',
+		it('returns the surviving watermark without regressing when an older version is submitted', async () => {
+			mockPreferenceActions.advanceLastSeenChangelogVersion.mockResolvedValue({
+				lastSeenChangelogVersion: '1.1.0',
+				updated: false,
 			});
 			mockControllerHelpers.validateAndHandleRequest.mockImplementation(
 				async (_event, _type, _schema, callback) => {
@@ -294,8 +361,12 @@ describe('changelog request schemas & controllers', () => {
 			}>;
 
 			expect(result.status).toBe(200);
-			expect(result.data.lastSeenChangelogVersion).toBe('2.0.0');
-			expect(mockPreferenceActions.updateUserPreferences).not.toHaveBeenCalled();
+			expect(result.message).toBe('Changelog version already acknowledged.');
+			expect(result.data.lastSeenChangelogVersion).toBe('1.1.0');
+			expect(mockPreferenceActions.advanceLastSeenChangelogVersion).toHaveBeenCalledWith(
+				'u1',
+				'1.0.0',
+			);
 		});
 	});
 });

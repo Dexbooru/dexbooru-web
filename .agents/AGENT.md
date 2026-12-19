@@ -433,7 +433,7 @@ Prefer Conventional Commit prefixes on squash-merge PR titles (`feat:`, `fix:`, 
 - **Version parity**: `package.json` `"version"` must always match the top release in `changelog.yaml` (enforced by `pnpm changelog:validate` in CI).
 - **Entry schema**: each release has `version` (strict SemVer, strictly descending), `date` (`YYYY-MM-DD`), optional `title`/`summary`, and `entries[]` with:
   - `category`: `'feature' | 'fix' | 'patch' | 'security' | 'breaking'`
-  - `audience`: `'all' | 'moderator' | 'admin'` (defaults to `'all'`; role-filtered so admin-only releases do not trigger empty modals for normal users)
+  - `audience`: `'all' | 'moderator' | 'admin'` (defaults to `'all'`; role-filtered for in-app UI presentation so admin-only releases do not trigger empty modals for normal users — note that `changelog.yaml`, `CHANGELOG.md`, and GitHub Releases remain repository-readable, so never put secrets or sensitive operational details in entries)
   - `description`: plain text (no raw HTML)
   - `commit`: 7–40 char lowercase hex SHA of the merge/squash commit on `main`
   - `pr` (optional): positive integer PR number

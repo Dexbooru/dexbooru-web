@@ -8,7 +8,8 @@ Feature: Versioning and Changelog
     Then every displayed changelog entry should be tagged "Security"
 
   Scenario: A signed-in user receives the What's New modal once and dismissal persists
-    Given I am on the login page
+    Given user "user" has not seen the latest changelog
+    And I am on the login page
     When I sign in as "user" with the mock password
     Then I should be redirected away from the login page
     And I should see the What's New modal

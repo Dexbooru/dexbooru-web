@@ -52,7 +52,7 @@
 	{/if}
 
 	<ul class="space-y-2">
-		{#each release.entries as entry (`${entry.commit}-${entry.description}`)}
+		{#each release.entries as entry, index (index)}
 			<ChangelogEntryItem {entry} {repositoryUrl} />
 		{/each}
 	</ul>

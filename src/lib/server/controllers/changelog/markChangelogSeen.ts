@@ -3,7 +3,7 @@ import {
 	CHANGELOG_SEEN_RATE_LIMIT_KEY_PREFIX,
 	CHANGELOG_SEEN_RATE_LIMIT_RULE,
 } from '$lib/server/constants/changelog';
-import { findUserPreferences, updateUserPreferences } from '$lib/server/db/actions/preference';
+import { advanceLastSeenChangelogVersion } from '$lib/server/db/actions/preference';
 import redis from '$lib/server/db/redis';
 import {
 	createErrorResponse,
@@ -12,7 +12,6 @@ import {
 } from '$lib/server/helpers/controllers';
 import logger from '$lib/server/logging/logger';
 import { consumeRateLimit, rateLimitExceededApiResponse } from '$lib/server/middleware/rateLimit';
-import { compareSemver, isValidSemver } from '$lib/shared/helpers/semver';
 import type { RequestEvent } from '@sveltejs/kit';
 import { MarkChangelogSeenSchema } from '../request-schemas/changelog';
 
@@ -46,27 +45,16 @@ export const handleMarkChangelogSeen = async (event: RequestEvent) => {
 					);
 				}
 
-				const currentPreferences = await findUserPreferences(userId);
-				const currentLastSeen = currentPreferences.lastSeenChangelogVersion;
+				const { lastSeenChangelogVersion, updated } = await advanceLastSeenChangelogVersion(
+					userId,
+					requestedVersion,
+				);
 
-				// Monotonic update: never regress lastSeenChangelogVersion if a stale tab submits an older version.
-				if (
-					currentLastSeen &&
-					isValidSemver(currentLastSeen) &&
-					compareSemver(requestedVersion, currentLastSeen) <= 0
-				) {
-					return createSuccessResponse('api-route', 'Changelog version already acknowledged.', {
-						lastSeenChangelogVersion: currentLastSeen,
-					});
-				}
-
-				await updateUserPreferences(userId, {
-					lastSeenChangelogVersion: requestedVersion,
-				});
-
-				return createSuccessResponse('api-route', 'Changelog version marked as seen.', {
-					lastSeenChangelogVersion: requestedVersion,
-				});
+				return createSuccessResponse(
+					'api-route',
+					updated ? 'Changelog version marked as seen.' : 'Changelog version already acknowledged.',
+					{ lastSeenChangelogVersion },
+				);
 			} catch (error) {
 				logger.error('Failed to mark changelog version as seen', error);
 				return createErrorResponse(

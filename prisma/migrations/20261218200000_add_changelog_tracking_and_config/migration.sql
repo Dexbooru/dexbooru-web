@@ -1,6 +1,6 @@
 -- AlterTable
 ALTER TABLE "UserPreference"
-ADD COLUMN "lastSeenChangelogVersion" VARCHAR(32);
+ADD COLUMN "lastSeenChangelogVersion" TEXT;
 
 -- AlterTable
 ALTER TABLE "ApplicationConfiguration"

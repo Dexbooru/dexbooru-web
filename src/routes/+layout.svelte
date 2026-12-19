@@ -54,6 +54,9 @@
 
 	let { data, children }: Props = $props();
 
+	const buildChangelogSyncKey = (layoutData: LayoutData) =>
+		`${layoutData.user.id}:${layoutData.changelog.currentVersion}:${layoutData.changelog.hasUnread}:${layoutData.userPreferences.lastSeenChangelogVersion ?? ''}`;
+
 	// svelte-ignore state_referenced_locally
 	initLayoutContexts(data);
 	const applicationConfiguration = getApplicationConfiguration();
@@ -69,7 +72,8 @@
 		'/changelog',
 	];
 
-	let lastSyncedChangelogKey = '';
+	// svelte-ignore state_referenced_locally
+	let lastSyncedChangelogKey = buildChangelogSyncKey(data);
 	let evaluatedAutoOpenKey = '';
 
 	$effect(() => {
@@ -77,7 +81,7 @@
 	});
 
 	$effect(() => {
-		const syncKey = `${data.user.id}:${data.changelog.currentVersion}:${data.changelog.hasUnread}:${data.userPreferences.lastSeenChangelogVersion ?? ''}`;
+		const syncKey = buildChangelogSyncKey(data);
 		if (syncKey !== lastSyncedChangelogKey) {
 			lastSyncedChangelogKey = syncKey;
 			changelog.set(data.changelog);
@@ -102,8 +106,8 @@
 
 		if (isAuthenticated) {
 			if (
-				data.changelog.hasUnread &&
-				data.changelog.unseenReleases.length > 0 &&
+				$changelog.hasUnread &&
+				$changelog.unseenReleases.length > 0 &&
 				config.autoOpenChangelogModalForUsers &&
 				!$activeModal.isOpen
 			) {

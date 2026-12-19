@@ -12,11 +12,12 @@ Follow this runbook whenever drafting a release, bumping the SemVer version, or 
 1. **`changelog.yaml` is the single source of truth.** Never hand-edit `CHANGELOG.md`; always regenerate it with `pnpm changelog:render`.
 2. **Version parity is mandatory.** `package.json` `"version"` must equal `releases[0].version` in `changelog.yaml`, and releases must be strictly descending SemVer.
 3. **Every entry maps to a real `main` commit.** Never fabricate commit SHAs inside an unmerged PR. Draft releases on `main` after PRs are merged.
-4. **Scope audience accurately.**
+4. **Scope audience accurately (in-app UI presentation only).**
    - `all`: visible to all users and guests
    - `moderator`: visible to `MODERATOR` and `OWNER`
    - `admin`: visible only to `OWNER` (Docker, Coolify, preflight, instance config, dependency/infra updates)
    - Note: releases containing only `admin` or `moderator` entries automatically suppress popups for regular users.
+   - **Important:** `audience` only controls in-app UI filtering. `changelog.yaml`, `CHANGELOG.md`, and GitHub Releases are repository-readable — never place secrets, credentials, or sensitive operational details in changelog entries.
 5. **Plain text only.** Do not include raw HTML tags in `title`, `summary`, or `description`.
 
 ## Step-by-Step Release Procedure
@@ -58,10 +59,24 @@ pnpm check
 pnpm test
 ```
 
-### 5. Commit & Tag
+### 5. Commit, Merge (if on a release branch), & Tag
+Commit the release preparation changes:
+
 ```bash
 git add changelog.yaml CHANGELOG.md package.json
 git commit -m "chore(release): vX.Y.Z"
+```
+
+If you prepared the release on a `release/vX.Y.Z` branch, push and merge it into `main` first (via PR or fast-forward merge), then check out the updated `main` before tagging:
+
+```bash
+git checkout main
+git pull origin main
+```
+
+Once `chore(release): vX.Y.Z` is at the tip of `main`, create and push the annotated/lightweight tag from `main`:
+
+```bash
 git tag vX.Y.Z
 git push origin main --tags
 ```

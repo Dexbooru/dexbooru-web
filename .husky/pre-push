@@ -1,1 +1,1 @@
-pnpm branch:validate
+pnpm branch:validate -- --pre-push

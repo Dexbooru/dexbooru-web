@@ -31,8 +31,7 @@
 
 	let { initialConfiguration, sauceNaoIndexes }: Props = $props();
 	const createConfigurationCopy = () => ({ ...initialConfiguration });
-	const pageLoadConfiguration = createConfigurationCopy();
-	let currentConfiguration: TApplicationConfiguration = createConfigurationCopy();
+	let savedConfiguration = $state<TApplicationConfiguration>(createConfigurationCopy());
 	let formValues = $state<TPartialApplicationConfiguration>(createConfigurationCopy());
 	let isSaving = $state(false);
 	let successMessage = $state('');
@@ -57,10 +56,10 @@
 			for (const field of section.fields) {
 				if (field.inputType === 'boolean') {
 					const nextValue = Boolean(formValues[field.key]);
-					if (nextValue !== Boolean(currentConfiguration[field.key])) {
+					if (nextValue !== Boolean(savedConfiguration[field.key])) {
 						mutableChangedFields[field.key] = nextValue;
 					}
-				} else if (Number(formValues[field.key]) !== Number(currentConfiguration[field.key])) {
+				} else if (Number(formValues[field.key]) !== Number(savedConfiguration[field.key])) {
 					mutableChangedFields[field.key] = Number(formValues[field.key]);
 				}
 			}
@@ -75,15 +74,11 @@
 		}
 
 		const nextConfiguration = {
-			...currentConfiguration,
+			...savedConfiguration,
 			...changedFields,
 		};
 
-		return getSearchableSyncImpactFromUpdates(
-			changedFields,
-			currentConfiguration,
-			nextConfiguration,
-		);
+		return getSearchableSyncImpactFromUpdates(changedFields, savedConfiguration, nextConfiguration);
 	});
 
 	const searchableSyncWarningMessage = $derived(
@@ -92,13 +87,13 @@
 			: '',
 	);
 
-	const hasNetNewChangesSincePageLoad = $derived.by(() => {
+	const hasUnsavedChanges = $derived.by(() => {
 		return sections.some((section) =>
 			section.fields.some((field) => {
 				if (field.inputType === 'boolean') {
-					return Boolean(formValues[field.key]) !== Boolean(pageLoadConfiguration[field.key]);
+					return Boolean(formValues[field.key]) !== Boolean(savedConfiguration[field.key]);
 				}
-				return Number(formValues[field.key]) !== Number(pageLoadConfiguration[field.key]);
+				return Number(formValues[field.key]) !== Number(savedConfiguration[field.key]);
 			}),
 		);
 	});
@@ -116,7 +111,7 @@
 			errorMessage = '';
 			const updatedConfiguration = await updateApplicationConfiguration(changedFields);
 			formValues = { ...updatedConfiguration };
-			currentConfiguration = updatedConfiguration;
+			savedConfiguration = { ...updatedConfiguration };
 			applicationConfiguration.set(updatedConfiguration);
 			successMessage = 'Application configuration updated successfully.';
 		} catch (error) {
@@ -143,7 +138,7 @@
 		</div>
 		<Button
 			class="shrink-0 self-start"
-			disabled={isSaving || !hasNetNewChangesSincePageLoad}
+			disabled={isSaving || !hasUnsavedChanges}
 			onclick={handleSave}
 		>
 			{isSaving ? 'Saving...' : 'Save Configuration'}

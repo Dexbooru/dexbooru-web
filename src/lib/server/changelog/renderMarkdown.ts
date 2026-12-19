@@ -14,6 +14,14 @@ const CATEGORY_SECTION_ORDER: readonly { category: TChangelogCategory; heading: 
 	{ category: 'patch', heading: 'Patches & Improvements' },
 ];
 
+const MARKDOWN_SPECIAL_CHARS_REGEX = /([\\`*_[\]<>~|])/g;
+
+export const escapeMarkdownText = (text: string): string => {
+	return text
+		.replace(MARKDOWN_SPECIAL_CHARS_REGEX, '\\$1')
+		.replace(/^(\s*)(#{1,6})(\s)/gm, '$1\\$2$3');
+};
+
 const formatAudienceTag = (audience: TChangelogEntry['audience']): string => {
 	if (audience === 'admin') return '**[Admin]** ';
 	if (audience === 'moderator') return '**[Moderator]** ';
@@ -26,7 +34,8 @@ const formatEntryLine = (entry: TChangelogEntry, repositoryUrl: string): string 
 	const prLink = entry.pr
 		? ` ([#${entry.pr}](${buildPullRequestUrl(repositoryUrl, entry.pr)}))`
 		: '';
-	return `- ${formatAudienceTag(entry.audience)}${entry.description} (${commitLink})${prLink}`;
+	const safeDescription = escapeMarkdownText(entry.description.replace(/\r?\n/g, ' '));
+	return `- ${formatAudienceTag(entry.audience)}${safeDescription} (${commitLink})${prLink}`;
 };
 
 export const renderReleaseMarkdown = (
@@ -34,12 +43,14 @@ export const renderReleaseMarkdown = (
 	repositoryUrl: string,
 ): string => {
 	const lines: string[] = [];
-	const titleSuffix = release.title ? ` — ${release.title}` : '';
+	const titleSuffix = release.title
+		? ` — ${escapeMarkdownText(release.title.replace(/\r?\n/g, ' '))}`
+		: '';
 	lines.push(`## [${release.version}] - ${release.date}${titleSuffix}`);
 	lines.push('');
 
 	if (release.summary) {
-		lines.push(release.summary);
+		lines.push(escapeMarkdownText(release.summary));
 		lines.push('');
 	}
 

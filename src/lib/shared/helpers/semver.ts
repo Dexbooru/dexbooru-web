@@ -4,9 +4,9 @@ export const SEMVER_REGEX =
 export type TSemverBump = 'major' | 'minor' | 'patch';
 
 export type TParsedSemver = {
-	major: number;
-	minor: number;
-	patch: number;
+	major: bigint;
+	minor: bigint;
+	patch: bigint;
 	prerelease: string[];
 };
 
@@ -14,12 +14,12 @@ const NUMERIC_IDENTIFIER_REGEX = /^(0|[1-9]\d*)$/;
 
 export const parseSemver = (version: string): TParsedSemver | null => {
 	const match = SEMVER_REGEX.exec(version.trim());
-	if (!match) return null;
+	if (!match || !match[1] || !match[2] || !match[3]) return null;
 
 	return {
-		major: Number(match[1]),
-		minor: Number(match[2]),
-		patch: Number(match[3]),
+		major: BigInt(match[1]),
+		minor: BigInt(match[2]),
+		patch: BigInt(match[3]),
 		prerelease: match[4] ? match[4].split('.') : [],
 	};
 };
@@ -31,8 +31,9 @@ const comparePrereleaseIdentifiers = (a: string, b: string): number => {
 	const bIsNumeric = NUMERIC_IDENTIFIER_REGEX.test(b);
 
 	if (aIsNumeric && bIsNumeric) {
-		const diff = Number(a) - Number(b);
-		return diff === 0 ? 0 : diff > 0 ? 1 : -1;
+		const aVal = BigInt(a);
+		const bVal = BigInt(b);
+		return aVal === bVal ? 0 : aVal > bVal ? 1 : -1;
 	}
 	if (aIsNumeric) return -1;
 	if (bIsNumeric) return 1;
@@ -79,10 +80,10 @@ export const bumpSemver = (version: string, bump: TSemverBump): string => {
 	}
 
 	if (bump === 'major') {
-		return `${parsed.major + 1}.0.0`;
+		return `${parsed.major + 1n}.0.0`;
 	}
 	if (bump === 'minor') {
-		return `${parsed.major}.${parsed.minor + 1}.0`;
+		return `${parsed.major}.${parsed.minor + 1n}.0`;
 	}
-	return `${parsed.major}.${parsed.minor}.${parsed.patch + 1}`;
+	return `${parsed.major}.${parsed.minor}.${parsed.patch + 1n}`;
 };

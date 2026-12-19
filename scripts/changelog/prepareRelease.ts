@@ -26,23 +26,40 @@ const PACKAGE_JSON_PATH = path.resolve(ROOT_DIR, 'package.json');
 const CONVENTIONAL_PREFIX_REGEX =
 	/^(feat|fix|security|perf|refactor|chore|docs|test|ci|revert)(?:\([^)]+\))?(!)?:\s*(.+)$/i;
 const PR_NUMBER_SUFFIX_REGEX = /\s*\(#(\d+)\)\s*$/;
+const MERGE_PR_SUBJECT_REGEX = /^Merge pull request #(\d+)\b/i;
 const SKIPPED_COMMIT_PREFIXES = new Set(['docs', 'test']);
 
 export type TGitCommitRecord = {
 	sha: string;
 	subject: string;
+	body?: string;
 };
 
 export const parseCommitToEntry = (commit: TGitCommitRecord): TChangelogEntry | null => {
 	const rawSubject = commit.subject.trim();
 	if (!rawSubject) return null;
-	if (/^chore\(release\):/i.test(rawSubject)) return null;
 
 	let pr: number | undefined;
 	let cleaned = rawSubject;
+
+	// Standard GitHub merge commits place the PR title in the commit body rather than %s.
+	const mergeMatch = MERGE_PR_SUBJECT_REGEX.exec(rawSubject);
+	if (mergeMatch) {
+		pr = Number(mergeMatch[1]);
+		const firstBodyLine = (commit.body ?? '')
+			.split(/\r?\n/)
+			.map((line) => line.trim())
+			.find((line) => line.length > 0);
+		if (firstBodyLine) {
+			cleaned = firstBodyLine;
+		}
+	}
+
+	if (/^chore\(release\):/i.test(cleaned)) return null;
+
 	const prMatch = PR_NUMBER_SUFFIX_REGEX.exec(cleaned);
 	if (prMatch) {
-		pr = Number(prMatch[1]);
+		pr = pr ?? Number(prMatch[1]);
 		cleaned = cleaned.replace(PR_NUMBER_SUFFIX_REGEX, '').trim();
 	}
 
@@ -100,7 +117,7 @@ export const inferSemverBumpFromEntries = (entries: readonly TChangelogEntry[]):
 
 const getLatestSemverTag = (): string | null => {
 	try {
-		const rawTags = execFileSync('git', ['tag', '--list', 'v*'], {
+		const rawTags = execFileSync('git', ['tag', '--list', '--merged', 'HEAD', 'v*'], {
 			encoding: 'utf8',
 		}).trim();
 		if (!rawTags) return null;
@@ -121,17 +138,23 @@ const readFirstParentCommits = (sinceRef: string | null): TGitCommitRecord[] => 
 	const range = sinceRef ? `${sinceRef}..HEAD` : 'HEAD';
 	const rawOutput = execFileSync(
 		'git',
-		['log', '--first-parent', '--no-decorate', '--format=%H%x1f%s', range],
+		['log', '--first-parent', '--no-decorate', '--format=%H%x1f%s%x1f%b%x1e', range],
 		{ encoding: 'utf8' },
-	).trim();
+	);
 
-	if (!rawOutput) return [];
+	if (!rawOutput.trim()) return [];
 
 	return rawOutput
-		.split('\n')
-		.map((line) => {
-			const [sha, subject] = line.split('\x1f');
-			return { sha: sha?.trim() ?? '', subject: subject?.trim() ?? '' };
+		.split('\x1e')
+		.map((record) => {
+			const trimmedRecord = record.replace(/^\r?\n/, '');
+			if (!trimmedRecord) return { sha: '', subject: '', body: '' };
+			const [sha, subject, body] = trimmedRecord.split('\x1f');
+			return {
+				sha: sha?.trim() ?? '',
+				subject: subject?.trim() ?? '',
+				body: body?.trim() ?? '',
+			};
 		})
 		.filter((item) => item.sha.length >= 7 && item.subject.length > 0);
 };

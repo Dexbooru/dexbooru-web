@@ -100,6 +100,8 @@ export const mockPrisma = {
 	userPreference: {
 		findFirst: vi.fn(),
 		create: vi.fn(),
+		createMany: vi.fn(),
+		update: vi.fn(),
 		upsert: vi.fn(),
 	},
 	userReport: {

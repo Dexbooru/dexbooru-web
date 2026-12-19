@@ -7,7 +7,7 @@ import {
 	getCurrentAppVersion,
 	loadChangelogDocument,
 } from '$lib/server/changelog/load';
-import { renderChangelogMarkdown } from '$lib/server/changelog/renderMarkdown';
+import { escapeMarkdownText, renderChangelogMarkdown } from '$lib/server/changelog/renderMarkdown';
 import { parseChangelogDocument } from '$lib/server/changelog/schema';
 import {
 	inferSemverBumpFromEntries,
@@ -166,6 +166,41 @@ describe('changelog server schema, loader, markdown renderer, and release helper
 		expect(md).toContain('**[Admin]** Improved Dockerfile caching.');
 	});
 
+	it('escapes Markdown syntax in plain-text title, summary, and description without altering generated links', () => {
+		expect(escapeMarkdownText('Fix __filename__ *bold* `code` [link](url) ~del~ a | b')).toBe(
+			'Fix \\_\\_filename\\_\\_ \\*bold\\* \\`code\\` \\[link\\](url) \\~del\\~ a \\| b',
+		);
+		expect(escapeMarkdownText('# Heading line')).toBe('\\# Heading line');
+
+		const doc = parseChangelogDocument({
+			repositoryUrl: 'https://github.com/Dexbooru/dexbooru-web',
+			releases: [
+				{
+					version: '1.0.1',
+					date: '2026-12-19',
+					title: 'Fix __filename__ & *glob*',
+					summary: '# Not a heading with [raw](https://example.com)',
+					entries: [
+						{
+							category: 'fix',
+							audience: 'moderator',
+							description: 'Escaped __proto__ and `backticks` in parser.',
+							commit: 'abcdef1',
+							pr: 45,
+						},
+					],
+				},
+			],
+		});
+
+		const md = renderChangelogMarkdown(doc);
+		expect(md).toContain('## [1.0.1] - 2026-12-19 — Fix \\_\\_filename\\_\\_ & \\*glob\\*');
+		expect(md).toContain('\\# Not a heading with \\[raw\\](https://example.com)');
+		expect(md).toContain(
+			'- **[Moderator]** Escaped \\_\\_proto\\_\\_ and \\`backticks\\` in parser. ([`abcdef1`](https://github.com/Dexbooru/dexbooru-web/commit/abcdef1)) ([#45](https://github.com/Dexbooru/dexbooru-web/pull/45))',
+		);
+	});
+
 	it('loads and caches changelog.yaml from disk and throws if missing', () => {
 		const dir = mkdtempSync(path.join(tmpdir(), 'dexbooru-changelog-'));
 		tempDirs.push(dir);
@@ -226,5 +261,49 @@ releases:
 		expect(inferSemverBumpFromEntries([ciEntry!])).toBe('patch');
 		expect(inferSemverBumpFromEntries([ciEntry!, featEntry!])).toBe('minor');
 		expect(inferSemverBumpFromEntries([featEntry!, breakingEntry!])).toBe('major');
+	});
+
+	it('parses standard GitHub merge commits using the PR title from the commit body', () => {
+		const mergeFeat = parseCommitToEntry({
+			sha: 'deadbeef1234567890',
+			subject: 'Merge pull request #42 from Dexbooru/feat/dark-mode',
+			body: '\nfeat(ui): add dark mode toggle\n\nExtra PR description line.',
+		});
+		expect(mergeFeat).toEqual({
+			category: 'feature',
+			audience: 'all',
+			description: 'Add dark mode toggle.',
+			commit: 'deadbee',
+			pr: 42,
+		});
+
+		const mergeBreaking = parseCommitToEntry({
+			sha: 'cafebabe1234567890',
+			subject: 'Merge pull request #43 from Dexbooru/feat/v2-api',
+			body: 'feat!: remove deprecated v1 routes',
+		});
+		expect(mergeBreaking).toEqual({
+			category: 'breaking',
+			audience: 'all',
+			description: 'Remove deprecated v1 routes.',
+			commit: 'cafebab',
+			pr: 43,
+		});
+
+		expect(
+			parseCommitToEntry({
+				sha: '1111111abcdef',
+				subject: 'Merge pull request #44 from Dexbooru/docs/readme',
+				body: 'docs: clarify local setup steps',
+			}),
+		).toBeNull();
+
+		expect(
+			parseCommitToEntry({
+				sha: '2222222abcdef',
+				subject: 'Merge pull request #45 from Dexbooru/release/v1.1.0',
+				body: 'chore(release): v1.1.0',
+			}),
+		).toBeNull();
 	});
 });

@@ -1,3 +1,4 @@
+import type { TApiResponse } from '$lib/shared/types/api';
 import type {
 	TChangelogAudience,
 	TChangelogCategory,
@@ -7,12 +8,6 @@ import { getApiAuthHeaders } from '../helpers/auth';
 
 const CHANGELOG_API_URL = '/api/changelog';
 const MARK_CHANGELOG_SEEN_API_URL = '/api/users/self/changelog-seen';
-
-type TApiResponse<T> = {
-	status: number;
-	message: string;
-	data: T;
-};
 
 export const fetchChangelogReleases = async (params?: {
 	page?: number;

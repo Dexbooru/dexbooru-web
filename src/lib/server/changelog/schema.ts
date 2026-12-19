@@ -46,7 +46,7 @@ export const ChangelogEntrySchema = z.object({
 });
 
 export const ChangelogReleaseSchema = z.object({
-	version: z.string().trim().regex(SEMVER_REGEX, {
+	version: z.string().trim().max(128).regex(SEMVER_REGEX, {
 		message: 'Version must be a valid SemVer string (e.g. 1.0.0).',
 	}),
 	date: z.string().trim().refine(isValidIsoDate, {
