@@ -13,6 +13,7 @@ import { NULLABLE_USER } from '$lib/shared/constants/auth';
 import {
 	filterChangelogReleasesByRole,
 	getAllowedAudiencesForRole,
+	paginateChangelogReleases,
 } from '$lib/shared/helpers/changelog';
 import type { TChangelogPageData } from '$lib/shared/types/changelog';
 import type { RequestEvent } from '@sveltejs/kit';
@@ -29,6 +30,12 @@ export const handleGetChangelogPage = async (
 		async (data) => {
 			try {
 				const document = loadChangelogDocument();
+				const currentVersion = document.releases[0]?.version;
+				if (!currentVersion) {
+					logger.error('Changelog document contains no releases.');
+					return createErrorResponse(handlerType, 500, 'Changelog document contains no releases.');
+				}
+
 				const user =
 					event.locals.user.id === NULLABLE_USER.id
 						? null
@@ -42,26 +49,22 @@ export const handleGetChangelogPage = async (
 						? requestedAudience
 						: null;
 
-				const limit = DEFAULT_CHANGELOG_PAGE_LIMIT;
 				const filteredReleases = filterChangelogReleasesByRole(document.releases, user?.role, {
 					category: selectedCategory ?? undefined,
 					audience: selectedAudience ?? undefined,
 				});
 
-				const totalReleases = filteredReleases.length;
-				const totalPages = Math.max(1, Math.ceil(totalReleases / limit));
-				const clampedPage = Math.min(data.urlSearchParams.page, totalPages);
-				const startIndex = (clampedPage - 1) * limit;
-				const releases = filteredReleases.slice(startIndex, startIndex + limit);
+				const pagination = paginateChangelogReleases(
+					filteredReleases,
+					data.urlSearchParams.page,
+					DEFAULT_CHANGELOG_PAGE_LIMIT,
+					{ clampPage: true },
+				);
 
 				const payload: TChangelogPageData = {
 					repositoryUrl: document.repositoryUrl,
-					currentVersion: document.releases[0]?.version ?? '0.0.0',
-					releases,
-					page: clampedPage,
-					limit,
-					totalReleases,
-					totalPages,
+					currentVersion,
+					...pagination,
 					selectedCategory,
 					selectedAudience,
 					allowedAudiences: [...allowedAudiences],

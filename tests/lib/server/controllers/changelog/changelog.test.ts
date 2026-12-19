@@ -12,7 +12,7 @@ import {
 	GetChangelogSchema,
 	MarkChangelogSeenSchema,
 } from '$lib/server/controllers/request-schemas/changelog';
-import { clearChangelogCache } from '$lib/server/changelog/load';
+import * as changelogLoad from '$lib/server/changelog/load';
 import { NULLABLE_USER } from '$lib/shared/constants/auth';
 import type { TChangelogPageData, TChangelogPaginatedResponse } from '$lib/shared/types/changelog';
 import {
@@ -71,7 +71,7 @@ describe('changelog request schemas & controllers', () => {
 		writeFileSync(fixturePath, FIXTURE_CHANGELOG_YAML, 'utf8');
 		originalChangelogYamlPath = process.env.CHANGELOG_YAML_PATH;
 		process.env.CHANGELOG_YAML_PATH = fixturePath;
-		clearChangelogCache();
+		changelogLoad.clearChangelogCache();
 	});
 
 	afterAll(() => {
@@ -80,13 +80,13 @@ describe('changelog request schemas & controllers', () => {
 		} else {
 			process.env.CHANGELOG_YAML_PATH = originalChangelogYamlPath;
 		}
-		clearChangelogCache();
+		changelogLoad.clearChangelogCache();
 		rmSync(tempDir, { recursive: true, force: true });
 	});
 
 	beforeEach(() => {
 		vi.clearAllMocks();
-		clearChangelogCache();
+		changelogLoad.clearChangelogCache();
 		mockRedis.incr.mockResolvedValue(1);
 		mockRedis.pExpire.mockResolvedValue(1);
 		mockRedis.pTTL.mockResolvedValue(60_000);
@@ -191,6 +191,26 @@ describe('changelog request schemas & controllers', () => {
 				),
 			).toBe(true);
 		});
+
+		it('returns a 500 error response if the changelog document has no releases', async () => {
+			vi.spyOn(changelogLoad, 'loadChangelogDocument').mockReturnValueOnce({
+				repositoryUrl: 'https://github.com/Dexbooru/dexbooru-web',
+				releases: [],
+			});
+			mockControllerHelpers.validateAndHandleRequest.mockImplementation(
+				async (_event, _type, _schema, callback) => {
+					return await callback({
+						urlSearchParams: { page: 1, audience: undefined, category: undefined },
+					});
+				},
+			);
+
+			const event = { locals: { user: NULLABLE_USER } } as never;
+			const result = (await handleGetChangelogPage(event, 'page-server-load')) as TMockApiResult;
+
+			expect(result.status).toBe(500);
+			expect(result.message).toContain('no releases');
+		});
 	});
 
 	describe('handleGetChangelog', () => {
@@ -265,6 +285,26 @@ describe('changelog request schemas & controllers', () => {
 			expect(result.data.releases[0]?.entries.every((entry) => entry.category === 'security')).toBe(
 				true,
 			);
+		});
+
+		it('returns a 500 error response if the changelog document has no releases', async () => {
+			vi.spyOn(changelogLoad, 'loadChangelogDocument').mockReturnValueOnce({
+				repositoryUrl: 'https://github.com/Dexbooru/dexbooru-web',
+				releases: [],
+			});
+			mockControllerHelpers.validateAndHandleRequest.mockImplementation(
+				async (_event, _type, _schema, callback) => {
+					return await callback({
+						urlSearchParams: { page: 1, limit: 10 },
+					});
+				},
+			);
+
+			const event = { locals: { user: NULLABLE_USER } } as never;
+			const result = (await handleGetChangelog(event)) as TMockApiResult;
+
+			expect(result.status).toBe(500);
+			expect(result.message).toContain('no releases');
 		});
 	});
 

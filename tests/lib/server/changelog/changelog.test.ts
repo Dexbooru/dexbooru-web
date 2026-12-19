@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import {
 	clearChangelogCache,
 	getCurrentAppVersion,
+	getLatestReleaseVersion,
 	loadChangelogDocument,
 } from '$lib/server/changelog/load';
 import { escapeMarkdownText, renderChangelogMarkdown } from '$lib/server/changelog/renderMarkdown';
@@ -227,6 +228,12 @@ releases:
 		expect(() => loadChangelogDocument(path.join(dir, 'missing.yaml'))).toThrow(
 			/Changelog file not found/,
 		);
+		expect(() =>
+			getLatestReleaseVersion({
+				repositoryUrl: 'https://github.com/Dexbooru/dexbooru-web',
+				releases: [],
+			}),
+		).toThrow(/contains no releases/);
 	});
 
 	it('parses conventional commits and infers SemVer bumps for release drafting', () => {

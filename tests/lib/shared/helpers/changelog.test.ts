@@ -5,6 +5,7 @@ import {
 	filterChangelogReleasesByRole,
 	getAllowedAudiencesForRole,
 	getUnseenChangelogReleases,
+	paginateChangelogReleases,
 } from '$lib/shared/helpers/changelog';
 import type { TChangelogRelease } from '$lib/shared/types/changelog';
 
@@ -91,6 +92,42 @@ describe('changelog helpers', () => {
 				audience: 'admin',
 			});
 			expect(adminOnly.map((r) => r.version)).toEqual(['1.2.1']);
+		});
+	});
+
+	describe('paginateChangelogReleases', () => {
+		it('paginates releases and slices the requested page', () => {
+			const page1 = paginateChangelogReleases(SAMPLE_RELEASES, 1, 2);
+			expect(page1.releases.map((r) => r.version)).toEqual(['1.2.1', '1.2.0']);
+			expect(page1.page).toBe(1);
+			expect(page1.limit).toBe(2);
+			expect(page1.totalReleases).toBe(3);
+			expect(page1.totalPages).toBe(2);
+
+			const page2 = paginateChangelogReleases(SAMPLE_RELEASES, 2, 2);
+			expect(page2.releases.map((r) => r.version)).toEqual(['1.1.0']);
+			expect(page2.page).toBe(2);
+		});
+
+		it('clamps out-of-range pages only when clampPage is enabled', () => {
+			const unclamped = paginateChangelogReleases(SAMPLE_RELEASES, 5, 2);
+			expect(unclamped.page).toBe(5);
+			expect(unclamped.releases).toEqual([]);
+
+			const clamped = paginateChangelogReleases(SAMPLE_RELEASES, 5, 2, { clampPage: true });
+			expect(clamped.page).toBe(2);
+			expect(clamped.releases.map((r) => r.version)).toEqual(['1.1.0']);
+		});
+
+		it('returns totalPages=1 for empty release lists', () => {
+			const empty = paginateChangelogReleases([], 3, 10, { clampPage: true });
+			expect(empty).toEqual({
+				releases: [],
+				page: 1,
+				limit: 10,
+				totalReleases: 0,
+				totalPages: 1,
+			});
 		});
 	});
 

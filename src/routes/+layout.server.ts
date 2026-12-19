@@ -1,4 +1,4 @@
-import { loadChangelogDocument } from '$lib/server/changelog/load';
+import { getLatestReleaseVersion, loadChangelogDocument } from '$lib/server/changelog/load';
 import { PUBLIC_USER_SELECTORS } from '$lib/server/constants/users';
 import { getUserNotificationsFromId } from '$lib/server/db/actions/notification';
 import { findUserPreferences } from '$lib/server/db/actions/preference';
@@ -50,7 +50,7 @@ export const load: LayoutServerLoad = async (event) => {
 
 	const changelog: TLayoutChangelogData = {
 		repositoryUrl: changelogDocument.repositoryUrl,
-		currentVersion: changelogDocument.releases[0]?.version ?? '0.0.0',
+		currentVersion: getLatestReleaseVersion(changelogDocument),
 		latestRelease,
 		unseenReleases: unseenSummary.unseenReleases,
 		totalUnseenCount: unseenSummary.totalUnseenCount,

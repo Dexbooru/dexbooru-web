@@ -9,7 +9,10 @@ import {
 import logger from '$lib/server/logging/logger';
 import type { TControllerHandlerVariant } from '$lib/server/types/controllers';
 import { NULLABLE_USER } from '$lib/shared/constants/auth';
-import { filterChangelogReleasesByRole } from '$lib/shared/helpers/changelog';
+import {
+	filterChangelogReleasesByRole,
+	paginateChangelogReleases,
+} from '$lib/shared/helpers/changelog';
 import type { TChangelogPaginatedResponse } from '$lib/shared/types/changelog';
 import type { RequestEvent } from '@sveltejs/kit';
 import { GetChangelogSchema } from '../request-schemas/changelog';
@@ -21,6 +24,12 @@ export const handleGetChangelog = async (
 	return await validateAndHandleRequest(event, handlerType, GetChangelogSchema, async (data) => {
 		try {
 			const document = loadChangelogDocument();
+			const currentVersion = document.releases[0]?.version;
+			if (!currentVersion) {
+				logger.error('Changelog document contains no releases.');
+				return createErrorResponse(handlerType, 500, 'Changelog document contains no releases.');
+			}
+
 			const user =
 				event.locals.user.id === NULLABLE_USER.id
 					? null
@@ -31,20 +40,16 @@ export const handleGetChangelog = async (
 				audience: data.urlSearchParams.audience,
 			});
 
-			const { page, limit } = data.urlSearchParams;
-			const totalReleases = filteredReleases.length;
-			const totalPages = Math.max(1, Math.ceil(totalReleases / limit));
-			const startIndex = (page - 1) * limit;
-			const releases = filteredReleases.slice(startIndex, startIndex + limit);
+			const pagination = paginateChangelogReleases(
+				filteredReleases,
+				data.urlSearchParams.page,
+				data.urlSearchParams.limit,
+			);
 
 			const payload: TChangelogPaginatedResponse = {
 				repositoryUrl: document.repositoryUrl,
-				currentVersion: document.releases[0]?.version ?? '0.0.0',
-				releases,
-				page,
-				limit,
-				totalReleases,
-				totalPages,
+				currentVersion,
+				...pagination,
 			};
 
 			return createSuccessResponse(

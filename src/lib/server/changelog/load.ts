@@ -34,13 +34,16 @@ export const loadChangelogDocument = (overridePath?: string): TChangelogDocument
 	return document;
 };
 
-export const getCurrentAppVersion = (overridePath?: string): string => {
-	const document = loadChangelogDocument(overridePath);
+export const getLatestReleaseVersion = (document: TChangelogDocument): string => {
 	const latest = document.releases[0];
 	if (!latest) {
 		throw new Error('Changelog document contains no releases.');
 	}
 	return latest.version;
+};
+
+export const getCurrentAppVersion = (overridePath?: string): string => {
+	return getLatestReleaseVersion(loadChangelogDocument(overridePath));
 };
 
 export const assertChangelogReady = (overridePath?: string): void => {

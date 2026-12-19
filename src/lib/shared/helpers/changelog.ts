@@ -60,6 +60,32 @@ export const filterChangelogReleasesByRole = (
 	return filtered;
 };
 
+export const paginateChangelogReleases = (
+	releases: readonly TChangelogRelease[],
+	page: number,
+	limit: number,
+	options?: { clampPage?: boolean },
+): {
+	releases: TChangelogRelease[];
+	page: number;
+	limit: number;
+	totalReleases: number;
+	totalPages: number;
+} => {
+	const totalReleases = releases.length;
+	const totalPages = Math.max(1, Math.ceil(totalReleases / limit));
+	const resolvedPage = options?.clampPage ? Math.min(page, totalPages) : page;
+	const startIndex = (resolvedPage - 1) * limit;
+
+	return {
+		releases: releases.slice(startIndex, startIndex + limit),
+		page: resolvedPage,
+		limit,
+		totalReleases,
+		totalPages,
+	};
+};
+
 export const getUnseenChangelogReleases = (
 	visibleReleases: readonly TChangelogRelease[],
 	lastSeenVersion: string | null | undefined,
