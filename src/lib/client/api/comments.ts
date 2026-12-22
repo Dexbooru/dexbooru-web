@@ -1,5 +1,5 @@
-import { buildUrl } from '$lib/client/helpers/urls';
-import type { TCommentCreateBody } from '$lib/shared/types/comments';
+import { buildUrl } from '#lib/client/helpers/urls.ts';
+import type { TCommentCreateBody } from '#lib/shared/types/comments.ts';
 
 export const editComment = async (postId: string, commentId: string, updatedContnet: string) => {
 	return await fetch(`/api/post/${postId}/comments`, {

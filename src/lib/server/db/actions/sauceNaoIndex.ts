@@ -1,5 +1,5 @@
-import prisma from '$lib/server/db/prisma';
-import type { TSauceNaoIndex } from '$lib/shared/types/sauceNao';
+import prisma from '#lib/server/db/prisma.ts';
+import type { TSauceNaoIndex } from '#lib/shared/types/sauceNao.ts';
 
 const SAUCE_NAO_INDEX_SELECT = {
 	id: true,

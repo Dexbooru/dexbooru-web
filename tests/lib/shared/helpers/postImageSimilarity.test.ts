@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { sortSimilarityResultsByCreatedAtDesc } from '$lib/shared/helpers/postImageSimilarity';
-import type { PostImageSimilarityResult } from '$lib/shared/types/postImageSimilarity';
+import { sortSimilarityResultsByCreatedAtDesc } from '#lib/shared/helpers/postImageSimilarity.ts';
+import type { PostImageSimilarityResult } from '#lib/shared/types/postImageSimilarity.ts';
 
 describe('sortSimilarityResultsByCreatedAtDesc', () => {
 	it('sorts results by createdAt descending without mutating the input', () => {

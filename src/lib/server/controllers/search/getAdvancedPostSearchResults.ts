@@ -1,6 +1,6 @@
-import { MAXIMUM_POSTS_PER_PAGE } from '$lib/shared/constants/posts';
-import { isModerationRole } from '$lib/shared/helpers/auth/role';
-import type { TPost } from '$lib/shared/types/posts';
+import { MAXIMUM_POSTS_PER_PAGE } from '#lib/shared/constants/posts.ts';
+import { isModerationRole } from '#lib/shared/helpers/auth/role.ts';
+import type { TPost } from '#lib/shared/types/posts.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import prisma from '../../db/prisma';
 import {

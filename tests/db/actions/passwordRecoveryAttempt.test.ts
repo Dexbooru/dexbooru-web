@@ -1,13 +1,13 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 
-vi.unmock('$lib/server/db/actions/passwordRecoveryAttempt');
+vi.unmock('#lib/server/db/actions/passwordRecoveryAttempt.ts');
 
 import { mockPrisma } from '../../mocks/prisma';
 import {
 	createPasswordRecoveryAttempt,
 	getPasswordRecoveryAttempt,
 	deletePasswordRecoveryAttempt,
-} from '$lib/server/db/actions/passwordRecoveryAttempt';
+} from '#lib/server/db/actions/passwordRecoveryAttempt.ts';
 
 describe('passwordRecoveryAttempt actions', () => {
 	beforeEach(() => {

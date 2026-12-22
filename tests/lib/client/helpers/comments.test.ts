@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { htmlToMarkdown } from '$lib/client/helpers/comments';
+import { htmlToMarkdown } from '#lib/client/helpers/comments.ts';
 
 describe('htmlToMarkdown', () => {
 	it('converts strong tags to markdown bold', () => {

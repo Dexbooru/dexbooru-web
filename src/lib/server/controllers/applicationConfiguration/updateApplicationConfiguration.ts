@@ -3,8 +3,8 @@ import {
 	createErrorResponse,
 	createSuccessResponse,
 	validateAndHandleRequest,
-} from '$lib/server/helpers/controllers';
-import logger from '$lib/server/logging/logger';
+} from '#lib/server/helpers/controllers.ts';
+import logger from '#lib/server/logging/logger.ts';
 import {
 	getApplicationConfiguration,
 	publishApplicationConfigurationUpdate,
@@ -12,9 +12,9 @@ import {
 	setApplicationConfigurationInRedis,
 	syncDatabaseVarcharConstraints,
 	validateApplicationConfigurationUpdate,
-} from '$lib/server/applicationConfiguration';
-import { updateApplicationConfiguration as updateApplicationConfigurationInDb } from '$lib/server/db/actions/applicationConfiguration';
-import { applicationConfigurationEmitter } from '$lib/server/events/applicationConfiguration';
+} from '#lib/server/applicationConfiguration/index.ts';
+import { updateApplicationConfiguration as updateApplicationConfigurationInDb } from '#lib/server/db/actions/applicationConfiguration.ts';
+import { applicationConfigurationEmitter } from '#lib/server/events/applicationConfiguration.ts';
 import { handleOwnerRoleCheck } from '../moderation/ownerRoleCheck';
 import { ApplicationConfigurationUpdateSchema } from '../request-schemas/applicationConfiguration';
 

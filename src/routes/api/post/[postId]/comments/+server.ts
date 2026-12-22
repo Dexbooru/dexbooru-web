@@ -3,7 +3,7 @@ import {
 	handleDeletePostComment,
 	handleGetPostComments,
 	handleUpdatePostComment,
-} from '$lib/server/controllers/comments';
+} from '#lib/server/controllers/comments/index.ts';
 import type { RequestHandler } from '@sveltejs/kit';
 
 export const GET: RequestHandler = async (request) => {

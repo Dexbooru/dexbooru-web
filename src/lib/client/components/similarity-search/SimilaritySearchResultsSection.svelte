@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { sortSimilarityResultsByCreatedAtDesc } from '$lib/shared/helpers/postImageSimilarity';
-	import type { PostImageSimilarityResult } from '$lib/shared/types/postImageSimilarity';
+	import { sortSimilarityResultsByCreatedAtDesc } from '#lib/shared/helpers/postImageSimilarity.ts';
+	import type { PostImageSimilarityResult } from '#lib/shared/types/postImageSimilarity.ts';
 	import Alert from 'flowbite-svelte/Alert.svelte';
 	import ImagePlaceholder from 'flowbite-svelte/ImagePlaceholder.svelte';
 	import SimilaritySearchResultCard from './SimilaritySearchResultCard.svelte';

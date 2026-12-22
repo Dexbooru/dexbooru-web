@@ -121,6 +121,6 @@ export const mockPrisma = {
 	$transaction: vi.fn(),
 };
 
-vi.mock('$lib/server/db/prisma', () => ({
+vi.mock('#lib/server/db/prisma.ts', () => ({
 	default: mockPrisma,
 }));

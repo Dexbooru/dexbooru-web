@@ -1,10 +1,10 @@
-import { Prisma, type Artist, type Tag } from '$generated/prisma/client';
+import { Prisma, type Artist, type Tag } from '#generated/prisma/client.ts';
 import type {
 	TAppSearchResult,
 	TPostCollectionSearchResults,
 	TPostSearchResults,
 	TUserSearchResults,
-} from '$lib/shared/types/search';
+} from '#lib/shared/types/search.ts';
 import prisma from '../prisma';
 
 export async function searchForTags(query: string, limit: number): Promise<TAppSearchResult> {

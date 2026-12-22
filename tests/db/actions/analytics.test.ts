@@ -5,7 +5,7 @@ import {
 	findTopKMostLikedPosts,
 	findTopKPopularTags,
 	findTopKPopularArtists,
-} from '$lib/server/db/actions/analytics';
+} from '#lib/server/db/actions/analytics.ts';
 
 describe('analytics actions', () => {
 	beforeEach(() => {

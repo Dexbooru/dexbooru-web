@@ -1,5 +1,5 @@
-import type { TAppSearchResult } from '$lib/shared/types/search';
-import { isModerationRole } from '$lib/shared/helpers/auth/role';
+import type { TAppSearchResult } from '#lib/shared/types/search.ts';
+import { isModerationRole } from '#lib/shared/helpers/auth/role.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import {
 	searchAllSections,

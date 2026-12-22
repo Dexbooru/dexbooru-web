@@ -1,4 +1,4 @@
-import { handleUpdatePostReportStatus } from '$lib/server/controllers/postReports';
+import { handleUpdatePostReportStatus } from '#lib/server/controllers/postReports/index.ts';
 import type { RequestHandler } from '@sveltejs/kit';
 
 export const PATCH: RequestHandler = async (event) => {

@@ -7,7 +7,7 @@ import {
 	editCommentContentById,
 	deleteCommentById,
 	createComment,
-} from '$lib/server/db/actions/comment';
+} from '#lib/server/db/actions/comment.ts';
 
 describe('comment actions', () => {
 	beforeEach(() => {

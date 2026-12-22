@@ -1,6 +1,6 @@
 <script lang="ts">
-	import FriendTabs from '$lib/client/components/friends/FriendTabs.svelte';
-	import { getFriendData } from '$lib/client/helpers/context';
+	import FriendTabs from '#lib/client/components/friends/FriendTabs.svelte';
+	import { getFriendData } from '#lib/client/helpers/context.ts';
 	import type { PageData } from './$types';
 
 	type Props = {

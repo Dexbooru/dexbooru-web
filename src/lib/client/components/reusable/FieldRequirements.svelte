@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { getApplicationConfiguration } from '$lib/client/helpers/context';
-	import { EMAIL_REQUIREMENTS } from '$lib/shared/constants/auth';
+	import { getApplicationConfiguration } from '#lib/client/helpers/context.ts';
+	import { EMAIL_REQUIREMENTS } from '#lib/shared/constants/auth.ts';
 	import {
 		buildPasswordRequirementMessages,
 		buildUsernameRequirementMessages,
-	} from '$lib/shared/helpers/auth/requirementMessages';
+	} from '#lib/shared/helpers/auth/requirementMessages.ts';
 	import CheckCircleSolid from 'flowbite-svelte-icons/CheckCircleSolid.svelte';
 	import CloseCircleSolid from 'flowbite-svelte-icons/CloseCircleSolid.svelte';
 	import QuestionCircleSolid from 'flowbite-svelte-icons/QuestionCircleSolid.svelte';

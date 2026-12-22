@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { handleFriendRequest } from '$lib/client/api/friends';
-	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '$lib/client/constants/toasts';
-	import { getFriendData } from '$lib/client/helpers/context';
-	import { formatDate } from '$lib/shared/helpers/dates';
-	import type { TChatFriend, TFriendRequestAction } from '$lib/shared/types/friends';
+	import { handleFriendRequest } from '#lib/client/api/friends.ts';
+	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
+	import { getFriendData } from '#lib/client/helpers/context.ts';
+	import { formatDate } from '#lib/shared/helpers/dates.ts';
+	import type { TChatFriend, TFriendRequestAction } from '#lib/shared/types/friends.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import Avatar from 'flowbite-svelte/Avatar.svelte';
 	import Button from 'flowbite-svelte/Button.svelte';

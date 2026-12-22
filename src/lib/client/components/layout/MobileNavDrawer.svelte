@@ -1,10 +1,14 @@
 <script lang="ts">
 	import { afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
-	import { CHANGELOG_MODAL_NAME, GLOBAL_SEARCH_MODAL_NAME } from '$lib/client/constants/layout';
-	import { getActiveModal, getAuthenticatedUser, getChangelog } from '$lib/client/helpers/context';
-	import { clearPostDraft } from '$lib/client/helpers/drafts';
-	import { isModerationRole, isOwnerRole } from '$lib/shared/helpers/auth/role';
+	import { CHANGELOG_MODAL_NAME, GLOBAL_SEARCH_MODAL_NAME } from '#lib/client/constants/layout.ts';
+	import {
+		getActiveModal,
+		getAuthenticatedUser,
+		getChangelog,
+	} from '#lib/client/helpers/context.ts';
+	import { clearPostDraft } from '#lib/client/helpers/drafts.ts';
+	import { isModerationRole, isOwnerRole } from '#lib/shared/helpers/auth/role.ts';
 	import CloseOutline from 'flowbite-svelte-icons/CloseOutline.svelte';
 	import SearchOutline from 'flowbite-svelte-icons/SearchOutline.svelte';
 
@@ -54,7 +58,9 @@
 		}
 	};
 
-	afterNavigate(() => {
+	afterNavigate(({ shallow, type }) => {
+		if (shallow && type === 'goto') return;
+
 		closeDrawer();
 	});
 </script>
@@ -63,6 +69,7 @@
 
 {#if open}
 	<div class="fixed inset-0 z-[60] bg-gray-900/50" role="presentation" onclick={closeDrawer}></div>
+
 	<div
 		id="mobile-nav-drawer"
 		class="fixed inset-y-0 right-0 z-[70] flex w-80 max-w-[min(20rem,100vw)] flex-col overflow-y-auto border-l border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800"
@@ -156,13 +163,16 @@
 					</a>
 					<a class={linkClass('/comments/created')} href="/comments/created">Your Comments</a>
 					<a class={linkClass('/friends')} href="/friends">Your Friends</a>
+
 					<a class={linkClass('/posts/liked')} href="/posts/liked">Liked Posts</a>
+
 					<a class={linkClass('/profile/settings')} href="/profile/settings">Settings</a>
+
 					<a
 						class={linkClass('/profile/logout')}
 						href="/profile/logout"
 						data-sveltekit-reload
-						data-sveltekit-preload-data="off"
+						data-sveltekit-preload-data="false"
 						rel="external"
 						onclick={clearPostDraft}
 					>

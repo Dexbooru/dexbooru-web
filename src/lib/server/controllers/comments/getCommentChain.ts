@@ -1,4 +1,4 @@
-import type { TComment } from '$lib/shared/types/comments';
+import type { TComment } from '#lib/shared/types/comments.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import { PUBLIC_COMMENT_SELECTORS } from '../../constants/comments';
 import { findCommentAncestorChain, findCommentById } from '../../db/actions/comment';

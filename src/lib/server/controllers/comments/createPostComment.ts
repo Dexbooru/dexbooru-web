@@ -1,4 +1,4 @@
-import { MAXIMUM_COMMENTS_PER_POST } from '$lib/shared/constants/posts';
+import { MAXIMUM_COMMENTS_PER_POST } from '#lib/shared/constants/posts.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import { createComment, findCommentById } from '../../db/actions/comment';
 import { findPostById } from '../../db/actions/post';

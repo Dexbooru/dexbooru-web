@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { fetchSourceSuggestions } from '$lib/client/api/posts';
-	import { getApplicationConfiguration } from '$lib/client/helpers/context';
-	import { isAbortError } from '$lib/shared/helpers/async';
-	import { isLabelAppropriate, transformLabel } from '$lib/shared/helpers/labels';
-	import { pickSauceNaoPostSource } from '$lib/shared/helpers/sauceNao';
-	import type { TPostSourceFields, TSauceNaoImageSuggestions } from '$lib/shared/types/sauceNao';
+	import { fetchSourceSuggestions } from '#lib/client/api/posts.ts';
+	import { getApplicationConfiguration } from '#lib/client/helpers/context.ts';
+	import { isAbortError } from '#lib/shared/helpers/async.ts';
+	import { isLabelAppropriate, transformLabel } from '#lib/shared/helpers/labels.ts';
+	import { pickSauceNaoPostSource } from '#lib/shared/helpers/sauceNao.ts';
+	import type { TPostSourceFields, TSauceNaoImageSuggestions } from '#lib/shared/types/sauceNao.ts';
 	import Badge from 'flowbite-svelte/Badge.svelte';
 	import Button from 'flowbite-svelte/Button.svelte';
 	import Spinner from 'flowbite-svelte/Spinner.svelte';

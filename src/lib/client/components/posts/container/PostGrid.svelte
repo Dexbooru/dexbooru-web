@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import PostCard from '$lib/client/components/posts/card/PostCard.svelte';
+	import PostCard from '#lib/client/components/posts/card/PostCard.svelte';
 	import {
 		getBlacklistedPostPage,
 		getNsfwPostPage,
 		getPostPaginationData,
 		getPostsPage,
-	} from '$lib/client/helpers/context';
+	} from '#lib/client/helpers/context.ts';
 	import CardPlaceholder from 'flowbite-svelte/CardPlaceholder.svelte';
 	import PostPaginator from './PostPaginator.svelte';
 

@@ -2,7 +2,7 @@ import {
 	handleCreatePostCollectionReport,
 	handleDeletePostCollectionReport,
 	handleGetPostCollectionReports,
-} from '$lib/server/controllers/collectionReports';
+} from '#lib/server/controllers/collectionReports/index.ts';
 import type { RequestHandler } from '@sveltejs/kit';
 
 export const GET: RequestHandler = async (request) => {

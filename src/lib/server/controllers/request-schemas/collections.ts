@@ -1,12 +1,12 @@
-import { BoolStrSchema, PageNumberSchema } from '$lib/server/constants/reusableSchemas';
-import type { TRequestSchema } from '$lib/server/types/controllers';
+import { BoolStrSchema, PageNumberSchema } from '#lib/server/constants/reusableSchemas.ts';
+import type { TRequestSchema } from '#lib/server/types/controllers.ts';
 import {
 	MAXIMUM_COLLECTION_DESCRIPTION_LENGTH,
 	MAXIMUM_COLLECTION_TITLE_LENGTH,
-} from '$lib/shared/constants/collections';
-import { MAXIMUM_COLLECTION_THUMBNAIL_SIZE_MB } from '$lib/shared/constants/images';
-import { isFileImage, isFileImageSmall } from '$lib/shared/helpers/images';
-import { isLabelAppropriate } from '$lib/shared/helpers/labels';
+} from '#lib/shared/constants/collections.ts';
+import { MAXIMUM_COLLECTION_THUMBNAIL_SIZE_MB } from '#lib/shared/constants/images.ts';
+import { isFileImage, isFileImageSmall } from '#lib/shared/helpers/images.ts';
+import { isLabelAppropriate } from '#lib/shared/helpers/labels.ts';
 import { z } from 'zod';
 
 const CollectionPaginationSchema = z.object({

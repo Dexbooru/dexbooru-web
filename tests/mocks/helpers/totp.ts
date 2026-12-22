@@ -8,4 +8,4 @@ export const mockTotpHelpers = {
 	generateTotpDataUri: vi.fn(),
 };
 
-vi.mock('$lib/server/helpers/totp', () => mockTotpHelpers);
+vi.mock('#lib/server/helpers/totp.ts', () => mockTotpHelpers);

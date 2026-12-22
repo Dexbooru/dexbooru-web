@@ -1,5 +1,5 @@
-import type { TRequestSchema } from '$lib/server/types/controllers';
-import { POST_SOURCE_TYPES } from '$lib/shared/constants/posts';
+import type { TRequestSchema } from '#lib/server/types/controllers.ts';
+import { POST_SOURCE_TYPES } from '#lib/shared/constants/posts.ts';
 import { z } from 'zod';
 
 const PostClassificationResultsSchema = {

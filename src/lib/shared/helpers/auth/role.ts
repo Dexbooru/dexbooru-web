@@ -1,4 +1,4 @@
-import type { $Enums } from '$generated/prisma/client';
+import type { $Enums } from '#generated/prisma/client.ts';
 
 export const isModerationRole = (role: $Enums.UserRole) => {
 	if (role === 'MODERATOR' || role === 'OWNER') {

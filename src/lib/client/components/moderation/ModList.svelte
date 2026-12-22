@@ -1,20 +1,20 @@
 <script lang="ts">
-	import { UserRole } from '$generated/prisma/browser';
-	import { PROMOTE_USER_MODAL_NAME } from '$lib/client/constants/layout';
+	import { UserRole } from '#generated/prisma/browser.ts';
+	import { PROMOTE_USER_MODAL_NAME } from '#lib/client/constants/layout.ts';
 	import {
 		getActiveModal,
 		getAuthenticatedUser,
 		getModerationPaginationData,
-	} from '$lib/client/helpers/context';
+	} from '#lib/client/helpers/context.ts';
 	import {
 		MODERATION_MOD_LIST_ITEM_ESTIMATED_HEIGHT,
 		MODERATION_MOD_LIST_MIN_ITEMS_TO_VIRTUALIZE,
 		MODERATION_VIRTUAL_LIST_HEIGHT,
-	} from '$lib/client/helpers/moderation';
-	import { formatNumberWithCommas } from '$lib/client/helpers/posts';
-	import { formatDate } from '$lib/shared/helpers/dates';
-	import { capitalize } from '$lib/shared/helpers/util';
-	import type { TUser } from '$lib/shared/types/users';
+	} from '#lib/client/helpers/moderation.ts';
+	import { formatNumberWithCommas } from '#lib/client/helpers/posts.ts';
+	import { formatDate } from '#lib/shared/helpers/dates.ts';
+	import { capitalize } from '#lib/shared/helpers/util.ts';
+	import type { TUser } from '#lib/shared/types/users.ts';
 	import Avatar from 'flowbite-svelte/Avatar.svelte';
 	import Button from 'flowbite-svelte/Button.svelte';
 	import Select from 'flowbite-svelte/Select.svelte';

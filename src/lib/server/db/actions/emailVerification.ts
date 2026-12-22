@@ -1,5 +1,5 @@
-import type { Prisma } from '$generated/prisma/client';
-import { VERIFICATION_TOKEN_EXPIRY_HOURS } from '$lib/server/constants/emailVerification';
+import type { Prisma } from '#generated/prisma/client.ts';
+import { VERIFICATION_TOKEN_EXPIRY_HOURS } from '#lib/server/constants/emailVerification.ts';
 import prisma from '../prisma';
 
 export async function createEmailVerificationToken(userId: string) {

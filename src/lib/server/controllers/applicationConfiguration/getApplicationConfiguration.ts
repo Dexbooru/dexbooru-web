@@ -3,10 +3,10 @@ import {
 	createErrorResponse,
 	createSuccessResponse,
 	validateAndHandleRequest,
-} from '$lib/server/helpers/controllers';
-import type { TControllerHandlerVariant } from '$lib/server/types/controllers';
-import { getApplicationConfiguration as getAppConfiguration } from '$lib/server/applicationConfiguration';
-import logger from '$lib/server/logging/logger';
+} from '#lib/server/helpers/controllers.ts';
+import type { TControllerHandlerVariant } from '#lib/server/types/controllers.ts';
+import { getApplicationConfiguration as getAppConfiguration } from '#lib/server/applicationConfiguration/index.ts';
+import logger from '#lib/server/logging/logger.ts';
 import { ApplicationConfigurationGetSchema } from '../request-schemas/applicationConfiguration';
 
 export const handleGetApplicationConfiguration = async (

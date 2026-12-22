@@ -1,25 +1,25 @@
 <script lang="ts">
-	import { likePost } from '$lib/client/api/posts';
+	import { likePost } from '#lib/client/api/posts.ts';
 	import {
 		COLLECTIONS_MODAL_NAME,
 		DELETE_POST_MODAL_NAME,
 		EDIT_POST_MODAL_NAME,
 		REPORT_MODAL_NAME,
 		REPORT_POST_LIST_MODAL_NAME,
-	} from '$lib/client/constants/layout';
+	} from '#lib/client/constants/layout.ts';
 	import {
 		FAILURE_TOAST_OPTIONS,
 		LIKE_RATE_LIMIT_TOAST_OPTIONS,
 		SUCCESS_TOAST_OPTIONS,
-	} from '$lib/client/constants/toasts';
+	} from '#lib/client/constants/toasts.ts';
 	import {
 		getActiveModal,
 		getAuthenticatedUser,
 		getUpdatedPost,
-	} from '$lib/client/helpers/context';
-	import { normalizeCount } from '$lib/client/helpers/posts';
-	import { isModerationRole } from '$lib/shared/helpers/auth/role';
-	import type { TPost } from '$lib/shared/types/posts';
+	} from '#lib/client/helpers/context.ts';
+	import { normalizeCount } from '#lib/client/helpers/posts.ts';
+	import { isModerationRole } from '#lib/shared/helpers/auth/role.ts';
+	import type { TPost } from '#lib/shared/types/posts.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import ExclamationCircleSolid from 'flowbite-svelte-icons/ExclamationCircleSolid.svelte';
 	import HeartSolid from 'flowbite-svelte-icons/HeartSolid.svelte';

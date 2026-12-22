@@ -1,4 +1,4 @@
-import type { TNotificationType, TRealtimeNotification } from '$lib/shared/types/notifcations';
+import type { TNotificationType, TRealtimeNotification } from '#lib/shared/types/notifcations.ts';
 
 export enum ConnectionState {
 	Disconnected = 'disconnected',

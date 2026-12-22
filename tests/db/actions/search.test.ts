@@ -7,7 +7,7 @@ import {
 	searchForPosts,
 	searchForUsers,
 	searchAllSections,
-} from '$lib/server/db/actions/search';
+} from '#lib/server/db/actions/search.ts';
 
 describe('search actions', () => {
 	beforeEach(() => {

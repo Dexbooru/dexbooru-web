@@ -1,4 +1,4 @@
-import { handleGetPostsReportsGeneral } from '$lib/server/controllers/postReports';
+import { handleGetPostsReportsGeneral } from '#lib/server/controllers/postReports/index.ts';
 import type { RequestHandler } from '@sveltejs/kit';
 
 export const GET: RequestHandler = async (request) => {

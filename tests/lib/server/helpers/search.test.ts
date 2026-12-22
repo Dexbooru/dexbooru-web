@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import QueryBuilder from '$lib/server/helpers/search';
+import QueryBuilder from '#lib/server/helpers/search.ts';
 
 const baseInput = {
 	rawQuery: '',

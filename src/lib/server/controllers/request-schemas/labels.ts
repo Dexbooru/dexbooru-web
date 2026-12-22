@@ -1,10 +1,10 @@
-import type { TRequestSchema } from '$lib/server/types/controllers';
+import type { TRequestSchema } from '#lib/server/types/controllers.ts';
 import {
 	MAXIMUM_TAG_DESCRIPTION_LENGTH,
 	MAXIMUM_ARTIST_DESCRIPTION_LENGTH,
 	MAXIMUM_ARTIST_SOCIAL_MEDIAS_LENGTH,
 	MAXIMUM_ARTIST_SOCIAL_MEDIA_LENGTH,
-} from '$lib/shared/constants/labels';
+} from '#lib/shared/constants/labels.ts';
 import { z } from 'zod';
 
 const GetLabelMetadataSchema = {

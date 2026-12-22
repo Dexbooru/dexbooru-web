@@ -1,17 +1,17 @@
 <script lang="ts">
-	import { editPost } from '$lib/client/api/posts';
-	import DefaultPostPicture from '$lib/client/assets/default_post_picture.webp';
-	import { EDIT_POST_MODAL_NAME } from '$lib/client/constants/layout';
-	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '$lib/client/constants/toasts';
+	import { editPost } from '#lib/client/api/posts.ts';
+	import DefaultPostPicture from '#lib/client/assets/default_post_picture.webp';
+	import { EDIT_POST_MODAL_NAME } from '#lib/client/constants/layout.ts';
+	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
 	import {
 		getActiveModal,
 		getApplicationConfiguration,
 		getUpdatedPost,
-	} from '$lib/client/helpers/context';
-	import { ORIGINAL_IMAGE_SUFFIX } from '$lib/shared/constants/images';
-	import { URL_REGEX } from '$lib/shared/constants/urls';
-	import type { TApiResponse } from '$lib/shared/types/api';
-	import type { TPost } from '$lib/shared/types/posts';
+	} from '#lib/client/helpers/context.ts';
+	import { ORIGINAL_IMAGE_SUFFIX } from '#lib/shared/constants/images.ts';
+	import { URL_REGEX } from '#lib/shared/constants/urls.ts';
+	import type { TApiResponse } from '#lib/shared/types/api.ts';
+	import type { TPost } from '#lib/shared/types/posts.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import TrashBinSolid from 'flowbite-svelte-icons/TrashBinSolid.svelte';
 	import UndoOutline from 'flowbite-svelte-icons/UndoOutline.svelte';

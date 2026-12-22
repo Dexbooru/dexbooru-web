@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { FAILURE_TOAST_OPTIONS } from '$lib/client/constants/toasts';
-	import { formatNumberWithCommas } from '$lib/client/helpers/posts';
-	import type { TAppSearchResult } from '$lib/shared/types/search';
+	import { FAILURE_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
+	import { formatNumberWithCommas } from '#lib/client/helpers/posts.ts';
+	import type { TAppSearchResult } from '#lib/shared/types/search.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import PalleteSolid from 'flowbite-svelte-icons/PaletteSolid.svelte';
 	import TagSolid from 'flowbite-svelte-icons/TagSolid.svelte';

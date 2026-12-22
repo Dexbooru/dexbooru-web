@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import ApplicationLogo from '$lib/client/assets/app_logo.webp';
-	import { GLOBAL_SEARCH_MODAL_NAME } from '$lib/client/constants/layout';
-	import { getActiveModal, getAuthenticatedUser } from '$lib/client/helpers/context';
-	import { isModerationRole } from '$lib/shared/helpers/auth/role';
-	import { getPathFromUrl } from '$lib/shared/helpers/urls';
+	import ApplicationLogo from '#lib/client/assets/app_logo.webp';
+	import { GLOBAL_SEARCH_MODAL_NAME } from '#lib/client/constants/layout.ts';
+	import { getActiveModal, getAuthenticatedUser } from '#lib/client/helpers/context.ts';
+	import { isModerationRole } from '#lib/shared/helpers/auth/role.ts';
+	import { getPathFromUrl } from '#lib/shared/helpers/urls.ts';
 	import BarsOutline from 'flowbite-svelte-icons/BarsOutline.svelte';
 	import SearchOutline from 'flowbite-svelte-icons/SearchOutline.svelte';
 	import Button from 'flowbite-svelte/Button.svelte';

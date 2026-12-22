@@ -1,4 +1,4 @@
-import { MAXIMUM_POSTS_PER_COLLECTION } from '$lib/shared/constants/collections';
+import { MAXIMUM_POSTS_PER_COLLECTION } from '#lib/shared/constants/collections.ts';
 import {
 	addPostToCollection,
 	findCollectionsFromIds,

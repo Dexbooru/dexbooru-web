@@ -1,6 +1,6 @@
-import { emitUploadProgress } from '$lib/server/events/uploadStatus';
-import { pickSauceNaoPostSource, resolvePostSource } from '$lib/shared/helpers/sauceNao';
-import type { TPostSourceFields, TPostSourceOverrides } from '$lib/shared/types/sauceNao';
+import { emitUploadProgress } from '#lib/server/events/uploadStatus.ts';
+import { pickSauceNaoPostSource, resolvePostSource } from '#lib/shared/helpers/sauceNao.ts';
+import type { TPostSourceFields, TPostSourceOverrides } from '#lib/shared/types/sauceNao.ts';
 import { deleteBatchFromBucket } from '../../aws/actions/s3';
 import { enqueueBatchUploadedPostImages } from '../../aws/actions/sqs';
 import { AWS_POST_PICTURE_BUCKET_NAME } from '../../constants/aws';

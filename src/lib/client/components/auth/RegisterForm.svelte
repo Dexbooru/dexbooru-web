@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { getRegisterFormAuthRequirements } from '$lib/client/helpers/context';
+	import { getRegisterFormAuthRequirements } from '#lib/client/helpers/context.ts';
 	import Alert from 'flowbite-svelte/Alert.svelte';
 	import Button from 'flowbite-svelte/Button.svelte';
 	import Card from 'flowbite-svelte/Card.svelte';

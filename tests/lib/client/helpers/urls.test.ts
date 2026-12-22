@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/client/constants/urls', () => ({
+vi.mock('#lib/client/constants/urls.ts', () => ({
 	APP_BASE_URL: 'https://app.example.com',
 }));
 
-import { buildUrl, getFaviconFromUrl } from '$lib/client/helpers/urls';
+import { buildUrl, getFaviconFromUrl } from '#lib/client/helpers/urls.ts';
 
 describe('getFaviconFromUrl', () => {
 	it('returns origin favicon for valid URL', () => {

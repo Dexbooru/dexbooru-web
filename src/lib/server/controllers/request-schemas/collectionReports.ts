@@ -1,6 +1,6 @@
-import { PageNumberSchema } from '$lib/server/constants/reusableSchemas';
-import type { TRequestSchema } from '$lib/server/types/controllers';
-import { MAXIMUM_REPORT_REASON_DESCRIPTION_LENGTH } from '$lib/shared/constants/reports';
+import { PageNumberSchema } from '#lib/server/constants/reusableSchemas.ts';
+import type { TRequestSchema } from '#lib/server/types/controllers.ts';
+import { MAXIMUM_REPORT_REASON_DESCRIPTION_LENGTH } from '#lib/shared/constants/reports.ts';
 import { z } from 'zod';
 import { ModerationReviewStatusSchema } from './moderation';
 

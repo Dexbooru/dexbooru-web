@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { normalizeCount } from '$lib/client/helpers/posts';
-	import { notificationStore } from '$lib/client/notifications/notificationStore';
+	import { normalizeCount } from '#lib/client/helpers/posts.ts';
+	import { notificationStore } from '#lib/client/notifications/notificationStore.ts';
 	import Indicator from 'flowbite-svelte/Indicator.svelte';
 	import BellSolid from 'flowbite-svelte-icons/BellSolid.svelte';
 

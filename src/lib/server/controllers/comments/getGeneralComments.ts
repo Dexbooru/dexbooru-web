@@ -1,4 +1,4 @@
-import type { TComment, TCommentPaginationData } from '$lib/shared/types/comments';
+import type { TComment, TCommentPaginationData } from '#lib/shared/types/comments.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import { GENERAL_COMMENTS_SELECTORS } from '../../constants/comments';
 import { findComments } from '../../db/actions/comment';

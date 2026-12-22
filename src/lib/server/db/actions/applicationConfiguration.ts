@@ -1,10 +1,10 @@
-import { Prisma } from '$generated/prisma/client';
+import { Prisma } from '#generated/prisma/client.ts';
 import {
 	APPLICATION_CONFIGURATION_DEFAULTS,
 	APPLICATION_CONFIGURATION_SINGLETON_ID,
 	type TApplicationConfiguration,
 	type TPartialApplicationConfiguration,
-} from '$lib/shared/applicationConfiguration';
+} from '#lib/shared/applicationConfiguration/index.ts';
 import prisma from '../prisma';
 
 const TABLE_NAME = Prisma.raw('"ApplicationConfiguration"');

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { ORDER_BY_COMMENT_TRANSLATION_MAP } from '$lib/client/constants/comments';
-	import type { TCommentOrderByColumn } from '$lib/shared/types/comments';
+	import { ORDER_BY_COMMENT_TRANSLATION_MAP } from '#lib/client/constants/comments.ts';
+	import type { TCommentOrderByColumn } from '#lib/shared/types/comments.ts';
 	import OrderedListOutline from 'flowbite-svelte-icons/OrderedListOutline.svelte';
 	import Sidebar from 'flowbite-svelte/Sidebar.svelte';
 	import SidebarDropdownWrapper from 'flowbite-svelte/SidebarDropdownWrapper.svelte';

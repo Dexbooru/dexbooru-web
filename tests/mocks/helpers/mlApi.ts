@@ -5,4 +5,4 @@ export const mockMLApiHelpers = {
 	getSimilarPostsBySimilaritySearch: vi.fn(),
 };
 
-vi.mock('$lib/server/helpers/mlApi', () => mockMLApiHelpers);
+vi.mock('#lib/server/helpers/mlApi.ts', () => mockMLApiHelpers);

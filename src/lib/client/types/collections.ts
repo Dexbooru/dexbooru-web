@@ -1,4 +1,4 @@
-import type { TCollectionOrderByColumn } from '$lib/shared/types/collections';
+import type { TCollectionOrderByColumn } from '#lib/shared/types/collections.ts';
 
 interface TOrderByMapValue {
 	label: string;

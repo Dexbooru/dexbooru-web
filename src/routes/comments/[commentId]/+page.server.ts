@@ -1,5 +1,5 @@
-import { handleGetComment } from '$lib/server/controllers/comments';
-import type { TComment } from '$lib/shared/types/comments';
+import { handleGetComment } from '#lib/server/controllers/comments/index.ts';
+import type { TComment } from '#lib/shared/types/comments.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async (event) => {

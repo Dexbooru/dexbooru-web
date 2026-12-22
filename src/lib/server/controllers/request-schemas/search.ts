@@ -1,7 +1,7 @@
-import { BoolStrSchema, PageNumberSchema } from '$lib/server/constants/reusableSchemas';
-import type { TRequestSchema } from '$lib/server/types/controllers';
-import { MAXIMUM_POSTS_PER_PAGE } from '$lib/shared/constants/posts';
-import { normalizeQuery } from '$lib/shared/helpers/search';
+import { BoolStrSchema, PageNumberSchema } from '#lib/server/constants/reusableSchemas.ts';
+import type { TRequestSchema } from '#lib/server/types/controllers.ts';
+import { MAXIMUM_POSTS_PER_PAGE } from '#lib/shared/constants/posts.ts';
+import { normalizeQuery } from '#lib/shared/helpers/search.ts';
 import { z } from 'zod';
 
 const LimitSchema = z

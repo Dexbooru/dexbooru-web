@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { getCommentNotificationPreview } from '$lib/client/notifications/notificationHelpers';
+import { getCommentNotificationPreview } from '#lib/client/notifications/notificationHelpers.ts';
 import {
 	COMMENT_CONTENT_PREVIEW_ELLIPSIS,
 	COMMENT_CONTENT_PREVIEW_LENGTH,
-} from '$lib/shared/constants/comments';
+} from '#lib/shared/constants/comments.ts';
 
 describe('getCommentNotificationPreview', () => {
 	it('returns plain text for short comments', () => {

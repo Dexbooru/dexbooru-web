@@ -1,4 +1,4 @@
-import { CreatePostSchema } from '$lib/server/controllers/request-schemas/posts';
+import { CreatePostSchema } from '#lib/server/controllers/request-schemas/posts.ts';
 import { describe, expect, it } from 'vitest';
 
 const image = new File([Uint8Array.from([1, 2, 3])], 'pic.png', { type: 'image/png' });

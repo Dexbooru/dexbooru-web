@@ -1,4 +1,4 @@
-import type { TCommentOrderByColumn } from '$lib/shared/types/comments';
+import type { TCommentOrderByColumn } from '#lib/shared/types/comments.ts';
 
 export const getCacheKeysForIndividualCommentKeys = (commentId: string) => {
 	return `commentkeys-${commentId}`;

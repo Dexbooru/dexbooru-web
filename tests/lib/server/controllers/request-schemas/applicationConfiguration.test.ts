@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ApplicationConfigurationUpdateSchema } from '$lib/server/controllers/request-schemas/applicationConfiguration';
+import { ApplicationConfigurationUpdateSchema } from '#lib/server/controllers/request-schemas/applicationConfiguration.ts';
 
 describe('application configuration update schema', () => {
 	it('accepts sauceNao similarity from 1 through 100', () => {

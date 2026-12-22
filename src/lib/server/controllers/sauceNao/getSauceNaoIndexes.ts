@@ -1,11 +1,11 @@
 import type { RequestEvent } from '@sveltejs/kit';
-import { listAvailableSauceNaoIndexes } from '$lib/server/db/actions/sauceNaoIndex';
+import { listAvailableSauceNaoIndexes } from '#lib/server/db/actions/sauceNaoIndex.ts';
 import {
 	createErrorResponse,
 	createSuccessResponse,
 	validateAndHandleRequest,
-} from '$lib/server/helpers/controllers';
-import logger from '$lib/server/logging/logger';
+} from '#lib/server/helpers/controllers.ts';
+import logger from '#lib/server/logging/logger.ts';
 import { SauceNaoIndexesGetSchema } from '../request-schemas/sauceNao';
 import { handleOwnerRoleCheck } from '../moderation/ownerRoleCheck';
 

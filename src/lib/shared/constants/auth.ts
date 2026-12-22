@@ -1,9 +1,9 @@
-import type { UserPreference } from '$generated/prisma/client';
-import { APPLICATION_CONFIGURATION_DEFAULTS } from '$lib/shared/applicationConfiguration/defaults';
+import type { UserPreference } from '#generated/prisma/client.ts';
+import { APPLICATION_CONFIGURATION_DEFAULTS } from '#lib/shared/applicationConfiguration/defaults.ts';
 import {
 	buildPasswordRequirementMessages,
 	buildUsernameRequirementMessages,
-} from '$lib/shared/helpers/auth/requirementMessages';
+} from '#lib/shared/helpers/auth/requirementMessages.ts';
 import type { TEmailRequirements } from '../types/auth';
 import type { TUser } from '../types/users';
 

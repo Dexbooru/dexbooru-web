@@ -1,5 +1,6 @@
-import type { UserAuthenticationSource } from '$generated/prisma/client';
-import { SESSION_ID_KEY } from '$lib/shared/constants/session';
+import type { UserAuthenticationSource } from '#generated/prisma/client.ts';
+import { SESSION_ID_KEY } from '#lib/shared/constants/session.ts';
+import { redirect } from '@sveltejs/kit';
 import { upsertAccountLink } from '../../db/actions/linkedAccount';
 import { createErrorResponse } from '../../helpers/controllers';
 import type { TOauthApplication, TSimplifiedUserResponse } from '../../types/oauth';
@@ -37,6 +38,14 @@ export const buildOauthErrorRedirect = (errorMessage: string, nativeReturnUrl?: 
 	}
 
 	return `/login?oauthError=${encoded}`;
+};
+
+export const redirectToOauthDestination = (location: string): never => {
+	if (!location.startsWith('/') || location.startsWith('//')) {
+		redirect(302, location, { external: true });
+	}
+
+	redirect(302, location);
 };
 
 export const handleAccountLink = async (

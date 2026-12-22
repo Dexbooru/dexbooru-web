@@ -1,5 +1,5 @@
 <script lang="ts">
-	import InstanceConfigurationForm from '$lib/client/components/admin/InstanceConfigurationForm.svelte';
+	import InstanceConfigurationForm from '#lib/client/components/admin/InstanceConfigurationForm.svelte';
 	import type { PageData } from './$types';
 
 	type Props = {

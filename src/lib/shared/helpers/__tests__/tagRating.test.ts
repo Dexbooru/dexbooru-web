@@ -9,7 +9,7 @@ import {
 	normalizeTagRatingClass,
 	sortRatingProbabilities,
 } from '../tagRating';
-import type { TagRatingPredictionResponse } from '$lib/shared/types/tagRating';
+import type { TagRatingPredictionResponse } from '#lib/shared/types/tagRating.ts';
 
 describe('tagRating helpers', () => {
 	describe('normalizeTagRatingClass', () => {

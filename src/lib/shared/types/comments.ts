@@ -1,4 +1,4 @@
-import type { Comment, UserRole } from '$generated/prisma/client';
+import type { Comment, UserRole } from '#generated/prisma/client.ts';
 
 export type TCommentCreateBody = {
 	parentCommentId: string | null;

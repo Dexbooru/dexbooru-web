@@ -8,4 +8,4 @@ export const mockPostSourceActions = {
 	getPostSourcesByPostId: vi.fn(),
 };
 
-vi.mock('$lib/server/db/actions/postSource', () => mockPostSourceActions);
+vi.mock('#lib/server/db/actions/postSource.ts', () => mockPostSourceActions);

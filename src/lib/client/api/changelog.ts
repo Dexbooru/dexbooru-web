@@ -1,9 +1,9 @@
-import type { TApiResponse } from '$lib/shared/types/api';
+import type { TApiResponse } from '#lib/shared/types/api.ts';
 import type {
 	TChangelogAudience,
 	TChangelogCategory,
 	TChangelogPaginatedResponse,
-} from '$lib/shared/types/changelog';
+} from '#lib/shared/types/changelog.ts';
 import { getApiAuthHeaders } from '../helpers/auth';
 
 const CHANGELOG_API_URL = '/api/changelog';

@@ -1,5 +1,5 @@
-import { PUBLIC_AUTHOR_COMMENT_SELECTIONS } from '$lib/server/constants/comments';
-import { findCommentsByAuthorId } from '$lib/server/db/actions/comment';
+import { PUBLIC_AUTHOR_COMMENT_SELECTIONS } from '#lib/server/constants/comments.ts';
+import { findCommentsByAuthorId } from '#lib/server/db/actions/comment.ts';
 import type { RequestHandler } from '@sveltejs/kit';
 import { error } from '@sveltejs/kit';
 
@@ -9,18 +9,16 @@ export const GET: RequestHandler = async ({ params, url }) => {
 	const pageLimit = url.searchParams.get('pageLimit');
 
 	if (!authorId || !pageNumber || !pageLimit) {
-		error(400, {
-			message:
-				'At least one of the required parameters was missing for finding the comments of a author!',
-		});
+		error(
+			400,
+			'At least one of the required parameters was missing for finding the comments of a author!',
+		);
 	}
 
 	const convertedPageNumber = parseInt(pageNumber);
 	const convertedPageLimit = parseInt(pageLimit);
 	if (isNaN(convertedPageNumber) || isNaN(convertedPageLimit)) {
-		error(400, {
-			message: 'The page number and the page limit parameters must be positive whole numbers!',
-		});
+		error(400, 'The page number and the page limit parameters must be positive whole numbers!');
 	}
 
 	const comments = await findCommentsByAuthorId(
@@ -31,7 +29,7 @@ export const GET: RequestHandler = async ({ params, url }) => {
 		PUBLIC_AUTHOR_COMMENT_SELECTIONS,
 	);
 	if (!comments) {
-		error(400, { message: `There is no author with the id: ${authorId} that exists!` });
+		error(400, `There is no author with the id: ${authorId} that exists!`);
 	}
 
 	return new Response(JSON.stringify(comments));

@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { handleUserAuthFlowForm } from '$lib/server/controllers/users/authentication';
-import { handleGetUserTotp, handleProcessUserTotp } from '$lib/server/controllers/users/totp';
+import { handleUserAuthFlowForm } from '#lib/server/controllers/users/authentication.ts';
+import { handleGetUserTotp, handleProcessUserTotp } from '#lib/server/controllers/users/totp.ts';
 import {
 	mockUserActions,
 	mockControllerHelpers,
@@ -10,7 +10,7 @@ import {
 } from '../../../../mocks';
 import { redirect } from '@sveltejs/kit';
 import type { RequestEvent } from '@sveltejs/kit';
-import type { Prisma } from '$generated/prisma/client';
+import type { Prisma } from '#generated/prisma/client.ts';
 
 type TUser = Prisma.UserGetPayload<Record<string, never>>;
 type TPreferences = Prisma.UserPreferenceGetPayload<Record<string, never>>;

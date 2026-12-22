@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getModerationGridColumnCount } from '$lib/client/helpers/moderation';
+import { getModerationGridColumnCount } from '#lib/client/helpers/moderation.ts';
 
 describe('getModerationGridColumnCount', () => {
 	it('returns 1 column below the sm breakpoint', () => {

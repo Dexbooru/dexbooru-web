@@ -1,7 +1,7 @@
-import { Prisma } from '$generated/prisma/client';
-import { UUID_REGEX } from '$lib/shared/constants/search';
-import { URL_REGEX } from '$lib/shared/constants/urls';
-import type { TPostOrderByColumn } from '$lib/shared/types/posts';
+import { Prisma } from '#generated/prisma/client.ts';
+import { UUID_REGEX } from '#lib/shared/constants/search.ts';
+import { URL_REGEX } from '#lib/shared/constants/urls.ts';
+import type { TPostOrderByColumn } from '#lib/shared/types/posts.ts';
 import type { DefaultArgs } from '@prisma/client/runtime/client';
 import { PAGE_SERVER_LOAD_POST_SELECTORS, PUBLIC_POST_SELECTORS } from '../constants/posts';
 import type { TControllerHandlerVariant } from '../types/controllers';

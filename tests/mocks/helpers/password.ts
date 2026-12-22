@@ -6,4 +6,4 @@ export const mockPasswordHelpers = {
 	generateRandomPassword: vi.fn(),
 };
 
-vi.mock('$lib/server/helpers/password', () => mockPasswordHelpers);
+vi.mock('#lib/server/helpers/password.ts', () => mockPasswordHelpers);

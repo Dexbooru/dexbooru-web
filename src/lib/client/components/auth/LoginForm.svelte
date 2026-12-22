@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { SUCCESS_TOAST_OPTIONS } from '$lib/client/constants/toasts';
+	import { SUCCESS_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import EyeOutline from 'flowbite-svelte-icons/EyeOutline.svelte';
 	import EyeSlashOutline from 'flowbite-svelte-icons/EyeSlashOutline.svelte';

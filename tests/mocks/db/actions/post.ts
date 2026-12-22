@@ -15,4 +15,4 @@ export const mockPostActions = {
 	findSimilarPosts: vi.fn(),
 };
 
-vi.mock('$lib/server/db/actions/post', () => mockPostActions);
+vi.mock('#lib/server/db/actions/post.ts', () => mockPostActions);

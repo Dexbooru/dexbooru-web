@@ -1,4 +1,4 @@
-import type { FriendRequest, Prisma } from '$generated/prisma/client';
+import type { FriendRequest, Prisma } from '#generated/prisma/client.ts';
 import type { DefaultArgs } from '@prisma/client/runtime/client';
 
 export type TFriendData = {

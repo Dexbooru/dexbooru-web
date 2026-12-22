@@ -1,4 +1,4 @@
-import { isFileImage } from '$lib/shared/helpers/images';
+import { isFileImage } from '#lib/shared/helpers/images.ts';
 import { IMAGE_TO_SCREEN_RATIO_THRESHOLD } from '../constants/images';
 
 type TImageDism = { imageWidth: number; imageHeight: number };

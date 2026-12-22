@@ -1,8 +1,8 @@
-import type { UserPreference } from '$generated/prisma/client';
-import type { TCollectionOrderByColumn, TPostCollection } from '$lib/shared/types/collections';
-import type { TComment, TCommentOrderByColumn } from '$lib/shared/types/comments';
-import type { TPost, TPostOrderByColumn } from '$lib/shared/types/posts';
-import type { TUser } from '$lib/shared/types/users';
+import type { UserPreference } from '#generated/prisma/client.ts';
+import type { TCollectionOrderByColumn, TPostCollection } from '#lib/shared/types/collections.ts';
+import type { TComment, TCommentOrderByColumn } from '#lib/shared/types/comments.ts';
+import type { TPost, TPostOrderByColumn } from '#lib/shared/types/posts.ts';
+import type { TUser } from '#lib/shared/types/users.ts';
 
 declare global {
 	namespace App {

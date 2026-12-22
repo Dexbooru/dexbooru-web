@@ -1,15 +1,15 @@
 <script lang="ts">
-	import { createComment, editComment } from '$lib/client/api/comments';
-	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '$lib/client/constants/toasts';
-	import { convertToMarkdown, htmlToMarkdown } from '$lib/client/helpers/comments';
+	import { createComment, editComment } from '#lib/client/api/comments.ts';
+	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
+	import { convertToMarkdown, htmlToMarkdown } from '#lib/client/helpers/comments.ts';
 	import {
 		getApplicationConfiguration,
 		getAuthenticatedUser,
 		getCommentTree,
-	} from '$lib/client/helpers/context';
-	import { COMMENT_TEXT_AREA_ROWS } from '$lib/shared/constants/comments';
-	import type { TApiResponse } from '$lib/shared/types/api';
-	import type { TComment } from '$lib/shared/types/comments';
+	} from '#lib/client/helpers/context.ts';
+	import { COMMENT_TEXT_AREA_ROWS } from '#lib/shared/constants/comments.ts';
+	import type { TApiResponse } from '#lib/shared/types/api.ts';
+	import type { TComment } from '#lib/shared/types/comments.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import Button from 'flowbite-svelte/Button.svelte';
 	import TabItem from 'flowbite-svelte/TabItem.svelte';

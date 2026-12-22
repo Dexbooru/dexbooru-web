@@ -6,4 +6,4 @@ export const mockEmailVerificationActions = {
 	getEmailVerificationToken: vi.fn(),
 };
 
-vi.mock('$lib/server/db/actions/emailVerification', () => mockEmailVerificationActions);
+vi.mock('#lib/server/db/actions/emailVerification.ts', () => mockEmailVerificationActions);

@@ -1,13 +1,13 @@
 <script lang="ts">
-	import type { TAuthFormRequirementData } from '$lib/client/types/stores';
-	import { getApplicationConfiguration } from '$lib/client/helpers/context';
-	import { EMAIL_REGEX } from '$lib/shared/constants/auth';
-	import { getPasswordRequirements } from '$lib/shared/helpers/auth/password';
+	import type { TAuthFormRequirementData } from '#lib/client/types/stores.ts';
+	import { getApplicationConfiguration } from '#lib/client/helpers/context.ts';
+	import { EMAIL_REGEX } from '#lib/shared/constants/auth.ts';
+	import { getPasswordRequirements } from '#lib/shared/helpers/auth/password.ts';
 	import {
 		buildPasswordRequirementMessages,
 		buildUsernameRequirementMessages,
-	} from '$lib/shared/helpers/auth/requirementMessages';
-	import { getUsernameRequirements } from '$lib/shared/helpers/auth/username';
+	} from '#lib/shared/helpers/auth/requirementMessages.ts';
+	import { getUsernameRequirements } from '#lib/shared/helpers/auth/username.ts';
 	import Input from 'flowbite-svelte/Input.svelte';
 	import Label from 'flowbite-svelte/Label.svelte';
 	import Toggle from 'flowbite-svelte/Toggle.svelte';

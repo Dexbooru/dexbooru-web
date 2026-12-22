@@ -23,6 +23,6 @@ export const mockRedis = {
 
 mockRedis.duplicate.mockReturnValue(mockRedis);
 
-vi.mock('$lib/server/db/redis', () => ({
+vi.mock('#lib/server/db/redis.ts', () => ({
 	default: mockRedis,
 }));

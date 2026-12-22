@@ -1,6 +1,6 @@
-import type { Tag } from '$generated/prisma/client';
-import { getApplicationConfiguration } from '$lib/server/applicationConfiguration';
-import type { TPost, TPostOrderByColumn, TPostSelector } from '$lib/shared/types/posts';
+import type { Tag } from '#generated/prisma/client.ts';
+import { getApplicationConfiguration } from '#lib/server/applicationConfiguration/index.ts';
+import type { TPost, TPostOrderByColumn, TPostSelector } from '#lib/shared/types/posts.ts';
 import prisma from '../prisma';
 
 export async function updateTagMetadata(tagName: string, description: string | null) {

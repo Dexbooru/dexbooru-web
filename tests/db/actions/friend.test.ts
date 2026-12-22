@@ -5,10 +5,10 @@ import {
 	findAllUserFriendRequests,
 	findFriendRequestsSent,
 	findFriendsForUser,
-} from '$lib/server/db/actions/friend';
+} from '#lib/server/db/actions/friend.ts';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.unmock('$lib/server/db/actions/friend');
+vi.unmock('#lib/server/db/actions/friend.ts');
 
 import { mockPrisma } from '../../mocks/prisma';
 

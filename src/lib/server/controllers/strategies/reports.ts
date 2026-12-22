@@ -5,8 +5,8 @@ import type {
 	PostReportCategory,
 	UserReport,
 	UserReportCategory,
-} from '$generated/prisma/client';
-import { UUID_REGEX } from '$lib/shared/constants/search';
+} from '#generated/prisma/client.ts';
+import { UUID_REGEX } from '#lib/shared/constants/search.ts';
 import { findCollectionById } from '../../db/actions/collection';
 import {
 	createPostCollectionReport,

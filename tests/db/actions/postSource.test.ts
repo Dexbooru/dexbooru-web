@@ -1,8 +1,8 @@
-import type { PostSourceType } from '$generated/prisma/client';
-import type { TPostOrderByColumn, TPostSelector } from '$lib/shared/types/posts';
+import type { PostSourceType } from '#generated/prisma/client.ts';
+import type { TPostOrderByColumn, TPostSelector } from '#lib/shared/types/posts.ts';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.unmock('$lib/server/db/actions/postSource');
+vi.unmock('#lib/server/db/actions/postSource.ts');
 
 import {
 	createPostSource,
@@ -10,7 +10,7 @@ import {
 	findPostsByCharacterName,
 	findPostsBySourceTitle,
 	getPostSourcesByPostId,
-} from '$lib/server/db/actions/postSource';
+} from '#lib/server/db/actions/postSource.ts';
 import { mockPrisma } from '../../mocks/prisma';
 
 describe('postSource actions', () => {

@@ -1,5 +1,8 @@
-import { handleCreateCollection, handleGetCollections } from '$lib/server/controllers/collections';
-import type { TCollectionPaginationData } from '$lib/shared/types/collections';
+import {
+	handleCreateCollection,
+	handleGetCollections,
+} from '#lib/server/controllers/collections/index.ts';
+import type { TCollectionPaginationData } from '#lib/shared/types/collections.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const actions: Actions = {

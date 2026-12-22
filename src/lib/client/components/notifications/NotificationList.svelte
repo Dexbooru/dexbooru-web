@@ -1,6 +1,6 @@
 <script lang="ts">
-	import NotificationListItem from '$lib/client/components/notifications/NotificationListItem.svelte';
-	import { notificationStore } from '$lib/client/notifications/notificationStore';
+	import NotificationListItem from '#lib/client/components/notifications/NotificationListItem.svelte';
+	import { notificationStore } from '#lib/client/notifications/notificationStore.ts';
 	import BullhornSolid from 'flowbite-svelte-icons/BullhornSolid.svelte';
 	import Dropdown from 'flowbite-svelte/Dropdown.svelte';
 

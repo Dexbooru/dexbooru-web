@@ -1,6 +1,6 @@
 <script lang="ts">
-	import ApplicationLogo from '$lib/client/assets/app_logo.webp';
-	import ForgotPasswordForm from '$lib/client/components/auth/ForgotPasswordForm.svelte';
+	import ApplicationLogo from '#lib/client/assets/app_logo.webp';
+	import ForgotPasswordForm from '#lib/client/components/auth/ForgotPasswordForm.svelte';
 </script>
 
 <svelte:head>

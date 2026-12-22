@@ -1,4 +1,4 @@
-import { SESSION_ID_KEY } from '$lib/shared/constants/session';
+import { SESSION_ID_KEY } from '#lib/shared/constants/session.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import type { CookieSerializeOptions } from '../../constants/cookies';
 import {

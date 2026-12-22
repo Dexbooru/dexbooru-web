@@ -1,6 +1,6 @@
-import { POST_SOURCE_TYPES } from '$lib/shared/constants/posts';
-import type { TPostDraft } from '$lib/shared/types/posts';
-import type { TPostSourceType } from '$lib/shared/types/sauceNao';
+import { POST_SOURCE_TYPES } from '#lib/shared/constants/posts.ts';
+import type { TPostDraft } from '#lib/shared/types/posts.ts';
+import type { TPostSourceType } from '#lib/shared/types/sauceNao.ts';
 
 const CURRENT_POST_DRAFT_KEY = 'currentPostDraft';
 

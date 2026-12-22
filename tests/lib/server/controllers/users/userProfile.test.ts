@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { handleCreateUser } from '$lib/server/controllers/users/userLifecycle';
-import { handleChangeUsername } from '$lib/server/controllers/users/userProfile';
-import { handleUpdateUserRole } from '$lib/server/controllers/users/userRole';
+import { handleCreateUser } from '#lib/server/controllers/users/userLifecycle.ts';
+import { handleChangeUsername } from '#lib/server/controllers/users/userProfile.ts';
+import { handleUpdateUserRole } from '#lib/server/controllers/users/userRole.ts';
 import {
 	mockUserActions,
 	mockControllerHelpers,
@@ -14,7 +14,7 @@ import {
 } from '../../../../mocks';
 import { redirect } from '@sveltejs/kit';
 import type { RequestEvent } from '@sveltejs/kit';
-import type { Prisma } from '$generated/prisma/client';
+import type { Prisma } from '#generated/prisma/client.ts';
 
 type TUser = Prisma.UserGetPayload<Record<string, never>>;
 
@@ -22,7 +22,7 @@ const { mockDev } = vi.hoisted(() => ({
 	mockDev: { value: false },
 }));
 
-vi.mock('$app/environment', () => ({
+vi.mock('$app/env', () => ({
 	get dev() {
 		return mockDev.value;
 	},

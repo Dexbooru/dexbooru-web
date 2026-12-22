@@ -1,4 +1,4 @@
-import type { TFriendRequestAction, TFriendRequestSelector } from '$lib/shared/types/friends';
+import type { TFriendRequestAction, TFriendRequestSelector } from '#lib/shared/types/friends.ts';
 
 export const PUBLIC_FRIEND_REQUEST_SELECTORS: TFriendRequestSelector = {
 	sentAt: true,

@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { getMediaUploadStrategy, mediaUploadStrategies } from '$lib/server/uploads/strategies';
+import {
+	getMediaUploadStrategy,
+	mediaUploadStrategies,
+} from '#lib/server/uploads/strategies/index.ts';
 
 describe('media upload strategies', () => {
 	it('maps each resource type to the expected preset and emitProgress flag', () => {

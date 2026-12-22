@@ -1,4 +1,4 @@
-import type { TPost, TPostOrderByColumn, TPostPaginationData } from '$lib/shared/types/posts';
+import type { TPost, TPostOrderByColumn, TPostPaginationData } from '#lib/shared/types/posts.ts';
 import { get } from 'svelte/store';
 import { ORDER_BY_TRANSLATION_MAP } from '../constants/posts';
 import {

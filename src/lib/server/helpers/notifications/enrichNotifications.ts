@@ -4,10 +4,10 @@ import type {
 	TNewPostCommentNotification,
 	TFriendInviteNotification,
 	TUserNotifications,
-} from '$lib/shared/types/notifcations';
-import prisma from '$lib/server/db/prisma';
-import { findCommentsByIds } from '$lib/server/db/actions/comment';
-import { findPostsByIds } from '$lib/server/db/actions/post';
+} from '#lib/shared/types/notifcations.ts';
+import prisma from '#lib/server/db/prisma.ts';
+import { findCommentsByIds } from '#lib/server/db/actions/comment.ts';
+import { findPostsByIds } from '#lib/server/db/actions/post.ts';
 
 type TUserDisplayData = {
 	id: string;

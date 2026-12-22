@@ -1,5 +1,5 @@
-import { NULLABLE_USER } from '$lib/shared/constants/auth';
-import { SESSION_ID_KEY } from '$lib/shared/constants/session';
+import { NULLABLE_USER } from '#lib/shared/constants/auth.ts';
+import { SESSION_ID_KEY } from '#lib/shared/constants/session.ts';
 import { error, fail, type RequestEvent } from '@sveltejs/kit';
 import type { z } from 'zod';
 import {
@@ -227,7 +227,7 @@ export const createErrorResponse = (
 		});
 	}
 
-	return error(status, { message: errorMessage });
+	return error(status, errorMessage);
 };
 
 export const createSuccessResponse = (

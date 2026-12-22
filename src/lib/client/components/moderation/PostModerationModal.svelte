@@ -1,15 +1,18 @@
 <script lang="ts">
-	import { updatePostModerationStatus } from '$lib/client/api/moderation';
-	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '$lib/client/constants/toasts';
-	import { getAuthenticatedUser, getModerationPaginationData } from '$lib/client/helpers/context';
-	import { formatDate } from '$lib/shared/helpers/dates';
-	import { isOwnerRole } from '$lib/shared/helpers/auth/role';
-	import { capitalize } from '$lib/shared/helpers/util';
+	import { updatePostModerationStatus } from '#lib/client/api/moderation.ts';
+	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
+	import {
+		getAuthenticatedUser,
+		getModerationPaginationData,
+	} from '#lib/client/helpers/context.ts';
+	import { formatDate } from '#lib/shared/helpers/dates.ts';
+	import { isOwnerRole } from '#lib/shared/helpers/auth/role.ts';
+	import { capitalize } from '#lib/shared/helpers/util.ts';
 	import {
 		IMAGE_FILTER_EXCLUSION_BASE_URLS,
 		ORIGINAL_IMAGE_SUFFIX,
-	} from '$lib/shared/constants/images';
-	import type { TPost } from '$lib/shared/types/posts';
+	} from '#lib/shared/constants/images.ts';
+	import type { TPost } from '#lib/shared/types/posts.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import Badge from 'flowbite-svelte/Badge.svelte';
 	import Button from 'flowbite-svelte/Button.svelte';

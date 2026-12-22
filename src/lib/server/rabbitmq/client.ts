@@ -1,5 +1,5 @@
-import { dev } from '$app/environment';
-import { RABBITMQ_URL } from '$lib/server/runtimeEnv';
+import { dev } from '$app/env';
+import { RABBITMQ_URL } from '#lib/server/runtimeEnv.ts';
 import { RABBITMQ_CONNECT } from '../constants/rabbitmq';
 import { Connection } from 'rabbitmq-client';
 

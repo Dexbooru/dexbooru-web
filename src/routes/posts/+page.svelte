@@ -1,7 +1,7 @@
 <script lang="ts">
-	import PostsWrapper from '$lib/client/components/posts/container/PostsWrapper.svelte';
-	import { ORDER_BY_TRANSLATION_MAP } from '$lib/client/constants/posts';
-	import { updatePostStores } from '$lib/client/helpers/posts';
+	import PostsWrapper from '#lib/client/components/posts/container/PostsWrapper.svelte';
+	import { ORDER_BY_TRANSLATION_MAP } from '#lib/client/constants/posts.ts';
+	import { updatePostStores } from '#lib/client/helpers/posts.ts';
 	import type { PageData } from './$types';
 
 	type Props = {

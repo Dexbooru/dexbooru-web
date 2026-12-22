@@ -3,7 +3,7 @@ import {
 	handleDeletePost,
 	handleGetPost,
 	handleUpdatePost,
-} from '$lib/server/controllers/posts';
+} from '#lib/server/controllers/posts/index.ts';
 import type { RequestHandler } from '@sveltejs/kit';
 
 export const POST: RequestHandler = async (request) => {

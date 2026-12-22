@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { setApplicationConfigurationInMemory } from '$lib/server/applicationConfiguration/cache';
-import { UserCreateSchema } from '$lib/server/controllers/request-schemas/users';
-import { buildDefaultApplicationConfiguration } from '$lib/shared/applicationConfiguration';
+import { setApplicationConfigurationInMemory } from '#lib/server/applicationConfiguration/cache.ts';
+import { UserCreateSchema } from '#lib/server/controllers/request-schemas/users.ts';
+import { buildDefaultApplicationConfiguration } from '#lib/shared/applicationConfiguration/index.ts';
 
 const validPassword = 'ValidPass1!';
 const validEmail = 'alice@example.com';

@@ -1,8 +1,8 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { handleDeletePost } from '$lib/server/controllers/posts/deletePost';
-import { handleLikePost } from '$lib/server/controllers/posts/likePost';
-import { handleUpdatePost } from '$lib/server/controllers/posts/updatePost';
-import { handleCheckForDuplicatePosts } from '$lib/server/controllers/posts/checkDuplicatePosts';
+import { handleDeletePost } from '#lib/server/controllers/posts/deletePost.ts';
+import { handleLikePost } from '#lib/server/controllers/posts/likePost.ts';
+import { handleUpdatePost } from '#lib/server/controllers/posts/updatePost.ts';
+import { handleCheckForDuplicatePosts } from '#lib/server/controllers/posts/checkDuplicatePosts.ts';
 import {
 	mockPostActions,
 	mockControllerHelpers,
@@ -10,7 +10,7 @@ import {
 	mockSessionHelpers,
 } from '../../../../mocks';
 import type { RequestEvent } from '@sveltejs/kit';
-import type { Prisma } from '$generated/prisma/client';
+import type { Prisma } from '#generated/prisma/client.ts';
 
 type TPostWithAuthor = Prisma.PostGetPayload<{
 	select: { id: true; imageUrls: true; author: { select: { id: true } } };

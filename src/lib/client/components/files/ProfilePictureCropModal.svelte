@@ -7,7 +7,7 @@
 		PROFILE_PICTURE_CROP_ZOOM_MIN,
 		PROFILE_PICTURE_CROP_ZOOM_STEP,
 		PROFILE_PICTURE_CROP_ZOOM_WHEEL_DELTA,
-	} from '$lib/client/constants/images';
+	} from '#lib/client/constants/images.ts';
 	import Button from 'flowbite-svelte/Button.svelte';
 	import Modal from 'flowbite-svelte/Modal.svelte';
 	import Spinner from 'flowbite-svelte/Spinner.svelte';

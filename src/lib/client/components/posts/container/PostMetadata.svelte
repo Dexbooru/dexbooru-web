@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { getCommentTree, getUpdatedPost } from '$lib/client/helpers/context';
-	import { formatNumberWithCommas, roundNumber } from '$lib/client/helpers/posts';
-	import { DELETED_ACCOUNT_HEADING } from '$lib/shared/constants/auth';
-	import { formatDate } from '$lib/shared/helpers/dates';
-	import { capitalize } from '$lib/shared/helpers/util';
-	import type { TPost } from '$lib/shared/types/posts';
+	import { getCommentTree, getUpdatedPost } from '#lib/client/helpers/context.ts';
+	import { formatNumberWithCommas, roundNumber } from '#lib/client/helpers/posts.ts';
+	import { DELETED_ACCOUNT_HEADING } from '#lib/shared/constants/auth.ts';
+	import { formatDate } from '#lib/shared/helpers/dates.ts';
+	import { capitalize } from '#lib/shared/helpers/util.ts';
+	import type { TPost } from '#lib/shared/types/posts.ts';
 	import LabelContainer from '../../labels/LabelContainer.svelte';
 	import CopyToClipboardButton from '../../reusable/CopyToClipboardButton.svelte';
 

@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { EDIT_COMMENT_MODAL_NAME } from '$lib/client/constants/layout';
-	import { getActiveModal } from '$lib/client/helpers/context';
-	import type { TComment } from '$lib/shared/types/comments';
+	import { EDIT_COMMENT_MODAL_NAME } from '#lib/client/constants/layout.ts';
+	import { getActiveModal } from '#lib/client/helpers/context.ts';
+	import type { TComment } from '#lib/shared/types/comments.ts';
 	import Modal from 'flowbite-svelte/Modal.svelte';
 	import { onMount } from 'svelte';
 	import CommentTextbox from './CommentTextbox.svelte';

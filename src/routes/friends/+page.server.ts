@@ -1,5 +1,5 @@
-import { handleGetFriendData } from '$lib/server/controllers/friends';
-import type { TFriendData } from '$lib/shared/types/friends';
+import { handleGetFriendData } from '#lib/server/controllers/friends/index.ts';
+import type { TFriendData } from '#lib/shared/types/friends.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async (event) => {

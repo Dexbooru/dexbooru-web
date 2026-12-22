@@ -3,20 +3,20 @@ import jwt from 'jsonwebtoken';
 import {
 	SESSION_JWT_EXPIRES_IN_STANDARD_AGE,
 	SESSION_JWT_EXPIRES_IN_SUPER_AGE,
-} from '$lib/server/constants/cookies';
+} from '#lib/server/constants/cookies.ts';
 
-vi.mock('$lib/server/runtimeEnv', () => ({
+vi.mock('#lib/server/runtimeEnv.ts', () => ({
 	JWT_PRIVATE_KEY: 'test-jwt-private-key-for-unit-tests',
 	APP_URL: 'https://test.example.com',
 	DOMAIN: 'test.example.com',
 }));
 
-vi.unmock('$lib/server/helpers/sessions');
+vi.unmock('#lib/server/helpers/sessions.ts');
 
 import {
 	generateEncodedUserTokenFromRecord,
 	getUserClaimsFromEncodedJWTToken,
-} from '$lib/server/helpers/sessions';
+} from '#lib/server/helpers/sessions.ts';
 
 describe('sessions JWT helpers', () => {
 	const userRecord = { id: 'user-123', username: 'alice' };

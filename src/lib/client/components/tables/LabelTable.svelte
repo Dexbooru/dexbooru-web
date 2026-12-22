@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { getGlobalQuery } from '$lib/client/helpers/context';
-	import type { TAppSearchResult } from '$lib/shared/types/search';
+	import { getGlobalQuery } from '#lib/client/helpers/context.ts';
+	import type { TAppSearchResult } from '#lib/shared/types/search.ts';
 	import Table from 'flowbite-svelte/Table.svelte';
 	import TableBody from 'flowbite-svelte/TableBody.svelte';
 	import TableBodyCell from 'flowbite-svelte/TableBodyCell.svelte';

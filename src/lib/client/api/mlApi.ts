@@ -1,9 +1,9 @@
 import { ML_API_URL } from '../constants/urls';
-import { buildTagRatingTagString } from '$lib/shared/helpers/tagRating';
+import { buildTagRatingTagString } from '#lib/shared/helpers/tagRating.ts';
 import type {
 	TagRatingPredictionRequest,
 	TagRatingPredictionResponse,
-} from '$lib/shared/types/tagRating';
+} from '#lib/shared/types/tagRating.ts';
 
 const TAG_RATING_PREDICT_PATH = '/api/tag-rating/predict';
 const POST_IMAGE_SIMILARITY_PATH = '/api/similarity/posts/images';

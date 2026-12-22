@@ -1,7 +1,7 @@
 import {
 	buildDefaultApplicationConfiguration,
 	type TApplicationConfiguration,
-} from '$lib/shared/applicationConfiguration';
+} from '#lib/shared/applicationConfiguration/index.ts';
 import {
 	APPLICATION_CONFIGURATION_CACHE_KEY,
 	APPLICATION_CONFIGURATION_REDIS_CHANNEL,

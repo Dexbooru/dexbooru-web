@@ -1,13 +1,13 @@
 <script lang="ts">
-	import DefaultPostPicture from '$lib/client/assets/default_post_picture.webp';
+	import DefaultPostPicture from '#lib/client/assets/default_post_picture.webp';
 	import {
 		POST_IMAGE_FALLBACK_HEIGHT,
 		POST_IMAGE_FALLBACK_WIDTH,
-	} from '$lib/client/constants/images';
+	} from '#lib/client/constants/images.ts';
 	import {
 		computeDownScaledImageRatios,
 		transformImageDimensions,
-	} from '$lib/client/helpers/images';
+	} from '#lib/client/helpers/images.ts';
 	import Alert from 'flowbite-svelte/Alert.svelte';
 	import Button from 'flowbite-svelte/Button.svelte';
 	import Img from 'flowbite-svelte/Img.svelte';

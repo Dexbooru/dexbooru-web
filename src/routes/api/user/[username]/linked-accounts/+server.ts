@@ -1,7 +1,7 @@
 import {
 	handleGetUserLinkedAccounts,
 	handleUpdateLinkedAccounts,
-} from '$lib/server/controllers/linkedAccounts';
+} from '#lib/server/controllers/linkedAccounts/index.ts';
 import type { RequestHandler } from '@sveltejs/kit';
 
 export const GET: RequestHandler = async (request) => {

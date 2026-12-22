@@ -1,12 +1,12 @@
-import type { UserAuthenticationSource } from '$generated/prisma/client';
-import { DEFAULT_PASSWORD_LENGTH } from '$lib/shared/constants/auth';
-import { isRedirect, redirect, type RequestEvent } from '@sveltejs/kit';
+import type { UserAuthenticationSource } from '#generated/prisma/client.ts';
+import { DEFAULT_PASSWORD_LENGTH } from '#lib/shared/constants/auth.ts';
+import { isRedirect, type RequestEvent } from '@sveltejs/kit';
 import {
 	DEXBOORU_NO_REPLY_EMAIL_ADDRESS,
 	OAUTH_TEMPORARY_PASSWORD_EMAIL_SUBJECT,
 } from '../../constants/email';
 import { findUserFromPlatformNameAndId } from '../../db/actions/linkedAccount';
-import { getCurrentAppVersion } from '$lib/server/changelog/load';
+import { getCurrentAppVersion } from '#lib/server/changelog/load.ts';
 import { createUserPreferences, findUserPreferences } from '../../db/actions/preference';
 import { createUser } from '../../db/actions/user';
 import { createErrorResponse, validateAndHandleRequest } from '../../helpers/controllers';
@@ -23,7 +23,12 @@ import { generateEncodedUserTokenFromRecord } from '../../helpers/sessions';
 import { createTotpChallenge } from '../../helpers/totp';
 import type { IOauthProvider } from '../../types/oauth';
 import { OauthCallbackSchema } from '../request-schemas/oauth';
-import { buildOauthErrorRedirect, buildOauthProcessingUrl, handleAccountLink } from './helpers';
+import {
+	buildOauthErrorRedirect,
+	buildOauthProcessingUrl,
+	handleAccountLink,
+	redirectToOauthDestination,
+} from './helpers';
 
 export const handleOauthChallenge = async (event: RequestEvent) => {
 	return await validateAndHandleRequest(
@@ -87,7 +92,7 @@ export const handleOauthChallenge = async (event: RequestEvent) => {
 						nativeReturnUrl,
 					});
 
-					redirect(302, oauthProcessingUrl);
+					redirectToOauthDestination(oauthProcessingUrl);
 				} else {
 					const matchingDbUser = await findUserFromPlatformNameAndId(
 						platformName,
@@ -110,8 +115,7 @@ export const handleOauthChallenge = async (event: RequestEvent) => {
 								ipAddress,
 								true,
 							);
-							redirect(
-								302,
+							redirectToOauthDestination(
 								buildOauthProcessingUrl({
 									totpChallengeId: newTotpChallengeId,
 									applicationName: matchingApplication,
@@ -129,7 +133,7 @@ export const handleOauthChallenge = async (event: RequestEvent) => {
 							nativeReturnUrl,
 						});
 
-						redirect(302, oauthProcessingUrl);
+						redirectToOauthDestination(oauthProcessingUrl);
 					} else {
 						const temporaryPassword = generateRandomPassword(DEFAULT_PASSWORD_LENGTH);
 						const hashedTemporaryPassword = await hashPassword(temporaryPassword);
@@ -166,14 +170,14 @@ export const handleOauthChallenge = async (event: RequestEvent) => {
 							nativeReturnUrl,
 						});
 
-						redirect(302, oauthProcessingUrl);
+						redirectToOauthDestination(oauthProcessingUrl);
 					}
 				}
 			} catch (error) {
 				if (isRedirect(error)) throw error;
 
 				const errorMesssage = (error as Error).message;
-				redirect(302, buildOauthErrorRedirect(errorMesssage, nativeReturnUrl));
+				redirectToOauthDestination(buildOauthErrorRedirect(errorMesssage, nativeReturnUrl));
 			}
 		},
 	);

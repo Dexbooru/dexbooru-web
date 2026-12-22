@@ -1,4 +1,4 @@
-import { SESSION_ID_KEY } from '$lib/shared/constants/session';
+import { SESSION_ID_KEY } from '#lib/shared/constants/session.ts';
 
 export const getApiAuthHeaders = (): HeadersInit => {
 	const token = localStorage.getItem(SESSION_ID_KEY);

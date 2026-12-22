@@ -3,22 +3,22 @@
 	import {
 		createGetCollectionsByAuthorPaginator,
 		updatePostCollections,
-	} from '$lib/client/api/collections';
-	import { INDIVIDUAL_COLLECTION_PATH_REGEX } from '$lib/client/constants/collections';
-	import { COLLECTIONS_MODAL_NAME } from '$lib/client/constants/layout';
-	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '$lib/client/constants/toasts';
+	} from '#lib/client/api/collections.ts';
+	import { INDIVIDUAL_COLLECTION_PATH_REGEX } from '#lib/client/constants/collections.ts';
+	import { COLLECTIONS_MODAL_NAME } from '#lib/client/constants/layout.ts';
+	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
 	import {
 		getActiveModal,
 		getOriginalPostsPage,
 		getUserCollections,
-	} from '$lib/client/helpers/context';
+	} from '#lib/client/helpers/context.ts';
 	import {
 		COLLECTION_TITLE_UPDATE_MODAL_MAXIMUM_LENGTH,
 		MAXIMUM_COLLECTIONS_PER_PAGE,
 		MAXIMUM_POSTS_PER_COLLECTION,
-	} from '$lib/shared/constants/collections';
-	import { EMPTY_POST } from '$lib/shared/constants/posts';
-	import type { TPost } from '$lib/shared/types/posts';
+	} from '#lib/shared/constants/collections.ts';
+	import { EMPTY_POST } from '#lib/shared/constants/posts.ts';
+	import type { TPost } from '#lib/shared/types/posts.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import UndoOutline from 'flowbite-svelte-icons/UndoOutline.svelte';
 	import Button from 'flowbite-svelte/Button.svelte';

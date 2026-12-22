@@ -4,4 +4,4 @@ export const mockSQSActions = {
 	enqueueBatchUploadedPostImages: vi.fn(),
 };
 
-vi.mock('$lib/server/aws/actions/sqs', () => mockSQSActions);
+vi.mock('#lib/server/aws/actions/sqs.ts', () => mockSQSActions);

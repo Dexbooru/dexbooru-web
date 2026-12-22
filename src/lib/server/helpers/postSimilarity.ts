@@ -1,4 +1,4 @@
-import type { Prisma } from '$generated/prisma/client';
+import type { Prisma } from '#generated/prisma/client.ts';
 import type {
 	TSimilarityFeatures,
 	TSimilarityPreferences,
@@ -7,7 +7,7 @@ import type {
 	TSimilarityScoreBreakdown,
 	TSimilaritySeed,
 	TSimilaritySourceFields,
-} from '$lib/server/types/postSimilarity';
+} from '#lib/server/types/postSimilarity.ts';
 
 export const POST_SIMILARITY_WEIGHTS = {
 	artist: 0.55,

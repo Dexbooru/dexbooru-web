@@ -1,8 +1,8 @@
-import type { PostModerationStatus } from '$generated/prisma/client';
-import { NULLABLE_USER } from '$lib/shared/constants/auth';
-import { MAXIMUM_POSTS_PER_PAGE } from '$lib/shared/constants/posts';
-import { isModerationRole } from '$lib/shared/helpers/auth/role';
-import type { TPost, TPostOrderByColumn, TPostPaginationData } from '$lib/shared/types/posts';
+import type { PostModerationStatus } from '#generated/prisma/client.ts';
+import { NULLABLE_USER } from '#lib/shared/constants/auth.ts';
+import { MAXIMUM_POSTS_PER_PAGE } from '#lib/shared/constants/posts.ts';
+import { isModerationRole } from '#lib/shared/helpers/auth/role.ts';
+import type { TPost, TPostOrderByColumn, TPostPaginationData } from '#lib/shared/types/posts.ts';
 import { redirect, type RequestEvent } from '@sveltejs/kit';
 import { PAGE_SERVER_LOAD_POST_SELECTORS, PUBLIC_POST_SELECTORS } from '../../constants/posts';
 import { findPostsByAuthorId, findPostsByPage } from '../../db/actions/post';

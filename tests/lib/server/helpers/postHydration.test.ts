@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import type { TPost } from '$lib/shared/types/posts';
+import type { TPost } from '#lib/shared/types/posts.ts';
 import {
 	assignTagAndArtistEntities,
 	hydratePostsTagAndArtistEntities,
-} from '$lib/server/helpers/postHydration';
+} from '#lib/server/helpers/postHydration.ts';
 
 describe('postHydration', () => {
 	it('splits and trims tag/artist strings into entity arrays', () => {

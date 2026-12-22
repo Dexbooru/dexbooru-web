@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import sharp from 'sharp';
-import { ImageTransformationBuilder } from '$lib/server/helpers/images/imageTransformationBuilder';
-import { transformPostImage } from '$lib/server/helpers/images/presets';
+import { ImageTransformationBuilder } from '#lib/server/helpers/images/imageTransformationBuilder.ts';
+import { transformPostImage } from '#lib/server/helpers/images/presets.ts';
 
 async function createTestPngBuffer(width = 64, height = 48): Promise<Buffer> {
 	return sharp({

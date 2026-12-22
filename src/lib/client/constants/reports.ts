@@ -2,7 +2,7 @@ import {
 	REPORT_POST_COLLECTION_REASON_CATEGORIES,
 	REPORT_POST_REASON_CATEGORIES,
 	REPORT_USER_REASON_CATEGORIES,
-} from '$lib/shared/constants/reports';
+} from '#lib/shared/constants/reports.ts';
 import { createPostCollectionReport, getPostCollectionReports } from '../api/collectionReports';
 import { createPostReport, getPostReports } from '../api/postReports';
 import { createUserReport, getUserReports } from '../api/userReports';

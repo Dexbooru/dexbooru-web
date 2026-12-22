@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { RequestEvent } from '@sveltejs/kit';
-import { Prisma } from '$generated/prisma/client';
-import type { TReportStrategy } from '$lib/server/controllers/strategies/types';
+import { Prisma } from '#generated/prisma/client.ts';
+import type { TReportStrategy } from '#lib/server/controllers/strategies/types.ts';
 
 const {
 	mockValidateAndHandleRequest,
@@ -15,17 +15,17 @@ const {
 	mockHandleModerationRoleCheck: vi.fn(),
 }));
 
-vi.mock('$lib/server/helpers/controllers', () => ({
+vi.mock('#lib/server/helpers/controllers.ts', () => ({
 	validateAndHandleRequest: mockValidateAndHandleRequest,
 	createSuccessResponse: mockCreateSuccessResponse,
 	createErrorResponse: mockCreateErrorResponse,
 }));
 
-vi.mock('$lib/server/controllers/reports', () => ({
+vi.mock('#lib/server/controllers/reports/index.ts', () => ({
 	handleModerationRoleCheck: mockHandleModerationRoleCheck,
 }));
 
-import { createReportHandlers } from '$lib/server/controllers/strategies/createReportHandlers';
+import { createReportHandlers } from '#lib/server/controllers/strategies/createReportHandlers.ts';
 
 describe('createReportHandlers', () => {
 	const mockEvent = {

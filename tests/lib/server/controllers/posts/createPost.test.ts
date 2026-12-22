@@ -1,7 +1,7 @@
-import type { Prisma } from '$generated/prisma/client';
-import type { PUBLIC_POST_SELECTORS } from '$lib/server/constants/posts';
-import { readCachedSauceNaoMatches } from '$lib/server/helpers/sauceNao/search';
-import { ORIGINAL_IMAGE_SUFFIX } from '$lib/shared/constants/images';
+import type { Prisma } from '#generated/prisma/client.ts';
+import type { PUBLIC_POST_SELECTORS } from '#lib/server/constants/posts.ts';
+import { readCachedSauceNaoMatches } from '#lib/server/helpers/sauceNao/search.ts';
+import { ORIGINAL_IMAGE_SUFFIX } from '#lib/shared/constants/images.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import { redirect } from '@sveltejs/kit';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -15,19 +15,19 @@ import {
 	mockUploadStatus,
 	mockUserActions,
 } from '../../../../mocks';
-import { handleCreatePost } from '$lib/server/controllers/posts/createPost';
-import { uploadPostImages } from '$lib/server/controllers/posts/helpers';
+import { handleCreatePost } from '#lib/server/controllers/posts/createPost.ts';
+import { uploadPostImages } from '#lib/server/controllers/posts/helpers.ts';
 import { mockMLApiHelpers } from '../../../../mocks/helpers/mlApi';
 import { mockSessionHelpers } from '../../../../mocks/helpers/sessions';
-import { NewPostVectorTargetPublisher } from '$lib/server/rabbitmq/publishers/newPostVectorTarget';
+import { NewPostVectorTargetPublisher } from '#lib/server/rabbitmq/publishers/newPostVectorTarget.ts';
 
 /** Stored post URL that matches `ORIGINAL_IMAGE_SUFFIX` filtering (original-sized asset). */
 const ORIGINAL_TEST_IMAGE_URL = `https://cdn.example.com/key${ORIGINAL_IMAGE_SUFFIX}`;
 
 // We still need to mock the controller helper module because it's in the same directory as the controller
 // and we want to control its output
-vi.mock('$lib/server/controllers/posts/helpers');
-vi.mock('$lib/server/helpers/sauceNao/search', () => ({
+vi.mock('#lib/server/controllers/posts/helpers.ts');
+vi.mock('#lib/server/helpers/sauceNao/search.ts', () => ({
 	readCachedSauceNaoMatches: vi.fn(async () => []),
 }));
 

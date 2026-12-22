@@ -7,12 +7,12 @@ import {
 } from '../../helpers/controllers';
 import { getSimilarPostsBySimilaritySearch } from '../../helpers/mlApi';
 import { parseDexbooruMlErrorMessage } from '../../helpers/mlApiSimilarity';
-import { DEFAULT_POST_IMAGE_SIMILARITY_TOP_K } from '$lib/shared/constants/postImageSimilarity';
-import { sortSimilarityResultsByCreatedAtDesc } from '$lib/shared/helpers/postImageSimilarity';
+import { DEFAULT_POST_IMAGE_SIMILARITY_TOP_K } from '#lib/shared/constants/postImageSimilarity.ts';
+import { sortSimilarityResultsByCreatedAtDesc } from '#lib/shared/helpers/postImageSimilarity.ts';
 import type {
 	PostImageSimilarityResult,
 	PostImageSimilaritySearchResponse,
-} from '$lib/shared/types/postImageSimilarity';
+} from '#lib/shared/types/postImageSimilarity.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import type { TControllerHandlerVariant } from '../../types/controllers';
 import { GetSimilarPostsSchema } from '../request-schemas/posts';

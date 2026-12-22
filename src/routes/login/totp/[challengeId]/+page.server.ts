@@ -1,5 +1,5 @@
-import { handleGetUserTotp, handleProcessUserTotp } from '$lib/server/controllers/users';
-import type { TTotpChallenge } from '$lib/shared/types/totp';
+import { handleGetUserTotp, handleProcessUserTotp } from '#lib/server/controllers/users/index.ts';
+import type { TTotpChallenge } from '#lib/shared/types/totp.ts';
 import type { Action, Actions, PageServerLoad } from './$types';
 
 const handleSubmitOtp: Action = async (event) => {

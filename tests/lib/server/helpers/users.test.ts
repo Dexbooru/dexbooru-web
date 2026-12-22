@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { NULLABLE_USER } from '$lib/shared/constants/auth';
-import type { TUser } from '$lib/shared/types/users';
-import { parseUser } from '$lib/server/helpers/users';
+import { NULLABLE_USER } from '#lib/shared/constants/auth.ts';
+import type { TUser } from '#lib/shared/types/users.ts';
+import { parseUser } from '#lib/server/helpers/users.ts';
 
 describe('parseUser', () => {
 	it('returns null when user id matches nullable user', () => {

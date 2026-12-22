@@ -1,4 +1,4 @@
-import { dev } from '$app/environment';
+import { dev } from '$app/env';
 
 export const AWS_DEFAULT_REGION = 'us-east-1';
 

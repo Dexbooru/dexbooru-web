@@ -1,14 +1,14 @@
-import type { UserAuthenticationSource } from '$generated/prisma/enums';
+import type { UserAuthenticationSource } from '#generated/prisma/enums.ts';
 import {
 	deleteAccountLink,
 	findLinkedAccountsFromUserId,
 	findUserFromPlatformNameAndId,
 	updateLinkedAccountsForUserFromId,
 	upsertAccountLink,
-} from '$lib/server/db/actions/linkedAccount';
+} from '#lib/server/db/actions/linkedAccount.ts';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.unmock('$lib/server/db/actions/linkedAccount');
+vi.unmock('#lib/server/db/actions/linkedAccount.ts');
 
 import { mockPrisma } from '../../mocks/prisma';
 

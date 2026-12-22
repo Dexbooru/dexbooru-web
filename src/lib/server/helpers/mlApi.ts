@@ -1,5 +1,5 @@
-import { DEXBOORU_ML_API_URL } from '$lib/server/runtimeEnv';
-import { DEFAULT_POST_IMAGE_SIMILARITY_TOP_K } from '$lib/shared/constants/postImageSimilarity';
+import { DEXBOORU_ML_API_URL } from '#lib/server/runtimeEnv.ts';
+import { DEFAULT_POST_IMAGE_SIMILARITY_TOP_K } from '#lib/shared/constants/postImageSimilarity.ts';
 import type { TSimilaritySearchMlRequest } from '../types/mlApi';
 
 const SIMILARITY_POST_IMAGES_PATH = '/api/similarity/posts/images/';

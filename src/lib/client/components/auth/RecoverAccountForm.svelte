@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { goto } from '$app/navigation';
-	import type { PasswordRecoveryAttempt } from '$generated/prisma/browser';
-	import { FAILURE_TOAST_OPTIONS } from '$lib/client/constants/toasts';
-	import { getChangePasswordAuthRequirements } from '$lib/client/helpers/context';
-	import type { TUser } from '$lib/shared/types/users';
+	import type { PasswordRecoveryAttempt } from '#generated/prisma/browser.ts';
+	import { FAILURE_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
+	import { getChangePasswordAuthRequirements } from '#lib/client/helpers/context.ts';
+	import type { TUser } from '#lib/shared/types/users.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import Button from 'flowbite-svelte/Button.svelte';
 	import Card from 'flowbite-svelte/Card.svelte';
@@ -52,7 +52,7 @@
 				passwordUpdating = false;
 
 				if (result.type === 'success') {
-					goto('/login?passwordReset=true', { replaceState: true });
+					goto('/login?passwordReset=true', { replace: true });
 				} else {
 					toast.push(
 						'An unexpected error occured while updating the password!',

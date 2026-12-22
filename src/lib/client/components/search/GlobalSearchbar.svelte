@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { GLOBAL_SEARCH_MODAL_NAME } from '$lib/client/constants/layout';
-	import { getActiveModal } from '$lib/client/helpers/context';
+	import { GLOBAL_SEARCH_MODAL_NAME } from '#lib/client/constants/layout.ts';
+	import { getActiveModal } from '#lib/client/helpers/context.ts';
 	import SearchOutline from 'flowbite-svelte-icons/SearchOutline.svelte';
 	import Button from 'flowbite-svelte/Button.svelte';
 	import Input from 'flowbite-svelte/Input.svelte';

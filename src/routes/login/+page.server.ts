@@ -1,10 +1,10 @@
-import { handleUserAuthFlowForm } from '$lib/server/controllers/users';
+import { handleUserAuthFlowForm } from '#lib/server/controllers/users/index.ts';
 import {
 	DiscordOauthProvider,
 	GithubOauthProvider,
 	GoogleOauthProvider,
-} from '$lib/server/helpers/oauth';
-import { NULLABLE_USER } from '$lib/shared/constants/auth';
+} from '#lib/server/helpers/oauth.ts';
+import { NULLABLE_USER } from '#lib/shared/constants/auth.ts';
 import { redirect } from '@sveltejs/kit';
 import type { Action, Actions, PageServerLoad } from './$types';
 

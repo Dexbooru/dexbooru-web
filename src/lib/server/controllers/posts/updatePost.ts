@@ -6,7 +6,7 @@ import {
 } from '../../helpers/controllers';
 import { deleteBatchFromBucket } from '../../aws/actions/s3';
 import { AWS_POST_PICTURE_BUCKET_NAME } from '../../constants/aws';
-import { getApplicationConfiguration } from '$lib/server/applicationConfiguration';
+import { getApplicationConfiguration } from '#lib/server/applicationConfiguration/index.ts';
 import { base64ToFile } from '../../helpers/images';
 import { invalidateCacheRemotely } from '../../helpers/sessions';
 import { getCacheKeyForIndividualPost } from '../cache-strategies/posts';

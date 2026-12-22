@@ -1,5 +1,5 @@
-import type { Prisma } from '$generated/prisma/client';
-import { RECOVERY_ATTEMPT_EXPIRY_HOURS } from '$lib/server/constants/passwordRecovery';
+import type { Prisma } from '#generated/prisma/client.ts';
+import { RECOVERY_ATTEMPT_EXPIRY_HOURS } from '#lib/server/constants/passwordRecovery.ts';
 import prisma from '../prisma';
 
 export async function createPasswordRecoveryAttempt(userId: string, ipAddress: string) {

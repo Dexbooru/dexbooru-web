@@ -3,7 +3,7 @@
 		FAILURE_TOAST_OPTIONS,
 		SUCCESS_TOAST_OPTIONS,
 		TOAST_DEFAULT_OPTIONS,
-	} from '$lib/client/constants/toasts';
+	} from '#lib/client/constants/toasts.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import ClipboardOutline from 'flowbite-svelte-icons/ClipboardOutline.svelte';
 

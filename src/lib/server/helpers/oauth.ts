@@ -5,9 +5,9 @@ import {
 	OAUTH_GITHUB_CLIENT_SECRET,
 	OAUTH_GOOGLE_CLIENT_ID,
 	OAUTH_GOOGLE_CLIENT_SECRET,
-} from '$lib/server/runtimeEnv';
-import { getApplicationConfigurationSync } from '$lib/server/applicationConfiguration';
-import { NULLABLE_USER } from '$lib/shared/constants/auth';
+} from '#lib/server/runtimeEnv.ts';
+import { getApplicationConfigurationSync } from '#lib/server/applicationConfiguration/index.ts';
+import { NULLABLE_USER } from '#lib/shared/constants/auth.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import { CALLBACK_ENDPOINT } from '../constants/oauth';
 import redis from '../db/redis';

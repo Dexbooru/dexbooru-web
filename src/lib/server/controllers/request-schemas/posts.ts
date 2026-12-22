@@ -1,9 +1,12 @@
-import { BoolStrSchema, PageNumberSchema } from '$lib/server/constants/reusableSchemas';
-import { getApplicationConfigurationSync } from '$lib/server/applicationConfiguration';
-import type { TRequestSchema } from '$lib/server/types/controllers';
-import { MAXIMUM_POST_SOURCE_LABEL_LENGTH, POST_SOURCE_TYPES } from '$lib/shared/constants/posts';
-import { isFileImage, isFileImageSmall } from '$lib/shared/helpers/images';
-import { isLabelAppropriate, transformLabel, transformLabels } from '$lib/shared/helpers/labels';
+import { BoolStrSchema, PageNumberSchema } from '#lib/server/constants/reusableSchemas.ts';
+import { getApplicationConfigurationSync } from '#lib/server/applicationConfiguration/index.ts';
+import type { TRequestSchema } from '#lib/server/types/controllers.ts';
+import {
+	MAXIMUM_POST_SOURCE_LABEL_LENGTH,
+	POST_SOURCE_TYPES,
+} from '#lib/shared/constants/posts.ts';
+import { isFileImage, isFileImageSmall } from '#lib/shared/helpers/images.ts';
+import { isLabelAppropriate, transformLabel, transformLabels } from '#lib/shared/helpers/labels.ts';
 import { z } from 'zod';
 
 const PostPaginationSchema = z.object({

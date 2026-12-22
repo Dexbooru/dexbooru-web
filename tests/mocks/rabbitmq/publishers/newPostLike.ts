@@ -2,7 +2,7 @@ import { vi } from 'vitest';
 
 export const mockNewPostLikePublish = vi.fn().mockResolvedValue(undefined);
 
-vi.mock('$lib/server/rabbitmq/publishers/newPostLike', () => ({
+vi.mock('#lib/server/rabbitmq/publishers/newPostLike.ts', () => ({
 	default: {
 		publish: (...args: unknown[]) => mockNewPostLikePublish(...args),
 	},

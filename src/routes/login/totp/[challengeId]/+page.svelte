@@ -1,5 +1,5 @@
 <script lang="ts">
-	import TotpForm from '$lib/client/components/auth/TotpForm.svelte';
+	import TotpForm from '#lib/client/components/auth/TotpForm.svelte';
 	import type { ActionData, PageData } from './$types';
 
 	type Props = {

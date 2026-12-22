@@ -1,17 +1,17 @@
 <script lang="ts">
-	import type { LinkedUserAccount } from '$generated/prisma/browser';
-	import { addFriend, deleteFriend } from '$lib/client/api/friends';
-	import DefaultProfilePicture from '$lib/client/assets/default_profile_picture.webp';
+	import type { LinkedUserAccount } from '#generated/prisma/browser.ts';
+	import { addFriend, deleteFriend } from '#lib/client/api/friends.ts';
+	import DefaultProfilePicture from '#lib/client/assets/default_profile_picture.webp';
 	import {
 		REPORT_USER_LIST_MODAL_NAME,
 		REPORT_USER_MODAL_NAME,
-	} from '$lib/client/constants/layout';
-	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '$lib/client/constants/toasts';
-	import { getActiveModal, getAuthenticatedUser } from '$lib/client/helpers/context';
-	import { isModerationRole } from '$lib/shared/helpers/auth/role';
-	import { formatDate } from '$lib/shared/helpers/dates';
-	import type { TFriendStatus } from '$lib/shared/types/friends';
-	import type { TUser, TUserStatistics } from '$lib/shared/types/users';
+	} from '#lib/client/constants/layout.ts';
+	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
+	import { getActiveModal, getAuthenticatedUser } from '#lib/client/helpers/context.ts';
+	import { isModerationRole } from '#lib/shared/helpers/auth/role.ts';
+	import { formatDate } from '#lib/shared/helpers/dates.ts';
+	import type { TFriendStatus } from '#lib/shared/types/friends.ts';
+	import type { TUser, TUserStatistics } from '#lib/shared/types/users.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import Alert from 'flowbite-svelte/Alert.svelte';
 	import Avatar from 'flowbite-svelte/Avatar.svelte';

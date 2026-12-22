@@ -1,9 +1,9 @@
 <script lang="ts">
-	import DefaultPostPicture from '$lib/client/assets/default_post_picture.webp';
-	import DefaultProfilePicture from '$lib/client/assets/default_profile_picture.webp';
-	import { DELETED_ACCOUNT_HEADING } from '$lib/shared/constants/auth';
-	import { formatDate } from '$lib/shared/helpers/dates';
-	import type { PostImageSimilarityResult } from '$lib/shared/types/postImageSimilarity';
+	import DefaultPostPicture from '#lib/client/assets/default_post_picture.webp';
+	import DefaultProfilePicture from '#lib/client/assets/default_profile_picture.webp';
+	import { DELETED_ACCOUNT_HEADING } from '#lib/shared/constants/auth.ts';
+	import { formatDate } from '#lib/shared/helpers/dates.ts';
+	import type { PostImageSimilarityResult } from '#lib/shared/types/postImageSimilarity.ts';
 	import Avatar from 'flowbite-svelte/Avatar.svelte';
 	import Card from 'flowbite-svelte/Card.svelte';
 	import Img from 'flowbite-svelte/Img.svelte';

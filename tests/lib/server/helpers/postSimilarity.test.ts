@@ -5,8 +5,8 @@ import {
 	rankSimilarityCandidates,
 	scoreAndRankSimilarityCandidates,
 	shouldSkipSimilarityForSafeMode,
-} from '$lib/server/helpers/postSimilarity';
-import type { TSimilarityFeatures } from '$lib/server/types/postSimilarity';
+} from '#lib/server/helpers/postSimilarity.ts';
+import type { TSimilarityFeatures } from '#lib/server/types/postSimilarity.ts';
 
 const target: TSimilarityFeatures = {
 	tags: ['blue_hair', 'smile'],

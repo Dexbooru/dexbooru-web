@@ -6,4 +6,4 @@ export const mockTagActions = {
 	decrementTagPostCount: vi.fn(),
 };
 
-vi.mock('$lib/server/db/actions/tag', () => mockTagActions);
+vi.mock('#lib/server/db/actions/tag.ts', () => mockTagActions);

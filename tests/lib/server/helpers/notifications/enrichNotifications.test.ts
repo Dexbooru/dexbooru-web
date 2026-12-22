@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { enrichNotifications } from '$lib/server/helpers/notifications/enrichNotifications';
+import { enrichNotifications } from '#lib/server/helpers/notifications/enrichNotifications.ts';
 import { mockCommentActions, mockPostActions } from '../../../../mocks';
-import type { TRealtimeNotification } from '$lib/shared/types/notifcations';
+import type { TRealtimeNotification } from '#lib/shared/types/notifcations.ts';
 
-vi.mock('$lib/server/db/prisma', () => ({
+vi.mock('#lib/server/db/prisma.ts', () => ({
 	default: {
 		user: {
 			findMany: vi.fn(),
@@ -11,7 +11,7 @@ vi.mock('$lib/server/db/prisma', () => ({
 	},
 }));
 
-import prisma from '$lib/server/db/prisma';
+import prisma from '#lib/server/db/prisma.ts';
 
 describe('enrichNotifications', () => {
 	beforeEach(() => {

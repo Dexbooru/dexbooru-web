@@ -1,6 +1,6 @@
 <script lang="ts">
-	import CommentWrapper from '$lib/client/components/comments/CommentWrapper.svelte';
-	import { getCommentPaginationData, getCommentsPage } from '$lib/client/helpers/context';
+	import CommentWrapper from '#lib/client/components/comments/CommentWrapper.svelte';
+	import { getCommentPaginationData, getCommentsPage } from '#lib/client/helpers/context.ts';
 	import type { PageData } from './$types';
 
 	type Props = {

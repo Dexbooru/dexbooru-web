@@ -1,10 +1,10 @@
-import { Prisma } from '$generated/prisma/client';
+import { Prisma } from '#generated/prisma/client.ts';
 import {
 	APPLICATION_CONFIGURATION_VARCHAR_FIELD_MAPPINGS,
 	type TApplicationConfiguration,
 	type TApplicationConfigurationKey,
 	type TPartialApplicationConfiguration,
-} from '$lib/shared/applicationConfiguration';
+} from '#lib/shared/applicationConfiguration/index.ts';
 import prisma from '../db/prisma';
 
 const MINIMUM_LIMITS: Partial<Record<TApplicationConfigurationKey, number>> = {

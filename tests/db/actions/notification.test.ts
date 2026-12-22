@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { getUserNotificationsFromId } from '$lib/server/db/actions/notification';
+import { getUserNotificationsFromId } from '#lib/server/db/actions/notification.ts';
 
 describe('notification actions', () => {
 	describe('getUserNotificationsFromId', () => {

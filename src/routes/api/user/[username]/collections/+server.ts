@@ -1,4 +1,4 @@
-import { handleGetUserCollections } from '$lib/server/controllers/collections';
+import { handleGetUserCollections } from '#lib/server/controllers/collections/index.ts';
 import type { RequestHandler } from '@sveltejs/kit';
 
 export const GET: RequestHandler = async (event) => {

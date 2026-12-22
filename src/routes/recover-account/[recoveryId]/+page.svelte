@@ -1,5 +1,5 @@
 <script lang="ts">
-	import RecoverAccountForm from '$lib/client/components/auth/RecoverAccountForm.svelte';
+	import RecoverAccountForm from '#lib/client/components/auth/RecoverAccountForm.svelte';
 	import type { PageData } from './$types';
 
 	type Props = {

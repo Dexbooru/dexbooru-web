@@ -1,8 +1,8 @@
 import {
 	DEXBOORU_NOTIFICATIONS_API_URL,
 	DEXBOORU_NOTIFICATIONS_SESSION_COOKIE_KEY,
-} from '$lib/server/constants/notifications';
-import logger from '$lib/server/logging/logger';
+} from '#lib/server/constants/notifications.ts';
+import logger from '#lib/server/logging/logger.ts';
 
 /**
  * Calls the notifications API to invalidate the session cookie value (server-to-server DELETE).

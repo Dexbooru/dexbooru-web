@@ -1,5 +1,5 @@
-import { dev } from '$app/environment';
-import { SESSION_ID_KEY } from '$lib/shared/constants/session';
+import { dev } from '$app/env';
+import { SESSION_ID_KEY } from '#lib/shared/constants/session.ts';
 import { isRedirect, redirect, type RequestEvent } from '@sveltejs/kit';
 import type { CookieSerializeOptions } from '../../constants/cookies';
 import { uploadToBucket } from '../../aws/actions/s3';
@@ -11,7 +11,7 @@ import {
 	findUserById,
 	findUserByNameOrEmail,
 } from '../../db/actions/user';
-import { getCurrentAppVersion } from '$lib/server/changelog/load';
+import { getCurrentAppVersion } from '#lib/server/changelog/load.ts';
 import { createUserPreferences } from '../../db/actions/preference';
 import { createErrorResponse, validateAndHandleRequest } from '../../helpers/controllers';
 import { buildCookieOptions, clearSessionIdCookie } from '../../helpers/cookies';

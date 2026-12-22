@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { deleteComment } from '$lib/client/api/comments';
-	import { DELETE_COMMENT_MODAL_NAME } from '$lib/client/constants/layout';
-	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '$lib/client/constants/toasts';
-	import { getActiveModal, getCommentTree } from '$lib/client/helpers/context';
-	import type { TComment } from '$lib/shared/types/comments';
+	import { deleteComment } from '#lib/client/api/comments.ts';
+	import { DELETE_COMMENT_MODAL_NAME } from '#lib/client/constants/layout.ts';
+	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
+	import { getActiveModal, getCommentTree } from '#lib/client/helpers/context.ts';
+	import type { TComment } from '#lib/shared/types/comments.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import Button from 'flowbite-svelte/Button.svelte';
 	import Modal from 'flowbite-svelte/Modal.svelte';

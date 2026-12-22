@@ -1,21 +1,21 @@
 <script lang="ts">
-	import { markChangelogVersionSeen } from '$lib/client/api/changelog';
-	import ChangelogReleaseSection from '$lib/client/components/changelog/ChangelogReleaseSection.svelte';
-	import { setStoredLastSeenChangelogVersion } from '$lib/client/helpers/changelogStorage';
+	import { markChangelogVersionSeen } from '#lib/client/api/changelog.ts';
+	import ChangelogReleaseSection from '#lib/client/components/changelog/ChangelogReleaseSection.svelte';
+	import { setStoredLastSeenChangelogVersion } from '#lib/client/helpers/changelogStorage.ts';
 	import {
 		getAuthenticatedUser,
 		getAuthenticatedUserPreferences,
 		getChangelog,
-	} from '$lib/client/helpers/context';
+	} from '#lib/client/helpers/context.ts';
 	import {
 		CHANGELOG_AUDIENCE_LABELS,
 		CHANGELOG_CATEGORY_LABELS,
-	} from '$lib/shared/helpers/changelog';
+	} from '#lib/shared/helpers/changelog.ts';
 	import {
 		CHANGELOG_CATEGORIES,
 		type TChangelogAudience,
 		type TChangelogCategory,
-	} from '$lib/shared/types/changelog';
+	} from '#lib/shared/types/changelog.ts';
 	import Badge from 'flowbite-svelte/Badge.svelte';
 	import Button from 'flowbite-svelte/Button.svelte';
 	import { onMount } from 'svelte';

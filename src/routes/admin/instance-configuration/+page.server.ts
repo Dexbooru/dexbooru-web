@@ -1,6 +1,6 @@
-import { getApplicationConfiguration } from '$lib/server/applicationConfiguration';
-import { listAvailableSauceNaoIndexes } from '$lib/server/db/actions/sauceNaoIndex';
-import { NULLABLE_USER } from '$lib/shared/constants/auth';
+import { getApplicationConfiguration } from '#lib/server/applicationConfiguration/index.ts';
+import { listAvailableSauceNaoIndexes } from '#lib/server/db/actions/sauceNaoIndex.ts';
+import { NULLABLE_USER } from '#lib/shared/constants/auth.ts';
 import { redirect } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 
