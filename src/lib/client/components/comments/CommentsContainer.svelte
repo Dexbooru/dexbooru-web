@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { getCommentChain } from '$lib/client/api/comments';
-	import { COMMENT_PERMALINK_FLASH_CLASS } from '$lib/client/constants/comments';
-	import { getAuthenticatedUser, getCommentTree } from '$lib/client/helpers/context';
-	import Searchbar from '$lib/client/components/reusable/Searchbar.svelte';
-	import CommentTree from '$lib/shared/helpers/comments';
-	import type { TCommentChainApiResponse } from '$lib/client/types/comments';
-	import type { TComment } from '$lib/shared/types/comments';
+	import { getCommentChain } from '#lib/client/api/comments.ts';
+	import { COMMENT_PERMALINK_FLASH_CLASS } from '#lib/client/constants/comments.ts';
+	import { getAuthenticatedUser, getCommentTree } from '#lib/client/helpers/context.ts';
+	import Searchbar from '#lib/client/components/reusable/Searchbar.svelte';
+	import CommentTree from '#lib/shared/helpers/comments.ts';
+	import type { TCommentChainApiResponse } from '#lib/client/types/comments.ts';
+	import type { TComment } from '#lib/shared/types/comments.ts';
 	import { onMount, tick } from 'svelte';
 	import Comment from './Comment.svelte';
 

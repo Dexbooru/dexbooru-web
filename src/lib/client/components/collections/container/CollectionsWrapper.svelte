@@ -1,14 +1,14 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import ApplicationLogo from '$lib/client/assets/app_logo.webp';
-	import { generateCollectionWrapperMetadata } from '$lib/client/helpers/collections';
+	import ApplicationLogo from '#lib/client/assets/app_logo.webp';
+	import { generateCollectionWrapperMetadata } from '#lib/client/helpers/collections.ts';
 	import {
 		getCollectionPage,
 		getCollectionPaginationData,
 		getNsfwCollectionPage,
 		getOriginalCollectionPage,
-	} from '$lib/client/helpers/context';
-	import type { TCollectionOrderByColumn, TPostCollection } from '$lib/shared/types/collections';
+	} from '#lib/client/helpers/context.ts';
+	import type { TCollectionOrderByColumn, TPostCollection } from '#lib/shared/types/collections.ts';
 	import { onMount } from 'svelte';
 	import CollectionsContainer from './CollectionsContainer.svelte';
 

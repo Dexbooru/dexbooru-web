@@ -1,12 +1,12 @@
-import DefaultPostPicture from '$lib/client/assets/default_post_picture.webp';
-import DefaultProfilePicture from '$lib/client/assets/default_profile_picture.webp';
-import type { TMarkAsReadRequest } from '$lib/client/api/notificationApi';
+import DefaultPostPicture from '#lib/client/assets/default_post_picture.webp';
+import DefaultProfilePicture from '#lib/client/assets/default_profile_picture.webp';
+import type { TMarkAsReadRequest } from '#lib/client/api/notificationApi.ts';
 import {
 	COMMENT_CONTENT_PREVIEW_ELLIPSIS,
 	COMMENT_CONTENT_PREVIEW_LENGTH,
-} from '$lib/shared/constants/comments';
-import { NOTIFICATION_ID_KEYS } from '$lib/shared/constants/notifications';
-import type { TRealtimeNotification } from '$lib/shared/types/notifcations';
+} from '#lib/shared/constants/comments.ts';
+import { NOTIFICATION_ID_KEYS } from '#lib/shared/constants/notifications.ts';
+import type { TRealtimeNotification } from '#lib/shared/types/notifcations.ts';
 import { convert as htmlToText } from 'html-to-text';
 
 export function getActorAvatar(notification: TRealtimeNotification): string {

@@ -1,4 +1,4 @@
-import { Prisma, type ModerationReportStatus } from '$generated/prisma/client';
+import { Prisma, type ModerationReportStatus } from '#generated/prisma/client.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import {
 	createErrorResponse,

@@ -3,7 +3,7 @@ import { mockS3Actions } from '../../../mocks/aws/s3';
 import { mockUploadStatus } from '../../../mocks/events/uploadStatus';
 import { mockMediaUploadsPublish } from '../../../mocks/rabbitmq/publishers/mediaUploads';
 
-vi.mock('$lib/server/uploads/uploadQueueLedger', () => ({
+vi.mock('#lib/server/uploads/uploadQueueLedger.ts', () => ({
 	enqueueUploadQueue: vi.fn().mockResolvedValue(undefined),
 	leaveUploadQueue: vi.fn().mockResolvedValue(undefined),
 }));
@@ -24,7 +24,7 @@ describe('processMediaUpload', () => {
 	});
 
 	it('emits progress when emitProgress is true', async () => {
-		const { processMediaUpload } = await import('$lib/server/uploads/processMediaUpload');
+		const { processMediaUpload } = await import('#lib/server/uploads/processMediaUpload.ts');
 		const file = new File([Buffer.from('png')], 'a.png', { type: 'image/png' });
 
 		await processMediaUpload({
@@ -51,7 +51,7 @@ describe('processMediaUpload', () => {
 	});
 
 	it('does not emit progress when emitProgress is false', async () => {
-		const { processMediaUpload } = await import('$lib/server/uploads/processMediaUpload');
+		const { processMediaUpload } = await import('#lib/server/uploads/processMediaUpload.ts');
 		const file = new File([Buffer.from('png')], 'a.png', { type: 'image/png' });
 
 		await processMediaUpload({

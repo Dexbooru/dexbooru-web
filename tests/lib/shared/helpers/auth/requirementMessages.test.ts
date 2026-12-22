@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
 	buildPasswordRequirementMessages,
 	buildUsernameRequirementMessages,
-} from '$lib/shared/helpers/auth/requirementMessages';
+} from '#lib/shared/helpers/auth/requirementMessages.ts';
 
 describe('buildUsernameRequirementMessages', () => {
 	it('builds a length message from the provided limits', () => {

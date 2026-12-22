@@ -1,4 +1,4 @@
-import type { UserRole } from '$generated/prisma/browser';
+import type { UserRole } from '#generated/prisma/browser.ts';
 import { getApiAuthHeaders } from '../helpers/auth';
 
 export const updateUserRole = async (username: string, newRole: UserRole) => {

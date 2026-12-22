@@ -3,20 +3,20 @@
 		PostCollectionReportCategory,
 		UserReportCategory,
 		type PostReportCategory,
-	} from '$generated/prisma/browser';
-	import { REPORT_MODAL_CONFIG } from '$lib/client/constants/reports';
-	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '$lib/client/constants/toasts';
-	import { getActiveModal } from '$lib/client/helpers/context';
-	import { normalizeReportReasonName } from '$lib/client/helpers/reports';
+	} from '#generated/prisma/browser.ts';
+	import { REPORT_MODAL_CONFIG } from '#lib/client/constants/reports.ts';
+	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
+	import { getActiveModal } from '#lib/client/helpers/context.ts';
+	import { normalizeReportReasonName } from '#lib/client/helpers/reports.ts';
 	import {
 		MAXIMUM_REPORT_REASON_DESCRIPTION_LENGTH,
 		REPORT_POST_COLLECTION_REASON_CATEGORIES,
 		REPORT_POST_REASON_CATEGORIES,
 		REPORT_USER_REASON_CATEGORIES,
-	} from '$lib/shared/constants/reports';
-	import type { TPostCollection } from '$lib/shared/types/collections';
-	import type { TPost } from '$lib/shared/types/posts';
-	import type { TUser } from '$lib/shared/types/users';
+	} from '#lib/shared/constants/reports.ts';
+	import type { TPostCollection } from '#lib/shared/types/collections.ts';
+	import type { TPost } from '#lib/shared/types/posts.ts';
+	import type { TUser } from '#lib/shared/types/users.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import Button from 'flowbite-svelte/Button.svelte';
 	import Label from 'flowbite-svelte/Label.svelte';

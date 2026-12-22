@@ -1,7 +1,7 @@
-import type { PostModerationStatus, Prisma } from '$generated/prisma/client';
-import { PUBLIC_POST_SELECTORS } from '$lib/server/constants/posts';
-import { MAXIMUM_SIMILAR_POSTS_PER_POST } from '$lib/shared/constants/posts';
-import type { TPost, TPostOrderByColumn, TPostSelector } from '$lib/shared/types/posts';
+import type { PostModerationStatus, Prisma } from '#generated/prisma/client.ts';
+import { PUBLIC_POST_SELECTORS } from '#lib/server/constants/posts.ts';
+import { MAXIMUM_SIMILAR_POSTS_PER_POST } from '#lib/shared/constants/posts.ts';
+import type { TPost, TPostOrderByColumn, TPostSelector } from '#lib/shared/types/posts.ts';
 import prisma from '../prisma';
 import {
 	buildSimilaritySeed,
@@ -9,12 +9,12 @@ import {
 	isSimilaritySeedEmpty,
 	scoreAndRankSimilarityCandidates,
 	shouldSkipSimilarityForSafeMode,
-} from '$lib/server/helpers/postSimilarity';
+} from '#lib/server/helpers/postSimilarity.ts';
 import type {
 	TSimilarityPreferences,
 	TSimilarityRawCandidate,
 	TSimilaritySourceFields,
-} from '$lib/server/types/postSimilarity';
+} from '#lib/server/types/postSimilarity.ts';
 import { decrementArtistPostCount, incrementArtistPostCount } from './artist';
 import { decrementTagPostCount, incrementTagPostCount } from './tag';
 

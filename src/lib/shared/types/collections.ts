@@ -1,4 +1,4 @@
-import type { CollectionModerationStatus, PostCollection } from '$generated/prisma/client';
+import type { CollectionModerationStatus, PostCollection } from '#generated/prisma/client.ts';
 import type { TPost } from './posts';
 
 export type TCollectionPaginationData = {

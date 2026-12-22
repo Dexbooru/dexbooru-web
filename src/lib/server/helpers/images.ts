@@ -2,7 +2,7 @@ import {
 	NSFW_PREVIEW_IMAGE_SUFFIX,
 	ORIGINAL_IMAGE_SUFFIX,
 	PREVIEW_IMAGE_SUFFIX,
-} from '$lib/shared/constants/images';
+} from '#lib/shared/constants/images.ts';
 import crypto from 'node:crypto';
 import type { TImageData } from '../types/images';
 import { transformPostImageFromFile } from './images/presets';

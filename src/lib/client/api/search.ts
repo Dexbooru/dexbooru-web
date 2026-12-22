@@ -1,4 +1,4 @@
-import { buildUrl } from '$lib/client/helpers/urls';
+import { buildUrl } from '#lib/client/helpers/urls.ts';
 
 export const getGlobalSearchResults = async (
 	query: string,

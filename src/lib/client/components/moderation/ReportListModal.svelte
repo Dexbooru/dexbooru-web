@@ -1,16 +1,16 @@
 <script lang="ts">
-	import type { PostCollectionReport, PostReport, UserReport } from '$generated/prisma/browser';
+	import type { PostCollectionReport, PostReport, UserReport } from '#generated/prisma/browser.ts';
 	import {
 		REPORT_MODAL_LIST_CONFIG,
 		REPORT_TYPE_TO_MODAL_CONFIG_KEY,
-	} from '$lib/client/constants/reports';
-	import { FAILURE_TOAST_OPTIONS } from '$lib/client/constants/toasts';
-	import { getActiveModal } from '$lib/client/helpers/context';
-	import { capitalize } from '$lib/shared/helpers/util';
-	import type { TApiResponse } from '$lib/shared/types/api';
-	import type { TPostCollection } from '$lib/shared/types/collections';
-	import type { TPost } from '$lib/shared/types/posts';
-	import type { TUser } from '$lib/shared/types/users';
+	} from '#lib/client/constants/reports.ts';
+	import { FAILURE_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
+	import { getActiveModal } from '#lib/client/helpers/context.ts';
+	import { capitalize } from '#lib/shared/helpers/util.ts';
+	import type { TApiResponse } from '#lib/shared/types/api.ts';
+	import type { TPostCollection } from '#lib/shared/types/collections.ts';
+	import type { TPost } from '#lib/shared/types/posts.ts';
+	import type { TUser } from '#lib/shared/types/users.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import Modal from 'flowbite-svelte/Modal.svelte';
 	import { onMount } from 'svelte';

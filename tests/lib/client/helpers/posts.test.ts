@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import type { TPost } from '$lib/shared/types/posts';
+import type { TPost } from '#lib/shared/types/posts.ts';
 import {
 	formatNumberWithCommas,
 	generatePostWrapperMetaTags,
 	normalizeCount,
 	roundNumber,
-} from '$lib/client/helpers/posts';
+} from '#lib/client/helpers/posts.ts';
 
 const emptyPosts: TPost[] = [];
 

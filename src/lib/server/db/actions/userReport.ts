@@ -2,7 +2,7 @@ import type {
 	ModerationReportStatus,
 	UserReport,
 	UserReportCategory,
-} from '$generated/prisma/client';
+} from '#generated/prisma/client.ts';
 import prisma from '../prisma';
 import { createReportActions } from './reportFactory';
 

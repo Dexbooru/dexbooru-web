@@ -1,4 +1,4 @@
-import { compareSemver, isValidSemver } from '$lib/shared/helpers/semver';
+import { compareSemver, isValidSemver } from '#lib/shared/helpers/semver.ts';
 
 export const LAST_SEEN_CHANGELOG_STORAGE_KEY = 'dexbooru:lastSeenChangelogVersion';
 

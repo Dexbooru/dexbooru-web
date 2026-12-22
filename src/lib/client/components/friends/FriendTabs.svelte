@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { getFriendData } from '$lib/client/helpers/context';
-	import { formatNumberWithCommas } from '$lib/client/helpers/posts';
+	import { getFriendData } from '#lib/client/helpers/context.ts';
+	import { formatNumberWithCommas } from '#lib/client/helpers/posts.ts';
 	import TabItem from 'flowbite-svelte/TabItem.svelte';
 	import Tabs from 'flowbite-svelte/Tabs.svelte';
 	import FriendList from './FriendList.svelte';

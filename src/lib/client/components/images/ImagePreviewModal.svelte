@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { IMAGE_PREVIEW_MODAL_NAME } from '$lib/client/constants/layout';
-	import { getActiveModal } from '$lib/client/helpers/context';
+	import { IMAGE_PREVIEW_MODAL_NAME } from '#lib/client/constants/layout.ts';
+	import { getActiveModal } from '#lib/client/helpers/context.ts';
 	import Img from 'flowbite-svelte/Img.svelte';
 	import Modal from 'flowbite-svelte/Modal.svelte';
 	import { onMount } from 'svelte';

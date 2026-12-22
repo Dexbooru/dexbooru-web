@@ -1,4 +1,4 @@
-import { handleOauthChallenge, handleOauthStorage } from '$lib/server/controllers/oauth';
+import { handleOauthChallenge, handleOauthStorage } from '#lib/server/controllers/oauth/index.ts';
 import type { RequestHandler } from '@sveltejs/kit';
 
 export const POST: RequestHandler = async (request) => {

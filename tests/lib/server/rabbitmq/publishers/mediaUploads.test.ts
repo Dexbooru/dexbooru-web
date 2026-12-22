@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { TMediaUploadJob } from '$lib/server/types/upload';
+import type { TMediaUploadJob } from '#lib/server/types/upload.ts';
 
-vi.unmock('$lib/server/rabbitmq/publishers/mediaUploads');
+vi.unmock('#lib/server/rabbitmq/publishers/mediaUploads.ts');
 
-vi.mock('$lib/server/rabbitmq/client', () => ({
+vi.mock('#lib/server/rabbitmq/client.ts', () => ({
 	default: null,
 }));
 
@@ -13,7 +13,8 @@ describe('MediaUploadsPublisher', () => {
 	});
 
 	it('maps job payloads to the wire DTO', async () => {
-		const { MediaUploadsPublisher } = await import('$lib/server/rabbitmq/publishers/mediaUploads');
+		const { MediaUploadsPublisher } =
+			await import('#lib/server/rabbitmq/publishers/mediaUploads.ts');
 		const publisher = Object.create(MediaUploadsPublisher.prototype) as InstanceType<
 			typeof MediaUploadsPublisher
 		>;

@@ -5,11 +5,11 @@ import {
 	getTagsWithStartingLetter,
 	incrementTagPostCount,
 	updateTagMetadata,
-} from '$lib/server/db/actions/tag';
-import type { TPostOrderByColumn, TPostSelector } from '$lib/shared/types/posts';
+} from '#lib/server/db/actions/tag.ts';
+import type { TPostOrderByColumn, TPostSelector } from '#lib/shared/types/posts.ts';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.unmock('$lib/server/db/actions/tag');
+vi.unmock('#lib/server/db/actions/tag.ts');
 
 import { mockPrisma } from '../../mocks/prisma';
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { TAppSearchResult } from '$lib/shared/types/search';
+	import type { TAppSearchResult } from '#lib/shared/types/search.ts';
 	import TabItem from 'flowbite-svelte/TabItem.svelte';
 	import Tabs from 'flowbite-svelte/Tabs.svelte';
 	import { slide } from 'svelte/transition';

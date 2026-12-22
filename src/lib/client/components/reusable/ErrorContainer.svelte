@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import Image404 from '$lib/client/assets/404graphic.webp';
-	import { ERROR_PAGE_TITLE_MAP } from '$lib/client/constants/pages';
-	import type { TErrorPageType } from '$lib/client/types/page';
+	import Image404 from '#lib/client/assets/404graphic.webp';
+	import { ERROR_PAGE_TITLE_MAP } from '#lib/client/constants/pages.ts';
+	import type { TErrorPageType } from '#lib/client/types/page.ts';
 	import Button from 'flowbite-svelte/Button.svelte';
 	import Img from 'flowbite-svelte/Img.svelte';
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { TPost } from '$lib/shared/types/posts';
+	import type { TPost } from '#lib/shared/types/posts.ts';
 	import LabelContainer from '../../labels/LabelContainer.svelte';
 
 	type Props = {

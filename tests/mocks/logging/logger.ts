@@ -7,6 +7,6 @@ export const mockLogger = {
 	debug: vi.fn(),
 };
 
-vi.mock('$lib/server/logging/logger', () => ({
+vi.mock('#lib/server/logging/logger.ts', () => ({
 	default: mockLogger,
 }));

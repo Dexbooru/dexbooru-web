@@ -1,15 +1,15 @@
 <script lang="ts">
-	import PostPresentation from '$lib/client/components/posts/container/PostPresentation.svelte';
+	import PostPresentation from '#lib/client/components/posts/container/PostPresentation.svelte';
 	import {
 		getAuthenticatedUser,
 		getCommentTree,
 		getUpdatedPost,
-	} from '$lib/client/helpers/context';
-	import { normalizeCount } from '$lib/client/helpers/posts';
-	import { DELETED_ACCOUNT_HEADING } from '$lib/shared/constants/auth';
-	import { NSFW_PREVIEW_IMAGE_SUFFIX, PREVIEW_IMAGE_SUFFIX } from '$lib/shared/constants/images';
-	import { formatDate } from '$lib/shared/helpers/dates';
-	import type { TPost } from '$lib/shared/types/posts';
+	} from '#lib/client/helpers/context.ts';
+	import { normalizeCount } from '#lib/client/helpers/posts.ts';
+	import { DELETED_ACCOUNT_HEADING } from '#lib/shared/constants/auth.ts';
+	import { NSFW_PREVIEW_IMAGE_SUFFIX, PREVIEW_IMAGE_SUFFIX } from '#lib/shared/constants/images.ts';
+	import { formatDate } from '#lib/shared/helpers/dates.ts';
+	import type { TPost } from '#lib/shared/types/posts.ts';
 	import Button from 'flowbite-svelte/Button.svelte';
 	import Modal from 'flowbite-svelte/Modal.svelte';
 	import { onMount } from 'svelte';

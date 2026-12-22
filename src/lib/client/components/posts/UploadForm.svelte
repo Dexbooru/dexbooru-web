@@ -1,30 +1,29 @@
 <script lang="ts">
-	import { enhance } from '$app/forms';
-	import { fetchTagRatingPredictionForTags } from '$lib/client/api/mlApi';
-	import { checkDuplicatePosts } from '$lib/client/api/posts';
-	import DescriptionSection from '$lib/client/components/posts/upload/DescriptionSection.svelte';
-	import LabelSection from '$lib/client/components/posts/upload/LabelSection.svelte';
-	import PostSourceSection from '$lib/client/components/posts/upload/PostSourceSection.svelte';
-	import RatingEstimate from '$lib/client/components/posts/upload/RatingEstimate.svelte';
-	import SourceLinkSection from '$lib/client/components/posts/upload/SourceLinkSection.svelte';
-	import SourceSuggestions from '$lib/client/components/posts/upload/SourceSuggestions.svelte';
-	import UploadStatusModal from '$lib/client/components/posts/upload/UploadStatusModal.svelte';
-	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '$lib/client/constants/toasts';
-	import { getAuthenticatedUser } from '$lib/client/helpers/context';
-	import { clearPostDraft, loadPostDraft, savePostDraft } from '$lib/client/helpers/drafts';
-	import { calculateHash } from '$lib/client/helpers/hashing';
-	import { filesToBase64Strings } from '$lib/client/helpers/images';
+	import { enhance, type SubmitFunction } from '$app/forms';
+	import { fetchTagRatingPredictionForTags } from '#lib/client/api/mlApi.ts';
+	import { checkDuplicatePosts } from '#lib/client/api/posts.ts';
+	import DescriptionSection from '#lib/client/components/posts/upload/DescriptionSection.svelte';
+	import LabelSection from '#lib/client/components/posts/upload/LabelSection.svelte';
+	import PostSourceSection from '#lib/client/components/posts/upload/PostSourceSection.svelte';
+	import RatingEstimate from '#lib/client/components/posts/upload/RatingEstimate.svelte';
+	import SourceLinkSection from '#lib/client/components/posts/upload/SourceLinkSection.svelte';
+	import SourceSuggestions from '#lib/client/components/posts/upload/SourceSuggestions.svelte';
+	import UploadStatusModal from '#lib/client/components/posts/upload/UploadStatusModal.svelte';
+	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
+	import { getAuthenticatedUser } from '#lib/client/helpers/context.ts';
+	import { clearPostDraft, loadPostDraft, savePostDraft } from '#lib/client/helpers/drafts.ts';
+	import { calculateHash } from '#lib/client/helpers/hashing.ts';
+	import { filesToBase64Strings } from '#lib/client/helpers/images.ts';
 	import {
 		MAXIMUM_IMAGES_PER_POST,
 		MAXIMUM_POST_IMAGE_UPLOAD_SIZE_MB,
-	} from '$lib/shared/constants/images';
-	import { isFileImage, isFileImageSmall } from '$lib/shared/helpers/images';
-	import { isLabelAppropriate } from '$lib/shared/helpers/labels';
-	import { isExplicitTagRating, isNsfwTagRating } from '$lib/shared/helpers/tagRating';
-	import type { TagRatingPredictionResponse } from '$lib/shared/types/tagRating';
-	import type { TPostDuplicate } from '$lib/shared/types/posts';
-	import type { TPostSourceFields, TPostSourceType } from '$lib/shared/types/sauceNao';
-	import type { SubmitFunction } from '@sveltejs/kit';
+	} from '#lib/shared/constants/images.ts';
+	import { isFileImage, isFileImageSmall } from '#lib/shared/helpers/images.ts';
+	import { isLabelAppropriate } from '#lib/shared/helpers/labels.ts';
+	import { isExplicitTagRating, isNsfwTagRating } from '#lib/shared/helpers/tagRating.ts';
+	import type { TagRatingPredictionResponse } from '#lib/shared/types/tagRating.ts';
+	import type { TPostDuplicate } from '#lib/shared/types/posts.ts';
+	import type { TPostSourceFields, TPostSourceType } from '#lib/shared/types/sauceNao.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import EnvelopeSolid from 'flowbite-svelte-icons/EnvelopeSolid.svelte';
 	import ExclamationCircleSolid from 'flowbite-svelte-icons/ExclamationCircleSolid.svelte';
@@ -518,6 +517,7 @@
 					<Checkbox class="" bind:checked={isNsfw} disabled={nsfwLockedByExplicitPrediction}>
 						Mark post as NSFW?
 					</Checkbox>
+
 					<Input type="hidden" name="isNsfw" value={isNsfw.toString()} />
 
 					<RatingEstimate

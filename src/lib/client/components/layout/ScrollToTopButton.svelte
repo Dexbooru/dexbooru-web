@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { SCROLL_TO_TOP_VISIBILITY_THRESHOLD_PX } from '$lib/client/constants/layout';
+	import { SCROLL_TO_TOP_VISIBILITY_THRESHOLD_PX } from '#lib/client/constants/layout.ts';
 	import ArrowUpOutline from 'flowbite-svelte-icons/ArrowUpOutline.svelte';
 	import Button from 'flowbite-svelte/Button.svelte';
 	import { onMount } from 'svelte';

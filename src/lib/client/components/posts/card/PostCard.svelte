@@ -1,11 +1,11 @@
 <script lang="ts">
-	import DefaultPostPicture from '$lib/client/assets/default_post_picture.webp';
-	import ImageCarousel from '$lib/client/components/images/ImageCarousel.svelte';
-	import PostCardBody from '$lib/client/components/posts/card/PostCardBody.svelte';
-	import PostCardTooltip from '$lib/client/components/posts/card/PostCardTooltip.svelte';
-	import { HIDDEN_POSTS_MODAL_NAME } from '$lib/client/constants/layout';
-	import { POST_CARD_CAROUSEL_SLIDE_DURATION } from '$lib/client/constants/posts';
-	import { getActiveModal, getAuthenticatedUserPreferences } from '$lib/client/helpers/context';
+	import DefaultPostPicture from '#lib/client/assets/default_post_picture.webp';
+	import ImageCarousel from '#lib/client/components/images/ImageCarousel.svelte';
+	import PostCardBody from '#lib/client/components/posts/card/PostCardBody.svelte';
+	import PostCardTooltip from '#lib/client/components/posts/card/PostCardTooltip.svelte';
+	import { HIDDEN_POSTS_MODAL_NAME } from '#lib/client/constants/layout.ts';
+	import { POST_CARD_CAROUSEL_SLIDE_DURATION } from '#lib/client/constants/posts.ts';
+	import { getActiveModal, getAuthenticatedUserPreferences } from '#lib/client/helpers/context.ts';
 	import {
 		IMAGE_FILTER_EXCLUSION_BASE_URLS,
 		NSFW_PREVIEW_IMAGE_SUFFIX,
@@ -13,8 +13,8 @@
 		POST_PICTURE_PREVIEW_HEIGHT,
 		POST_PICTURE_PREVIEW_WIDTH,
 		PREVIEW_IMAGE_SUFFIX,
-	} from '$lib/shared/constants/images';
-	import type { TPost } from '$lib/shared/types/posts';
+	} from '#lib/shared/constants/images.ts';
+	import type { TPost } from '#lib/shared/types/posts.ts';
 	import ExclamationCircleSolid from 'flowbite-svelte-icons/ExclamationCircleSolid.svelte';
 	import Card from 'flowbite-svelte/Card.svelte';
 	import Toast from 'flowbite-svelte/Toast.svelte';

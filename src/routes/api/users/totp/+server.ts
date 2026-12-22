@@ -1,4 +1,4 @@
-import { handleGenerateUserTotpData } from '$lib/server/controllers/users';
+import { handleGenerateUserTotpData } from '#lib/server/controllers/users/index.ts';
 import type { RequestHandler } from '@sveltejs/kit';
 
 export const POST: RequestHandler = async (request) => {

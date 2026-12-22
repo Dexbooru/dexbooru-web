@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { handleGetSelfData, handleGetUser } from '$lib/server/controllers/users/userData';
-import { handleGetUserSettings } from '$lib/server/controllers/users/getUserSettings';
-import { handleUpdateUserInterfacePreferences } from '$lib/server/controllers/users/preferences';
+import { handleGetSelfData, handleGetUser } from '#lib/server/controllers/users/userData.ts';
+import { handleGetUserSettings } from '#lib/server/controllers/users/getUserSettings.ts';
+import { handleUpdateUserInterfacePreferences } from '#lib/server/controllers/users/preferences.ts';
 import {
 	mockUserActions,
 	mockControllerHelpers,
@@ -11,7 +11,7 @@ import {
 	mockFriendActions,
 } from '../../../../mocks';
 import type { RequestEvent } from '@sveltejs/kit';
-import type { Prisma } from '$generated/prisma/client';
+import type { Prisma } from '#generated/prisma/client.ts';
 
 type TUser = Prisma.UserGetPayload<Record<string, never>>;
 

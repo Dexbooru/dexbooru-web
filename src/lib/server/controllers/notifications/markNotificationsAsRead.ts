@@ -1,6 +1,6 @@
 import type { RequestEvent } from '@sveltejs/kit';
 import { z } from 'zod';
-import { NotificationMarkAsReadIdKey } from '$lib/shared/constants/notifications';
+import { NotificationMarkAsReadIdKey } from '#lib/shared/constants/notifications.ts';
 import {
 	DEXBOORU_NOTIFICATIONS_API_URL,
 	DEXBOORU_NOTIFICATIONS_SESSION_COOKIE_KEY,

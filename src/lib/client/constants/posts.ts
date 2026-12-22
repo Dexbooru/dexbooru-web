@@ -1,5 +1,5 @@
 import { page } from '$app/state';
-import type { TPostOrderByColumn } from '$lib/shared/types/posts';
+import type { TPostOrderByColumn } from '#lib/shared/types/posts.ts';
 import type { TOrderByTranslationMap } from '../types/posts';
 
 export const getLabelFromOrderby = (

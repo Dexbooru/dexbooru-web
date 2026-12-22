@@ -1,14 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.unmock('$lib/server/aws/actions/s3');
+vi.unmock('#lib/server/aws/actions/s3.ts');
 
 const send = vi.fn();
 
-vi.mock('$lib/server/aws/s3', () => ({
+vi.mock('#lib/server/aws/s3.ts', () => ({
 	default: { send },
 }));
 
-vi.mock('$lib/server/logging/logger', () => ({
+vi.mock('#lib/server/logging/logger.ts', () => ({
 	default: {
 		info: vi.fn(),
 		error: vi.fn(),
@@ -24,7 +24,7 @@ describe('s3 upload artifact helpers', () => {
 	});
 
 	it('builds temp keys under uploads/{resourceType}/{uploadId}/{index}', async () => {
-		const { buildTempUploadObjectKey } = await import('$lib/server/aws/actions/s3');
+		const { buildTempUploadObjectKey } = await import('#lib/server/aws/actions/s3.ts');
 		expect(buildTempUploadObjectKey('posts', 'abc', 2)).toBe('uploads/posts/abc/2');
 		expect(buildTempUploadObjectKey('collections', 'abc', 0)).toBe('uploads/collections/abc/0');
 		expect(buildTempUploadObjectKey('user-profiles', 'abc', 1)).toBe('uploads/user-profiles/abc/1');
@@ -38,7 +38,7 @@ describe('s3 upload artifact helpers', () => {
 			})
 			.mockResolvedValueOnce({});
 
-		const { deleteTempArtifactsByUploadId } = await import('$lib/server/aws/actions/s3');
+		const { deleteTempArtifactsByUploadId } = await import('#lib/server/aws/actions/s3.ts');
 		const deleted = await deleteTempArtifactsByUploadId('posts', 'abc');
 
 		expect(deleted).toBe(2);
@@ -57,7 +57,7 @@ describe('s3 upload artifact helpers', () => {
 	});
 
 	it('extracts full object keys from URLs', async () => {
-		const { extractObjectIdFromUrl } = await import('$lib/server/aws/actions/s3');
+		const { extractObjectIdFromUrl } = await import('#lib/server/aws/actions/s3.ts');
 		expect(
 			extractObjectIdFromUrl('http://localhost:4566/dexbooru-dev-posts/posts/uuid_original'),
 		).toBe('posts/uuid_original');

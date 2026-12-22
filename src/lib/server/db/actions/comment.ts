@@ -1,7 +1,7 @@
-import type { Comment } from '$generated/prisma/client';
-import { getApplicationConfiguration } from '$lib/server/applicationConfiguration';
-import type { TCommentSelector } from '$lib/server/types/comments';
-import type { TCommentOrderByColumn } from '$lib/shared/types/comments';
+import type { Comment } from '#generated/prisma/client.ts';
+import { getApplicationConfiguration } from '#lib/server/applicationConfiguration/index.ts';
+import type { TCommentSelector } from '#lib/server/types/comments.ts';
+import type { TCommentOrderByColumn } from '#lib/shared/types/comments.ts';
 import prisma from '../prisma';
 
 export async function findComments(

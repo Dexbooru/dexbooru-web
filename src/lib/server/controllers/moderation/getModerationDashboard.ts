@@ -1,5 +1,5 @@
-import { NULLABLE_USER } from '$lib/shared/constants/auth';
-import { isModerationRole } from '$lib/shared/helpers/auth/role';
+import { NULLABLE_USER } from '#lib/shared/constants/auth.ts';
+import { isModerationRole } from '#lib/shared/helpers/auth/role.ts';
 import { type RequestEvent } from '@sveltejs/kit';
 import { findUserById } from '../../db/actions/user';
 import {

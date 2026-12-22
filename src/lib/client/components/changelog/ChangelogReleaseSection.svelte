@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { TChangelogRelease } from '$lib/shared/types/changelog';
+	import type { TChangelogRelease } from '#lib/shared/types/changelog.ts';
 	import Badge from 'flowbite-svelte/Badge.svelte';
 	import ChangelogEntryItem from './ChangelogEntryItem.svelte';
 

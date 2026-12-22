@@ -1,4 +1,4 @@
-import { NULLABLE_USER } from '$lib/shared/constants/auth';
+import { NULLABLE_USER } from '#lib/shared/constants/auth.ts';
 
 export const parseUser = (locals: App.Locals) => {
 	if (locals.user.id === NULLABLE_USER.id) {

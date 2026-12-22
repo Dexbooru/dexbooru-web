@@ -1,5 +1,5 @@
 import { Worker } from 'node:worker_threads';
-import { dev } from '$app/environment';
+import { dev } from '$app/env';
 import logger from '../logging/logger';
 import type { TImageData } from '../types/images';
 import type { TImageTransformPreset } from '../types/upload';
@@ -18,9 +18,8 @@ const MAX_POOL_SIZE = 3;
 
 const createWorkerInstance = (): Worker => {
 	const workerUrl = getWorkerModuleUrl('imageTransformWorker');
-	return new Worker(workerUrl, {
-		...(dev ? { execArgv: ['--import', 'tsx'] } : {}),
-	});
+
+	return new Worker(workerUrl, { ...(dev ? { execArgv: ['--import', 'tsx'] } : {}) });
 };
 
 class ImageTransformPool {
@@ -68,8 +67,11 @@ class ImageTransformPool {
 						...(response.result.buffers.preview
 							? { preview: Buffer.from(response.result.buffers.preview) }
 							: {}),
+
 						...(response.result.buffers.nsfwPreview
-							? { nsfwPreview: Buffer.from(response.result.buffers.nsfwPreview) }
+							? {
+									nsfwPreview: Buffer.from(response.result.buffers.nsfwPreview),
+								}
 							: {}),
 					},
 					metadata: response.result.metadata,

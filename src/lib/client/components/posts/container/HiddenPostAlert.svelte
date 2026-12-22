@@ -1,12 +1,12 @@
 <script lang="ts">
-	import { HIDDEN_POSTS_MODAL_NAME } from '$lib/client/constants/layout';
+	import { HIDDEN_POSTS_MODAL_NAME } from '#lib/client/constants/layout.ts';
 	import {
 		getActiveModal,
 		getAuthenticatedUser,
 		getBlacklistedPostPage,
 		getHiddenPostsPage,
 		getNsfwPostPage,
-	} from '$lib/client/helpers/context';
+	} from '#lib/client/helpers/context.ts';
 	import Button from 'flowbite-svelte/Button.svelte';
 	import { onMount } from 'svelte';
 

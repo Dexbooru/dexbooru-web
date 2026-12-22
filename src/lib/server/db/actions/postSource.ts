@@ -1,11 +1,11 @@
-import type { PostSourceType } from '$generated/prisma/client';
-import { transformLabel } from '$lib/shared/helpers/labels';
+import type { PostSourceType } from '#generated/prisma/client.ts';
+import { transformLabel } from '#lib/shared/helpers/labels.ts';
 import type {
 	TPost,
 	TPostOrderByColumn,
 	TPostSelector,
 	TPostSourceInput,
-} from '$lib/shared/types/posts';
+} from '#lib/shared/types/posts.ts';
 import logger from '../../logging/logger';
 import prisma from '../prisma';
 

@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 
-vi.unmock('$lib/server/db/actions/preference');
+vi.unmock('#lib/server/db/actions/preference.ts');
 
 import { mockPrisma } from '../../mocks/prisma';
 import {
@@ -8,7 +8,7 @@ import {
 	findUserPreferences,
 	createUserPreferences,
 	updateUserPreferences,
-} from '$lib/server/db/actions/preference';
+} from '#lib/server/db/actions/preference.ts';
 
 describe('preference actions', () => {
 	beforeEach(() => {

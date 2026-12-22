@@ -1,9 +1,9 @@
-import type { FriendRequest } from '$generated/prisma/client';
+import type { FriendRequest } from '#generated/prisma/client.ts';
 import type {
 	TChatFriend,
 	TFriendRequest,
 	TFriendRequestSelector,
-} from '$lib/shared/types/friends';
+} from '#lib/shared/types/friends.ts';
 import prisma from '../prisma';
 
 export async function findAllUserFriendRequests(userId: string) {

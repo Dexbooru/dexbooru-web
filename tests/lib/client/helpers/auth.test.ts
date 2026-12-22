@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { SESSION_ID_KEY } from '$lib/shared/constants/session';
-import { getApiAuthHeaders } from '$lib/client/helpers/auth';
+import { SESSION_ID_KEY } from '#lib/shared/constants/session.ts';
+import { getApiAuthHeaders } from '#lib/client/helpers/auth.ts';
 
 function createLocalStorageStub() {
 	const store = new Map<string, string>();

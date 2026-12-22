@@ -1,4 +1,4 @@
-import type { PostSource } from '$generated/prisma/client';
+import type { PostSource } from '#generated/prisma/client.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import { getPostSourcesByPostId } from '../../db/actions/postSource';
 import {

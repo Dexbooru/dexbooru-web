@@ -1,5 +1,5 @@
-import { handleGetAnimeSearchResults } from '$lib/server/controllers/anime';
-import type { TJikanAnimeSearchResponse } from '$lib/server/helpers/jikan';
+import { handleGetAnimeSearchResults } from '#lib/server/controllers/anime/index.ts';
+import type { TJikanAnimeSearchResponse } from '#lib/server/helpers/jikan.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async (event) => {

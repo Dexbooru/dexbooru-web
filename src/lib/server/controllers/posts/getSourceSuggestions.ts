@@ -1,4 +1,4 @@
-import type { TSauceNaoSuggestionsResponse } from '$lib/shared/types/sauceNao';
+import type { TSauceNaoSuggestionsResponse } from '#lib/shared/types/sauceNao.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import {
 	createErrorResponse,

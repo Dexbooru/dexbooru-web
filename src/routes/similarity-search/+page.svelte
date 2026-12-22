@@ -1,18 +1,18 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import SimilaritySearchFormFields from '$lib/client/components/similarity-search/SimilaritySearchFormFields.svelte';
-	import SimilaritySearchHeader from '$lib/client/components/similarity-search/SimilaritySearchHeader.svelte';
-	import SimilaritySearchResultsSection from '$lib/client/components/similarity-search/SimilaritySearchResultsSection.svelte';
-	import { FAILURE_TOAST_OPTIONS } from '$lib/client/constants/toasts';
-	import { fileToBase64String } from '$lib/client/helpers/images';
-	import type { PostImageSimilarityResult } from '$lib/shared/types/postImageSimilarity';
-	import { isFileImage } from '$lib/shared/helpers/images';
+	import SimilaritySearchFormFields from '#lib/client/components/similarity-search/SimilaritySearchFormFields.svelte';
+	import SimilaritySearchHeader from '#lib/client/components/similarity-search/SimilaritySearchHeader.svelte';
+	import SimilaritySearchResultsSection from '#lib/client/components/similarity-search/SimilaritySearchResultsSection.svelte';
+	import { FAILURE_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
+	import { fileToBase64String } from '#lib/client/helpers/images.ts';
+	import type { PostImageSimilarityResult } from '#lib/shared/types/postImageSimilarity.ts';
+	import { isFileImage } from '#lib/shared/helpers/images.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import { onMount, untrack } from 'svelte';
 	import Button from 'flowbite-svelte/Button.svelte';
 	import Card from 'flowbite-svelte/Card.svelte';
-	import type { TPostImageSimilarityConfiguration } from '$lib/client/types/postImageSimilarity';
-	import { getPostImageSimilarityConfiguration } from '$lib/client/api/mlApi';
+	import type { TPostImageSimilarityConfiguration } from '#lib/client/types/postImageSimilarity.ts';
+	import { getPostImageSimilarityConfiguration } from '#lib/client/api/mlApi.ts';
 
 	let { data } = $props();
 

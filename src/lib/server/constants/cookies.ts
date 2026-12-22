@@ -1,5 +1,5 @@
-import { dev } from '$app/environment';
-import { DOMAIN as APP_DOMAIN } from '$lib/server/runtimeEnv';
+import { dev } from '$app/env';
+import { DOMAIN as APP_DOMAIN } from '#lib/server/runtimeEnv.ts';
 
 export type CookieSerializeOptions = {
 	path?: string;

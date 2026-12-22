@@ -1,4 +1,4 @@
-import type { UserReportCategory } from '$generated/prisma/browser';
+import type { UserReportCategory } from '#generated/prisma/browser.ts';
 import { createReportClientApi } from './reportClient';
 
 const userReportClient = createReportClientApi<UserReportCategory>({

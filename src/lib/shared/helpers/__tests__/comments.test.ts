@@ -1,4 +1,4 @@
-import type { TComment } from '$lib/shared/types/comments';
+import type { TComment } from '#lib/shared/types/comments.ts';
 import { describe, expect, test } from 'vitest';
 import CommentTree from '../comments';
 

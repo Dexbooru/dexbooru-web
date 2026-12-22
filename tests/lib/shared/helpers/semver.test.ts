@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { bumpSemver, compareSemver, isValidSemver, parseSemver } from '$lib/shared/helpers/semver';
+import {
+	bumpSemver,
+	compareSemver,
+	isValidSemver,
+	parseSemver,
+} from '#lib/shared/helpers/semver.ts';
 
 describe('semver helpers', () => {
 	describe('parseSemver & isValidSemver', () => {

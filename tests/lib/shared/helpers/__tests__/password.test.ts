@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { APPLICATION_CONFIGURATION_DEFAULTS } from '$lib/shared/applicationConfiguration/defaults';
-import { getPasswordRequirements } from '$lib/shared/helpers/auth/password';
+import { APPLICATION_CONFIGURATION_DEFAULTS } from '#lib/shared/applicationConfiguration/defaults.ts';
+import { getPasswordRequirements } from '#lib/shared/helpers/auth/password.ts';
 
 const defaultPasswordLimits = {
 	minimumPasswordLength: APPLICATION_CONFIGURATION_DEFAULTS.minimumPasswordLength,

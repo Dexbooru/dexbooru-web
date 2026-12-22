@@ -1,5 +1,5 @@
-import type { ModerationReportStatus } from '$generated/prisma/client';
-import { MAXIMUM_REPORTS_PER_PAGE } from '$lib/shared/constants/reports';
+import type { ModerationReportStatus } from '#generated/prisma/client.ts';
+import { MAXIMUM_REPORTS_PER_PAGE } from '#lib/shared/constants/reports.ts';
 
 // Prisma delegate surface used by report CRUD. Kept loose on purpose so each
 // report model can share one factory without fighting Prisma's generated types.

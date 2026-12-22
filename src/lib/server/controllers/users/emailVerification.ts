@@ -1,5 +1,5 @@
-import { NULLABLE_USER } from '$lib/shared/constants/auth';
-import { SESSION_ID_KEY } from '$lib/shared/constants/session';
+import { NULLABLE_USER } from '#lib/shared/constants/auth.ts';
+import { SESSION_ID_KEY } from '#lib/shared/constants/session.ts';
 import { redirect, type RequestEvent } from '@sveltejs/kit';
 import {
 	DEXBOORU_NO_REPLY_EMAIL_ADDRESS,

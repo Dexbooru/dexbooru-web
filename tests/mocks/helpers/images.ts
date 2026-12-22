@@ -11,4 +11,4 @@ export const mockImageHelpers = {
 	hashFile: vi.fn(),
 };
 
-vi.mock('$lib/server/helpers/images', () => mockImageHelpers);
+vi.mock('#lib/server/helpers/images.ts', () => mockImageHelpers);

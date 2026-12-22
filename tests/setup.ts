@@ -34,7 +34,14 @@ vi.mock('@sveltejs/kit', async (importActual) => {
 		...actual,
 		redirect: vi.fn(),
 		isRedirect: vi.fn().mockImplementation((err) => err && err.status >= 300 && err.status <= 308),
-		error: vi.fn().mockImplementation((status, body) => ({ status, body, __isError: true })),
+		error: vi.fn().mockImplementation((status, message, properties) => ({
+			status,
+			body:
+				typeof message === 'string'
+					? { message, ...(properties ?? {}) }
+					: (message ?? { message: 'Unknown error' }),
+			__isError: true,
+		})),
 		fail: vi.fn().mockImplementation((status, body) => ({ status, body, __isFail: true })),
 		isHttpError: vi.fn().mockImplementation((err) => err && err.__isError),
 	};

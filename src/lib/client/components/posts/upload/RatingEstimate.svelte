@@ -4,8 +4,8 @@
 		isQuestionableTagRating,
 		sortRatingProbabilities,
 		tagRatingClassDisplayLabel,
-	} from '$lib/shared/helpers/tagRating';
-	import type { TagRatingPredictionResponse } from '$lib/shared/types/tagRating';
+	} from '#lib/shared/helpers/tagRating.ts';
+	import type { TagRatingPredictionResponse } from '#lib/shared/types/tagRating.ts';
 	import Spinner from 'flowbite-svelte/Spinner.svelte';
 
 	type Props = {

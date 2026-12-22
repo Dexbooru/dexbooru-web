@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { SEPERATOR_CHARACTER_UI } from '$lib/shared/constants/labels';
-	import { getApplicationConfiguration } from '$lib/client/helpers/context';
+	import { SEPERATOR_CHARACTER_UI } from '#lib/shared/constants/labels.ts';
+	import { getApplicationConfiguration } from '#lib/client/helpers/context.ts';
 	import Label from 'flowbite-svelte/Label.svelte';
 	import Li from 'flowbite-svelte/Li.svelte';
 	import List from 'flowbite-svelte/List.svelte';

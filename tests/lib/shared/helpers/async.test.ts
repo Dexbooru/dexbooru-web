@@ -3,7 +3,7 @@ import {
 	fullJitterBackoffMs,
 	isAbortError,
 	isAbortOrTimeoutError,
-} from '$lib/shared/helpers/async';
+} from '#lib/shared/helpers/async.ts';
 
 const namedError = (name: string) => Object.assign(new Error(name), { name });
 

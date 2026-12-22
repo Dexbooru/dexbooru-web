@@ -17,4 +17,4 @@ export const mockS3Actions = {
 	deleteTempArtifactsByUploadId: vi.fn(),
 };
 
-vi.mock('$lib/server/aws/actions/s3', () => mockS3Actions);
+vi.mock('#lib/server/aws/actions/s3.ts', () => mockS3Actions);

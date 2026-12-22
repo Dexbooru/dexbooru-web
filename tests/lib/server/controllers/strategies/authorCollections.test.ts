@@ -17,28 +17,28 @@ const {
 	mockWithRemoteCache: vi.fn(),
 }));
 
-vi.mock('$lib/server/helpers/controllers', () => ({
+vi.mock('#lib/server/helpers/controllers.ts', () => ({
 	validateAndHandleRequest: mockValidateAndHandleRequest,
 	createSuccessResponse: mockCreateSuccessResponse,
 	createErrorResponse: mockCreateErrorResponse,
 }));
 
-vi.mock('$lib/server/db/actions/user', () => ({
+vi.mock('#lib/server/db/actions/user.ts', () => ({
 	findUserByName: mockFindUserByName,
 }));
 
-vi.mock('$lib/server/db/actions/collection', () => ({
+vi.mock('#lib/server/db/actions/collection.ts', () => ({
 	findCollectionsByAuthorId: mockFindCollectionsByAuthorId,
 }));
 
-vi.mock('$lib/server/controllers/strategies/withRemoteCache', () => ({
+vi.mock('#lib/server/controllers/strategies/withRemoteCache.ts', () => ({
 	withRemoteCache: mockWithRemoteCache,
 }));
 
 import {
 	handleGetAuthenticatedUserCollections,
 	handleGetUserCollections,
-} from '$lib/server/controllers/strategies/authorCollections';
+} from '#lib/server/controllers/strategies/authorCollections.ts';
 
 describe('authorCollections strategies', () => {
 	const mockEvent = {

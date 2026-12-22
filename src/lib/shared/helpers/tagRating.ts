@@ -1,5 +1,5 @@
-import { TAG_RATING_CLASS_LABELS } from '$lib/shared/constants/tagRating';
-import type { TagRatingClassId, TagRatingPredictionResponse } from '$lib/shared/types/tagRating';
+import { TAG_RATING_CLASS_LABELS } from '#lib/shared/constants/tagRating.ts';
+import type { TagRatingClassId, TagRatingPredictionResponse } from '#lib/shared/types/tagRating.ts';
 
 const NORMALIZED_ALIASES: Record<string, TagRatingClassId> = {
 	s: 's',

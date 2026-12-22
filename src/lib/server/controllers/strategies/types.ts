@@ -1,6 +1,6 @@
-import type { ModerationReportStatus } from '$generated/prisma/client';
-import type { TPost, TPostOrderByColumn, TPostPaginationData } from '$lib/shared/types/posts';
-import type { TPostSourceOverrides, TPostSourceType } from '$lib/shared/types/sauceNao';
+import type { ModerationReportStatus } from '#generated/prisma/client.ts';
+import type { TPost, TPostOrderByColumn, TPostPaginationData } from '#lib/shared/types/posts.ts';
+import type { TPostSourceOverrides, TPostSourceType } from '#lib/shared/types/sauceNao.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import type {
 	TControllerHandlerVariant,

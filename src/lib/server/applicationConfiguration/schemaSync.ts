@@ -4,7 +4,7 @@ import {
 	APPLICATION_CONFIGURATION_VARCHAR_FIELD_MAPPINGS,
 	getMappedVarcharConstraint,
 	type TApplicationConfiguration,
-} from '$lib/shared/applicationConfiguration';
+} from '#lib/shared/applicationConfiguration/index.ts';
 
 const replaceModelFieldVarcharLimit = (
 	source: string,

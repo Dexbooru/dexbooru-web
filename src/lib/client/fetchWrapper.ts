@@ -1,5 +1,5 @@
-import { FAILURE_TOAST_OPTIONS } from '$lib/client/constants/toasts';
-import { getIsAuthenticatedForFetch } from '$lib/client/stores/authenticatedUserForFetch';
+import { FAILURE_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
+import { getIsAuthenticatedForFetch } from '#lib/client/stores/authenticatedUserForFetch.ts';
 import { toast } from '@zerodevx/svelte-toast';
 
 let installed = false;

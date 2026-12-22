@@ -1,9 +1,9 @@
-import type { PasswordRecoveryAttempt } from '$generated/prisma/client';
+import type { PasswordRecoveryAttempt } from '#generated/prisma/client.ts';
 import {
 	handleGetPasswordRecoverySession,
 	handlePasswordUpdateAccountRecovery,
-} from '$lib/server/controllers/users';
-import type { TUser } from '$lib/shared/types/users';
+} from '#lib/server/controllers/users/index.ts';
+import type { TUser } from '#lib/shared/types/users.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const actions: Actions = {

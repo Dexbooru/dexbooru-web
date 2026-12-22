@@ -1,6 +1,6 @@
-import { SALT_ROUNDS } from '$lib/server/constants/auth';
-import { MAXIMUM_ARTIST_LENGTH } from '$lib/shared/constants/labels';
-import { interleaveStrings } from '$lib/shared/helpers/util';
+import { SALT_ROUNDS } from '#lib/server/constants/auth.ts';
+import { MAXIMUM_ARTIST_LENGTH } from '#lib/shared/constants/labels.ts';
+import { interleaveStrings } from '#lib/shared/helpers/util.ts';
 import bcrypt from 'bcryptjs';
 import { MAXIMUM_SHIFTING_POSITIONS } from '../constants/passwordRecovery';
 

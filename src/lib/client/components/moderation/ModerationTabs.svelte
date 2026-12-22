@@ -1,19 +1,22 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import type { PostCollectionReport, PostReport, UserReport } from '$generated/prisma/browser';
-	import { getCollectionsReports } from '$lib/client/api/collectionReports';
-	import { getModerators, getPendingPosts } from '$lib/client/api/moderation';
-	import { getPostsReports } from '$lib/client/api/postReports';
-	import { getUsersReports } from '$lib/client/api/userReports';
-	import { FAILURE_TOAST_OPTIONS } from '$lib/client/constants/toasts';
-	import { getAuthenticatedUser, getModerationPaginationData } from '$lib/client/helpers/context';
-	import { isModerationRole } from '$lib/shared/helpers/auth/role';
-	import { MAXIMUM_POSTS_PER_PAGE } from '$lib/shared/constants/posts';
-	import { MAXIMUM_REPORTS_PER_PAGE } from '$lib/shared/constants/reports';
-	import type { TApiResponse } from '$lib/shared/types/api';
-	import type { TPost } from '$lib/shared/types/posts';
-	import type { TUser } from '$lib/shared/types/users';
+	import type { PostCollectionReport, PostReport, UserReport } from '#generated/prisma/browser.ts';
+	import { getCollectionsReports } from '#lib/client/api/collectionReports.ts';
+	import { getModerators, getPendingPosts } from '#lib/client/api/moderation.ts';
+	import { getPostsReports } from '#lib/client/api/postReports.ts';
+	import { getUsersReports } from '#lib/client/api/userReports.ts';
+	import { FAILURE_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
+	import {
+		getAuthenticatedUser,
+		getModerationPaginationData,
+	} from '#lib/client/helpers/context.ts';
+	import { isModerationRole } from '#lib/shared/helpers/auth/role.ts';
+	import { MAXIMUM_POSTS_PER_PAGE } from '#lib/shared/constants/posts.ts';
+	import { MAXIMUM_REPORTS_PER_PAGE } from '#lib/shared/constants/reports.ts';
+	import type { TApiResponse } from '#lib/shared/types/api.ts';
+	import type { TPost } from '#lib/shared/types/posts.ts';
+	import type { TUser } from '#lib/shared/types/users.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import ExclamationCircleSolid from 'flowbite-svelte-icons/ExclamationCircleSolid.svelte';
 	import Button from 'flowbite-svelte/Button.svelte';

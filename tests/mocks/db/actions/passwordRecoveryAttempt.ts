@@ -6,4 +6,7 @@ export const mockPasswordRecoveryAttemptActions = {
 	getPasswordRecoveryAttempt: vi.fn(),
 };
 
-vi.mock('$lib/server/db/actions/passwordRecoveryAttempt', () => mockPasswordRecoveryAttemptActions);
+vi.mock(
+	'#lib/server/db/actions/passwordRecoveryAttempt.ts',
+	() => mockPasswordRecoveryAttemptActions,
+);

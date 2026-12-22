@@ -1,7 +1,7 @@
-import { NULLABLE_USER } from '$lib/shared/constants/auth';
-import { UUID_REGEX } from '$lib/shared/constants/search';
-import type { TFriendStatus } from '$lib/shared/types/friends';
-import type { TUser } from '$lib/shared/types/users';
+import { NULLABLE_USER } from '#lib/shared/constants/auth.ts';
+import { UUID_REGEX } from '#lib/shared/constants/search.ts';
+import type { TFriendStatus } from '#lib/shared/types/friends.ts';
+import type { TUser } from '#lib/shared/types/users.ts';
 import {
 	findUserById,
 	findUserByName,

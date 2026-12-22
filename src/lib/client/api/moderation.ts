@@ -3,7 +3,7 @@ import type {
 	ModerationReportStatus,
 	PostModerationStatus,
 	UserModerationStatus,
-} from '$generated/prisma/browser';
+} from '#generated/prisma/browser.ts';
 import { getApiAuthHeaders } from '../helpers/auth';
 
 export type TOwnerAmendResourceModerationBody =

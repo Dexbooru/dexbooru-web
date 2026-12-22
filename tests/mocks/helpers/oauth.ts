@@ -41,7 +41,7 @@ export class GithubOauthProvider {
 	getUserData = mockOauthProvider.getUserData;
 }
 
-vi.mock('$lib/server/helpers/oauth', () => ({
+vi.mock('#lib/server/helpers/oauth.ts', () => ({
 	SkeletonOauthProvider,
 	GoogleOauthProvider,
 	DiscordOauthProvider,

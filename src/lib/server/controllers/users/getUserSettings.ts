@@ -1,4 +1,4 @@
-import { NULLABLE_USER } from '$lib/shared/constants/auth';
+import { NULLABLE_USER } from '#lib/shared/constants/auth.ts';
 import { redirect, type RequestEvent } from '@sveltejs/kit';
 import { findLinkedAccountsFromUserId } from '../../db/actions/linkedAccount';
 import { findUserById } from '../../db/actions/user';

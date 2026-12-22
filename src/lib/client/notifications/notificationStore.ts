@@ -1,10 +1,13 @@
 import { writable, derived } from 'svelte/store';
 import { ConnectionState, NotificationWebSocketClient } from './NotificationWebSocketClient';
-import type { TRealtimeNotification, TUserNotifications } from '$lib/shared/types/notifcations';
-import { NotificationMarkAsReadIdKey } from '$lib/shared/constants/notifications';
-import { DEXBOORU_NOTIFICATIONS_API_API_URL } from '$lib/client/constants/notificationApi';
-import { markNotificationsAsRead, type TMarkAsReadRequest } from '$lib/client/api/notificationApi';
-import newNotificationSoundUrl from '$lib/client/assets/sounds/new_notification.ogg';
+import type { TRealtimeNotification, TUserNotifications } from '#lib/shared/types/notifcations.ts';
+import { NotificationMarkAsReadIdKey } from '#lib/shared/constants/notifications.ts';
+import { DEXBOORU_NOTIFICATIONS_API_API_URL } from '#lib/client/constants/notificationApi.ts';
+import {
+	markNotificationsAsRead,
+	type TMarkAsReadRequest,
+} from '#lib/client/api/notificationApi.ts';
+import newNotificationSoundUrl from '#lib/client/assets/sounds/new_notification.ogg';
 
 const NOTIFICATION_SOUND_COOLDOWN_MS = 200;
 let lastNotificationSoundPlayedAt = 0;

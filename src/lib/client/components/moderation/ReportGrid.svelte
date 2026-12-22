@@ -1,12 +1,12 @@
 <script lang="ts">
-	import type { PostCollectionReport, PostReport, UserReport } from '$generated/prisma/browser';
-	import { getModerationPaginationData } from '$lib/client/helpers/context';
+	import type { PostCollectionReport, PostReport, UserReport } from '#generated/prisma/browser.ts';
+	import { getModerationPaginationData } from '#lib/client/helpers/context.ts';
 	import {
 		getModerationGridColumnCount,
 		MODERATION_GRID_ROW_ESTIMATED_HEIGHT,
 		MODERATION_VIRTUAL_LIST_HEIGHT,
-	} from '$lib/client/helpers/moderation';
-	import { capitalize, chunkArray } from '$lib/shared/helpers/util';
+	} from '#lib/client/helpers/moderation.ts';
+	import { capitalize, chunkArray } from '#lib/shared/helpers/util.ts';
 	import Spinner from 'flowbite-svelte/Spinner.svelte';
 	import ExclamationCircleSolid from 'flowbite-svelte-icons/ExclamationCircleSolid.svelte';
 	import { onMount } from 'svelte';

@@ -1,4 +1,4 @@
-import type { TRequestSchema } from '$lib/server/types/controllers';
+import type { TRequestSchema } from '#lib/server/types/controllers.ts';
 import { z } from 'zod';
 
 const OptionalNumber = z.number().finite().positive();

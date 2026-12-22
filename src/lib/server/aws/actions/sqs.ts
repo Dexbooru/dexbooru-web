@@ -1,7 +1,7 @@
-import type { Post } from '$generated/prisma/client';
-import { AWS_SQS_POST_CLASSIFICATION_QUEUE_URL } from '$lib/server/runtimeEnv';
-import type { TPostImageSqsMessage } from '$lib/server/types/aws';
-import { ORIGINAL_IMAGE_SUFFIX } from '$lib/shared/constants/images';
+import type { Post } from '#generated/prisma/client.ts';
+import { AWS_SQS_POST_CLASSIFICATION_QUEUE_URL } from '#lib/server/runtimeEnv.ts';
+import type { TPostImageSqsMessage } from '#lib/server/types/aws.ts';
+import { ORIGINAL_IMAGE_SUFFIX } from '#lib/shared/constants/images.ts';
 import { SendMessageCommand, type SendMessageCommandInput } from '@aws-sdk/client-sqs';
 import sqsClient from '../sqs';
 

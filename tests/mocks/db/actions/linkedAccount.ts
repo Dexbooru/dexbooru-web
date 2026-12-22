@@ -6,4 +6,4 @@ export const mockLinkedAccountActions = {
 	upsertAccountLink: vi.fn(),
 };
 
-vi.mock('$lib/server/db/actions/linkedAccount', () => mockLinkedAccountActions);
+vi.mock('#lib/server/db/actions/linkedAccount.ts', () => mockLinkedAccountActions);

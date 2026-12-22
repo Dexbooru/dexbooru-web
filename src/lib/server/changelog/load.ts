@@ -1,4 +1,4 @@
-import type { TChangelogDocument } from '$lib/shared/types/changelog';
+import type { TChangelogDocument } from '#lib/shared/types/changelog.ts';
 import { existsSync, readFileSync } from 'fs';
 import path from 'path';
 import { parse } from 'yaml';

@@ -1,6 +1,6 @@
-import { Prisma } from '$generated/prisma/client';
-import { NULLABLE_USER_USER_PREFERENCES } from '$lib/shared/constants/auth';
-import { compareSemver, isValidSemver } from '$lib/shared/helpers/semver';
+import { Prisma } from '#generated/prisma/client.ts';
+import { NULLABLE_USER_USER_PREFERENCES } from '#lib/shared/constants/auth.ts';
+import { compareSemver, isValidSemver } from '#lib/shared/helpers/semver.ts';
 import prisma from '../prisma';
 
 export const findUserPreferences = async (userId: string) => {

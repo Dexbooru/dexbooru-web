@@ -1,9 +1,9 @@
 <script lang="ts">
-	import LabelContainer from '$lib/client/components/labels/LabelContainer.svelte';
-	import { FAILURE_TOAST_OPTIONS } from '$lib/client/constants/toasts';
-	import { getApplicationConfiguration } from '$lib/client/helpers/context';
-	import { BLACKLISTED_LABELS, LABEL_REGEX } from '$lib/shared/constants/labels';
-	import { transformLabel } from '$lib/shared/helpers/labels';
+	import LabelContainer from '#lib/client/components/labels/LabelContainer.svelte';
+	import { FAILURE_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
+	import { getApplicationConfiguration } from '#lib/client/helpers/context.ts';
+	import { BLACKLISTED_LABELS, LABEL_REGEX } from '#lib/shared/constants/labels.ts';
+	import { transformLabel } from '#lib/shared/helpers/labels.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import Button from 'flowbite-svelte/Button.svelte';
 	import Input from 'flowbite-svelte/Input.svelte';

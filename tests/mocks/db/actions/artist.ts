@@ -6,4 +6,4 @@ export const mockArtistActions = {
 	decrementArtistPostCount: vi.fn(),
 };
 
-vi.mock('$lib/server/db/actions/artist', () => mockArtistActions);
+vi.mock('#lib/server/db/actions/artist.ts', () => mockArtistActions);

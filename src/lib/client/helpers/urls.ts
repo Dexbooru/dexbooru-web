@@ -1,4 +1,4 @@
-import type { TUrlSearchParams } from '$lib/shared/types/urls';
+import type { TUrlSearchParams } from '#lib/shared/types/urls.ts';
 import { APP_BASE_URL } from '../constants/urls';
 
 export const getFaviconFromUrl = (url: string) => {

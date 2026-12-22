@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { TPostDraft } from '$lib/shared/types/posts';
-import { clearPostDraft, loadPostDraft, savePostDraft } from '$lib/client/helpers/drafts';
+import type { TPostDraft } from '#lib/shared/types/posts.ts';
+import { clearPostDraft, loadPostDraft, savePostDraft } from '#lib/client/helpers/drafts.ts';
 
 function createLocalStorageStub() {
 	const store = new Map<string, string>();

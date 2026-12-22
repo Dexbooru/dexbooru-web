@@ -1,14 +1,14 @@
-import { Prisma } from '$generated/prisma/client';
+import { Prisma } from '#generated/prisma/client.ts';
 import {
 	getChangedVarcharMappings,
 	getMappedVarcharConstraint,
 	type TApplicationConfiguration,
 	type TConfigurationSchemaFieldMapping,
 	type TPartialApplicationConfiguration,
-} from '$lib/shared/applicationConfiguration';
+} from '#lib/shared/applicationConfiguration/index.ts';
 import prisma from '../db/prisma';
 import { SEARCHABLE_TABLE_CONFIG, tableRequiresSearchableRebuild } from './searchableColumns';
-import { isSearchableTableName } from '$lib/shared/applicationConfiguration/varcharSync';
+import { isSearchableTableName } from '#lib/shared/applicationConfiguration/varcharSync.ts';
 
 const groupMappingsByTable = (mappings: TConfigurationSchemaFieldMapping[]) => {
 	const mappingsByTable = new Map<string, TConfigurationSchemaFieldMapping[]>();

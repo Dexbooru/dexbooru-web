@@ -1,13 +1,13 @@
 <script lang="ts">
-	import type { Artist, Tag } from '$generated/prisma/browser';
-	import { getArtists } from '$lib/client/api/artists';
-	import { getTags } from '$lib/client/api/tags';
-	import { CHAR_OPTIONS_LOWERCASE } from '$lib/client/constants/labels';
-	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '$lib/client/constants/toasts';
-	import { formatNumberWithCommas } from '$lib/client/helpers/posts';
-	import { MAXIMUM_LABELS_PER_PAGE } from '$lib/shared/constants/labels';
-	import { renderLabel } from '$lib/shared/helpers/labels';
-	import type { TApiResponse } from '$lib/shared/types/api';
+	import type { Artist, Tag } from '#generated/prisma/browser.ts';
+	import { getArtists } from '#lib/client/api/artists.ts';
+	import { getTags } from '#lib/client/api/tags.ts';
+	import { CHAR_OPTIONS_LOWERCASE } from '#lib/client/constants/labels.ts';
+	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
+	import { formatNumberWithCommas } from '#lib/client/helpers/posts.ts';
+	import { MAXIMUM_LABELS_PER_PAGE } from '#lib/shared/constants/labels.ts';
+	import { renderLabel } from '#lib/shared/helpers/labels.ts';
+	import type { TApiResponse } from '#lib/shared/types/api.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import PalleteSolid from 'flowbite-svelte-icons/PaletteSolid.svelte';
 	import TagSolid from 'flowbite-svelte-icons/TagSolid.svelte';

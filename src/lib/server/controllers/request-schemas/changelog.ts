@@ -1,10 +1,10 @@
-import type { TRequestSchema } from '$lib/server/types/controllers';
+import type { TRequestSchema } from '#lib/server/types/controllers.ts';
 import {
 	DEFAULT_CHANGELOG_PAGE_LIMIT,
 	MAX_CHANGELOG_PAGE_LIMIT,
-} from '$lib/server/constants/changelog';
-import { SEMVER_REGEX } from '$lib/shared/helpers/semver';
-import { CHANGELOG_AUDIENCES, CHANGELOG_CATEGORIES } from '$lib/shared/types/changelog';
+} from '#lib/server/constants/changelog.ts';
+import { SEMVER_REGEX } from '#lib/shared/helpers/semver.ts';
+import { CHANGELOG_AUDIENCES, CHANGELOG_CATEGORIES } from '#lib/shared/types/changelog.ts';
 import { z } from 'zod';
 
 export const GetChangelogSchema = {

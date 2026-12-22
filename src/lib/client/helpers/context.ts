@@ -1,19 +1,19 @@
-import type { UserPreference } from '$generated/prisma/browser';
-import type { TApplicationConfiguration } from '$lib/shared/applicationConfiguration';
-import { NULLABLE_USER, NULLABLE_USER_USER_PREFERENCES } from '$lib/shared/constants/auth';
-import CommentTree from '$lib/shared/helpers/comments';
+import type { UserPreference } from '#generated/prisma/browser.ts';
+import type { TApplicationConfiguration } from '#lib/shared/applicationConfiguration/index.ts';
+import { NULLABLE_USER, NULLABLE_USER_USER_PREFERENCES } from '#lib/shared/constants/auth.ts';
+import CommentTree from '#lib/shared/helpers/comments.ts';
 import type {
 	TCollectionHiddenPageData,
 	TCollectionPaginationData,
 	TPostCollection,
-} from '$lib/shared/types/collections';
-import type { TComment, TCommentPaginationData } from '$lib/shared/types/comments';
-import type { TFriendData } from '$lib/shared/types/friends';
-import type { TModerationPaginationData } from '$lib/shared/types/moderation';
-import type { TUserNotifications } from '$lib/shared/types/notifcations';
-import type { TLayoutChangelogData } from '$lib/shared/types/changelog';
-import type { THiddenPagePostData, TPost, TPostPaginationData } from '$lib/shared/types/posts';
-import type { TUser } from '$lib/shared/types/users';
+} from '#lib/shared/types/collections.ts';
+import type { TComment, TCommentPaginationData } from '#lib/shared/types/comments.ts';
+import type { TFriendData } from '#lib/shared/types/friends.ts';
+import type { TModerationPaginationData } from '#lib/shared/types/moderation.ts';
+import type { TUserNotifications } from '#lib/shared/types/notifcations.ts';
+import type { TLayoutChangelogData } from '#lib/shared/types/changelog.ts';
+import type { THiddenPagePostData, TPost, TPostPaginationData } from '#lib/shared/types/posts.ts';
+import type { TUser } from '#lib/shared/types/users.ts';
 import { getContext, setContext } from 'svelte';
 import { writable, type Writable } from 'svelte/store';
 import type { LayoutData } from '../../../routes/$types';

@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { getAuthenticatedUser, getCommentTree } from '$lib/client/helpers/context';
-	import { MAXIMUM_COMMENTS_PER_POST } from '$lib/shared/constants/posts';
-	import { isModerationRole } from '$lib/shared/helpers/auth/role';
-	import type { TPost } from '$lib/shared/types/posts';
+	import { getAuthenticatedUser, getCommentTree } from '#lib/client/helpers/context.ts';
+	import { MAXIMUM_COMMENTS_PER_POST } from '#lib/shared/constants/posts.ts';
+	import { isModerationRole } from '#lib/shared/helpers/auth/role.ts';
+	import type { TPost } from '#lib/shared/types/posts.ts';
 	import ExclamationCircleSolid from 'flowbite-svelte-icons/ExclamationCircleSolid.svelte';
 	import Alert from 'flowbite-svelte/Alert.svelte';
 	import CommentTextbox from '../../comments/CommentTextbox.svelte';

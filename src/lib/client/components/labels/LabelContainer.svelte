@@ -2,8 +2,8 @@
 	import {
 		MAXIMUM_RENDERABLE_ARTISTS,
 		MAXIMUM_RENDERABLE_TAGS,
-	} from '$lib/client/constants/labels';
-	import { renderLabel } from '$lib/shared/helpers/labels';
+	} from '#lib/client/constants/labels.ts';
+	import { renderLabel } from '#lib/shared/helpers/labels.ts';
 	import Badge from 'flowbite-svelte/Badge.svelte';
 	import Button from 'flowbite-svelte/Button.svelte';
 

@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { getSauceNaoIndexWebsiteBaseUrl } from '$lib/shared/constants/sauceNao';
+import { getSauceNaoIndexWebsiteBaseUrl } from '#lib/shared/constants/sauceNao.ts';
 import {
 	buildSauceNaoDbMask,
 	pickSauceNaoPostSource,
 	resolvePostSource,
-} from '$lib/shared/helpers/sauceNao';
-import type { TSauceNaoMatch } from '$lib/shared/types/sauceNao';
+} from '#lib/shared/helpers/sauceNao.ts';
+import type { TSauceNaoMatch } from '#lib/shared/types/sauceNao.ts';
 
 const match = (overrides: Partial<TSauceNaoMatch>): TSauceNaoMatch => ({
 	indexId: 9,

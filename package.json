@@ -48,8 +48,8 @@
 		"@faker-js/faker": "^10.6.0",
 		"@flowbite-svelte-plugins/chart": "^0.2.4",
 		"@playwright/test": "^1.66.1",
-		"@sveltejs/adapter-node": "^5.5.8",
-		"@sveltejs/kit": "^2.70.4",
+		"@sveltejs/adapter-node": "^6.0.7",
+		"@sveltejs/kit": "^3.5.3",
 		"@sveltejs/vite-plugin-svelte": "^7.4.0",
 		"@tailwindcss/vite": "^4.3.5",
 		"@types/html-to-text": "^9.0.4",
@@ -144,5 +144,10 @@
 		".": {
 			"svelte": "./dist/index.js"
 		}
+	},
+	"imports": {
+		"#generated/*": "./src/generated/*",
+		"#lib": "./src/lib/index.js",
+		"#lib/*": "./src/lib/*"
 	}
 }

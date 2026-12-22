@@ -2,7 +2,7 @@ import {
 	SEARCHABLE_DEPENDENT_COLUMNS,
 	isSearchableTableName,
 	type TSearchableTableName,
-} from '$lib/shared/applicationConfiguration/varcharSync';
+} from '#lib/shared/applicationConfiguration/varcharSync.ts';
 
 type TSearchableTableConfig = {
 	indexName: string;

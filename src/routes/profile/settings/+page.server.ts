@@ -1,5 +1,5 @@
-import type { LinkedUserAccount } from '$generated/prisma/client';
-import { handleUpdateLinkedAccounts } from '$lib/server/controllers/linkedAccounts';
+import type { LinkedUserAccount } from '#generated/prisma/client.ts';
+import { handleUpdateLinkedAccounts } from '#lib/server/controllers/linkedAccounts/index.ts';
 import {
 	handleChangePassword,
 	handleChangeProfilePicture,
@@ -10,7 +10,7 @@ import {
 	handleToggleUserTwoFactorAuthentication,
 	handleUpdatePostPreferences,
 	handleUpdateUserInterfacePreferences,
-} from '$lib/server/controllers/users';
+} from '#lib/server/controllers/users/index.ts';
 import type { Action, Actions, PageServerLoad } from './$types';
 
 const handleAccountDeletion: Action = async (event) => {

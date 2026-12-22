@@ -1,5 +1,5 @@
-import { UUID_REGEX } from '$lib/shared/constants/search';
-import type { TUser } from '$lib/shared/types/users';
+import { UUID_REGEX } from '#lib/shared/constants/search.ts';
+import type { TUser } from '#lib/shared/types/users.ts';
 import { findUserById, updateUserRoleById, updateUserRoleByUsername } from '../../db/actions/user';
 import {
 	createErrorResponse,

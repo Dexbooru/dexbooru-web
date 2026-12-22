@@ -1,5 +1,5 @@
-import { dev } from '$app/environment';
-import { PrismaClient } from '$generated/prisma/client';
+import { dev } from '$app/env';
+import { PrismaClient } from '#generated/prisma/client.ts';
 import { PrismaPg } from '@prisma/adapter-pg';
 
 const prismaClientSingleton = () => {

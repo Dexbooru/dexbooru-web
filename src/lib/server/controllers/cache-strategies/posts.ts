@@ -1,5 +1,5 @@
-import type { TPostFetchCategory } from '$lib/server/types/controllers';
-import type { TPostOrderByColumn } from '$lib/shared/types/posts';
+import type { TPostFetchCategory } from '#lib/server/types/controllers.ts';
+import type { TPostOrderByColumn } from '#lib/shared/types/posts.ts';
 import { createHash } from 'node:crypto';
 
 export const getCacheKeyForIndividualPostKeys = (postId: string) => {

@@ -1,7 +1,10 @@
-import { DEXBOORU_NOTIFICATIONS_SESSION_COOKIE_KEY } from '$lib/server/constants/notifications';
-import { clearNotificationSessionCookie, clearSessionIdCookie } from '$lib/server/helpers/cookies';
-import { invalidateRemoteNotificationSession } from '$lib/server/helpers/notificationSession';
-import logger from '$lib/server/logging/logger';
+import { DEXBOORU_NOTIFICATIONS_SESSION_COOKIE_KEY } from '#lib/server/constants/notifications.ts';
+import {
+	clearNotificationSessionCookie,
+	clearSessionIdCookie,
+} from '#lib/server/helpers/cookies.ts';
+import { invalidateRemoteNotificationSession } from '#lib/server/helpers/notificationSession.ts';
+import logger from '#lib/server/logging/logger.ts';
 import { isRedirect, redirect, type RequestEvent } from '@sveltejs/kit';
 
 export async function handleLogout(event: RequestEvent): Promise<never> {

@@ -1,6 +1,6 @@
 import { Buffer } from 'node:buffer';
-import { getApplicationConfiguration } from '$lib/server/applicationConfiguration';
-import type { TApplicationConfiguration } from '$lib/shared/applicationConfiguration';
+import { getApplicationConfiguration } from '#lib/server/applicationConfiguration/index.ts';
+import type { TApplicationConfiguration } from '#lib/shared/applicationConfiguration/index.ts';
 import {
 	SAUCENAO_ATTEMPT_TIMEOUT_MS,
 	SAUCENAO_BACKOFF_BASE_MS,
@@ -17,19 +17,19 @@ import {
 	SAUCENAO_RESULTS_PER_SEARCH,
 	SAUCENAO_SEARCH_URL,
 	SAUCENAO_SHORT_COOLDOWN_MS,
-} from '$lib/server/constants/sauceNao';
-import { listEnabledSauceNaoIndexes } from '$lib/server/db/actions/sauceNaoIndex';
-import redis from '$lib/server/db/redis';
-import { hashImageBuffer } from '$lib/server/helpers/images';
-import logger from '$lib/server/logging/logger';
-import { SAUCENAO_API_KEY } from '$lib/server/runtimeEnv';
-import { fullJitterBackoffMs, isAbortOrTimeoutError, sleep } from '$lib/shared/helpers/async';
-import { buildSauceNaoDbMask } from '$lib/shared/helpers/sauceNao';
+} from '#lib/server/constants/sauceNao.ts';
+import { listEnabledSauceNaoIndexes } from '#lib/server/db/actions/sauceNaoIndex.ts';
+import redis from '#lib/server/db/redis.ts';
+import { hashImageBuffer } from '#lib/server/helpers/images.ts';
+import logger from '#lib/server/logging/logger.ts';
+import { SAUCENAO_API_KEY } from '#lib/server/runtimeEnv.ts';
+import { fullJitterBackoffMs, isAbortOrTimeoutError, sleep } from '#lib/shared/helpers/async.ts';
+import { buildSauceNaoDbMask } from '#lib/shared/helpers/sauceNao.ts';
 import type {
 	TSauceNaoIndex,
 	TSauceNaoMatch,
 	TSauceNaoSuggestionsResponse,
-} from '$lib/shared/types/sauceNao';
+} from '#lib/shared/types/sauceNao.ts';
 import { classifySauceNaoAttempt } from './classify';
 import { aggregateSauceNaoSuggestions, normalizeSauceNaoResults } from './normalize';
 import { CachedSauceNaoMatchesSchema } from './schema';

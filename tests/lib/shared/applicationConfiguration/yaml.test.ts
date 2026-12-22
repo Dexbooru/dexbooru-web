@@ -3,7 +3,7 @@ import {
 	buildDefaultApplicationConfiguration,
 	flattenApplicationConfigurationYaml,
 	nestApplicationConfiguration,
-} from '$lib/shared/applicationConfiguration';
+} from '#lib/shared/applicationConfiguration/index.ts';
 
 describe('application configuration YAML helpers', () => {
 	it('flattens nested YAML sections into flat configuration keys', () => {

@@ -1,4 +1,4 @@
-import type { TPostOrderByColumn } from '$lib/shared/types/posts';
+import type { TPostOrderByColumn } from '#lib/shared/types/posts.ts';
 
 interface TOrderByMapValue {
 	label: string;

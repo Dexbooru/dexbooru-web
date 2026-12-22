@@ -6,19 +6,19 @@
 	import TabItem from 'flowbite-svelte/TabItem.svelte';
 	import Tabs from 'flowbite-svelte/Tabs.svelte';
 	import Toggle from 'flowbite-svelte/Toggle.svelte';
-	import { updateApplicationConfiguration } from '$lib/client/api/applicationConfiguration';
-	import SauceNaoIndexSettings from '$lib/client/components/admin/SauceNaoIndexSettings.svelte';
-	import { INSTANCE_CONFIGURATION_SECTIONS } from '$lib/client/components/admin/constants';
-	import type { TSauceNaoIndex } from '$lib/shared/types/sauceNao';
-	import { getApplicationConfiguration } from '$lib/client/helpers/context';
+	import { updateApplicationConfiguration } from '#lib/client/api/applicationConfiguration.ts';
+	import SauceNaoIndexSettings from '#lib/client/components/admin/SauceNaoIndexSettings.svelte';
+	import { INSTANCE_CONFIGURATION_SECTIONS } from '#lib/client/components/admin/constants.ts';
+	import type { TSauceNaoIndex } from '#lib/shared/types/sauceNao.ts';
+	import { getApplicationConfiguration } from '#lib/client/helpers/context.ts';
 	import type {
 		TApplicationConfiguration,
 		TPartialApplicationConfiguration,
-	} from '$lib/shared/applicationConfiguration';
+	} from '#lib/shared/applicationConfiguration/index.ts';
 	import {
 		buildSearchableSyncWarningMessage,
 		getSearchableSyncImpactFromUpdates,
-	} from '$lib/shared/applicationConfiguration';
+	} from '#lib/shared/applicationConfiguration/index.ts';
 	import type { TField, TSection } from './types';
 
 	type Props = {

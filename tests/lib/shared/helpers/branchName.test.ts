@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ALLOWED_BRANCH_PREFIXES, validateBranchName } from '$lib/shared/helpers/branchName';
+import { ALLOWED_BRANCH_PREFIXES, validateBranchName } from '#lib/shared/helpers/branchName.ts';
 import { extractPrePushDestinationBranches } from '../../../../scripts/git/validateBranchName';
 
 describe('validateBranchName', () => {

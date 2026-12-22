@@ -3,7 +3,7 @@ import type {
 	TPostOrderByColumn,
 	TPostSelector,
 	TPostSourceSelector,
-} from '$lib/shared/types/posts';
+} from '#lib/shared/types/posts.ts';
 
 export const VALID_ORDERBY_COLUMNS: TPostOrderByColumn[] = ['createdAt', 'likes', 'views'];
 

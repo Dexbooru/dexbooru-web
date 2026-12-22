@@ -1,6 +1,6 @@
-import type { Artist } from '$generated/prisma/client';
-import { getApplicationConfiguration } from '$lib/server/applicationConfiguration';
-import type { TPost, TPostOrderByColumn, TPostSelector } from '$lib/shared/types/posts';
+import type { Artist } from '#generated/prisma/client.ts';
+import { getApplicationConfiguration } from '#lib/server/applicationConfiguration/index.ts';
+import type { TPost, TPostOrderByColumn, TPostSelector } from '#lib/shared/types/posts.ts';
 import prisma from '../prisma';
 
 export async function updateArtistMetadata(

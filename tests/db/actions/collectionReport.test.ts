@@ -1,10 +1,13 @@
-import type { ModerationReportStatus, PostCollectionReportCategory } from '$generated/prisma/enums';
+import type {
+	ModerationReportStatus,
+	PostCollectionReportCategory,
+} from '#generated/prisma/enums.ts';
 import {
 	createPostCollectionReport,
 	deletePostCollectionReportByIds,
 	findPostCollectionsReportsViaPagination,
 	updatePostCollectionReportStatus,
-} from '$lib/server/db/actions/collectionReport';
+} from '#lib/server/db/actions/collectionReport.ts';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { mockPrisma } from '../../mocks/prisma';
 

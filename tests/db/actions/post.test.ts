@@ -1,8 +1,8 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 
-vi.unmock('$lib/server/db/actions/post');
-vi.unmock('$lib/server/db/actions/tag');
-vi.unmock('$lib/server/db/actions/artist');
+vi.unmock('#lib/server/db/actions/post.ts');
+vi.unmock('#lib/server/db/actions/tag.ts');
+vi.unmock('#lib/server/db/actions/artist.ts');
 
 import { mockPrisma } from '../../mocks/prisma';
 import {
@@ -15,7 +15,7 @@ import {
 	likePostById,
 	createPost,
 	findSimilarPosts,
-} from '$lib/server/db/actions/post';
+} from '#lib/server/db/actions/post.ts';
 
 describe('post actions', () => {
 	beforeEach(() => {

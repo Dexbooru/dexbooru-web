@@ -12,4 +12,4 @@ export const mockSessionHelpers = {
 	getUserClaimsFromEncodedJWTToken: vi.fn().mockReturnValue(null),
 };
 
-vi.mock('$lib/server/helpers/sessions', () => mockSessionHelpers);
+vi.mock('#lib/server/helpers/sessions.ts', () => mockSessionHelpers);

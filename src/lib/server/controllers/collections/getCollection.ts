@@ -1,4 +1,4 @@
-import type { TPostCollection } from '$lib/shared/types/collections';
+import type { TPostCollection } from '#lib/shared/types/collections.ts';
 import { isHttpError, type RequestEvent } from '@sveltejs/kit';
 import { PUBLIC_POST_COLLECTION_SELECTORS } from '../../constants/collections';
 import { PAGE_SERVER_LOAD_POST_SELECTORS, PUBLIC_POST_SELECTORS } from '../../constants/posts';

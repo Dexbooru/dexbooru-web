@@ -1,5 +1,5 @@
-import { buildUrl } from '$lib/client/helpers/urls';
-import type { TFriendRequestHandleBody } from '$lib/shared/types/friends';
+import { buildUrl } from '#lib/client/helpers/urls.ts';
+import type { TFriendRequestHandleBody } from '#lib/shared/types/friends.ts';
 
 export const addFriend = async (username: string): Promise<Response> => {
 	return await fetch(`/api/user/${username}/friend-requests`, {

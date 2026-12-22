@@ -10,13 +10,13 @@ const {
 	mockCacheMultipleToCollectionRemotely: vi.fn(),
 }));
 
-vi.mock('$lib/server/helpers/sessions', () => ({
+vi.mock('#lib/server/helpers/sessions.ts', () => ({
 	getRemoteResponseFromCache: mockGetRemoteResponseFromCache,
 	cacheResponseRemotely: mockCacheResponseRemotely,
 	cacheMultipleToCollectionRemotely: mockCacheMultipleToCollectionRemotely,
 }));
 
-import { withRemoteCache } from '$lib/server/controllers/strategies/withRemoteCache';
+import { withRemoteCache } from '#lib/server/controllers/strategies/withRemoteCache.ts';
 
 describe('withRemoteCache', () => {
 	beforeEach(() => {

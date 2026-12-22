@@ -1,5 +1,5 @@
-import { TOTP_CHALLENGE_EXPIRY_SECONDS, TOTP_CODE_LENGTH } from '$lib/shared/constants/totp';
-import type { TTotpChallenge } from '$lib/shared/types/totp';
+import { TOTP_CHALLENGE_EXPIRY_SECONDS, TOTP_CODE_LENGTH } from '#lib/shared/constants/totp.ts';
+import type { TTotpChallenge } from '#lib/shared/types/totp.ts';
 import * as OTPAuth from 'otpauth';
 import QRCode from 'qrcode';
 import {

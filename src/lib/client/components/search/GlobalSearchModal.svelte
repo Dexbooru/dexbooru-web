@@ -1,15 +1,15 @@
 <script lang="ts">
-	import { getGlobalSearchResults } from '$lib/client/api/search';
-	import { GLOBAL_SEARCH_MODAL_NAME } from '$lib/client/constants/layout';
+	import { getGlobalSearchResults } from '#lib/client/api/search.ts';
+	import { GLOBAL_SEARCH_MODAL_NAME } from '#lib/client/constants/layout.ts';
 	import {
 		GLOBAL_SEARCH_INPUT_ELEMENT_ID,
 		SEARCH_DEBOUNCE_TIMEOUT_MS,
-	} from '$lib/client/constants/search';
-	import { FAILURE_TOAST_OPTIONS } from '$lib/client/constants/toasts';
-	import { getActiveModal, getGlobalQuery } from '$lib/client/helpers/context';
-	import { debounce, memoize } from '$lib/client/helpers/util';
-	import type { TApiResponse } from '$lib/shared/types/api';
-	import type { TAppSearchResult } from '$lib/shared/types/search';
+	} from '#lib/client/constants/search.ts';
+	import { FAILURE_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
+	import { getActiveModal, getGlobalQuery } from '#lib/client/helpers/context.ts';
+	import { debounce, memoize } from '#lib/client/helpers/util.ts';
+	import type { TApiResponse } from '#lib/shared/types/api.ts';
+	import type { TAppSearchResult } from '#lib/shared/types/search.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import GradientButton from 'flowbite-svelte/GradientButton.svelte';
 	import Modal from 'flowbite-svelte/Modal.svelte';

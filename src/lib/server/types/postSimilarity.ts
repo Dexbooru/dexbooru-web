@@ -1,4 +1,4 @@
-import type { PostSourceType } from '$generated/prisma/client';
+import type { PostSourceType } from '#generated/prisma/client.ts';
 
 export type TSimilaritySourceFields = {
 	sourceType: PostSourceType;

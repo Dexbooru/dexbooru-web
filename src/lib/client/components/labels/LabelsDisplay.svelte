@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { formatNumberWithCommas } from '$lib/client/helpers/posts';
-	import { renderLabel } from '$lib/shared/helpers/labels';
-	import type { TPost } from '$lib/shared/types/posts';
+	import { formatNumberWithCommas } from '#lib/client/helpers/posts.ts';
+	import { renderLabel } from '#lib/shared/helpers/labels.ts';
+	import type { TPost } from '#lib/shared/types/posts.ts';
 	import PalleteSolid from 'flowbite-svelte-icons/PaletteSolid.svelte';
 	import TagSolid from 'flowbite-svelte-icons/TagSolid.svelte';
 

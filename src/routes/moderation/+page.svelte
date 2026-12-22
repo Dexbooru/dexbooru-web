@@ -1,6 +1,6 @@
 <script lang="ts">
-	import ModerationTabs from '$lib/client/components/moderation/ModerationTabs.svelte';
-	import { getModerationPaginationData } from '$lib/client/helpers/context';
+	import ModerationTabs from '#lib/client/components/moderation/ModerationTabs.svelte';
+	import { getModerationPaginationData } from '#lib/client/helpers/context.ts';
 	import { onMount } from 'svelte';
 
 	const moderationData = getModerationPaginationData();

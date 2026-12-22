@@ -7,4 +7,4 @@ export const mockEmailHelpers = {
 	buildOauthPasswordEmailTemplate: vi.fn().mockReturnValue('<html>oauth</html>'),
 };
 
-vi.mock('$lib/server/helpers/email', () => mockEmailHelpers);
+vi.mock('#lib/server/helpers/email.ts', () => mockEmailHelpers);

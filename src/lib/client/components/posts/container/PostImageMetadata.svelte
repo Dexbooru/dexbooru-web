@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { getUpdatedPost } from '$lib/client/helpers/context';
+	import { getUpdatedPost } from '#lib/client/helpers/context.ts';
 	import {
 		NSFW_PREVIEW_IMAGE_SUFFIX,
 		ORIGINAL_IMAGE_SUFFIX,
 		PREVIEW_IMAGE_SUFFIX,
-	} from '$lib/shared/constants/images';
-	import type { TPost } from '$lib/shared/types/posts';
+	} from '#lib/shared/constants/images.ts';
+	import type { TPost } from '#lib/shared/types/posts.ts';
 	import Table from 'flowbite-svelte/Table.svelte';
 	import TableBody from 'flowbite-svelte/TableBody.svelte';
 	import TableBodyCell from 'flowbite-svelte/TableBodyCell.svelte';

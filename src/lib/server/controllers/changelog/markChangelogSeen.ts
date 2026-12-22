@@ -1,17 +1,20 @@
-import { loadChangelogDocument } from '$lib/server/changelog/load';
+import { loadChangelogDocument } from '#lib/server/changelog/load.ts';
 import {
 	CHANGELOG_SEEN_RATE_LIMIT_KEY_PREFIX,
 	CHANGELOG_SEEN_RATE_LIMIT_RULE,
-} from '$lib/server/constants/changelog';
-import { advanceLastSeenChangelogVersion } from '$lib/server/db/actions/preference';
-import redis from '$lib/server/db/redis';
+} from '#lib/server/constants/changelog.ts';
+import { advanceLastSeenChangelogVersion } from '#lib/server/db/actions/preference.ts';
+import redis from '#lib/server/db/redis.ts';
 import {
 	createErrorResponse,
 	createSuccessResponse,
 	validateAndHandleRequest,
-} from '$lib/server/helpers/controllers';
-import logger from '$lib/server/logging/logger';
-import { consumeRateLimit, rateLimitExceededApiResponse } from '$lib/server/middleware/rateLimit';
+} from '#lib/server/helpers/controllers.ts';
+import logger from '#lib/server/logging/logger.ts';
+import {
+	consumeRateLimit,
+	rateLimitExceededApiResponse,
+} from '#lib/server/middleware/rateLimit.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import { MarkChangelogSeenSchema } from '../request-schemas/changelog';
 

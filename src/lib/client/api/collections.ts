@@ -1,8 +1,8 @@
-import type { TApiResponse } from '$lib/shared/types/api';
+import type { TApiResponse } from '#lib/shared/types/api.ts';
 import type {
 	TCollectionPaginationData,
 	TUpdateCollectionBody,
-} from '$lib/shared/types/collections';
+} from '#lib/shared/types/collections.ts';
 import { toast } from '@zerodevx/svelte-toast';
 import { get } from 'svelte/store';
 import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '../constants/toasts';

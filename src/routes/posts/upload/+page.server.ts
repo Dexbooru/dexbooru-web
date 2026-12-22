@@ -1,5 +1,5 @@
-import { handleCreatePost } from '$lib/server/controllers/posts';
-import { NULLABLE_USER } from '$lib/shared/constants/auth';
+import { handleCreatePost } from '#lib/server/controllers/posts/index.ts';
+import { NULLABLE_USER } from '#lib/shared/constants/auth.ts';
 import { redirect } from '@sveltejs/kit';
 import type { Action, Actions, PageServerLoad } from './$types';
 

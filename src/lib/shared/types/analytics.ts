@@ -1,4 +1,4 @@
-import type { Artist, Tag } from '$generated/prisma/client';
+import type { Artist, Tag } from '#generated/prisma/client.ts';
 import type { TPost } from './posts';
 
 type TAnalyticsData = {

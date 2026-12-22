@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { NONEXISTENT_USER_ID } from '$lib/shared/constants/auth';
+	import { NONEXISTENT_USER_ID } from '#lib/shared/constants/auth.ts';
 	import Alert from 'flowbite-svelte/Alert.svelte';
 	import EnvelopeSolid from 'flowbite-svelte-icons/EnvelopeSolid.svelte';
 	import CloseOutline from 'flowbite-svelte-icons/CloseOutline.svelte';

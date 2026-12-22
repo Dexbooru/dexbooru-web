@@ -1,4 +1,4 @@
-import type { Prisma } from '$generated/prisma/client';
+import type { Prisma } from '#generated/prisma/client.ts';
 import type { DefaultArgs } from '@prisma/client/runtime/client';
 
 export const PUBLIC_POST_COLLECTION_SELECTORS: Prisma.PostCollectionSelect<DefaultArgs> = {

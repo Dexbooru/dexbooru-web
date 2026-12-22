@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SauceNaoIndexesUpdateSchema } from '$lib/server/controllers/request-schemas/sauceNao';
+import { SauceNaoIndexesUpdateSchema } from '#lib/server/controllers/request-schemas/sauceNao.ts';
 
 describe('SauceNAO index update schema', () => {
 	it('accepts an array of integer index ids', () => {

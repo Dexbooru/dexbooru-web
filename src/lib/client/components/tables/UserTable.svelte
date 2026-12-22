@@ -1,8 +1,8 @@
 <script lang="ts">
-	import DefaultProfilePicture from '$lib/client/assets/default_profile_picture.webp';
-	import { getGlobalQuery } from '$lib/client/helpers/context';
-	import { formatDate } from '$lib/shared/helpers/dates';
-	import type { TAppSearchResult } from '$lib/shared/types/search';
+	import DefaultProfilePicture from '#lib/client/assets/default_profile_picture.webp';
+	import { getGlobalQuery } from '#lib/client/helpers/context.ts';
+	import { formatDate } from '#lib/shared/helpers/dates.ts';
+	import type { TAppSearchResult } from '#lib/shared/types/search.ts';
 	import Avatar from 'flowbite-svelte/Avatar.svelte';
 	import Table from 'flowbite-svelte/Table.svelte';
 	import TableBody from 'flowbite-svelte/TableBody.svelte';

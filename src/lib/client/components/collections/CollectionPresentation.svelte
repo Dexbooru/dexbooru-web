@@ -1,20 +1,20 @@
 <script lang="ts">
-	import DefaultPostCollectionPicture from '$lib/client/assets/default_post_collection_picture.webp';
+	import DefaultPostCollectionPicture from '#lib/client/assets/default_post_collection_picture.webp';
 	import {
 		POST_COLLECTION_IMAGE_FALLBACK_HEIGHT,
 		POST_COLLECTION_IMAGE_FALLBACK_WIDTH,
-	} from '$lib/client/constants/images';
-	import { POSTS_GRID_ANIMATION_DURATION_MS } from '$lib/client/constants/posts';
-	import { getOriginalPostsPage } from '$lib/client/helpers/context';
+	} from '#lib/client/constants/images.ts';
+	import { POSTS_GRID_ANIMATION_DURATION_MS } from '#lib/client/constants/posts.ts';
+	import { getOriginalPostsPage } from '#lib/client/helpers/context.ts';
 	import {
 		computeDownScaledImageRatios,
 		transformImageDimensions,
-	} from '$lib/client/helpers/images';
-	import { formatNumberWithCommas } from '$lib/client/helpers/posts';
-	import { DELETED_ACCOUNT_HEADING } from '$lib/shared/constants/auth';
-	import { ORIGINAL_IMAGE_SUFFIX } from '$lib/shared/constants/images';
-	import { formatDate } from '$lib/shared/helpers/dates';
-	import type { TPostCollection } from '$lib/shared/types/collections';
+	} from '#lib/client/helpers/images.ts';
+	import { formatNumberWithCommas } from '#lib/client/helpers/posts.ts';
+	import { DELETED_ACCOUNT_HEADING } from '#lib/shared/constants/auth.ts';
+	import { ORIGINAL_IMAGE_SUFFIX } from '#lib/shared/constants/images.ts';
+	import { formatDate } from '#lib/shared/helpers/dates.ts';
+	import type { TPostCollection } from '#lib/shared/types/collections.ts';
 	import Alert from 'flowbite-svelte/Alert.svelte';
 	import Button from 'flowbite-svelte/Button.svelte';
 	import Img from 'flowbite-svelte/Img.svelte';

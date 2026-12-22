@@ -4,7 +4,7 @@ import {
 	type TApplicationConfiguration,
 	type TApplicationConfigurationYaml,
 	type TPartialApplicationConfiguration,
-} from '$lib/shared/applicationConfiguration';
+} from '#lib/shared/applicationConfiguration/index.ts';
 import { existsSync } from 'fs';
 import { readFile } from 'fs/promises';
 import path from 'path';

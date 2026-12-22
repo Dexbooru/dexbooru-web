@@ -1,6 +1,6 @@
-import DefaultPostCollectionPicture from '$lib/client/assets/default_post_collection_picture.webp';
-import DefaultPostPicture from '$lib/client/assets/default_post_picture.webp';
-import DefaultProfilePicture from '$lib/client/assets/default_profile_picture.webp';
+import DefaultPostCollectionPicture from '#lib/client/assets/default_post_collection_picture.webp';
+import DefaultPostPicture from '#lib/client/assets/default_post_picture.webp';
+import DefaultProfilePicture from '#lib/client/assets/default_profile_picture.webp';
 
 export const LAZY_LOADABLE_IMAGES = [
 	'booru-avatar',

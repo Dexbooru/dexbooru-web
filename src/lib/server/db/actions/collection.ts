@@ -1,7 +1,7 @@
-import type { CollectionModerationStatus, Prisma } from '$generated/prisma/client';
-import { PUBLIC_POST_COLLECTION_SELECTORS } from '$lib/server/constants/collections';
-import { MAXIMUM_COLLECTIONS_PER_PAGE } from '$lib/shared/constants/collections';
-import type { TCollectionOrderByColumn, TPostCollection } from '$lib/shared/types/collections';
+import type { CollectionModerationStatus, Prisma } from '#generated/prisma/client.ts';
+import { PUBLIC_POST_COLLECTION_SELECTORS } from '#lib/server/constants/collections.ts';
+import { MAXIMUM_COLLECTIONS_PER_PAGE } from '#lib/shared/constants/collections.ts';
+import type { TCollectionOrderByColumn, TPostCollection } from '#lib/shared/types/collections.ts';
 import type { DefaultArgs } from '@prisma/client/runtime/client';
 import prisma from '../prisma';
 

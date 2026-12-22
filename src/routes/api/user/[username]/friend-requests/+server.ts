@@ -1,4 +1,7 @@
-import { handleFriendRequest, handleSendFriendRequest } from '$lib/server/controllers/friends';
+import {
+	handleFriendRequest,
+	handleSendFriendRequest,
+} from '#lib/server/controllers/friends/index.ts';
 import type { RequestHandler } from '@sveltejs/kit';
 
 export const POST: RequestHandler = async (request) => {

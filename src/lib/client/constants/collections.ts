@@ -1,4 +1,4 @@
-import type { TCollectionOrderByColumn } from '$lib/shared/types/collections';
+import type { TCollectionOrderByColumn } from '#lib/shared/types/collections.ts';
 import type { TOrderByTranslationMap } from '../types/collections';
 
 export const COLLECTIONS_ANIMATION_DURATION_MS = 500;

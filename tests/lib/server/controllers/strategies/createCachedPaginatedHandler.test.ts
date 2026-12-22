@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { RequestEvent } from '@sveltejs/kit';
-import type { TPostsByLabelStrategy } from '$lib/server/controllers/strategies/types';
+import type { TPostsByLabelStrategy } from '#lib/server/controllers/strategies/types.ts';
 
 const {
 	mockValidateAndHandleRequest,
@@ -14,17 +14,17 @@ const {
 	mockWithRemoteCache: vi.fn(),
 }));
 
-vi.mock('$lib/server/helpers/controllers', () => ({
+vi.mock('#lib/server/helpers/controllers.ts', () => ({
 	validateAndHandleRequest: mockValidateAndHandleRequest,
 	createSuccessResponse: mockCreateSuccessResponse,
 	createErrorResponse: mockCreateErrorResponse,
 }));
 
-vi.mock('$lib/server/controllers/strategies/withRemoteCache', () => ({
+vi.mock('#lib/server/controllers/strategies/withRemoteCache.ts', () => ({
 	withRemoteCache: mockWithRemoteCache,
 }));
 
-import { createCachedPaginatedHandler } from '$lib/server/controllers/strategies/createCachedPaginatedHandler';
+import { createCachedPaginatedHandler } from '#lib/server/controllers/strategies/createCachedPaginatedHandler.ts';
 
 describe('createCachedPaginatedHandler', () => {
 	const mockEvent = {

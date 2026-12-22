@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.unmock('$lib/server/events/uploadStatus');
-vi.unmock('$lib/server/db/redis');
+vi.unmock('#lib/server/events/uploadStatus.ts');
+vi.unmock('#lib/server/db/redis.ts');
 
-vi.mock('$lib/server/db/redis', () => {
+vi.mock('#lib/server/db/redis.ts', () => {
 	const client = {
 		publish: vi.fn(async () => 0),
 		duplicate: () => client,
@@ -14,7 +14,7 @@ vi.mock('$lib/server/db/redis', () => {
 	return { default: client };
 });
 
-vi.mock('$lib/server/logging/logger', () => ({
+vi.mock('#lib/server/logging/logger.ts', () => ({
 	default: {
 		info: vi.fn(),
 		error: vi.fn(),
@@ -31,7 +31,7 @@ describe('uploadStatus events', () => {
 
 	it('resolves waitForUploadCompletion when a completed event arrives', async () => {
 		const { emitUploadCompleted, waitForUploadCompletion } =
-			await import('$lib/server/events/uploadStatus');
+			await import('#lib/server/events/uploadStatus.ts');
 
 		const uploadId = crypto.randomUUID();
 		const waitPromise = waitForUploadCompletion(uploadId, 2_000);
@@ -53,7 +53,7 @@ describe('uploadStatus events', () => {
 
 	it('rejects waitForUploadCompletion when a failed event arrives', async () => {
 		const { emitUploadFailure, waitForUploadCompletion } =
-			await import('$lib/server/events/uploadStatus');
+			await import('#lib/server/events/uploadStatus.ts');
 
 		const uploadId = crypto.randomUUID();
 		const waitPromise = waitForUploadCompletion(uploadId, 2_000);
@@ -65,7 +65,7 @@ describe('uploadStatus events', () => {
 
 	it('emits progress events locally', async () => {
 		const { emitUploadProgress, emitLocalUploadStatus, uploadStatusEmitter } =
-			await import('$lib/server/events/uploadStatus');
+			await import('#lib/server/events/uploadStatus.ts');
 
 		const uploadId = crypto.randomUUID();
 		const messages: string[] = [];

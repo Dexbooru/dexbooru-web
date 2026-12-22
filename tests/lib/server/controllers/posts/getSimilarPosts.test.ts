@@ -1,8 +1,8 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { handleGetSimilarPosts } from '$lib/server/controllers/posts/getSimilarPosts';
+import { handleGetSimilarPosts } from '#lib/server/controllers/posts/getSimilarPosts.ts';
 import { mockPostActions, mockControllerHelpers, mockMLApiHelpers } from '../../../../mocks';
 import type { RequestEvent } from '@sveltejs/kit';
-import type { Prisma } from '$generated/prisma/client';
+import type { Prisma } from '#generated/prisma/client.ts';
 
 type TPostWithUrls = Prisma.PostGetPayload<{ select: { imageUrls: true } }>;
 type TPostEnrichment = Prisma.PostGetPayload<{

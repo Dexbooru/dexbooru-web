@@ -11,8 +11,8 @@ describe('password helpers (actual implementation)', () => {
 
 	it('generateRandomPassword returns correct length and printable ASCII', async () => {
 		const { generateRandomPassword } = await vi.importActual<
-			typeof import('$lib/server/helpers/password')
-		>('$lib/server/helpers/password');
+			typeof import('#lib/server/helpers/password.ts')
+		>('#lib/server/helpers/password.ts');
 
 		const pwd = generateRandomPassword(24);
 		expect(pwd).toHaveLength(24);
@@ -29,8 +29,8 @@ describe('password helpers (actual implementation)', () => {
 			return arr;
 		});
 		const { generateRandomPassword } = await vi.importActual<
-			typeof import('$lib/server/helpers/password')
-		>('$lib/server/helpers/password');
+			typeof import('#lib/server/helpers/password.ts')
+		>('#lib/server/helpers/password.ts');
 
 		generateRandomPassword(8);
 
@@ -39,8 +39,8 @@ describe('password helpers (actual implementation)', () => {
 
 	it('hashPassword and doPasswordsMatch round-trip', async () => {
 		const { hashPassword, doPasswordsMatch } = await vi.importActual<
-			typeof import('$lib/server/helpers/password')
-		>('$lib/server/helpers/password');
+			typeof import('#lib/server/helpers/password.ts')
+		>('#lib/server/helpers/password.ts');
 
 		const hashed = await hashPassword('Secret123!');
 		expect(await doPasswordsMatch('Secret123!', hashed)).toBe(true);
@@ -48,8 +48,8 @@ describe('password helpers (actual implementation)', () => {
 
 	it('doPasswordsMatch rejects wrong password', async () => {
 		const { hashPassword, doPasswordsMatch } = await vi.importActual<
-			typeof import('$lib/server/helpers/password')
-		>('$lib/server/helpers/password');
+			typeof import('#lib/server/helpers/password.ts')
+		>('#lib/server/helpers/password.ts');
 
 		const hashed = await hashPassword('Secret123!');
 		expect(await doPasswordsMatch('WrongPassword', hashed)).toBe(false);

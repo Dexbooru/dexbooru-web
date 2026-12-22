@@ -1,7 +1,7 @@
 <script lang="ts">
-	import ApplicationLogo from '$lib/client/assets/app_logo.webp';
-	import { CHAR_OPTIONS_DIGITS, CHAR_OPTIONS_LOWERCASE } from '$lib/client/constants/labels';
-	import { capitalize } from '$lib/shared/helpers/util';
+	import ApplicationLogo from '#lib/client/assets/app_logo.webp';
+	import { CHAR_OPTIONS_DIGITS, CHAR_OPTIONS_LOWERCASE } from '#lib/client/constants/labels.ts';
+	import { capitalize } from '#lib/shared/helpers/util.ts';
 
 	type Props = {
 		labelType: 'tag' | 'artist';

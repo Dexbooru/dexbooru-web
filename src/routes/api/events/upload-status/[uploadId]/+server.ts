@@ -1,5 +1,5 @@
-import { uploadStatusEmitter } from '$lib/server/events/uploadStatus';
-import type { TUploadStatusEvent } from '$lib/server/types/upload';
+import { uploadStatusEmitter } from '#lib/server/events/uploadStatus.ts';
+import type { TUploadStatusEvent } from '#lib/server/types/upload.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = ({ params }) => {

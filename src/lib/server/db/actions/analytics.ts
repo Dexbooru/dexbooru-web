@@ -1,5 +1,5 @@
-import type { Artist, Tag } from '$generated/prisma/client';
-import type { TPost } from '$lib/shared/types/posts';
+import type { Artist, Tag } from '#generated/prisma/client.ts';
+import type { TPost } from '#lib/shared/types/posts.ts';
 import prisma from '../prisma';
 
 const findTopKMostViewedPosts = async (k: number, lookbackHours: number) => {

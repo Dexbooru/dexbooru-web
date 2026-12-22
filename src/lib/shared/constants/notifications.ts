@@ -1,4 +1,4 @@
-import type { TNotificationType } from '$lib/shared/types/notifcations';
+import type { TNotificationType } from '#lib/shared/types/notifcations.ts';
 
 export enum NotificationMarkAsReadIdKey {
 	NewPostLike = 'newPostLikeIds',

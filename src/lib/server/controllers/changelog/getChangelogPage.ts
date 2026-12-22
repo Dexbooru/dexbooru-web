@@ -1,21 +1,21 @@
-import { loadChangelogDocument } from '$lib/server/changelog/load';
-import { DEFAULT_CHANGELOG_PAGE_LIMIT } from '$lib/server/constants/changelog';
-import { PUBLIC_USER_SELECTORS } from '$lib/server/constants/users';
-import { findUserById } from '$lib/server/db/actions/user';
+import { loadChangelogDocument } from '#lib/server/changelog/load.ts';
+import { DEFAULT_CHANGELOG_PAGE_LIMIT } from '#lib/server/constants/changelog.ts';
+import { PUBLIC_USER_SELECTORS } from '#lib/server/constants/users.ts';
+import { findUserById } from '#lib/server/db/actions/user.ts';
 import {
 	createErrorResponse,
 	createSuccessResponse,
 	validateAndHandleRequest,
-} from '$lib/server/helpers/controllers';
-import logger from '$lib/server/logging/logger';
-import type { TControllerHandlerVariant } from '$lib/server/types/controllers';
-import { NULLABLE_USER } from '$lib/shared/constants/auth';
+} from '#lib/server/helpers/controllers.ts';
+import logger from '#lib/server/logging/logger.ts';
+import type { TControllerHandlerVariant } from '#lib/server/types/controllers.ts';
+import { NULLABLE_USER } from '#lib/shared/constants/auth.ts';
 import {
 	filterChangelogReleasesByRole,
 	getAllowedAudiencesForRole,
 	paginateChangelogReleases,
-} from '$lib/shared/helpers/changelog';
-import type { TChangelogPageData } from '$lib/shared/types/changelog';
+} from '#lib/shared/helpers/changelog.ts';
+import type { TChangelogPageData } from '#lib/shared/types/changelog.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import { GetChangelogPageSchema } from '../request-schemas/changelog';
 

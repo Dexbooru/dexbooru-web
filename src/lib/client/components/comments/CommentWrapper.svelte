@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import ApplicationLogo from '$lib/client/assets/app_logo.webp';
-	import DefaultProfilePicture from '$lib/client/assets/default_profile_picture.webp';
-	import CommentPageSidebar from '$lib/client/components/comments/CommentPageSidebar.svelte';
-	import MobileFiltersDrawer from '$lib/client/components/layout/MobileFiltersDrawer.svelte';
-	import { generateCommentWrapperMetatags } from '$lib/client/helpers/comments';
-	import { getCommentPaginationData } from '$lib/client/helpers/context';
-	import { groupBy } from '$lib/shared/helpers/util';
-	import type { TComment, TCommentOrderByColumn } from '$lib/shared/types/comments';
+	import ApplicationLogo from '#lib/client/assets/app_logo.webp';
+	import DefaultProfilePicture from '#lib/client/assets/default_profile_picture.webp';
+	import CommentPageSidebar from '#lib/client/components/comments/CommentPageSidebar.svelte';
+	import MobileFiltersDrawer from '#lib/client/components/layout/MobileFiltersDrawer.svelte';
+	import { generateCommentWrapperMetatags } from '#lib/client/helpers/comments.ts';
+	import { getCommentPaginationData } from '#lib/client/helpers/context.ts';
+	import { groupBy } from '#lib/shared/helpers/util.ts';
+	import type { TComment, TCommentOrderByColumn } from '#lib/shared/types/comments.ts';
 	import Group from 'flowbite-svelte/Group.svelte';
 	import GroupItem from 'flowbite-svelte/GroupItem.svelte';
 	import ListPlaceholder from 'flowbite-svelte/ListPlaceholder.svelte';

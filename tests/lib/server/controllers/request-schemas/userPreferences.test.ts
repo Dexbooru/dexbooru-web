@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { UpdateUserUserInterfacePreferencesSchema } from '$lib/server/controllers/request-schemas/users';
+import { UpdateUserUserInterfacePreferencesSchema } from '#lib/server/controllers/request-schemas/users.ts';
 
 describe('UpdateUserUserInterfacePreferencesSchema', () => {
 	it('should parse hideImageCarousel from a true form value', () => {

@@ -1,15 +1,15 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import ApplicationLogo from '$lib/client/assets/app_logo.webp';
-	import PostContainer from '$lib/client/components/posts/container/PostContainer.svelte';
+	import ApplicationLogo from '#lib/client/assets/app_logo.webp';
+	import PostContainer from '#lib/client/components/posts/container/PostContainer.svelte';
 	import {
 		getBlacklistedPostPage,
 		getNsfwPostPage,
 		getOriginalPostsPage,
 		getPostPaginationData,
 		getPostsPage,
-	} from '$lib/client/helpers/context';
-	import { generatePostWrapperMetaTags } from '$lib/client/helpers/posts';
+	} from '#lib/client/helpers/context.ts';
+	import { generatePostWrapperMetaTags } from '#lib/client/helpers/posts.ts';
 	import { onMount } from 'svelte';
 
 	type Props = {

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { fileToBase64String } from '$lib/client/helpers/images';
-	import { getApplicationConfiguration } from '$lib/client/helpers/context';
+	import { fileToBase64String } from '#lib/client/helpers/images.ts';
+	import { getApplicationConfiguration } from '#lib/client/helpers/context.ts';
 	import Avatar from 'flowbite-svelte/Avatar.svelte';
 	import Fileupload from 'flowbite-svelte/Fileupload.svelte';
 	import ImagePlaceholder from 'flowbite-svelte/ImagePlaceholder.svelte';

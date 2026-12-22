@@ -1,5 +1,5 @@
 import type { RequestEvent } from '@sveltejs/kit';
-import { getApplicationConfiguration } from '$lib/server/applicationConfiguration';
+import { getApplicationConfiguration } from '#lib/server/applicationConfiguration/index.ts';
 import redis from '../../db/redis';
 import { findPostById, likePostById } from '../../db/actions/post';
 import { REDIS_RATE_LIMIT_KEY_POST_LIKE } from '../../constants/rateLimit';
