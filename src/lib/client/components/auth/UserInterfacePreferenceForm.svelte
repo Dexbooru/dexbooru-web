@@ -74,10 +74,10 @@
 		class="flex flex-col space-y-4"
 	>
 		<Label class="mb-3 space-y-2">
-			<span
-				>Custom Site-wide CSS (max of {$applicationConfiguration.maximumSiteWideCssLength}
-				characters)</span
-			>
+			<span>
+				Custom Site-wide CSS (max of {$applicationConfiguration.maximumSiteWideCssLength}
+				characters)
+			</span>
 			<Textarea
 				class="w-full"
 				maxlength={$applicationConfiguration.maximumSiteWideCssLength}
@@ -128,8 +128,8 @@
 			<input name="hideImageCarousel" type="hidden" value={hideImageCarousel} />
 		</div>
 
-		<Button disabled={interfacePreferenceChanging} type="submit" color="primary"
-			>Save Interface Preferences</Button
-		>
+		<Button disabled={interfacePreferenceChanging} type="submit" color="primary">
+			Save Interface Preferences
+		</Button>
 	</form>
 </Card>

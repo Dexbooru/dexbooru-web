@@ -111,6 +111,8 @@
 	<GradientButton
 		color="green"
 		onclick={() => activeModal.set({ isOpen: false, focusedModalName: null })}
-		href="/similarity-search">Find posts via similarity search here</GradientButton
+		href="/similarity-search"
 	>
+		Find posts via similarity search here
+	</GradientButton>
 </Modal>

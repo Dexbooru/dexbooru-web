@@ -34,8 +34,9 @@
 	<div class="flex flex-wrap items-center gap-2">
 		<span class="font-semibold text-gray-800 dark:text-gray-300">Tag rating (ML):</span>
 		{#if !hasTags}
-			<span class="text-sm text-gray-500 dark:text-gray-400">Add tags to request a prediction.</span
-			>
+			<span class="text-sm text-gray-500 dark:text-gray-400">
+				Add tags to request a prediction.
+			</span>
 		{:else if loading}
 			<Spinner />
 		{:else if prediction}
@@ -43,14 +44,14 @@
 				{tagRatingClassDisplayLabel(prediction.predicted_class)}
 				{#if predictedProbability !== null}
 					<span class="text-gray-600 dark:text-gray-400">
-						— {predictedProbability.toFixed(2)}% estimated probability</span
-					>
+						— {predictedProbability.toFixed(2)}% estimated probability
+					</span>
 				{/if}
 			</span>
 		{:else}
-			<span class="text-sm text-gray-500 dark:text-gray-400"
-				>Prediction unavailable (check ML API).</span
-			>
+			<span class="text-sm text-gray-500 dark:text-gray-400">
+				Prediction unavailable (check ML API).
+			</span>
 		{/if}
 	</div>
 

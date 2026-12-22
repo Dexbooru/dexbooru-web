@@ -63,12 +63,13 @@
 			class="mr-1 mb-1 ml-1"
 			rounded
 			color={labelColor}
-			>{renderLabel(label, labelType, onPostsViewPage)}
+		>
+			{renderLabel(label, labelType, onPostsViewPage)}
 		</Badge>
 	{/each}
 </div>
 {#if sliceLabels && labels.length > maximumLabelsLength}
-	<Button size="sm" class="mr-1 mb-1 ml-1" onclick={() => (showAllLabels = !showAllLabels)}
-		>{showAllLabels ? 'Show less' : 'Show all'}
+	<Button size="sm" class="mr-1 mb-1 ml-1" onclick={() => (showAllLabels = !showAllLabels)}>
+		{showAllLabels ? 'Show less' : 'Show all'}
 	</Button>
 {/if}

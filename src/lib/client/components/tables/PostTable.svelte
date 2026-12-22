@@ -53,14 +53,17 @@
 					<a
 						href="/profile/{post.uploaderName}"
 						class="text-primary-600 dark:text-primary-500 font-medium hover:underline"
-						>{post.uploaderName}</a
 					>
+						{post.uploaderName}
+					</a>
 				</TableBodyCell>
 				<TableBodyCell>
 					<a
 						href="/posts/{post.id}"
-						class="text-primary-600 dark:text-primary-500 font-medium hover:underline">View post</a
+						class="text-primary-600 dark:text-primary-500 font-medium hover:underline"
 					>
+						View post
+					</a>
 				</TableBodyCell>
 			</TableBodyRow>
 		{/each}

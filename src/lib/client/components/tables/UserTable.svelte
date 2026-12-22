@@ -57,8 +57,9 @@
 					<a
 						href="/profile/{user.username}"
 						class="text-primary-600 dark:text-primary-500 font-medium hover:underline"
-						>View profile</a
 					>
+						View profile
+					</a>
 				</TableBodyCell>
 			</TableBodyRow>
 		{/each}

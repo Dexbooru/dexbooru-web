@@ -60,9 +60,9 @@
 				<TableBody>
 					<TableBodyRow>
 						<TableBodyCell><code>uploader</code></TableBodyCell>
-						<TableBodyCell
-							>Filter by the user who uploaded the post (username or UUID).</TableBodyCell
-						>
+						<TableBodyCell>
+							Filter by the user who uploaded the post (username or UUID).
+						</TableBodyCell>
 						<TableBodyCell><code>uploader:admin</code></TableBodyCell>
 					</TableBodyRow>
 					<TableBodyRow>
@@ -87,16 +87,16 @@
 					</TableBodyRow>
 					<TableBodyRow>
 						<TableBodyCell><code>sourceTitle</code></TableBodyCell>
-						<TableBodyCell
-							>Filter by the title of the source material (e.g., anime, game).</TableBodyCell
-						>
+						<TableBodyCell>
+							Filter by the title of the source material (e.g., anime, game).
+						</TableBodyCell>
 						<TableBodyCell><code>sourceTitle:Naruto</code></TableBodyCell>
 					</TableBodyRow>
 					<TableBodyRow>
 						<TableBodyCell><code>characterName</code></TableBodyCell>
-						<TableBodyCell
-							>Filter by a specific character name associated with the source.</TableBodyCell
-						>
+						<TableBodyCell>
+							Filter by a specific character name associated with the source.
+						</TableBodyCell>
 						<TableBodyCell><code>characterName:Sasuke</code></TableBodyCell>
 					</TableBodyRow>
 					<TableBodyRow>

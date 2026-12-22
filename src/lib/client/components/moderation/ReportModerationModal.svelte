@@ -127,9 +127,9 @@
 			</div>
 			<div>
 				<span class="block font-medium text-gray-500 dark:text-gray-400">Report Type</span>
-				<span class="text-gray-900 dark:text-white"
-					>{capitalize(reportType.replace('Reports', ''))}</span
-				>
+				<span class="text-gray-900 dark:text-white">
+					{capitalize(reportType.replace('Reports', ''))}
+				</span>
 			</div>
 		</div>
 

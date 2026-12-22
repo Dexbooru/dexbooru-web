@@ -82,9 +82,9 @@
 		</Tabs>
 
 		{#snippet footer()}
-			<Button onclick={() => activeModal.set({ isOpen: false, focusedModalName: null })}
-				>Close</Button
-			>
+			<Button onclick={() => activeModal.set({ isOpen: false, focusedModalName: null })}>
+				Close
+			</Button>
 		{/snippet}
 	</Modal>
 {/if}

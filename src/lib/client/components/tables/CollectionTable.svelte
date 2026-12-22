@@ -57,15 +57,17 @@
 					<a
 						href="/profile/{collection.uploaderName}"
 						class="text-primary-600 dark:text-primary-500 font-medium hover:underline"
-						>{collection.uploaderName}</a
 					>
+						{collection.uploaderName}
+					</a>
 				</TableBodyCell>
 				<TableBodyCell>
 					<a
 						href="/collections/{collection.id}"
 						class="text-primary-600 dark:text-primary-500 font-medium hover:underline"
-						>View collection</a
 					>
+						View collection
+					</a>
 				</TableBodyCell>
 			</TableBodyRow>
 		{/each}

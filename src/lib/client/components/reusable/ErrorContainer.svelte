@@ -50,8 +50,8 @@
 			<p class="text-md mt-2 text-gray-500 dark:text-gray-300">
 				You tried to visit the following route:
 			</p>
-			<code class="mt-1 rounded-md bg-gray-200 p-2 font-mono text-sm dark:bg-gray-800"
-				>{page.url.pathname}
+			<code class="mt-1 rounded-md bg-gray-200 p-2 font-mono text-sm dark:bg-gray-800">
+				{page.url.pathname}
 			</code>
 		{/if}
 

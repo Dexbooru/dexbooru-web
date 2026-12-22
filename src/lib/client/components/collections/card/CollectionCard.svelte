@@ -90,9 +90,9 @@
 			<p class="text-base dark:text-white">Created Date</p>
 			<div class="flex flex-wrap space-x-2 align-middle">
 				<p class="text-md dark:text-white">
-					<span class="text-sm leading-none dark:text-gray-400"
-						>{formatDate(collection.createdAt)}</span
-					>
+					<span class="text-sm leading-none dark:text-gray-400">
+						{formatDate(collection.createdAt)}
+					</span>
 				</p>
 			</div>
 		{/if}

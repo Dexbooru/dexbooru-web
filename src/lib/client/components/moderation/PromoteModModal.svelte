@@ -103,8 +103,8 @@
 	title="Promote/Demote a user for moderation"
 >
 	<Label class="mb-1" for="promotion-username">
-		Please enter the username or user id of who you want to promote:</Label
-	>
+		Please enter the username or user id of who you want to promote:
+	</Label>
 	<Input
 		id="promotion-username"
 		type="url"
@@ -146,8 +146,8 @@
 	{/if}
 
 	{#if $user && $user.username === promotionUsername && $user.role === 'OWNER'}
-		<Alert color="red"
-			>You cannot update your own role, as Dexbooru needs a single active owner every time</Alert
-		>
+		<Alert color="red">
+			You cannot update your own role, as Dexbooru needs a single active owner every time
+		</Alert>
 	{/if}
 </Modal>

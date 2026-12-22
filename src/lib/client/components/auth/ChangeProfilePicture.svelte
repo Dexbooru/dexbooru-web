@@ -79,9 +79,9 @@
 	>
 		<ProfilePictureUpload bind:profilePictureFile isChangingProfilePicture />
 		<span class="text-center dark:text-white">------- OR -------</span>
-		<Checkbox onchange={onRemoveProfileCheckedChange} bind:checked={removeProfilePicture}
-			>Remove Profile Picture</Checkbox
-		>
+		<Checkbox onchange={onRemoveProfileCheckedChange} bind:checked={removeProfilePicture}>
+			Remove Profile Picture
+		</Checkbox>
 		<Input type="hidden" name="removeProfilePicture" value={removeProfilePicture.toString()} />
 		<Button
 			disabled={changeProfileSubmitDisabled}

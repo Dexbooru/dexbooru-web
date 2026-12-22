@@ -98,8 +98,10 @@
 			We got your post into Dexbooru succesfully! It should show up in your uploaded posts that can
 			be found <a
 				class="text-primary-600 inline-flex items-center hover:underline"
-				href="/profile/posts/uploaded">here</a
-			>.
+				href="/profile/posts/uploaded"
+			>
+				here
+			</a>.
 		</p>
 
 		<p class="text-base leading-relaxed text-gray-500 dark:text-gray-400">

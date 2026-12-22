@@ -133,9 +133,9 @@
 		/>
 	</Label>
 	<Label class="space-y-2">
-		<span
-			>Additional report description (max of {MAXIMUM_REPORT_REASON_DESCRIPTION_LENGTH} characters)</span
-		>
+		<span>
+			Additional report description (max of {MAXIMUM_REPORT_REASON_DESCRIPTION_LENGTH} characters)
+		</span>
 		<Textarea
 			class="w-full"
 			rows={4}

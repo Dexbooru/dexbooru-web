@@ -18,7 +18,7 @@ export const buildOauthProcessingUrl = (data: TOauthProcessingUrlParams): string
 
 	if ('totpChallengeId' in data && data.totpChallengeId) {
 		searchParams.set('totpChallengeId', data.totpChallengeId);
-	} else if ('token' in data) {
+	} else if ('token' in data && data.token) {
 		searchParams.set(SESSION_ID_KEY, data.token);
 	}
 

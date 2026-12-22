@@ -186,9 +186,9 @@
 	</div>
 
 	{#if collectionsList.length % MAXIMUM_COLLECTIONS_PER_PAGE === 0 && collectionsList.length > 0}
-		<Button color="blue" disabled={userCollectionsLoading} onclick={handleLoadMoreCollections}
-			>Load more</Button
-		>
+		<Button color="blue" disabled={userCollectionsLoading} onclick={handleLoadMoreCollections}>
+			Load more
+		</Button>
 	{/if}
 
 	{#snippet footer()}
@@ -196,7 +196,9 @@
 		<Button
 			disabled={collectionsList.length === 0 || userCollectionsSaving || userCollectionsLoading}
 			color="primary"
-			onclick={handleSave}>Save</Button
+			onclick={handleSave}
 		>
+			Save
+		</Button>
 	{/snippet}
 </Modal>

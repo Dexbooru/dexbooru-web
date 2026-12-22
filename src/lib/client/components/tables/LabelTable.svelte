@@ -36,8 +36,9 @@
 					<a
 						href="/posts/{labelType}/{label.name}"
 						class="text-primary-600 dark:text-primary-500 font-medium hover:underline"
-						>Related posts</a
 					>
+						Related posts
+					</a>
 				</TableBodyCell>
 			</TableBodyRow>
 		{/each}

@@ -18,9 +18,9 @@
 			<div
 				class="relative end-2 -top-3 inline-flex h-4 w-4 rounded-full border-2 border-white bg-red-500 text-white dark:border-gray-900"
 			>
-				<Indicator color="blue" border size="xl" placement="top-right" class="text-xs font-bold"
-					>{normalizeCount($unreadCount)}</Indicator
-				>
+				<Indicator color="blue" border size="xl" placement="top-right" class="text-xs font-bold">
+					{normalizeCount($unreadCount)}
+				</Indicator>
 			</div>
 		{/if}
 	</div>

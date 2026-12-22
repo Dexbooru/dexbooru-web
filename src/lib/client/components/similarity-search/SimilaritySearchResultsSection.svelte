@@ -19,9 +19,9 @@
 
 {#if sortedResults.length > 0}
 	<Alert color="green" class="mt-8">
-		<span class="font-medium"
-			>Found {sortedResults.length} similar image{sortedResults.length === 1 ? '' : 's'}</span
-		>
+		<span class="font-medium">
+			Found {sortedResults.length} similar image{sortedResults.length === 1 ? '' : 's'}
+		</span>
 		— ordered by upload date (newest first). Results may include imperfect matches.
 	</Alert>
 {/if}

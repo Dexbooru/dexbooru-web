@@ -156,8 +156,10 @@
 					class="w-full sm:w-auto"
 					onclick={() =>
 						activeModal.set({ isOpen: true, focusedModalName: PROMOTE_USER_MODAL_NAME })}
-					color="green">Update user roles</Button
+					color="green"
 				>
+					Update user roles
+				</Button>
 			{/if}
 		</div>
 

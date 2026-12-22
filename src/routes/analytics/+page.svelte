@@ -179,9 +179,9 @@
 											size="xs"
 											onerror={onImageError}
 										/>
-										<span class="font-medium dark:text-white"
-											>{post.author?.username ?? 'Unknown'}</span
-										>
+										<span class="font-medium dark:text-white">
+											{post.author?.username ?? 'Unknown'}
+										</span>
 									</TableBodyCell>
 									<TableBodyCell>{post.likes}</TableBodyCell>
 									<TableBodyCell>{formatDate(new Date(post.createdAt))}</TableBodyCell>
@@ -189,8 +189,9 @@
 										<a
 											href="/posts/{post.id}"
 											class="text-primary-600 dark:text-primary-500 font-medium hover:underline"
-											>View</a
 										>
+											View
+										</a>
 									</TableBodyCell>
 								</TableBodyRow>
 							{/each}
@@ -235,9 +236,9 @@
 											size="xs"
 											onerror={onImageError}
 										/>
-										<span class="font-medium dark:text-white"
-											>{post.author?.username ?? 'Unknown'}</span
-										>
+										<span class="font-medium dark:text-white">
+											{post.author?.username ?? 'Unknown'}
+										</span>
 									</TableBodyCell>
 									<TableBodyCell>{post.views}</TableBodyCell>
 									<TableBodyCell>{formatDate(new Date(post.createdAt))}</TableBodyCell>
@@ -245,8 +246,9 @@
 										<a
 											href="/posts/{post.id}"
 											class="text-primary-600 dark:text-primary-500 font-medium hover:underline"
-											>View</a
 										>
+											View
+										</a>
 									</TableBodyCell>
 								</TableBodyRow>
 							{/each}

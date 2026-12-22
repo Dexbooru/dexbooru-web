@@ -85,9 +85,9 @@
 <Label style="margin-top: 0px;" class="space-y-2">
 	<span>Upload a profile picture{isChangingProfilePicture ? '' : ' (optional)'}</span>
 	<br />
-	<span
-		>The maximum size allowed is: {$applicationConfiguration.maximumProfilePictureImageUploadSizeMb} MB</span
-	>
+	<span>
+		The maximum size allowed is: {$applicationConfiguration.maximumProfilePictureImageUploadSizeMb} MB
+	</span>
 	<Fileupload id={inputId} name={inputName} accept="image/*" onchange={onProfilePictureChange} />
 </Label>
 

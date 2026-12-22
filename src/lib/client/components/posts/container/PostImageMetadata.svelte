@@ -85,11 +85,11 @@
 {/if}
 
 <p class="text-lg dark:text-white">
-	Total images in post: <span class=" dark:text-gray-400"
-		>{Object.keys($updatedPost).length > 0 && $updatedPost.imageUrls !== undefined
+	Total images in post: <span class=" dark:text-gray-400">
+		{Object.keys($updatedPost).length > 0 && $updatedPost.imageUrls !== undefined
 			? getOriginalSizedImageUrls($updatedPost).length
-			: originalSizedImageUrls.length}</span
-	>
+			: originalSizedImageUrls.length}
+	</span>
 </p>
 
 <PostActions
@@ -124,8 +124,9 @@
 									target="_blank"
 									href={imageUrl}
 									class="text-primary-600 dark:text-primary-500 font-medium hover:underline"
-									>Download image</a
 								>
+									Download image
+								</a>
 							</TableBodyCell>
 						</TableBodyRow>
 					{/if}

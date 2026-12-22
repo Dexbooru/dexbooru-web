@@ -42,9 +42,9 @@
 </p>
 
 <p class="text-lg dark:text-white">
-	Last updated at: <span class=" dark:text-gray-400"
-		>{formatDate($updatedPost.updatedAt ?? post.updatedAt)}</span
-	>
+	Last updated at: <span class=" dark:text-gray-400">
+		{formatDate($updatedPost.updatedAt ?? post.updatedAt)}
+	</span>
 </p>
 
 <p class="text-lg dark:text-white">
@@ -74,8 +74,9 @@
 		referrerpolicy="no-referrer"
 		class="underline"
 		href={$updatedPost.sourceLink ?? post.sourceLink}
-		>{$updatedPost.sourceLink ?? post.sourceLink}</a
 	>
+		{$updatedPost.sourceLink ?? post.sourceLink}
+	</a>
 </p>
 
 {#if post.sources.length > 0}
@@ -83,9 +84,9 @@
 	<p class="text-lg whitespace-pre-wrap dark:text-white">
 		Character names: <span class="dark:text-gray-400">
 			{#each uniqueCharacterNames as characterName, i (characterName)}
-				<a class="underline" href="/posts/character/{encodeURIComponent(characterName)}"
-					>{capitalize(characterName)}</a
-				>{#if i < uniqueCharacterNames.length - 1},
+				<a class="underline" href="/posts/character/{encodeURIComponent(characterName)}">
+					{capitalize(characterName)}
+				</a>{#if i < uniqueCharacterNames.length - 1},
 				{/if}
 			{/each}
 		</span>
@@ -95,24 +96,25 @@
 	<p class="text-lg whitespace-pre-wrap dark:text-white">
 		Source titles: <span class="dark:text-gray-400">
 			{#each uniqueSourceTitles as sourceTitle, i (sourceTitle)}
-				<a class="underline" href="/posts/source/{encodeURIComponent(sourceTitle)}">{sourceTitle}</a
-				>{#if i < uniqueSourceTitles.length - 1},
+				<a class="underline" href="/posts/source/{encodeURIComponent(sourceTitle)}">
+					{sourceTitle}
+				</a>{#if i < uniqueSourceTitles.length - 1},
 				{/if}
 			{/each}
 		</span>
 	</p>
 
 	<p class="text-lg whitespace-pre-wrap dark:text-white">
-		Source types: <span class="dark:text-gray-400"
-			>{capitalize(post.sources.map((source) => source.sourceType).join(', '))}</span
-		>
+		Source types: <span class="dark:text-gray-400">
+			{capitalize(post.sources.map((source) => source.sourceType).join(', '))}
+		</span>
 	</p>
 {/if}
 
 <p class="text-lg whitespace-pre-wrap dark:text-white">
-	Description: <br /><span class="dark:text-gray-400"
-		>{$updatedPost.description ?? post.description}</span
-	>
+	Description: <br /><span class="dark:text-gray-400">
+		{$updatedPost.description ?? post.description}
+	</span>
 </p>
 
 <p class="text-lg dark:text-white">
@@ -120,15 +122,15 @@
 </p>
 
 <p class="text-lg dark:text-white">
-	Comment count: <span class=" dark:text-gray-400"
-		>{formatNumberWithCommas(Math.max(post.commentCount, $commentTree.getCount()))}</span
-	>
+	Comment count: <span class=" dark:text-gray-400">
+		{formatNumberWithCommas(Math.max(post.commentCount, $commentTree.getCount()))}
+	</span>
 </p>
 
 <p class="text-lg dark:text-white">
-	Likes: <span class=" dark:text-gray-400"
-		>{formatNumberWithCommas($updatedPost.likes ?? post.likes)}</span
-	>
+	Likes: <span class=" dark:text-gray-400">
+		{formatNumberWithCommas($updatedPost.likes ?? post.likes)}
+	</span>
 </p>
 
 <p class="text-lg dark:text-white">

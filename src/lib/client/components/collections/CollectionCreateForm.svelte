@@ -185,9 +185,9 @@
 	class="mb-6"
 >
 	<div class="mb-6">
-		<Label for="title" class="mb-2 block "
-			>Title (max of {$applicationConfiguration.maximumCollectionTitleLength} characters):</Label
-		>
+		<Label for="title" class="mb-2 block ">
+			Title (max of {$applicationConfiguration.maximumCollectionTitleLength} characters):
+		</Label>
 		<Input
 			name="title"
 			bind:value={title}
@@ -200,9 +200,9 @@
 		</p>
 	</div>
 	<div class="mb-6">
-		<Label for="description" class="mb-2 "
-			>Description (max of {$applicationConfiguration.maximumCollectionDescriptionLength} characters):</Label
-		>
+		<Label for="description" class="mb-2 ">
+			Description (max of {$applicationConfiguration.maximumCollectionDescriptionLength} characters):
+		</Label>
 		<Textarea
 			placeholder="Enter a description"
 			maxlength={$applicationConfiguration.maximumCollectionDescriptionLength}
@@ -222,10 +222,10 @@
 	</div>
 
 	<div class="mb-6">
-		<Label for="collectionThumbnail" class="mb-2 "
-			>Collection Thumbnnail (maximum image size is {$applicationConfiguration.maximumCollectionThumbnailSizeMb}
-			MB)</Label
-		>
+		<Label for="collectionThumbnail" class="mb-2 ">
+			Collection Thumbnnail (maximum image size is {$applicationConfiguration.maximumCollectionThumbnailSizeMb}
+			MB)
+		</Label>
 		<Fileupload
 			onchange={onFileChange}
 			accept={FILE_IMAGE_ACCEPT.join(',')}

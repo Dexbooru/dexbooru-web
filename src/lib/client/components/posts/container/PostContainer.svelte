@@ -71,8 +71,8 @@
 						{:else}
 							<PalleteSolid class="mr-2" />
 						{/if}
-						View metadata for this {getPageLabelType()}</Button
-					>
+						View metadata for this {getPageLabelType()}
+					</Button>
 				{/if}
 
 				{#if $originalPostPage.length > 0}

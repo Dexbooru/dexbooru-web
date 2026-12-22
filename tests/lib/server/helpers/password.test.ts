@@ -25,9 +25,8 @@ describe('password helpers (actual implementation)', () => {
 
 	it('generateRandomPassword uses crypto.getRandomValues', async () => {
 		const spy = vi.spyOn(crypto, 'getRandomValues').mockImplementation((arr) => {
-			const view = arr as Uint8Array;
-			view.fill(0);
-			return view;
+			(arr as Uint8Array).fill(0);
+			return arr;
 		});
 		const { generateRandomPassword } = await vi.importActual<
 			typeof import('$lib/server/helpers/password')

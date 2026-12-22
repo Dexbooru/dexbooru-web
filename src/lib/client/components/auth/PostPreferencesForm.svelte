@@ -92,9 +92,9 @@
 
 		<div class="flex flex-row flex-wrap">
 			<Label class="mb-3 space-y-2">
-				<span
-					>Blacklisted Tags (One per line with a max of {$applicationConfiguration.maximumBlacklistedTags})</span
-				>
+				<span>
+					Blacklisted Tags (One per line with a max of {$applicationConfiguration.maximumBlacklistedTags})
+				</span>
 				<Textarea
 					class="w-full"
 					bind:value={blacklistedTags}
@@ -108,9 +108,9 @@
 			</Label>
 
 			<Label class="mb-3 space-y-2">
-				<span
-					>Blacklisted Artists (One per line with a max of {$applicationConfiguration.maximumBlacklistedArtists})</span
-				>
+				<span>
+					Blacklisted Artists (One per line with a max of {$applicationConfiguration.maximumBlacklistedArtists})
+				</span>
 				<Textarea
 					class="w-full"
 					bind:value={blacklistedArtists}
@@ -124,8 +124,8 @@
 			</Label>
 		</div>
 
-		<Button disabled={preferencesChanging} type="submit" color="primary"
-			>Save Post Preferences</Button
-		>
+		<Button disabled={preferencesChanging} type="submit" color="primary">
+			Save Post Preferences
+		</Button>
 	</form>
 </Card>

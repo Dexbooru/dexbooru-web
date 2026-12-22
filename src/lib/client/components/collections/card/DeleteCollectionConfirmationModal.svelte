@@ -97,11 +97,15 @@
 			disabled={collectionDeletionLoading}
 			onclick={handleDeleteCollection}
 			color="red"
-			class="me-2">Yes, I'm sure</Button
+			class="me-2"
 		>
+			Yes, I'm sure
+		</Button>
 		<Button
 			onclick={() => activeModal.set({ isOpen: false, focusedModalName: null })}
-			color="alternative">No, cancel</Button
+			color="alternative"
 		>
+			No, cancel
+		</Button>
 	</div>
 </Modal>

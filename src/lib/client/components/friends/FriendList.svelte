@@ -108,13 +108,17 @@
 							<Button
 								color="green"
 								disabled={friendshipActionLoading}
-								onclick={() => handleFriendshipAction('accept', currentFriend)}>Accept</Button
+								onclick={() => handleFriendshipAction('accept', currentFriend)}
 							>
+								Accept
+							</Button>
 							<Button
 								color="red"
 								disabled={friendshipActionLoading}
-								onclick={() => handleFriendshipAction('decline', currentFriend)}>Reject</Button
+								onclick={() => handleFriendshipAction('decline', currentFriend)}
 							>
+								Reject
+							</Button>
 						{/if}
 					</div>
 				</div>

@@ -33,14 +33,14 @@
 		class="max-h-56 w-full object-contain sm:max-h-64"
 	/>
 	<p class="mt-3 text-sm text-gray-600 dark:text-gray-400">
-		Similarity score: <span class="font-medium text-gray-900 dark:text-gray-100"
-			>{result.similarity_score.toFixed(2)}%</span
-		>
+		Similarity score: <span class="font-medium text-gray-900 dark:text-gray-100">
+			{result.similarity_score.toFixed(2)}%
+		</span>
 	</p>
 	<p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-		Uploaded: <span class="font-medium text-gray-900 dark:text-gray-100"
-			>{formatDate(new Date(result.createdAt))}</span
-		>
+		Uploaded: <span class="font-medium text-gray-900 dark:text-gray-100">
+			{formatDate(new Date(result.createdAt))}
+		</span>
 	</p>
 	<div class="mt-2 flex items-center gap-2">
 		<Avatar

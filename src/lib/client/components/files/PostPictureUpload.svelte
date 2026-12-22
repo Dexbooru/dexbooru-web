@@ -124,10 +124,10 @@
 </script>
 
 <Label class="space-y-2 ">
-	<span
-		>Upload up to {maximumImagesAllowed} images, each of which should not exceed {MAXIMUM_POST_IMAGE_UPLOAD_SIZE_MB}
-		MB:</span
-	>
+	<span>
+		Upload up to {maximumImagesAllowed} images, each of which should not exceed {MAXIMUM_POST_IMAGE_UPLOAD_SIZE_MB}
+		MB:
+	</span>
 	<Fileupload
 		id="postPicturesInput"
 		name="postPictures"

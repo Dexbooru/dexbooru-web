@@ -48,9 +48,9 @@
 			<Alert color="red" class="mb-4">
 				<div class="flex items-center gap-2">
 					<ExclamationCircleSolid class="h-5 w-5" />
-					<span class="font-medium"
-						>This post has been rejected by the moderation team and is not visible to the public.</span
-					>
+					<span class="font-medium">
+						This post has been rejected by the moderation team and is not visible to the public.
+					</span>
 				</div>
 			</Alert>
 		{:else if post.moderationStatus === 'PENDING'}

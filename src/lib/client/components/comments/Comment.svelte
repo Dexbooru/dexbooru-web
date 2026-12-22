@@ -134,9 +134,9 @@
 				{/if}
 			</p>
 			<p class="flex flex-wrap items-center gap-x-2 text-sm text-gray-600 dark:text-gray-400">
-				<time datetime={ymdFormat(comment.createdAt)} title={getFormalDateTitle(comment.createdAt)}
-					>{formatDate(comment.createdAt)}</time
-				>
+				<time datetime={ymdFormat(comment.createdAt)} title={getFormalDateTitle(comment.createdAt)}>
+					{formatDate(comment.createdAt)}
+				</time>
 				<button
 					type="button"
 					class="inline-flex rounded p-0.5 text-gray-500 hover:bg-gray-200 hover:text-gray-800 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-gray-200"
@@ -172,15 +172,15 @@
 			<div class="mt-4 flex items-center space-x-3">
 				<Button class="flex space-x-2" color="blue" onclick={handleEditButtonClick}>
 					<PenSolid />
-					<span>Edit</span></Button
-				>
+					<span>Edit</span>
+				</Button>
 			</div>
 
 			<div class="mt-4 flex items-center space-x-3">
 				<Button class="flex space-x-2" color="red" onclick={handleDeleteButtonClick}>
 					<TrashBinSolid />
-					<span>Delete</span></Button
-				>
+					<span>Delete</span>
+				</Button>
 			</div>
 		{/if}
 	</div>

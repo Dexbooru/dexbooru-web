@@ -230,9 +230,9 @@
 				name="isGooglePublic"
 			/>
 
-			<Button disabled={linkedAccountsUpdating} type="submit" class="w-full" size="md"
-				>Update connected apps</Button
-			>
+			<Button disabled={linkedAccountsUpdating} type="submit" class="w-full" size="md">
+				Update connected apps
+			</Button>
 		</form>
 	{/if}
 </div>

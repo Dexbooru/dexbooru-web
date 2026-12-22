@@ -96,15 +96,15 @@
 <svelte:window onresize={onResize} />
 
 {#if resizedImages}
-	<Button size="sm" onclick={handleShowOriginalImageSizesClick}
-		>{showOriginalImageSizes ? 'Revert back to resized sizes' : 'Show original sizes'}</Button
-	>
+	<Button size="sm" onclick={handleShowOriginalImageSizesClick}>
+		{showOriginalImageSizes ? 'Revert back to resized sizes' : 'Show original sizes'}
+	</Button>
 {/if}
 {#if showResizeAlert && resizeRatios.length > 0}
 	<Alert class="gap-3 p-4 text-sm" color="yellow">
-		<span class="font-medium"
-			>Resize notice! Check the table below to view original uploaded files for this image</span
-		>
+		<span class="font-medium">
+			Resize notice! Check the table below to view original uploaded files for this image
+		</span>
 		<br />
 		The images were resized relative to the screen via these ratios respectively: {resizeRatios.join(
 			', ',

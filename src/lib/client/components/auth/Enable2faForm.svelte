@@ -113,18 +113,24 @@
 					<a
 						href="https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2"
 						target="_blank"
-						class="ml-1 text-blue-600 underline dark:text-blue-400">Google Authenticator</a
-					>,
+						class="ml-1 text-blue-600 underline dark:text-blue-400"
+					>
+						Google Authenticator
+					</a>,
 					<a
 						href="https://authy.com/"
 						target="_blank"
-						class="ml-1 text-blue-600 underline dark:text-blue-400">Authy</a
-					>,
+						class="ml-1 text-blue-600 underline dark:text-blue-400"
+					>
+						Authy
+					</a>,
 					<a
 						href="https://www.microsoft.com/en-us/account/authenticator"
 						target="_blank"
-						class="ml-1 text-blue-600 underline dark:text-blue-400">Microsoft Authenticator</a
+						class="ml-1 text-blue-600 underline dark:text-blue-400"
 					>
+						Microsoft Authenticator
+					</a>
 				</p>
 			</div>
 		{/if}

@@ -42,8 +42,9 @@
 			/>
 			<span
 				class="hidden self-center text-xl font-semibold whitespace-nowrap sm:inline dark:text-white"
-				>Dexbooru</span
 			>
+				Dexbooru
+			</span>
 		</NavBrand>
 		<GlobalSearchbar />
 	</div>

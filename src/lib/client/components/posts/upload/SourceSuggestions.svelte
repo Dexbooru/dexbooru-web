@@ -293,8 +293,9 @@
 													>
 														<span
 															class="text-primary-600 dark:text-primary-500 font-medium hover:underline"
-															>{parts.host}</span
 														>
+															{parts.host}
+														</span>
 														<span class="text-gray-500 dark:text-gray-400">{parts.path}</span>
 													</a>
 													{#if sourceLink === url}
@@ -344,9 +345,9 @@
 															{match.indexName}
 														</a>
 													{:else}
-														<span class="font-medium text-gray-900 dark:text-white"
-															>{match.indexName}</span
-														>
+														<span class="font-medium text-gray-900 dark:text-white">
+															{match.indexName}
+														</span>
 													{/if}
 													<p class="text-gray-600 tabular-nums dark:text-gray-300">
 														{formatSimilarity(match.similarity)}

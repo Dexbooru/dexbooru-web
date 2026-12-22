@@ -424,9 +424,9 @@
 			<div class="flex flex-col items-center gap-3 text-center">
 				<div class="flex items-center gap-2">
 					<EnvelopeSolid class="h-6 w-6 shrink-0 text-gray-500 dark:text-gray-400" />
-					<span class="text-lg font-medium text-gray-900 dark:text-white"
-						>Email verification required</span
-					>
+					<span class="text-lg font-medium text-gray-900 dark:text-white">
+						Email verification required
+					</span>
 				</div>
 				<p class="text-gray-600 dark:text-gray-400">
 					You must verify your email before uploading posts. Check your inbox for the verification
@@ -453,9 +453,9 @@
 				<Alert color="red" class="mb-4">
 					<div class="flex items-center gap-2">
 						<ExclamationCircleSolid class="h-5 w-5" />
-						<span class="font-medium"
-							>{duplicates.length} potential duplicate post{duplicates.length > 1 ? 's' : ''} detected!</span
-						>
+						<span class="font-medium">
+							{duplicates.length} potential duplicate post{duplicates.length > 1 ? 's' : ''} detected!
+						</span>
 					</div>
 					<ul class="mt-2 ml-7 space-y-3">
 						{#each duplicates as duplicate (duplicate.id)}
