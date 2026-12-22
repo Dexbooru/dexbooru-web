@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import LabelContainer from '$lib/client/components/labels/LabelContainer.svelte';
-	import { ORDER_BY_TRANSLATION_MAP } from '$lib/client/constants/posts';
+	import LabelContainer from '#lib/client/components/labels/LabelContainer.svelte';
+	import { ORDER_BY_TRANSLATION_MAP } from '#lib/client/constants/posts.ts';
 	import OrderedListOutline from 'flowbite-svelte-icons/OrderedListOutline.svelte';
 	import PalleteSolid from 'flowbite-svelte-icons/PaletteSolid.svelte';
 	import TagSolid from 'flowbite-svelte-icons/TagSolid.svelte';

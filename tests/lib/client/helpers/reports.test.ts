@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { normalizeReportReasonName } from '$lib/client/helpers/reports';
+import { normalizeReportReasonName } from '#lib/client/helpers/reports.ts';
 
 describe('normalizeReportReasonName', () => {
 	it('replaces underscores with spaces and capitalizes', () => {

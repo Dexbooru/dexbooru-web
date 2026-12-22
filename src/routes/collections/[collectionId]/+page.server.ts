@@ -1,5 +1,5 @@
-import { handleGetCollection } from '$lib/server/controllers/collections';
-import type { TPostCollection } from '$lib/shared/types/collections';
+import { handleGetCollection } from '#lib/server/controllers/collections/index.ts';
+import type { TPostCollection } from '#lib/shared/types/collections.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async (event) => {

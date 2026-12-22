@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 
-vi.unmock('$lib/server/db/actions/artist');
+vi.unmock('#lib/server/db/actions/artist.ts');
 
 import { mockPrisma } from '../../mocks/prisma';
 import {
@@ -10,7 +10,7 @@ import {
 	incrementArtistPostCount,
 	findPostsByArtistName,
 	getArtistsWithStartingLetter,
-} from '$lib/server/db/actions/artist';
+} from '#lib/server/db/actions/artist.ts';
 
 describe('artist actions', () => {
 	beforeEach(() => {

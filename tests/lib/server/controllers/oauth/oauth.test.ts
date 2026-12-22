@@ -1,10 +1,11 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { handleGetOauthAuthorizationUrls } from '$lib/server/controllers/oauth/getOauthAuthorizationUrls';
-import { handleOauthChallenge } from '$lib/server/controllers/oauth/oauthChallenge';
+import { handleGetOauthAuthorizationUrls } from '#lib/server/controllers/oauth/getOauthAuthorizationUrls.ts';
+import { handleOauthChallenge } from '#lib/server/controllers/oauth/oauthChallenge.ts';
 import {
 	buildOauthErrorRedirect,
 	buildOauthProcessingUrl,
-} from '$lib/server/controllers/oauth/helpers';
+	redirectToOauthDestination,
+} from '#lib/server/controllers/oauth/helpers.ts';
 import {
 	mockControllerHelpers,
 	mockLinkedAccountActions,
@@ -19,7 +20,7 @@ import {
 } from '../../../../mocks';
 import { redirect } from '@sveltejs/kit';
 import type { RequestEvent } from '@sveltejs/kit';
-import type { Prisma } from '$generated/prisma/client';
+import type { Prisma } from '#generated/prisma/client.ts';
 
 type TUser = Prisma.UserGetPayload<Record<string, never>>;
 type TPreferences = Prisma.UserPreferenceGetPayload<Record<string, never>>;
@@ -104,6 +105,32 @@ describe('oauth controllers', () => {
 		it('should send native errors back to the app return url', () => {
 			expect(buildOauthErrorRedirect('nope', 'dexboorumobile://oauth/process')).toBe(
 				'dexboorumobile://oauth/process?oauthError=nope',
+			);
+		});
+	});
+
+	describe('redirectToOauthDestination', () => {
+		beforeEach(() => {
+			vi.mocked(redirect).mockImplementation(() => {
+				throw { status: 302 };
+			});
+		});
+
+		it('keeps internal oauth destinations as app redirects', () => {
+			expect(() => redirectToOauthDestination('/oauth/process?application=discord')).toThrow({
+				status: 302,
+			});
+			expect(redirect).toHaveBeenCalledWith(302, '/oauth/process?application=discord');
+		});
+
+		it('opts into external redirects for native return urls', () => {
+			expect(() =>
+				redirectToOauthDestination('dexboorumobile://oauth/process?application=discord'),
+			).toThrow({ status: 302 });
+			expect(redirect).toHaveBeenCalledWith(
+				302,
+				'dexboorumobile://oauth/process?application=discord',
+				{ external: true },
 			);
 		});
 	});
@@ -324,6 +351,7 @@ describe('oauth controllers', () => {
 				expect.stringMatching(
 					/^dexboorumobile:\/\/oauth\/process\?.*dexbooru-session=encoded-token/,
 				),
+				{ external: true },
 			);
 		});
 
@@ -348,6 +376,7 @@ describe('oauth controllers', () => {
 				expect.stringMatching(
 					/^exp:\/\/192\.168\.1\.20:8081\/--\/oauth\/process\?.*totpChallengeId=challenge-id/,
 				),
+				{ external: true },
 			);
 		});
 
@@ -363,6 +392,7 @@ describe('oauth controllers', () => {
 			expect(redirect).toHaveBeenCalledWith(
 				302,
 				'dexboorumobile://oauth/process?oauthError=token%20exchange%20failed',
+				{ external: true },
 			);
 		});
 	});

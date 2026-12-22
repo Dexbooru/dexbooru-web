@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ACCOUNT_DELETION_CONFIRMATION_TEXT } from '$lib/shared/constants/auth';
+	import { ACCOUNT_DELETION_CONFIRMATION_TEXT } from '#lib/shared/constants/auth.ts';
 	import Button from 'flowbite-svelte/Button.svelte';
 	import Card from 'flowbite-svelte/Card.svelte';
 	import Input from 'flowbite-svelte/Input.svelte';

@@ -96,12 +96,14 @@ Then('I should see admin-scoped changelog entries', async ({ page }) => {
 
 When('I filter the changelog by category {string}', async ({ page }, categoryLabel: string) => {
 	await page.getByRole('link', { name: categoryLabel, exact: true }).click();
+	await expect(page).toHaveURL(/\/changelog\?category=/);
 });
 
 Then(
 	'every displayed changelog entry should be tagged {string}',
 	async ({ page }, categoryLabel: string) => {
 		const items = page.locator('main ul li');
+		await expect(items.first()).toBeVisible();
 		const count = await items.count();
 		expect(count).toBeGreaterThan(0);
 		for (let i = 0; i < count; i++) {

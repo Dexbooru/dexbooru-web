@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import Image404 from '$lib/client/assets/404graphic.webp';
-	import { ERROR_PAGE_TITLE_MAP } from '$lib/client/constants/pages';
-	import type { TErrorPageType } from '$lib/client/types/page';
+	import Image404 from '#lib/client/assets/404graphic.webp';
+	import { ERROR_PAGE_TITLE_MAP } from '#lib/client/constants/pages.ts';
+	import type { TErrorPageType } from '#lib/client/types/page.ts';
 	import Button from 'flowbite-svelte/Button.svelte';
 	import Img from 'flowbite-svelte/Img.svelte';
 
@@ -50,8 +50,8 @@
 			<p class="text-md mt-2 text-gray-500 dark:text-gray-300">
 				You tried to visit the following route:
 			</p>
-			<code class="mt-1 rounded-md bg-gray-200 p-2 font-mono text-sm dark:bg-gray-800"
-				>{page.url.pathname}
+			<code class="mt-1 rounded-md bg-gray-200 p-2 font-mono text-sm dark:bg-gray-800">
+				{page.url.pathname}
 			</code>
 		{/if}
 

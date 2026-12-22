@@ -1,5 +1,5 @@
-import { MAXIMUM_POSTS_PER_PAGE } from '$lib/shared/constants/posts';
-import type { TPost } from '$lib/shared/types/posts';
+import { MAXIMUM_POSTS_PER_PAGE } from '#lib/shared/constants/posts.ts';
+import type { TPost } from '#lib/shared/types/posts.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import { PUBLIC_POST_SELECTORS } from '../../constants/posts';
 import { findPostsByPage } from '../../db/actions/post';

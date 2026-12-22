@@ -1,16 +1,16 @@
 <script lang="ts">
-	import type { Artist, Tag } from '$generated/prisma/browser';
-	import { updateLabelMetadata } from '$lib/client/api/labels';
-	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '$lib/client/constants/toasts';
-	import { getAuthenticatedUser } from '$lib/client/helpers/context';
+	import type { Artist, Tag } from '#generated/prisma/browser.ts';
+	import { updateLabelMetadata } from '#lib/client/api/labels.ts';
+	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
+	import { getAuthenticatedUser } from '#lib/client/helpers/context.ts';
 	import {
 		MAXIMUM_ARTIST_DESCRIPTION_LENGTH,
 		MAXIMUM_ARTIST_SOCIAL_MEDIA_LENGTH,
 		MAXIMUM_ARTIST_SOCIAL_MEDIAS_LENGTH,
 		MAXIMUM_TAG_DESCRIPTION_LENGTH,
-	} from '$lib/shared/constants/labels';
-	import { URL_REGEX } from '$lib/shared/constants/urls';
-	import type { TApiResponse } from '$lib/shared/types/api';
+	} from '#lib/shared/constants/labels.ts';
+	import { URL_REGEX } from '#lib/shared/constants/urls.ts';
+	import type { TApiResponse } from '#lib/shared/types/api.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import PlusOutline from 'flowbite-svelte-icons/PlusOutline.svelte';
 	import TrashBinSolid from 'flowbite-svelte-icons/TrashBinSolid.svelte';

@@ -1,6 +1,6 @@
 import type { Cookies } from '@sveltejs/kit';
-import { SESSION_ID_KEY } from '$lib/shared/constants/session';
-import { DEXBOORU_NOTIFICATIONS_SESSION_COOKIE_KEY } from '$lib/server/constants/notifications';
+import { SESSION_ID_KEY } from '#lib/shared/constants/session.ts';
+import { DEXBOORU_NOTIFICATIONS_SESSION_COOKIE_KEY } from '#lib/server/constants/notifications.ts';
 import {
 	SESSION_ID_COOKIE_OPTIONS,
 	SESSION_ID_COOKIE_STANDARD_AGE,

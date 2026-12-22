@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { sortSimilarityResultsByCreatedAtDesc } from '$lib/shared/helpers/postImageSimilarity';
-	import type { PostImageSimilarityResult } from '$lib/shared/types/postImageSimilarity';
+	import { sortSimilarityResultsByCreatedAtDesc } from '#lib/shared/helpers/postImageSimilarity.ts';
+	import type { PostImageSimilarityResult } from '#lib/shared/types/postImageSimilarity.ts';
 	import Alert from 'flowbite-svelte/Alert.svelte';
 	import ImagePlaceholder from 'flowbite-svelte/ImagePlaceholder.svelte';
 	import SimilaritySearchResultCard from './SimilaritySearchResultCard.svelte';
@@ -19,9 +19,9 @@
 
 {#if sortedResults.length > 0}
 	<Alert color="green" class="mt-8">
-		<span class="font-medium"
-			>Found {sortedResults.length} similar image{sortedResults.length === 1 ? '' : 's'}</span
-		>
+		<span class="font-medium">
+			Found {sortedResults.length} similar image{sortedResults.length === 1 ? '' : 's'}
+		</span>
 		— ordered by upload date (newest first). Results may include imperfect matches.
 	</Alert>
 {/if}

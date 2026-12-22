@@ -12,7 +12,7 @@ cd "$PROJECT_DIR"
 
 PRISMA_BIN="$PROJECT_DIR/node_modules/.bin/prisma"
 TSX_BIN="$PROJECT_DIR/node_modules/.bin/tsx"
-DOTENV_BIN="$PROJECT_DIR/node_modules/.bin/dotenv"
+DOTENV_BIN="$PROJECT_DIR/node_modules/.bin/dotenv-cli"
 
 if [[ ! -x "$PRISMA_BIN" ]]; then
 	log "prisma binary not found at $PRISMA_BIN"

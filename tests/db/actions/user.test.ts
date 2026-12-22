@@ -1,4 +1,4 @@
-import type { UserRole } from '$generated/prisma/enums';
+import type { UserRole } from '#generated/prisma/enums.ts';
 import {
 	createFriend,
 	createUser,
@@ -7,10 +7,10 @@ import {
 	getUserStatistics,
 	updateEmailVerifiedByUserId,
 	updateUserRoleById,
-} from '$lib/server/db/actions/user';
+} from '#lib/server/db/actions/user.ts';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.unmock('$lib/server/db/actions/user');
+vi.unmock('#lib/server/db/actions/user.ts');
 
 import { mockPrisma } from '../../mocks/prisma';
 

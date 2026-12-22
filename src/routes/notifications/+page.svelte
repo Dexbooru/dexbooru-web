@@ -11,11 +11,11 @@
 		getTypeLabel,
 		onAvatarError,
 		onPostImageError,
-	} from '$lib/client/notifications/notificationHelpers';
-	import { notificationStore } from '$lib/client/notifications/notificationStore';
-	import { getFormalDateTitle, getTimeDifferenceString } from '$lib/shared/helpers/dates';
-	import { groupBy } from '$lib/shared/helpers/util';
-	import type { TRealtimeNotification } from '$lib/shared/types/notifcations';
+	} from '#lib/client/notifications/notificationHelpers.ts';
+	import { notificationStore } from '#lib/client/notifications/notificationStore.ts';
+	import { getFormalDateTitle, getTimeDifferenceString } from '#lib/shared/helpers/dates.ts';
+	import { groupBy } from '#lib/shared/helpers/util.ts';
+	import type { TRealtimeNotification } from '#lib/shared/types/notifcations.ts';
 	import ArrowLeftOutline from 'flowbite-svelte-icons/ArrowLeftOutline.svelte';
 	import ArrowRightOutline from 'flowbite-svelte-icons/ArrowRightOutline.svelte';
 	import BullhornSolid from 'flowbite-svelte-icons/BullhornSolid.svelte';

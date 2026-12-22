@@ -1,42 +1,42 @@
 <script lang="ts">
 	import { afterNavigate, beforeNavigate, goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import DeleteCollectionConfirmationModal from '$lib/client/components/collections/card/DeleteCollectionConfirmationModal.svelte';
-	import EditCollectionModal from '$lib/client/components/collections/card/EditCollectionModal.svelte';
-	import CollectionsPostUpdateModal from '$lib/client/components/collections/CollectionPostUpdateModal.svelte';
-	import ChangelogModal from '$lib/client/components/changelog/ChangelogModal.svelte';
-	import DeleteCommentConfirmationModal from '$lib/client/components/comments/DeleteCommentConfirmationModal.svelte';
-	import EditCommentModal from '$lib/client/components/comments/EditCommentModal.svelte';
-	import ImagePreviewModal from '$lib/client/components/images/ImagePreviewModal.svelte';
-	import LabelMetadataModal from '$lib/client/components/labels/LabelMetadataModal.svelte';
-	import EmailVerificationBanner from '$lib/client/components/auth/EmailVerificationBanner.svelte';
-	import Footer from '$lib/client/components/layout/Footer.svelte';
-	import Navbar from '$lib/client/components/layout/Navbar.svelte';
-	import ScrollToTopButton from '$lib/client/components/layout/ScrollToTopButton.svelte';
-	import PromoteModModal from '$lib/client/components/moderation/PromoteModModal.svelte';
-	import ReportListModal from '$lib/client/components/moderation/ReportListModal.svelte';
-	import ReportModal from '$lib/client/components/moderation/ReportModal.svelte';
-	import DeletePostConfirmationModal from '$lib/client/components/posts/card/DeletePostConfirmationModal.svelte';
-	import EditPostModal from '$lib/client/components/posts/card/EditPostModal.svelte';
-	import HiddenPostModal from '$lib/client/components/posts/container/HiddenPostModal.svelte';
-	import GlobalSearchModal from '$lib/client/components/search/GlobalSearchModal.svelte';
-	import { CHANGELOG_MODAL_NAME } from '$lib/client/constants/layout';
-	import { SUCCESS_TOAST_OPTIONS, TOAST_DEFAULT_OPTIONS } from '$lib/client/constants/toasts';
-	import { getStoredLastSeenChangelogVersion } from '$lib/client/helpers/changelogStorage';
+	import DeleteCollectionConfirmationModal from '#lib/client/components/collections/card/DeleteCollectionConfirmationModal.svelte';
+	import EditCollectionModal from '#lib/client/components/collections/card/EditCollectionModal.svelte';
+	import CollectionsPostUpdateModal from '#lib/client/components/collections/CollectionPostUpdateModal.svelte';
+	import ChangelogModal from '#lib/client/components/changelog/ChangelogModal.svelte';
+	import DeleteCommentConfirmationModal from '#lib/client/components/comments/DeleteCommentConfirmationModal.svelte';
+	import EditCommentModal from '#lib/client/components/comments/EditCommentModal.svelte';
+	import ImagePreviewModal from '#lib/client/components/images/ImagePreviewModal.svelte';
+	import LabelMetadataModal from '#lib/client/components/labels/LabelMetadataModal.svelte';
+	import EmailVerificationBanner from '#lib/client/components/auth/EmailVerificationBanner.svelte';
+	import Footer from '#lib/client/components/layout/Footer.svelte';
+	import Navbar from '#lib/client/components/layout/Navbar.svelte';
+	import ScrollToTopButton from '#lib/client/components/layout/ScrollToTopButton.svelte';
+	import PromoteModModal from '#lib/client/components/moderation/PromoteModModal.svelte';
+	import ReportListModal from '#lib/client/components/moderation/ReportListModal.svelte';
+	import ReportModal from '#lib/client/components/moderation/ReportModal.svelte';
+	import DeletePostConfirmationModal from '#lib/client/components/posts/card/DeletePostConfirmationModal.svelte';
+	import EditPostModal from '#lib/client/components/posts/card/EditPostModal.svelte';
+	import HiddenPostModal from '#lib/client/components/posts/container/HiddenPostModal.svelte';
+	import GlobalSearchModal from '#lib/client/components/search/GlobalSearchModal.svelte';
+	import { CHANGELOG_MODAL_NAME } from '#lib/client/constants/layout.ts';
+	import { SUCCESS_TOAST_OPTIONS, TOAST_DEFAULT_OPTIONS } from '#lib/client/constants/toasts.ts';
+	import { getStoredLastSeenChangelogVersion } from '#lib/client/helpers/changelogStorage.ts';
 	import {
 		getActiveModal,
 		getApplicationConfiguration,
 		getChangelog,
 		initLayoutContexts,
-	} from '$lib/client/helpers/context';
-	import { NULLABLE_USER } from '$lib/shared/constants/auth';
-	import { compareSemver } from '$lib/shared/helpers/semver';
-	import { setAuthenticatedUserForFetch } from '$lib/client/stores/authenticatedUserForFetch';
-	import '$lib/client/fetchWrapper';
+	} from '#lib/client/helpers/context.ts';
+	import { NULLABLE_USER } from '#lib/shared/constants/auth.ts';
+	import { compareSemver } from '#lib/shared/helpers/semver.ts';
+	import { setAuthenticatedUserForFetch } from '#lib/client/stores/authenticatedUserForFetch.ts';
+	import '#lib/client/fetchWrapper.ts';
 	import {
 		destroyDocumentEventListeners,
 		registerDocumentEventListeners,
-	} from '$lib/client/helpers/dom';
+	} from '#lib/client/helpers/dom.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import { SvelteToast } from '@zerodevx/svelte-toast';
 	import NProgress from 'nprogress';
@@ -167,17 +167,21 @@
 			if (isActuallyVerified) {
 				toast.push('Email verified successfully!', SUCCESS_TOAST_OPTIONS);
 			}
-			const url = new URL(page.url);
+			const url = new URL(page.url.href);
 			url.searchParams.delete('emailVerified');
-			goto(url.pathname + url.search, { replaceState: true });
+			goto(url.pathname + url.search, { replace: true });
 		}
 	});
 
-	beforeNavigate(() => {
+	beforeNavigate(({ shallow, type }) => {
+		if (shallow && type === 'goto') return;
+
 		NProgress.start();
 	});
 
-	afterNavigate(() => {
+	afterNavigate(({ shallow, type }) => {
+		if (shallow && type === 'goto') return;
+
 		NProgress.done();
 	});
 </script>

@@ -1,4 +1,4 @@
-import { isModerationRole } from '$lib/shared/helpers/auth/role';
+import { isModerationRole } from '#lib/shared/helpers/auth/role.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import { findUserById } from '../../db/actions/user';
 import { createErrorResponse } from '../../helpers/controllers';

@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 import {
 	handleSendForgotPasswordEmail,
 	handlePasswordUpdateAccountRecovery,
-} from '$lib/server/controllers/users/accountRecovery';
+} from '#lib/server/controllers/users/accountRecovery.ts';
 import {
 	mockUserActions,
 	mockControllerHelpers,
@@ -11,7 +11,7 @@ import {
 	mockPasswordHelpers,
 } from '../../../../mocks';
 import type { RequestEvent } from '@sveltejs/kit';
-import type { Prisma } from '$generated/prisma/client';
+import type { Prisma } from '#generated/prisma/client.ts';
 
 type TUser = Prisma.UserGetPayload<{ select: { id: true; username: true; email: true } }>;
 type TRecoveryAttempt = Prisma.PasswordRecoveryAttemptGetPayload<{

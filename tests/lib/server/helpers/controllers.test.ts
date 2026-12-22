@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 import type { RequestEvent } from '@sveltejs/kit';
-import { SESSION_ID_KEY } from '$lib/shared/constants/session';
-import { NULLABLE_USER } from '$lib/shared/constants/auth';
+import { SESSION_ID_KEY } from '#lib/shared/constants/session.ts';
+import { NULLABLE_USER } from '#lib/shared/constants/auth.ts';
 import { mockSessionHelpers } from '../../../mocks/helpers/sessions';
 import { mockControllerHelpers } from '../../../mocks/helpers/controllers';
 import { mockLogger } from '../../../mocks/logging/logger';
@@ -12,21 +12,21 @@ const {
 	validateAndHandleRequest: realValidateAndHandleRequest,
 	createErrorResponse: realCreateErrorResponse,
 	createSuccessResponse: realCreateSuccessResponse,
-} = await vi.importActual<typeof import('$lib/server/helpers/controllers')>(
-	'$lib/server/helpers/controllers',
+} = await vi.importActual<typeof import('#lib/server/helpers/controllers.ts')>(
+	'#lib/server/helpers/controllers.ts',
 );
 mockControllerHelpers.validateAndHandleRequest.mockImplementation(realValidateAndHandleRequest);
 mockControllerHelpers.createErrorResponse.mockImplementation(realCreateErrorResponse);
 mockControllerHelpers.createSuccessResponse.mockImplementation(realCreateSuccessResponse);
 
-import type { TRequestSchema } from '$lib/server/types/controllers';
+import type { TRequestSchema } from '#lib/server/types/controllers.ts';
 import {
 	isRequestEvent,
 	populateAuthenticatedUser,
 	validateAndHandleRequest,
 	createErrorResponse,
 	createSuccessResponse,
-} from '$lib/server/helpers/controllers';
+} from '#lib/server/helpers/controllers.ts';
 
 function createMockEvent(
 	overrides: Partial<{
@@ -63,8 +63,8 @@ describe('controllers', () => {
 		vi.clearAllMocks();
 		vi.mocked(mockSessionHelpers.getUserClaimsFromEncodedJWTToken).mockReturnValue(null);
 		// Restore real implementations (cleared by clearAllMocks)
-		const actual = await vi.importActual<typeof import('$lib/server/helpers/controllers')>(
-			'$lib/server/helpers/controllers',
+		const actual = await vi.importActual<typeof import('#lib/server/helpers/controllers.ts')>(
+			'#lib/server/helpers/controllers.ts',
 		);
 		mockControllerHelpers.validateAndHandleRequest.mockImplementation(
 			actual.validateAndHandleRequest,

@@ -1,7 +1,10 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import { type LinkedUserAccount, type UserAuthenticationSource } from '$generated/prisma/browser';
-	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '$lib/client/constants/toasts';
+	import {
+		type LinkedUserAccount,
+		type UserAuthenticationSource,
+	} from '#generated/prisma/browser.ts';
+	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import DiscordSolid from 'flowbite-svelte-icons/DiscordSolid.svelte';
 	import GithubSolid from 'flowbite-svelte-icons/GithubSolid.svelte';
@@ -230,9 +233,9 @@
 				name="isGooglePublic"
 			/>
 
-			<Button disabled={linkedAccountsUpdating} type="submit" class="w-full" size="md"
-				>Update connected apps</Button
-			>
+			<Button disabled={linkedAccountsUpdating} type="submit" class="w-full" size="md">
+				Update connected apps
+			</Button>
 		</form>
 	{/if}
 </div>

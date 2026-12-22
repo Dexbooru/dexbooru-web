@@ -2,7 +2,7 @@ import {
 	buildDefaultApplicationConfiguration,
 	type TApplicationConfiguration,
 	type TPartialApplicationConfiguration,
-} from '$lib/shared/applicationConfiguration';
+} from '#lib/shared/applicationConfiguration/index.ts';
 import { loadApplicationConfiguration } from './load';
 import {
 	getApplicationConfigurationFromRedis,

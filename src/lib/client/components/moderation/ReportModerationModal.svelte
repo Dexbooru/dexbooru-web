@@ -1,11 +1,14 @@
 <script lang="ts">
-	import type { PostCollectionReport, PostReport, UserReport } from '$generated/prisma/browser';
-	import { updateReportStatus } from '$lib/client/api/moderation';
-	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '$lib/client/constants/toasts';
-	import { getAuthenticatedUser, getModerationPaginationData } from '$lib/client/helpers/context';
-	import { isOwnerRole } from '$lib/shared/helpers/auth/role';
-	import { formatDate } from '$lib/shared/helpers/dates';
-	import { capitalize } from '$lib/shared/helpers/util';
+	import type { PostCollectionReport, PostReport, UserReport } from '#generated/prisma/browser.ts';
+	import { updateReportStatus } from '#lib/client/api/moderation.ts';
+	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
+	import {
+		getAuthenticatedUser,
+		getModerationPaginationData,
+	} from '#lib/client/helpers/context.ts';
+	import { isOwnerRole } from '#lib/shared/helpers/auth/role.ts';
+	import { formatDate } from '#lib/shared/helpers/dates.ts';
+	import { capitalize } from '#lib/shared/helpers/util.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import Badge from 'flowbite-svelte/Badge.svelte';
 	import Button from 'flowbite-svelte/Button.svelte';
@@ -127,9 +130,9 @@
 			</div>
 			<div>
 				<span class="block font-medium text-gray-500 dark:text-gray-400">Report Type</span>
-				<span class="text-gray-900 dark:text-white"
-					>{capitalize(reportType.replace('Reports', ''))}</span
-				>
+				<span class="text-gray-900 dark:text-white">
+					{capitalize(reportType.replace('Reports', ''))}
+				</span>
 			</div>
 		</div>
 

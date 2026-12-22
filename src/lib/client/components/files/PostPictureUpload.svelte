@@ -1,14 +1,14 @@
 <script lang="ts">
-	import { IMAGE_PREVIEW_MODAL_NAME } from '$lib/client/constants/layout';
-	import { FAILURE_TOAST_OPTIONS } from '$lib/client/constants/toasts';
-	import { getActiveModal } from '$lib/client/helpers/context';
-	import { filesToBase64Strings } from '$lib/client/helpers/images';
+	import { IMAGE_PREVIEW_MODAL_NAME } from '#lib/client/constants/layout.ts';
+	import { FAILURE_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
+	import { getActiveModal } from '#lib/client/helpers/context.ts';
+	import { filesToBase64Strings } from '#lib/client/helpers/images.ts';
 	import {
 		FILE_IMAGE_ACCEPT,
 		MAXIMUM_IMAGES_PER_POST,
 		MAXIMUM_POST_IMAGE_UPLOAD_SIZE_MB,
-	} from '$lib/shared/constants/images';
-	import { isFileImage, isFileImageSmall } from '$lib/shared/helpers/images';
+	} from '#lib/shared/constants/images.ts';
+	import { isFileImage, isFileImageSmall } from '#lib/shared/helpers/images.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import Button from 'flowbite-svelte/Button.svelte';
 	import Fileupload from 'flowbite-svelte/Fileupload.svelte';
@@ -124,10 +124,10 @@
 </script>
 
 <Label class="space-y-2 ">
-	<span
-		>Upload up to {maximumImagesAllowed} images, each of which should not exceed {MAXIMUM_POST_IMAGE_UPLOAD_SIZE_MB}
-		MB:</span
-	>
+	<span>
+		Upload up to {maximumImagesAllowed} images, each of which should not exceed {MAXIMUM_POST_IMAGE_UPLOAD_SIZE_MB}
+		MB:
+	</span>
 	<Fileupload
 		id="postPicturesInput"
 		name="postPictures"

@@ -1,20 +1,20 @@
 <script lang="ts">
-	import DefaultPostCollectionPicture from '$lib/client/assets/default_post_collection_picture.webp';
+	import DefaultPostCollectionPicture from '#lib/client/assets/default_post_collection_picture.webp';
 	import {
 		POST_COLLECTION_IMAGE_FALLBACK_HEIGHT,
 		POST_COLLECTION_IMAGE_FALLBACK_WIDTH,
-	} from '$lib/client/constants/images';
-	import { POSTS_GRID_ANIMATION_DURATION_MS } from '$lib/client/constants/posts';
-	import { getOriginalPostsPage } from '$lib/client/helpers/context';
+	} from '#lib/client/constants/images.ts';
+	import { POSTS_GRID_ANIMATION_DURATION_MS } from '#lib/client/constants/posts.ts';
+	import { getOriginalPostsPage } from '#lib/client/helpers/context.ts';
 	import {
 		computeDownScaledImageRatios,
 		transformImageDimensions,
-	} from '$lib/client/helpers/images';
-	import { formatNumberWithCommas } from '$lib/client/helpers/posts';
-	import { DELETED_ACCOUNT_HEADING } from '$lib/shared/constants/auth';
-	import { ORIGINAL_IMAGE_SUFFIX } from '$lib/shared/constants/images';
-	import { formatDate } from '$lib/shared/helpers/dates';
-	import type { TPostCollection } from '$lib/shared/types/collections';
+	} from '#lib/client/helpers/images.ts';
+	import { formatNumberWithCommas } from '#lib/client/helpers/posts.ts';
+	import { DELETED_ACCOUNT_HEADING } from '#lib/shared/constants/auth.ts';
+	import { ORIGINAL_IMAGE_SUFFIX } from '#lib/shared/constants/images.ts';
+	import { formatDate } from '#lib/shared/helpers/dates.ts';
+	import type { TPostCollection } from '#lib/shared/types/collections.ts';
 	import Alert from 'flowbite-svelte/Alert.svelte';
 	import Button from 'flowbite-svelte/Button.svelte';
 	import Img from 'flowbite-svelte/Img.svelte';
@@ -106,18 +106,18 @@
 	<Alert color="red" class="mb-4">
 		<div class="flex items-center gap-2">
 			<ExclamationCircleSolid class="h-5 w-5" />
-			<span class="font-medium"
-				>This collection has been flagged by the moderation team for content violations.</span
-			>
+			<span class="font-medium">
+				This collection has been flagged by the moderation team for content violations.
+			</span>
 		</div>
 	</Alert>
 {/if}
 
 {#if showResizeAlert && resizeRatios.length > 0}
 	<Alert class="mb-4 gap-3 p-4 text-sm" color="yellow">
-		<span class="font-medium"
-			>Image resized to {resizeRatios[0]}% of original size for better viewing.</span
-		>
+		<span class="font-medium">
+			Image resized to {resizeRatios[0]}% of original size for better viewing.
+		</span>
 		<Button color="alternative" size="xs" onclick={showOriginalImage}>Show Original</Button>
 	</Alert>
 {/if}
@@ -176,8 +176,10 @@
 			{#if collection.author}
 				<a
 					class="text-primary-600 dark:text-primary-500 hover:underline"
-					href="/profile/{collection.author.username}">{collection.author.username}</a
+					href="/profile/{collection.author.username}"
 				>
+					{collection.author.username}
+				</a>
 				<span class="inline-flex max-w-full items-center gap-1 text-sm text-gray-400">
 					<span class="break-all">({collection.author.id})</span>
 					<CopyToClipboardButton

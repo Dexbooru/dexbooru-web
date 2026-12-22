@@ -1,4 +1,4 @@
-import type { TAuthFieldRequirements } from '$lib/shared/types/auth';
+import type { TAuthFieldRequirements } from '#lib/shared/types/auth.ts';
 
 export type TFooterStoreData = {
 	height: number;

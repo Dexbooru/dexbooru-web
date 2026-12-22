@@ -2,9 +2,13 @@ import { describe, expect, it } from 'vitest';
 import {
 	aggregateSauceNaoSuggestions,
 	normalizeSauceNaoResult as normalizeResult,
-} from '$lib/server/helpers/sauceNao/normalize';
-import type { TPostSourceType, TSauceNaoIndex, TSauceNaoMatch } from '$lib/shared/types/sauceNao';
-import type { TSauceNaoResult } from '$lib/server/helpers/sauceNao/schema';
+} from '#lib/server/helpers/sauceNao/normalize.ts';
+import type {
+	TPostSourceType,
+	TSauceNaoIndex,
+	TSauceNaoMatch,
+} from '#lib/shared/types/sauceNao.ts';
+import type { TSauceNaoResult } from '#lib/server/helpers/sauceNao/schema.ts';
 
 const result = (
 	header: TSauceNaoResult['header'],

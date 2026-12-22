@@ -1,4 +1,4 @@
-import type { Artist, Tag } from '$generated/prisma/client';
+import type { Artist, Tag } from '#generated/prisma/client.ts';
 
 export type TSearchSection = 'posts' | 'tags' | 'artists' | 'users' | 'all';
 

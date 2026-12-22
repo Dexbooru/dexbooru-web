@@ -1,12 +1,12 @@
 <script lang="ts">
-	import { HIDDEN_POSTS_MODAL_NAME } from '$lib/client/constants/layout';
+	import { HIDDEN_POSTS_MODAL_NAME } from '#lib/client/constants/layout.ts';
 	import {
 		getActiveModal,
 		getAuthenticatedUser,
 		getAuthenticatedUserPreferences,
 		getBlacklistedPostPage,
 		getNsfwPostPage,
-	} from '$lib/client/helpers/context';
+	} from '#lib/client/helpers/context.ts';
 	import Button from 'flowbite-svelte/Button.svelte';
 	import Modal from 'flowbite-svelte/Modal.svelte';
 	import TabItem from 'flowbite-svelte/TabItem.svelte';
@@ -82,9 +82,9 @@
 		</Tabs>
 
 		{#snippet footer()}
-			<Button onclick={() => activeModal.set({ isOpen: false, focusedModalName: null })}
-				>Close</Button
-			>
+			<Button onclick={() => activeModal.set({ isOpen: false, focusedModalName: null })}>
+				Close
+			</Button>
 		{/snippet}
 	</Modal>
 {/if}

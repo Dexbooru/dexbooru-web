@@ -1,4 +1,4 @@
-import type { TUserNotifications } from '$lib/shared/types/notifcations';
+import type { TUserNotifications } from '#lib/shared/types/notifcations.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import {
 	DEXBOORU_NOTIFICATIONS_API_URL,

@@ -3,7 +3,7 @@ import type {
 	TPasswordValidationLimits,
 	TUsernameRequirements,
 	TUsernameValidationLimits,
-} from '$lib/shared/types/auth';
+} from '#lib/shared/types/auth.ts';
 
 const USERNAME_SPACES_MESSAGE =
 	'The username must not contain any leading, trailing or inline spaces';

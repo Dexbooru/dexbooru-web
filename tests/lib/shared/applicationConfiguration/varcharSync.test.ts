@@ -1,9 +1,9 @@
-import { buildDefaultApplicationConfiguration } from '$lib/shared/applicationConfiguration';
+import { buildDefaultApplicationConfiguration } from '#lib/shared/applicationConfiguration/index.ts';
 import {
 	buildSearchableSyncWarningMessage,
 	getChangedVarcharMappings,
 	getSearchableSyncImpactFromUpdates,
-} from '$lib/shared/applicationConfiguration/varcharSync';
+} from '#lib/shared/applicationConfiguration/varcharSync.ts';
 import { describe, expect, it } from 'vitest';
 
 describe('varchar sync planning', () => {

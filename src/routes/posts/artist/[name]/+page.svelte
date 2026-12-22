@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import PostsWrapper from '$lib/client/components/posts/container/PostsWrapper.svelte';
-	import { updatePostStores } from '$lib/client/helpers/posts';
+	import PostsWrapper from '#lib/client/components/posts/container/PostsWrapper.svelte';
+	import { updatePostStores } from '#lib/client/helpers/posts.ts';
 	import type { PageData } from './$types';
 
 	type Props = {

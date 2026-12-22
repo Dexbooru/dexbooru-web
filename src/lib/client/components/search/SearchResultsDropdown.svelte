@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { FAILURE_TOAST_OPTIONS } from '$lib/client/constants/toasts';
-	import { formatNumberWithCommas } from '$lib/client/helpers/posts';
-	import type { TAppSearchResult } from '$lib/shared/types/search';
+	import { FAILURE_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
+	import { formatNumberWithCommas } from '#lib/client/helpers/posts.ts';
+	import type { TAppSearchResult } from '#lib/shared/types/search.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import PalleteSolid from 'flowbite-svelte-icons/PaletteSolid.svelte';
 	import TagSolid from 'flowbite-svelte-icons/TagSolid.svelte';
@@ -54,8 +54,8 @@
 						<TagSolid class="mr-2 h-5 w-5 text-gray-700 dark:text-gray-300" />
 						<span class="text-gray-900 dark:text-gray-100">{tag.name + ' '}</span>
 						<span class="text-gray-900 dark:text-gray-100">
-							[{formatNumberWithCommas(tag.postCount)}]</span
-						>
+							[{formatNumberWithCommas(tag.postCount)}]
+						</span>
 					</button>
 				{/each}
 			</ul>
@@ -77,8 +77,8 @@
 						<PalleteSolid class="mr-2 h-5 w-5 text-gray-700 dark:text-gray-300" />
 						<span class="text-gray-900 dark:text-gray-100">{artist.name + ' '}</span>
 						<span class="text-gray-900 dark:text-gray-100">
-							[{formatNumberWithCommas(artist.postCount)}]</span
-						>
+							[{formatNumberWithCommas(artist.postCount)}]
+						</span>
 					</button>
 				{/each}
 			</ul>

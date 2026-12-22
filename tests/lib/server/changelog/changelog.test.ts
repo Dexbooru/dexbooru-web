@@ -7,9 +7,12 @@ import {
 	getCurrentAppVersion,
 	getLatestReleaseVersion,
 	loadChangelogDocument,
-} from '$lib/server/changelog/load';
-import { escapeMarkdownText, renderChangelogMarkdown } from '$lib/server/changelog/renderMarkdown';
-import { parseChangelogDocument } from '$lib/server/changelog/schema';
+} from '#lib/server/changelog/load.ts';
+import {
+	escapeMarkdownText,
+	renderChangelogMarkdown,
+} from '#lib/server/changelog/renderMarkdown.ts';
+import { parseChangelogDocument } from '#lib/server/changelog/schema.ts';
 import {
 	inferSemverBumpFromEntries,
 	parseCommitToEntry,

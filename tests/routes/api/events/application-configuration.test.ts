@@ -1,13 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { buildDefaultApplicationConfiguration } from '$lib/shared/applicationConfiguration';
+import { buildDefaultApplicationConfiguration } from '#lib/shared/applicationConfiguration/index.ts';
 
 const listeners = new Map<string, ((payload: unknown) => void)[]>();
 
-vi.mock('$lib/server/applicationConfiguration', () => ({
+vi.mock('#lib/server/applicationConfiguration/index.ts', () => ({
 	getApplicationConfiguration: vi.fn(async () => buildDefaultApplicationConfiguration()),
 }));
 
-vi.mock('$lib/server/events/applicationConfiguration', () => ({
+vi.mock('#lib/server/events/applicationConfiguration.ts', () => ({
 	applicationConfigurationEmitter: {
 		on: vi.fn((event: string, callback: (payload: unknown) => void) => {
 			const currentListeners = listeners.get(event) ?? [];

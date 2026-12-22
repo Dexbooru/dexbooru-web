@@ -1,5 +1,5 @@
-import { NULLABLE_USER } from '$lib/shared/constants/auth';
-import type { TCollectionPaginationData } from '$lib/shared/types/collections';
+import { NULLABLE_USER } from '#lib/shared/constants/auth.ts';
+import type { TCollectionPaginationData } from '#lib/shared/types/collections.ts';
 import { isRedirect, redirect, type RequestEvent } from '@sveltejs/kit';
 import { PUBLIC_POST_COLLECTION_SELECTORS } from '../../constants/collections';
 import { findCollectionsByAuthorId } from '../../db/actions/collection';

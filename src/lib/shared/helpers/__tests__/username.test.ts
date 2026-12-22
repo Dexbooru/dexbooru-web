@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { APPLICATION_CONFIGURATION_DEFAULTS } from '$lib/shared/applicationConfiguration/defaults';
+import { APPLICATION_CONFIGURATION_DEFAULTS } from '#lib/shared/applicationConfiguration/defaults.ts';
 import { getUsernameRequirements } from '../auth/username';
 
 const defaultUsernameLimits = {

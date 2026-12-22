@@ -6,7 +6,7 @@ const { mockFindCollectionById, mockUpdateCollectionModerationStatus } = vi.hois
 	mockUpdateCollectionModerationStatus: vi.fn(),
 }));
 
-vi.mock('$lib/server/db/actions/collection', () => ({
+vi.mock('#lib/server/db/actions/collection.ts', () => ({
 	findCollectionById: mockFindCollectionById,
 	updateCollectionModerationStatus: mockUpdateCollectionModerationStatus,
 }));
@@ -17,10 +17,10 @@ import {
 	mockSessionHelpers,
 	mockUserActions,
 } from '../../../../mocks';
-import { handleGetOwnerResourceModerationStatus } from '$lib/server/controllers/moderation/getOwnerResourceModerationStatus';
-import { handleOwnerAmendResourceModerationStatus } from '$lib/server/controllers/moderation/ownerAmendResourceModerationStatus';
-import { handleOwnerRoleCheck } from '$lib/server/controllers/moderation/ownerRoleCheck';
-import { handleUpdatePostModerationStatus } from '$lib/server/controllers/moderation/updatePostModerationStatus';
+import { handleGetOwnerResourceModerationStatus } from '#lib/server/controllers/moderation/getOwnerResourceModerationStatus.ts';
+import { handleOwnerAmendResourceModerationStatus } from '#lib/server/controllers/moderation/ownerAmendResourceModerationStatus.ts';
+import { handleOwnerRoleCheck } from '#lib/server/controllers/moderation/ownerRoleCheck.ts';
+import { handleUpdatePostModerationStatus } from '#lib/server/controllers/moderation/updatePostModerationStatus.ts';
 
 const OWNER_ID = '10000000-0000-4000-8000-000000000001';
 const MODERATOR_ID = '20000000-0000-4000-8000-000000000002';

@@ -20,4 +20,4 @@ export const mockUserActions = {
 	updateUserModerationStatus: vi.fn(),
 };
 
-vi.mock('$lib/server/db/actions/user', () => mockUserActions);
+vi.mock('#lib/server/db/actions/user.ts', () => mockUserActions);

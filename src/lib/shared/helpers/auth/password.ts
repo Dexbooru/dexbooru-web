@@ -1,5 +1,5 @@
-import { SPECIAL_CHARACTER_REGEX } from '$lib/shared/constants/auth';
-import type { TAuthFieldRequirements, TPasswordValidationLimits } from '$lib/shared/types/auth';
+import { SPECIAL_CHARACTER_REGEX } from '#lib/shared/constants/auth.ts';
+import type { TAuthFieldRequirements, TPasswordValidationLimits } from '#lib/shared/types/auth.ts';
 import { buildPasswordRequirementMessages } from './requirementMessages';
 
 export const getPasswordRequirements = (

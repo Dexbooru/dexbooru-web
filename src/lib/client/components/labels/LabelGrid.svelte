@@ -1,13 +1,13 @@
 <script lang="ts">
-	import type { Artist, Tag } from '$generated/prisma/browser';
-	import { getArtists } from '$lib/client/api/artists';
-	import { getTags } from '$lib/client/api/tags';
-	import { CHAR_OPTIONS_LOWERCASE } from '$lib/client/constants/labels';
-	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '$lib/client/constants/toasts';
-	import { formatNumberWithCommas } from '$lib/client/helpers/posts';
-	import { MAXIMUM_LABELS_PER_PAGE } from '$lib/shared/constants/labels';
-	import { renderLabel } from '$lib/shared/helpers/labels';
-	import type { TApiResponse } from '$lib/shared/types/api';
+	import type { Artist, Tag } from '#generated/prisma/browser.ts';
+	import { getArtists } from '#lib/client/api/artists.ts';
+	import { getTags } from '#lib/client/api/tags.ts';
+	import { CHAR_OPTIONS_LOWERCASE } from '#lib/client/constants/labels.ts';
+	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
+	import { formatNumberWithCommas } from '#lib/client/helpers/posts.ts';
+	import { MAXIMUM_LABELS_PER_PAGE } from '#lib/shared/constants/labels.ts';
+	import { renderLabel } from '#lib/shared/helpers/labels.ts';
+	import type { TApiResponse } from '#lib/shared/types/api.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import PalleteSolid from 'flowbite-svelte-icons/PaletteSolid.svelte';
 	import TagSolid from 'flowbite-svelte-icons/TagSolid.svelte';
@@ -82,8 +82,9 @@
 				disabled={loadingLabels}
 				onclick={(event: Event) => getLabelsOnCurrentPage(event, false)}
 				class="m-1 items-center justify-center rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-900 focus-within:ring-gray-200 hover:bg-gray-100 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:focus-within:ring-gray-700 dark:hover:border-gray-600 dark:hover:bg-gray-700"
-				>{option}</Button
 			>
+				{option}
+			</Button>
 		{/each}
 	</div>
 
@@ -95,11 +96,11 @@
 						class="inline-flex justify-center space-x-2 rounded border p-2 text-center leading-none hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700"
 						href="/posts/{labelType}/{encodeURIComponent(label)}"
 					>
-						<span class="mt-0.5"
-							># {renderLabel(label, labelType, false)} - {formatNumberWithCommas(
+						<span class="mt-0.5">
+							# {renderLabel(label, labelType, false)} - {formatNumberWithCommas(
 								labelCounts.get(label) ?? 0,
-							)}</span
-						>
+							)}
+						</span>
 						{#if labelType === 'tag'}
 							<TagSolid />
 						{:else}
@@ -119,8 +120,10 @@
 		<Button
 			class="mr-auto ml-auto w-full lg:w-1/3"
 			onclick={(event: Event) => getLabelsOnCurrentPage(event, true)}
-			color="blue">Load more {labelType}s</Button
+			color="blue"
 		>
+			Load more {labelType}s
+		</Button>
 	{/if}
 
 	{#if !loadingLabels && hasLoadedLabelsOnce && labels.length === 0}

@@ -1,13 +1,13 @@
+import type { Handle, HandleServerError, ServerInit } from '@sveltejs/kit/hooks';
 import { setInterval } from 'node:timers';
-import { building, dev } from '$app/environment';
-import { ensureApplicationConfigurationLoaded } from '$lib/server/applicationConfiguration';
-import { SAUCENAO_INDEX_CATALOG_SYNC_INTERVAL_MS } from '$lib/server/constants/sauceNao';
-import { populateAuthenticatedUser } from '$lib/server/helpers/controllers';
-import { syncSauceNaoIndexCatalog } from '$lib/server/helpers/sauceNao/indexCatalog';
-import logger from '$lib/server/logging/logger';
-import { runStartupPreflightChecks } from '$lib/server/preflight';
-import { ensureUploadPipelineBootstrapped } from '$lib/server/uploads/bootstrap';
-import type { Handle, HandleServerError, ServerInit } from '@sveltejs/kit';
+import { building, dev } from '$app/env';
+import { ensureApplicationConfigurationLoaded } from '#lib/server/applicationConfiguration/index.ts';
+import { SAUCENAO_INDEX_CATALOG_SYNC_INTERVAL_MS } from '#lib/server/constants/sauceNao.ts';
+import { populateAuthenticatedUser } from '#lib/server/helpers/controllers.ts';
+import { syncSauceNaoIndexCatalog } from '#lib/server/helpers/sauceNao/indexCatalog.ts';
+import logger from '#lib/server/logging/logger.ts';
+import { runStartupPreflightChecks } from '#lib/server/preflight/index.ts';
+import { ensureUploadPipelineBootstrapped } from '#lib/server/uploads/bootstrap.ts';
 
 const syncSauceNaoIndexCatalogInBackground = () => {
 	void syncSauceNaoIndexCatalog().catch((error) => {
@@ -35,11 +35,18 @@ export const handle: Handle = async ({ event, resolve }) => {
 	return await resolve(event);
 };
 
-export const handleError: HandleServerError = async ({ error }) => {
-	logger.error((error as Error).toString());
+export const handleError: HandleServerError = async ({ kind, error }) => {
+	if (kind === 'app' || kind === 'framework' || kind === 'validation') {
+		return error;
+	}
 
-	const errorMessage = dev ? (error as Error).toString() : 'Internal Server Error';
+	logger.error(error instanceof Error ? (error.stack ?? error.message) : String(error));
+
 	return {
-		message: errorMessage,
+		message: dev
+			? error instanceof Error
+				? error.toString()
+				: String(error)
+			: 'Internal Server Error',
 	};
 };

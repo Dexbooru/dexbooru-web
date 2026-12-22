@@ -1,13 +1,13 @@
 <script lang="ts">
-	import { getAuthenticatedUserPreferences } from '$lib/client/helpers/context';
-	import { formatNumberWithCommas } from '$lib/client/helpers/posts';
-	import { DELETED_ACCOUNT_HEADING } from '$lib/shared/constants/auth';
+	import { getAuthenticatedUserPreferences } from '#lib/client/helpers/context.ts';
+	import { formatNumberWithCommas } from '#lib/client/helpers/posts.ts';
+	import { DELETED_ACCOUNT_HEADING } from '#lib/shared/constants/auth.ts';
 	import {
 		COLLECTION_DESCRIPTION_PREVIEW_LENGTH,
 		COLLECTION_TITLE_PREVIEW_LENGTH,
-	} from '$lib/shared/constants/collections';
-	import { formatDate } from '$lib/shared/helpers/dates';
-	import type { TPostCollection } from '$lib/shared/types/collections';
+	} from '#lib/shared/constants/collections.ts';
+	import { formatDate } from '#lib/shared/helpers/dates.ts';
+	import type { TPostCollection } from '#lib/shared/types/collections.ts';
 	import Avatar from 'flowbite-svelte/Avatar.svelte';
 	import Card from 'flowbite-svelte/Card.svelte';
 	import ImageCarousel from '../../images/ImageCarousel.svelte';
@@ -90,9 +90,9 @@
 			<p class="text-base dark:text-white">Created Date</p>
 			<div class="flex flex-wrap space-x-2 align-middle">
 				<p class="text-md dark:text-white">
-					<span class="text-sm leading-none dark:text-gray-400"
-						>{formatDate(collection.createdAt)}</span
-					>
+					<span class="text-sm leading-none dark:text-gray-400">
+						{formatDate(collection.createdAt)}
+					</span>
 				</p>
 			</div>
 		{/if}

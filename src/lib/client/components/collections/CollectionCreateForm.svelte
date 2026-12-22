@@ -1,21 +1,21 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '$lib/client/constants/toasts';
+	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
 	import {
 		getApplicationConfiguration,
 		getCollectionPage,
 		getCollectionPaginationData,
 		getOriginalCollectionPage,
 		getUserCollections,
-	} from '$lib/client/helpers/context';
-	import { filesToBase64Strings } from '$lib/client/helpers/images';
+	} from '#lib/client/helpers/context.ts';
+	import { filesToBase64Strings } from '#lib/client/helpers/images.ts';
 	import {
 		COLLECTION_THUMBNAIL_HEIGHT,
 		COLLECTION_THUMBNAIL_WIDTH,
 		FILE_IMAGE_ACCEPT,
-	} from '$lib/shared/constants/images';
-	import { isFileImage } from '$lib/shared/helpers/images';
-	import type { TPostCollection } from '$lib/shared/types/collections';
+	} from '#lib/shared/constants/images.ts';
+	import { isFileImage } from '#lib/shared/helpers/images.ts';
+	import type { TPostCollection } from '#lib/shared/types/collections.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import CalendarEditSolid from 'flowbite-svelte-icons/CalendarEditSolid.svelte';
 	import Button from 'flowbite-svelte/Button.svelte';
@@ -185,9 +185,9 @@
 	class="mb-6"
 >
 	<div class="mb-6">
-		<Label for="title" class="mb-2 block "
-			>Title (max of {$applicationConfiguration.maximumCollectionTitleLength} characters):</Label
-		>
+		<Label for="title" class="mb-2 block ">
+			Title (max of {$applicationConfiguration.maximumCollectionTitleLength} characters):
+		</Label>
 		<Input
 			name="title"
 			bind:value={title}
@@ -200,9 +200,9 @@
 		</p>
 	</div>
 	<div class="mb-6">
-		<Label for="description" class="mb-2 "
-			>Description (max of {$applicationConfiguration.maximumCollectionDescriptionLength} characters):</Label
-		>
+		<Label for="description" class="mb-2 ">
+			Description (max of {$applicationConfiguration.maximumCollectionDescriptionLength} characters):
+		</Label>
 		<Textarea
 			placeholder="Enter a description"
 			maxlength={$applicationConfiguration.maximumCollectionDescriptionLength}
@@ -222,10 +222,10 @@
 	</div>
 
 	<div class="mb-6">
-		<Label for="collectionThumbnail" class="mb-2 "
-			>Collection Thumbnnail (maximum image size is {$applicationConfiguration.maximumCollectionThumbnailSizeMb}
-			MB)</Label
-		>
+		<Label for="collectionThumbnail" class="mb-2 ">
+			Collection Thumbnnail (maximum image size is {$applicationConfiguration.maximumCollectionThumbnailSizeMb}
+			MB)
+		</Label>
 		<Fileupload
 			onchange={onFileChange}
 			accept={FILE_IMAGE_ACCEPT.join(',')}

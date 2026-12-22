@@ -1,17 +1,17 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { deletePost } from '$lib/client/api/posts';
-	import { DELETE_POST_MODAL_NAME } from '$lib/client/constants/layout';
-	import { INDIVIDUAL_POST_PATH_REGEX } from '$lib/client/constants/posts';
-	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '$lib/client/constants/toasts';
+	import { deletePost } from '#lib/client/api/posts.ts';
+	import { DELETE_POST_MODAL_NAME } from '#lib/client/constants/layout.ts';
+	import { INDIVIDUAL_POST_PATH_REGEX } from '#lib/client/constants/posts.ts';
+	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
 	import {
 		getActiveModal,
 		getOriginalPostsPage,
 		getPostPaginationData,
 		getPostsPage,
-	} from '$lib/client/helpers/context';
-	import type { TPost } from '$lib/shared/types/posts';
+	} from '#lib/client/helpers/context.ts';
+	import type { TPost } from '#lib/shared/types/posts.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import ExclamationCircleOutline from 'flowbite-svelte-icons/ExclamationCircleOutline.svelte';
 	import Button from 'flowbite-svelte/Button.svelte';
@@ -91,12 +91,14 @@
 		<h3 class="mb-5 text-lg font-normal text-gray-500 dark:text-gray-400">
 			Are you sure you want to delete this post?
 		</h3>
-		<Button disabled={postDeletionLoading} onclick={handleDeletePost} color="red" class="me-2"
-			>Yes, I'm sure</Button
-		>
+		<Button disabled={postDeletionLoading} onclick={handleDeletePost} color="red" class="me-2">
+			Yes, I'm sure
+		</Button>
 		<Button
 			onclick={() => activeModal.set({ isOpen: false, focusedModalName: null })}
-			color="alternative">No, cancel</Button
+			color="alternative"
 		>
+			No, cancel
+		</Button>
 	</div>
 </Modal>

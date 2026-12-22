@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { TPostImageSimilarityConfiguration } from '$lib/client/types/postImageSimilarity';
-	import { FILE_IMAGE_ACCEPT } from '$lib/shared/constants/images';
-	import { MAXIMUM_POST_DESCRIPTION_LENGTH } from '$lib/shared/constants/posts';
+	import type { TPostImageSimilarityConfiguration } from '#lib/client/types/postImageSimilarity.ts';
+	import { FILE_IMAGE_ACCEPT } from '#lib/shared/constants/images.ts';
+	import { MAXIMUM_POST_DESCRIPTION_LENGTH } from '#lib/shared/constants/posts.ts';
 	import Badge from 'flowbite-svelte/Badge.svelte';
 	import Fileupload from 'flowbite-svelte/Fileupload.svelte';
 	import Input from 'flowbite-svelte/Input.svelte';

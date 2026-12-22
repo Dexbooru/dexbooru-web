@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { MAXIMUM_SOURCE_LINK_LENGTH } from '$lib/shared/constants/posts';
+	import { MAXIMUM_SOURCE_LINK_LENGTH } from '#lib/shared/constants/posts.ts';
 	import Input from 'flowbite-svelte/Input.svelte';
 	import Label from 'flowbite-svelte/Label.svelte';
 

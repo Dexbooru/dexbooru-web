@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '$lib/client/constants/toasts';
-	import { getAuthenticatedUser } from '$lib/client/helpers/context';
-	import { isFileImage, isFileImageSmall } from '$lib/shared/helpers/images';
+	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
+	import { getAuthenticatedUser } from '#lib/client/helpers/context.ts';
+	import { isFileImage, isFileImageSmall } from '#lib/shared/helpers/images.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import Button from 'flowbite-svelte/Button.svelte';
 	import Card from 'flowbite-svelte/Card.svelte';
@@ -79,9 +79,9 @@
 	>
 		<ProfilePictureUpload bind:profilePictureFile isChangingProfilePicture />
 		<span class="text-center dark:text-white">------- OR -------</span>
-		<Checkbox onchange={onRemoveProfileCheckedChange} bind:checked={removeProfilePicture}
-			>Remove Profile Picture</Checkbox
-		>
+		<Checkbox onchange={onRemoveProfileCheckedChange} bind:checked={removeProfilePicture}>
+			Remove Profile Picture
+		</Checkbox>
 		<Input type="hidden" name="removeProfilePicture" value={removeProfilePicture.toString()} />
 		<Button
 			disabled={changeProfileSubmitDisabled}

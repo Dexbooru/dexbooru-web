@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '$lib/client/constants/toasts';
+	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
 	import {
 		getApplicationConfiguration,
 		getAuthenticatedUser,
 		getAuthenticatedUserPreferences,
-	} from '$lib/client/helpers/context';
-	import { applyCustomSiteWideCss } from '$lib/client/helpers/dom';
-	import type { TUser } from '$lib/shared/types/users';
+	} from '#lib/client/helpers/context.ts';
+	import { applyCustomSiteWideCss } from '#lib/client/helpers/dom.ts';
+	import type { TUser } from '#lib/shared/types/users.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import Button from 'flowbite-svelte/Button.svelte';
 	import Card from 'flowbite-svelte/Card.svelte';
@@ -74,10 +74,10 @@
 		class="flex flex-col space-y-4"
 	>
 		<Label class="mb-3 space-y-2">
-			<span
-				>Custom Site-wide CSS (max of {$applicationConfiguration.maximumSiteWideCssLength}
-				characters)</span
-			>
+			<span>
+				Custom Site-wide CSS (max of {$applicationConfiguration.maximumSiteWideCssLength}
+				characters)
+			</span>
 			<Textarea
 				class="w-full"
 				maxlength={$applicationConfiguration.maximumSiteWideCssLength}
@@ -128,8 +128,8 @@
 			<input name="hideImageCarousel" type="hidden" value={hideImageCarousel} />
 		</div>
 
-		<Button disabled={interfacePreferenceChanging} type="submit" color="primary"
-			>Save Interface Preferences</Button
-		>
+		<Button disabled={interfacePreferenceChanging} type="submit" color="primary">
+			Save Interface Preferences
+		</Button>
 	</form>
 </Card>

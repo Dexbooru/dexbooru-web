@@ -1,7 +1,7 @@
 import type {
 	TApplicationConfiguration,
 	TPartialApplicationConfiguration,
-} from '$lib/shared/applicationConfiguration';
+} from '#lib/shared/applicationConfiguration/index.ts';
 import { getApiAuthHeaders } from '../helpers/auth';
 
 const APPLICATION_CONFIGURATION_API_URL = '/api/application-configuration';

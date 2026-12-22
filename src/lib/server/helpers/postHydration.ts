@@ -1,4 +1,4 @@
-import type { TPost } from '$lib/shared/types/posts';
+import type { TPost } from '#lib/shared/types/posts.ts';
 
 export const assignTagAndArtistEntities = (post: TPost) => {
 	post.tags = post.tagString

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getQueryParts } from '$lib/client/helpers/search';
+import { getQueryParts } from '#lib/client/helpers/search.ts';
 
 describe('getQueryParts', () => {
 	it('returns single normal part when query does not match', () => {

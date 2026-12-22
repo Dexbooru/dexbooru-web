@@ -4,7 +4,7 @@ import type {
 	PostSourceType,
 	Prisma,
 	UserRole,
-} from '$generated/prisma/client';
+} from '#generated/prisma/client.ts';
 import type { DefaultArgs } from '@prisma/client/runtime/client';
 import type { TComment } from './comments';
 import type { TPostSourceType } from './sauceNao';

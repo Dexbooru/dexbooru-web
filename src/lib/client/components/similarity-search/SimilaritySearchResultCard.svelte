@@ -1,9 +1,9 @@
 <script lang="ts">
-	import DefaultPostPicture from '$lib/client/assets/default_post_picture.webp';
-	import DefaultProfilePicture from '$lib/client/assets/default_profile_picture.webp';
-	import { DELETED_ACCOUNT_HEADING } from '$lib/shared/constants/auth';
-	import { formatDate } from '$lib/shared/helpers/dates';
-	import type { PostImageSimilarityResult } from '$lib/shared/types/postImageSimilarity';
+	import DefaultPostPicture from '#lib/client/assets/default_post_picture.webp';
+	import DefaultProfilePicture from '#lib/client/assets/default_profile_picture.webp';
+	import { DELETED_ACCOUNT_HEADING } from '#lib/shared/constants/auth.ts';
+	import { formatDate } from '#lib/shared/helpers/dates.ts';
+	import type { PostImageSimilarityResult } from '#lib/shared/types/postImageSimilarity.ts';
 	import Avatar from 'flowbite-svelte/Avatar.svelte';
 	import Card from 'flowbite-svelte/Card.svelte';
 	import Img from 'flowbite-svelte/Img.svelte';
@@ -33,14 +33,14 @@
 		class="max-h-56 w-full object-contain sm:max-h-64"
 	/>
 	<p class="mt-3 text-sm text-gray-600 dark:text-gray-400">
-		Similarity score: <span class="font-medium text-gray-900 dark:text-gray-100"
-			>{result.similarity_score.toFixed(2)}%</span
-		>
+		Similarity score: <span class="font-medium text-gray-900 dark:text-gray-100">
+			{result.similarity_score.toFixed(2)}%
+		</span>
 	</p>
 	<p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-		Uploaded: <span class="font-medium text-gray-900 dark:text-gray-100"
-			>{formatDate(new Date(result.createdAt))}</span
-		>
+		Uploaded: <span class="font-medium text-gray-900 dark:text-gray-100">
+			{formatDate(new Date(result.createdAt))}
+		</span>
 	</p>
 	<div class="mt-2 flex items-center gap-2">
 		<Avatar

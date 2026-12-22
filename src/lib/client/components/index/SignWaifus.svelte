@@ -1,14 +1,14 @@
 <script lang="ts">
-	import Waifu0 from '$lib/client/assets/signs/0.png';
-	import Waifu1 from '$lib/client/assets/signs/1.png';
-	import Waifu2 from '$lib/client/assets/signs/2.png';
-	import Waifu3 from '$lib/client/assets/signs/3.png';
-	import Waifu4 from '$lib/client/assets/signs/4.png';
-	import Waifu5 from '$lib/client/assets/signs/5.png';
-	import Waifu6 from '$lib/client/assets/signs/6.png';
-	import Waifu7 from '$lib/client/assets/signs/7.png';
-	import Waifu8 from '$lib/client/assets/signs/8.png';
-	import Waifu9 from '$lib/client/assets/signs/9.png';
+	import Waifu0 from '#lib/client/assets/signs/0.png';
+	import Waifu1 from '#lib/client/assets/signs/1.png';
+	import Waifu2 from '#lib/client/assets/signs/2.png';
+	import Waifu3 from '#lib/client/assets/signs/3.png';
+	import Waifu4 from '#lib/client/assets/signs/4.png';
+	import Waifu5 from '#lib/client/assets/signs/5.png';
+	import Waifu6 from '#lib/client/assets/signs/6.png';
+	import Waifu7 from '#lib/client/assets/signs/7.png';
+	import Waifu8 from '#lib/client/assets/signs/8.png';
+	import Waifu9 from '#lib/client/assets/signs/9.png';
 
 	type Props = {
 		postCount: number;

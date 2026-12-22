@@ -1,5 +1,5 @@
-import { NULLABLE_USER } from '$lib/shared/constants/auth';
-import { SESSION_ID_KEY } from '$lib/shared/constants/session';
+import { NULLABLE_USER } from '#lib/shared/constants/auth.ts';
+import { SESSION_ID_KEY } from '#lib/shared/constants/session.ts';
 import { isRedirect, redirect, type RequestEvent } from '@sveltejs/kit';
 import { findUserByName, findUserById, findUserByEmail } from '../../db/actions/user';
 import { findUserPreferences } from '../../db/actions/preference';
@@ -15,7 +15,7 @@ import { generateEncodedUserTokenFromRecord } from '../../helpers/sessions';
 import { createTotpChallenge } from '../../helpers/totp';
 import { UserAuthFormSchema, UserAuthEndpointSchema } from '../request-schemas/users';
 import { SESSION_JWT_API_ENDPOINT_AGE, type CookieSerializeOptions } from '../../constants/cookies';
-import type { TUser } from '$lib/shared/types/users';
+import type { TUser } from '#lib/shared/types/users.ts';
 import type { TRequestSchema } from '../../types/controllers';
 import logger from '../../logging/logger';
 

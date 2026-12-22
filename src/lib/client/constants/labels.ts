@@ -3,7 +3,7 @@ export const MAXIMUM_RENDERABLE_ARTISTS = 15;
 export const LABEL_CUT_THRESHOLD = 0.45;
 export const LABEL_CUT_LENGTH = 20;
 
-export { TAG_RATING_CLASS_LABELS } from '$lib/shared/constants/tagRating';
+export { TAG_RATING_CLASS_LABELS } from '#lib/shared/constants/tagRating.ts';
 
 export const CHAR_OPTIONS_DIGITS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
 

@@ -1,5 +1,5 @@
-import { emitUploadFailure, emitUploadProgress } from '$lib/server/events/uploadStatus';
-import { ORIGINAL_IMAGE_SUFFIX } from '$lib/shared/constants/images';
+import { emitUploadFailure, emitUploadProgress } from '#lib/server/events/uploadStatus.ts';
+import { ORIGINAL_IMAGE_SUFFIX } from '#lib/shared/constants/images.ts';
 import { isRedirect, redirect, type RequestEvent } from '@sveltejs/kit';
 import {
 	createErrorResponse,

@@ -1,4 +1,4 @@
-import { building } from '$app/environment';
+import { building } from '$app/env';
 import { assertS3BucketsReachable } from '../aws/actions/s3';
 import { assertChangelogReady } from '../changelog/load';
 import logger from '../logging/logger';

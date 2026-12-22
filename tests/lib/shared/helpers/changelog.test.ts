@@ -6,8 +6,8 @@ import {
 	getAllowedAudiencesForRole,
 	getUnseenChangelogReleases,
 	paginateChangelogReleases,
-} from '$lib/shared/helpers/changelog';
-import type { TChangelogRelease } from '$lib/shared/types/changelog';
+} from '#lib/shared/helpers/changelog.ts';
+import type { TChangelogRelease } from '#lib/shared/types/changelog.ts';
 
 const SAMPLE_RELEASES: TChangelogRelease[] = [
 	{

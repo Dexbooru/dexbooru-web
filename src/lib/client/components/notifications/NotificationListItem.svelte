@@ -9,9 +9,9 @@
 		getPostImageUrl,
 		onAvatarError,
 		onPostImageError,
-	} from '$lib/client/notifications/notificationHelpers';
-	import { notificationStore } from '$lib/client/notifications/notificationStore';
-	import type { TRealtimeNotification } from '$lib/shared/types/notifcations';
+	} from '#lib/client/notifications/notificationHelpers.ts';
+	import { notificationStore } from '#lib/client/notifications/notificationStore.ts';
+	import type { TRealtimeNotification } from '#lib/shared/types/notifcations.ts';
 	import CheckCircleSolid from 'flowbite-svelte-icons/CheckCircleSolid.svelte';
 	import Avatar from 'flowbite-svelte/Avatar.svelte';
 

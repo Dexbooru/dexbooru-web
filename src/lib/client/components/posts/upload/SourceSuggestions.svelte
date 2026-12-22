@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { fetchSourceSuggestions } from '$lib/client/api/posts';
-	import { getApplicationConfiguration } from '$lib/client/helpers/context';
-	import { isAbortError } from '$lib/shared/helpers/async';
-	import { isLabelAppropriate, transformLabel } from '$lib/shared/helpers/labels';
-	import { pickSauceNaoPostSource } from '$lib/shared/helpers/sauceNao';
-	import type { TPostSourceFields, TSauceNaoImageSuggestions } from '$lib/shared/types/sauceNao';
+	import { fetchSourceSuggestions } from '#lib/client/api/posts.ts';
+	import { getApplicationConfiguration } from '#lib/client/helpers/context.ts';
+	import { isAbortError } from '#lib/shared/helpers/async.ts';
+	import { isLabelAppropriate, transformLabel } from '#lib/shared/helpers/labels.ts';
+	import { pickSauceNaoPostSource } from '#lib/shared/helpers/sauceNao.ts';
+	import type { TPostSourceFields, TSauceNaoImageSuggestions } from '#lib/shared/types/sauceNao.ts';
 	import Badge from 'flowbite-svelte/Badge.svelte';
 	import Button from 'flowbite-svelte/Button.svelte';
 	import Spinner from 'flowbite-svelte/Spinner.svelte';
@@ -293,8 +293,9 @@
 													>
 														<span
 															class="text-primary-600 dark:text-primary-500 font-medium hover:underline"
-															>{parts.host}</span
 														>
+															{parts.host}
+														</span>
 														<span class="text-gray-500 dark:text-gray-400">{parts.path}</span>
 													</a>
 													{#if sourceLink === url}
@@ -344,9 +345,9 @@
 															{match.indexName}
 														</a>
 													{:else}
-														<span class="font-medium text-gray-900 dark:text-white"
-															>{match.indexName}</span
-														>
+														<span class="font-medium text-gray-900 dark:text-white">
+															{match.indexName}
+														</span>
 													{/if}
 													<p class="text-gray-600 tabular-nums dark:text-gray-300">
 														{formatSimilarity(match.similarity)}

@@ -1,12 +1,16 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import PostGrid from '$lib/client/components/posts/container/PostGrid.svelte';
-	import PostPageSidebar from '$lib/client/components/posts/container/PostPageSidebar.svelte';
-	import PostPaginator from '$lib/client/components/posts/container/PostPaginator.svelte';
-	import { LABEL_METADATA_MODAL_NAME } from '$lib/client/constants/layout';
-	import { getActiveModal, getOriginalPostsPage, getPostsPage } from '$lib/client/helpers/context';
-	import { getUniqueLabelsFromPosts } from '$lib/shared/helpers/labels';
-	import MobileFiltersDrawer from '$lib/client/components/layout/MobileFiltersDrawer.svelte';
+	import PostGrid from '#lib/client/components/posts/container/PostGrid.svelte';
+	import PostPageSidebar from '#lib/client/components/posts/container/PostPageSidebar.svelte';
+	import PostPaginator from '#lib/client/components/posts/container/PostPaginator.svelte';
+	import { LABEL_METADATA_MODAL_NAME } from '#lib/client/constants/layout.ts';
+	import {
+		getActiveModal,
+		getOriginalPostsPage,
+		getPostsPage,
+	} from '#lib/client/helpers/context.ts';
+	import { getUniqueLabelsFromPosts } from '#lib/shared/helpers/labels.ts';
+	import MobileFiltersDrawer from '#lib/client/components/layout/MobileFiltersDrawer.svelte';
 	import PalleteSolid from 'flowbite-svelte-icons/PaletteSolid.svelte';
 	import TagSolid from 'flowbite-svelte-icons/TagSolid.svelte';
 	import Button from 'flowbite-svelte/Button.svelte';
@@ -71,8 +75,8 @@
 						{:else}
 							<PalleteSolid class="mr-2" />
 						{/if}
-						View metadata for this {getPageLabelType()}</Button
-					>
+						View metadata for this {getPageLabelType()}
+					</Button>
 				{/if}
 
 				{#if $originalPostPage.length > 0}

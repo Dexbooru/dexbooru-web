@@ -1,4 +1,4 @@
-import type { TApplicationConfigurationKey } from '$lib/shared/applicationConfiguration';
+import type { TApplicationConfigurationKey } from '#lib/shared/applicationConfiguration/index.ts';
 
 export type TField = {
 	key: TApplicationConfigurationKey;

@@ -17,4 +17,4 @@ export const mockUploadStatus = {
 	setupUploadStatusRedisSubscription: vi.fn(),
 };
 
-vi.mock('$lib/server/events/uploadStatus', () => mockUploadStatus);
+vi.mock('#lib/server/events/uploadStatus.ts', () => mockUploadStatus);

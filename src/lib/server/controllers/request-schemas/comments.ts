@@ -1,6 +1,6 @@
-import { PageNumberSchema, BoolStrSchema } from '$lib/server/constants/reusableSchemas';
-import { getApplicationConfigurationSync } from '$lib/server/applicationConfiguration';
-import type { TRequestSchema } from '$lib/server/types/controllers';
+import { PageNumberSchema, BoolStrSchema } from '#lib/server/constants/reusableSchemas.ts';
+import { getApplicationConfigurationSync } from '#lib/server/applicationConfiguration/index.ts';
+import type { TRequestSchema } from '#lib/server/types/controllers.ts';
 import { z } from 'zod';
 
 const GeneralCommentsSchema = {

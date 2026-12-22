@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { MAXIMUM_POST_SOURCE_LABEL_LENGTH } from '$lib/shared/constants/posts';
-	import { transformLabel } from '$lib/shared/helpers/labels';
-	import type { TPostSourceFields, TPostSourceType } from '$lib/shared/types/sauceNao';
+	import { MAXIMUM_POST_SOURCE_LABEL_LENGTH } from '#lib/shared/constants/posts.ts';
+	import { transformLabel } from '#lib/shared/helpers/labels.ts';
+	import type { TPostSourceFields, TPostSourceType } from '#lib/shared/types/sauceNao.ts';
 	import Input from 'flowbite-svelte/Input.svelte';
 	import Label from 'flowbite-svelte/Label.svelte';
 	import Select from 'flowbite-svelte/Select.svelte';

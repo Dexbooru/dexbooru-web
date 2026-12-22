@@ -1,13 +1,13 @@
-import { dev } from '$app/environment';
+import { dev } from '$app/env';
 import {
 	APP_URL,
 	SMTP_HOST,
 	SMTP_PASSWORD,
 	SMTP_PORT,
 	SMTP_USERNAME,
-} from '$lib/server/runtimeEnv';
-import { escapeHtml } from '$lib/shared/helpers/html';
-import { capitalize } from '$lib/shared/helpers/util';
+} from '#lib/server/runtimeEnv.ts';
+import { escapeHtml } from '#lib/shared/helpers/html.ts';
+import { capitalize } from '#lib/shared/helpers/util.ts';
 import nodemailer from 'nodemailer';
 import type { MailOptions } from 'nodemailer/lib/json-transport';
 import {

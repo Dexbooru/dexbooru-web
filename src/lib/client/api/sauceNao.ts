@@ -1,4 +1,4 @@
-import type { TSauceNaoIndex } from '$lib/shared/types/sauceNao';
+import type { TSauceNaoIndex } from '#lib/shared/types/sauceNao.ts';
 import { getApiAuthHeaders } from '../helpers/auth';
 
 const SAUCENAO_INDEXES_API_URL = '/api/sauce-nao/indexes';

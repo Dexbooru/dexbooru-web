@@ -7,4 +7,4 @@ export const mockPreferenceActions = {
 	advanceLastSeenChangelogVersion: vi.fn(),
 };
 
-vi.mock('$lib/server/db/actions/preference', () => mockPreferenceActions);
+vi.mock('#lib/server/db/actions/preference.ts', () => mockPreferenceActions);

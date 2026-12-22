@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 import {
 	handleVerifyEmail,
 	handleResendVerificationEmail,
-} from '$lib/server/controllers/users/emailVerification';
+} from '#lib/server/controllers/users/emailVerification.ts';
 import {
 	mockUserActions,
 	mockControllerHelpers,
@@ -13,7 +13,7 @@ import {
 } from '../../../../mocks';
 import { redirect } from '@sveltejs/kit';
 import type { RequestEvent } from '@sveltejs/kit';
-import { NULLABLE_USER } from '$lib/shared/constants/auth';
+import { NULLABLE_USER } from '#lib/shared/constants/auth.ts';
 
 describe('email verification controllers', () => {
 	const mockEvent = {

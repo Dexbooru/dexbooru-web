@@ -1,4 +1,4 @@
-import { getApplicationConfiguration } from '$lib/server/applicationConfiguration';
+import { getApplicationConfiguration } from '#lib/server/applicationConfiguration/index.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import { GENERAL_COMMENTS_SELECTORS } from '../../constants/comments';
 import { findCommentsByAuthorId } from '../../db/actions/comment';

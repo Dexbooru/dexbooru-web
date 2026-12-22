@@ -20,7 +20,7 @@ const catalog = [
 	},
 ];
 
-vi.mock('$lib/server/controllers/moderation/ownerRoleCheck', () => ({
+vi.mock('#lib/server/controllers/moderation/ownerRoleCheck.ts', () => ({
 	handleOwnerRoleCheck: vi.fn(async () => undefined),
 }));
 
@@ -40,7 +40,8 @@ describe('handleSetEnabledSauceNaoIndexes', () => {
 			async (_event, _handlerType, _schema, callback) =>
 				callback({ body: { enabledIndexIds: [9, 5, 5] } }),
 		);
-		const { handleSetEnabledSauceNaoIndexes } = await import('$lib/server/controllers/sauceNao');
+		const { handleSetEnabledSauceNaoIndexes } =
+			await import('#lib/server/controllers/sauceNao/index.ts');
 
 		const response = await handleSetEnabledSauceNaoIndexes({} as never);
 
@@ -60,7 +61,8 @@ describe('handleSetEnabledSauceNaoIndexes', () => {
 			async (_event, _handlerType, _schema, callback) =>
 				callback({ body: { enabledIndexIds: [5, 17] } }),
 		);
-		const { handleSetEnabledSauceNaoIndexes } = await import('$lib/server/controllers/sauceNao');
+		const { handleSetEnabledSauceNaoIndexes } =
+			await import('#lib/server/controllers/sauceNao/index.ts');
 
 		const response = await handleSetEnabledSauceNaoIndexes({} as never);
 

@@ -1,4 +1,4 @@
-import type { FriendRequest } from '$generated/prisma/client';
+import type { FriendRequest } from '#generated/prisma/client.ts';
 import { NOTIFICATION_EXCHANGE } from '../../constants/rabbitmq';
 import { BasePublisher } from '../basePublisher';
 

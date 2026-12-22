@@ -1,4 +1,4 @@
-import { parseDexbooruMlErrorMessage } from '$lib/server/helpers/mlApiSimilarity';
+import { parseDexbooruMlErrorMessage } from '#lib/server/helpers/mlApiSimilarity.ts';
 import { describe, expect, it } from 'vitest';
 
 describe('parseDexbooruMlErrorMessage', () => {

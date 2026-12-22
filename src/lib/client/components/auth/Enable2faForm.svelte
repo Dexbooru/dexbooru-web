@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import { generateUserTotp } from '$lib/client/api/auth';
-	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '$lib/client/constants/toasts';
-	import { getAuthenticatedUserPreferences } from '$lib/client/helpers/context';
-	import type { TGeneratedOtpData } from '$lib/client/types/auth';
-	import { TOTP_CODE_LENGTH } from '$lib/shared/constants/totp';
-	import type { TApiResponse } from '$lib/shared/types/api';
+	import { generateUserTotp } from '#lib/client/api/auth.ts';
+	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
+	import { getAuthenticatedUserPreferences } from '#lib/client/helpers/context.ts';
+	import type { TGeneratedOtpData } from '#lib/client/types/auth.ts';
+	import { TOTP_CODE_LENGTH } from '#lib/shared/constants/totp.ts';
+	import type { TApiResponse } from '#lib/shared/types/api.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import Button from 'flowbite-svelte/Button.svelte';
 	import Card from 'flowbite-svelte/Card.svelte';
@@ -113,18 +113,24 @@
 					<a
 						href="https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2"
 						target="_blank"
-						class="ml-1 text-blue-600 underline dark:text-blue-400">Google Authenticator</a
-					>,
+						class="ml-1 text-blue-600 underline dark:text-blue-400"
+					>
+						Google Authenticator
+					</a>,
 					<a
 						href="https://authy.com/"
 						target="_blank"
-						class="ml-1 text-blue-600 underline dark:text-blue-400">Authy</a
-					>,
+						class="ml-1 text-blue-600 underline dark:text-blue-400"
+					>
+						Authy
+					</a>,
 					<a
 						href="https://www.microsoft.com/en-us/account/authenticator"
 						target="_blank"
-						class="ml-1 text-blue-600 underline dark:text-blue-400">Microsoft Authenticator</a
+						class="ml-1 text-blue-600 underline dark:text-blue-400"
 					>
+						Microsoft Authenticator
+					</a>
 				</p>
 			</div>
 		{/if}

@@ -1,4 +1,4 @@
-import { dev } from '$app/environment';
+import { dev } from '$app/env';
 import {
 	AWS_BUCKET_NAMES,
 	AWS_LOCAL_COLLECTION_PICTURE_BASE_URL,
@@ -6,11 +6,11 @@ import {
 	AWS_LOCAL_PROFILE_PICTURE_BASE_URL,
 	AWS_LOCAL_UPLOAD_ARTIFACTS_BASE_URL,
 	AWS_UPLOAD_ARTIFACTS_BUCKET_NAME,
-} from '$lib/server/constants/aws';
-import { AWS_CLOUDFRONT_CDN_URL } from '$lib/server/runtimeEnv';
-import { UPLOAD_TEMP_KEY_PREFIX } from '$lib/server/constants/upload';
-import type { TS3ObjectSource } from '$lib/server/types/aws';
-import type { TMediaUploadResourceType } from '$lib/server/types/upload';
+} from '#lib/server/constants/aws.ts';
+import { AWS_CLOUDFRONT_CDN_URL } from '#lib/server/runtimeEnv.ts';
+import { UPLOAD_TEMP_KEY_PREFIX } from '#lib/server/constants/upload.ts';
+import type { TS3ObjectSource } from '#lib/server/types/aws.ts';
+import type { TMediaUploadResourceType } from '#lib/server/types/upload.ts';
 import {
 	DeleteObjectCommand,
 	DeleteObjectsCommand,

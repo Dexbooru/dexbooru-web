@@ -1,17 +1,17 @@
-import prisma from '$lib/server/db/prisma';
-import logger from '$lib/server/logging/logger';
+import prisma from '#lib/server/db/prisma.ts';
+import logger from '#lib/server/logging/logger.ts';
 import {
 	SAUCENAO_ATTEMPT_TIMEOUT_MS,
 	SAUCENAO_BACKOFF_BASE_MS,
 	SAUCENAO_BACKOFF_CAP_MS,
 	SAUCENAO_MAX_ATTEMPTS,
-} from '$lib/server/constants/sauceNao';
+} from '#lib/server/constants/sauceNao.ts';
 import {
 	DEFAULT_SAUCENAO_ENABLED_INDEX_IDS,
 	SAUCENAO_INDEX_DETAILS_URL,
 	SAUCENAO_INDEX_SOURCE_TYPE_HINTS,
-} from '$lib/shared/constants/sauceNao';
-import { fullJitterBackoffMs, sleep } from '$lib/shared/helpers/async';
+} from '#lib/shared/constants/sauceNao.ts';
+import { fullJitterBackoffMs, sleep } from '#lib/shared/helpers/async.ts';
 
 const MINIMUM_PARSED_INDEX_ROWS = 10;
 const HEX_MASK = /^0x[0-9a-fA-F]+$/;

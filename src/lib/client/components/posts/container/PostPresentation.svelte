@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { getAuthenticatedUser, getCommentTree } from '$lib/client/helpers/context';
-	import { MAXIMUM_COMMENTS_PER_POST } from '$lib/shared/constants/posts';
-	import { isModerationRole } from '$lib/shared/helpers/auth/role';
-	import type { TPost } from '$lib/shared/types/posts';
+	import { getAuthenticatedUser, getCommentTree } from '#lib/client/helpers/context.ts';
+	import { MAXIMUM_COMMENTS_PER_POST } from '#lib/shared/constants/posts.ts';
+	import { isModerationRole } from '#lib/shared/helpers/auth/role.ts';
+	import type { TPost } from '#lib/shared/types/posts.ts';
 	import ExclamationCircleSolid from 'flowbite-svelte-icons/ExclamationCircleSolid.svelte';
 	import Alert from 'flowbite-svelte/Alert.svelte';
 	import CommentTextbox from '../../comments/CommentTextbox.svelte';
@@ -48,9 +48,9 @@
 			<Alert color="red" class="mb-4">
 				<div class="flex items-center gap-2">
 					<ExclamationCircleSolid class="h-5 w-5" />
-					<span class="font-medium"
-						>This post has been rejected by the moderation team and is not visible to the public.</span
-					>
+					<span class="font-medium">
+						This post has been rejected by the moderation team and is not visible to the public.
+					</span>
 				</div>
 			</Alert>
 		{:else if post.moderationStatus === 'PENDING'}

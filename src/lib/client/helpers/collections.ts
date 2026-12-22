@@ -1,4 +1,4 @@
-import type { TCollectionPaginationData, TPostCollection } from '$lib/shared/types/collections';
+import type { TCollectionPaginationData, TPostCollection } from '#lib/shared/types/collections.ts';
 import { get } from 'svelte/store';
 import type { TCollectionOrderByColumn } from '../../shared/types/collections';
 import { ORDER_BY_TRANSLATION_MAP } from '../constants/collections';

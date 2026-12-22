@@ -1,4 +1,4 @@
-import { NULLABLE_USER } from '$lib/shared/constants/auth';
+import { NULLABLE_USER } from '#lib/shared/constants/auth.ts';
 import { redirect } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 

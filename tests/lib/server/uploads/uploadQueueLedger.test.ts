@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.unmock('$lib/server/db/redis');
-vi.unmock('$lib/server/events/uploadStatus');
+vi.unmock('#lib/server/db/redis.ts');
+vi.unmock('#lib/server/events/uploadStatus.ts');
 
 type TZsetMember = { score: number; value: string };
 
@@ -44,15 +44,15 @@ const createMemoryRedis = () => {
 
 const emitUploadProgress = vi.fn(async () => undefined);
 
-vi.mock('$lib/server/db/redis', () => ({
+vi.mock('#lib/server/db/redis.ts', () => ({
 	default: {},
 }));
 
-vi.mock('$lib/server/events/uploadStatus', () => ({
+vi.mock('#lib/server/events/uploadStatus.ts', () => ({
 	emitUploadProgress,
 }));
 
-vi.mock('$lib/server/logging/logger', () => ({
+vi.mock('#lib/server/logging/logger.ts', () => ({
 	default: {
 		info: vi.fn(),
 		error: vi.fn(),
@@ -68,7 +68,7 @@ describe('uploadQueueLedger', () => {
 	});
 
 	it('formats queue position messages', async () => {
-		const { formatQueuePositionMessage } = await import('$lib/server/uploads/uploadQueueLedger');
+		const { formatQueuePositionMessage } = await import('#lib/server/uploads/uploadQueueLedger.ts');
 		expect(formatQueuePositionMessage(1)).toBe("Queued — you're next");
 		expect(formatQueuePositionMessage(0)).toBe("Queued — you're next");
 		expect(formatQueuePositionMessage(3)).toBe('Queued — position 3');
@@ -76,10 +76,10 @@ describe('uploadQueueLedger', () => {
 
 	it('enqueues with monotonic scores and reports 1-based position', async () => {
 		const memoryRedis = createMemoryRedis();
-		vi.doMock('$lib/server/db/redis', () => ({ default: memoryRedis }));
+		vi.doMock('#lib/server/db/redis.ts', () => ({ default: memoryRedis }));
 
 		const { enqueueUploadQueue, getUploadQueueDepth } =
-			await import('$lib/server/uploads/uploadQueueLedger');
+			await import('#lib/server/uploads/uploadQueueLedger.ts');
 
 		const first = await enqueueUploadQueue('upload-a');
 		const second = await enqueueUploadQueue('upload-b');
@@ -93,10 +93,10 @@ describe('uploadQueueLedger', () => {
 
 	it('notifies remaining waiters when the head leaves the queue', async () => {
 		const memoryRedis = createMemoryRedis();
-		vi.doMock('$lib/server/db/redis', () => ({ default: memoryRedis }));
+		vi.doMock('#lib/server/db/redis.ts', () => ({ default: memoryRedis }));
 
 		const { enqueueUploadQueue, leaveUploadQueue } =
-			await import('$lib/server/uploads/uploadQueueLedger');
+			await import('#lib/server/uploads/uploadQueueLedger.ts');
 
 		await enqueueUploadQueue('upload-a');
 		await enqueueUploadQueue('upload-b');
@@ -113,9 +113,9 @@ describe('uploadQueueLedger', () => {
 
 	it('is a no-op leave when the upload is not waiting', async () => {
 		const memoryRedis = createMemoryRedis();
-		vi.doMock('$lib/server/db/redis', () => ({ default: memoryRedis }));
+		vi.doMock('#lib/server/db/redis.ts', () => ({ default: memoryRedis }));
 
-		const { leaveUploadQueue } = await import('$lib/server/uploads/uploadQueueLedger');
+		const { leaveUploadQueue } = await import('#lib/server/uploads/uploadQueueLedger.ts');
 		const removed = await leaveUploadQueue('missing');
 
 		expect(removed).toBe(false);
@@ -124,10 +124,10 @@ describe('uploadQueueLedger', () => {
 
 	it('keeps FIFO order by score even if uploadIds sort differently', async () => {
 		const memoryRedis = createMemoryRedis();
-		vi.doMock('$lib/server/db/redis', () => ({ default: memoryRedis }));
+		vi.doMock('#lib/server/db/redis.ts', () => ({ default: memoryRedis }));
 
 		const { enqueueUploadQueue, leaveUploadQueue } =
-			await import('$lib/server/uploads/uploadQueueLedger');
+			await import('#lib/server/uploads/uploadQueueLedger.ts');
 
 		await enqueueUploadQueue('z-last-lex');
 		await enqueueUploadQueue('a-first-lex');

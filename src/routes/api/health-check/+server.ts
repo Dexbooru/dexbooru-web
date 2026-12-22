@@ -1,14 +1,14 @@
-import awsS3 from '$lib/server/aws/s3';
-import { getCurrentAppVersion } from '$lib/server/changelog/load';
-import { AWS_BUCKET_NAMES } from '$lib/server/constants/aws';
-import prisma from '$lib/server/db/prisma';
-import redis from '$lib/server/db/redis';
+import awsS3 from '#lib/server/aws/s3.ts';
+import { getCurrentAppVersion } from '#lib/server/changelog/load.ts';
+import { AWS_BUCKET_NAMES } from '#lib/server/constants/aws.ts';
+import prisma from '#lib/server/db/prisma.ts';
+import redis from '#lib/server/db/redis.ts';
 import {
 	createErrorResponse,
 	createSuccessResponse,
 	validateAndHandleRequest,
-} from '$lib/server/helpers/controllers';
-import type { TRequestSchema } from '$lib/server/types/controllers';
+} from '#lib/server/helpers/controllers.ts';
+import type { TRequestSchema } from '#lib/server/types/controllers.ts';
 import { ListBucketsCommand } from '@aws-sdk/client-s3';
 import type { RequestHandler } from '@sveltejs/kit';
 

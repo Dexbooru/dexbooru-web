@@ -16,7 +16,7 @@ export const mockControllerHelpers = {
 	}),
 };
 
-vi.mock('$lib/server/helpers/controllers', async (importActual) => {
+vi.mock('#lib/server/helpers/controllers.ts', async (importActual) => {
 	const actual = (await importActual()) as Record<string, unknown>;
 	return {
 		...actual,

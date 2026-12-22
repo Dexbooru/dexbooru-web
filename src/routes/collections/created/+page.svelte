@@ -1,6 +1,6 @@
 <script lang="ts">
-	import CollectionsWrapper from '$lib/client/components/collections/container/CollectionsWrapper.svelte';
-	import { updateCollectionStores } from '$lib/client/helpers/collections';
+	import CollectionsWrapper from '#lib/client/components/collections/container/CollectionsWrapper.svelte';
+	import { updateCollectionStores } from '#lib/client/helpers/collections.ts';
 	import type { PageData } from './$types';
 
 	type Props = {

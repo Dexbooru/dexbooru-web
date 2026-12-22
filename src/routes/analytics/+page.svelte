@@ -1,9 +1,9 @@
 <script lang="ts">
-	import DefaultProfilePicture from '$lib/client/assets/default_profile_picture.webp';
-	import { PIE_CHART_COLORS, PIE_CHART_OPTIONS } from '$lib/client/constants/analytics';
-	import { TOP_K_LABEL_COUNT, TOP_K_POST_LOOKBACK_HOURS } from '$lib/shared/constants/analytics';
-	import { formatDate } from '$lib/shared/helpers/dates';
-	import type { TAnalyticsData } from '$lib/shared/types/analytics';
+	import DefaultProfilePicture from '#lib/client/assets/default_profile_picture.webp';
+	import { PIE_CHART_COLORS, PIE_CHART_OPTIONS } from '#lib/client/constants/analytics.ts';
+	import { TOP_K_LABEL_COUNT, TOP_K_POST_LOOKBACK_HOURS } from '#lib/shared/constants/analytics.ts';
+	import { formatDate } from '#lib/shared/helpers/dates.ts';
+	import type { TAnalyticsData } from '#lib/shared/types/analytics.ts';
 	import Chart from '@flowbite-svelte-plugins/chart/Chart.svelte';
 	import type { ApexOptions } from 'apexcharts';
 	import Avatar from 'flowbite-svelte/Avatar.svelte';
@@ -179,9 +179,9 @@
 											size="xs"
 											onerror={onImageError}
 										/>
-										<span class="font-medium dark:text-white"
-											>{post.author?.username ?? 'Unknown'}</span
-										>
+										<span class="font-medium dark:text-white">
+											{post.author?.username ?? 'Unknown'}
+										</span>
 									</TableBodyCell>
 									<TableBodyCell>{post.likes}</TableBodyCell>
 									<TableBodyCell>{formatDate(new Date(post.createdAt))}</TableBodyCell>
@@ -189,8 +189,9 @@
 										<a
 											href="/posts/{post.id}"
 											class="text-primary-600 dark:text-primary-500 font-medium hover:underline"
-											>View</a
 										>
+											View
+										</a>
 									</TableBodyCell>
 								</TableBodyRow>
 							{/each}
@@ -235,9 +236,9 @@
 											size="xs"
 											onerror={onImageError}
 										/>
-										<span class="font-medium dark:text-white"
-											>{post.author?.username ?? 'Unknown'}</span
-										>
+										<span class="font-medium dark:text-white">
+											{post.author?.username ?? 'Unknown'}
+										</span>
 									</TableBodyCell>
 									<TableBodyCell>{post.views}</TableBodyCell>
 									<TableBodyCell>{formatDate(new Date(post.createdAt))}</TableBodyCell>
@@ -245,8 +246,9 @@
 										<a
 											href="/posts/{post.id}"
 											class="text-primary-600 dark:text-primary-500 font-medium hover:underline"
-											>View</a
 										>
+											View
+										</a>
 									</TableBodyCell>
 								</TableBodyRow>
 							{/each}

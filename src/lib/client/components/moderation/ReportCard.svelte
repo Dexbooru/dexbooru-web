@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import type { PostCollectionReport, PostReport, UserReport } from '$generated/prisma/browser';
-	import { formatDate } from '$lib/shared/helpers/dates';
-	import { capitalize } from '$lib/shared/helpers/util';
+	import type { PostCollectionReport, PostReport, UserReport } from '#generated/prisma/browser.ts';
+	import { formatDate } from '#lib/shared/helpers/dates.ts';
+	import { capitalize } from '#lib/shared/helpers/util.ts';
 	import ClockOutline from 'flowbite-svelte-icons/ClockOutline.svelte';
 	import ExclamationCircleSolid from 'flowbite-svelte-icons/ExclamationCircleSolid.svelte';
 	import FileLinesOutline from 'flowbite-svelte-icons/FileLinesOutline.svelte';

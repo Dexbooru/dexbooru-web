@@ -1,5 +1,5 @@
-import type { TLikePutBody, TUpdatePostBody } from '$lib/shared/types/posts';
-import type { TSauceNaoSuggestionsResponse } from '$lib/shared/types/sauceNao';
+import type { TLikePutBody, TUpdatePostBody } from '#lib/shared/types/posts.ts';
+import type { TSauceNaoSuggestionsResponse } from '#lib/shared/types/sauceNao.ts';
 import { getApiAuthHeaders } from '../helpers/auth';
 
 type TApiResponse<T> = {

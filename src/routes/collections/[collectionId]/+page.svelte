@@ -1,5 +1,5 @@
 <script lang="ts">
-	import CollectionPresentation from '$lib/client/components/collections/CollectionPresentation.svelte';
+	import CollectionPresentation from '#lib/client/components/collections/CollectionPresentation.svelte';
 	import type { PageData } from './$types';
 
 	type Props = {

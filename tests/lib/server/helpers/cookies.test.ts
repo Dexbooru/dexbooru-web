@@ -1,18 +1,18 @@
 import { describe, expect, it, vi } from 'vitest';
-import { SESSION_ID_KEY } from '$lib/shared/constants/session';
-import { DEXBOORU_NOTIFICATIONS_SESSION_COOKIE_KEY } from '$lib/server/constants/notifications';
+import { SESSION_ID_KEY } from '#lib/shared/constants/session.ts';
+import { DEXBOORU_NOTIFICATIONS_SESSION_COOKIE_KEY } from '#lib/server/constants/notifications.ts';
 import {
 	SESSION_ID_COOKIE_STANDARD_AGE,
 	SESSION_ID_COOKIE_SUPER_AGE,
-} from '$lib/server/constants/cookies';
+} from '#lib/server/constants/cookies.ts';
 
-vi.unmock('$lib/server/helpers/cookies');
+vi.unmock('#lib/server/helpers/cookies.ts');
 
 import {
 	buildCookieOptions,
 	clearNotificationSessionCookie,
 	clearSessionIdCookie,
-} from '$lib/server/helpers/cookies';
+} from '#lib/server/helpers/cookies.ts';
 
 describe('buildCookieOptions', () => {
 	it('uses standard maxAge when rememberMe is false', () => {

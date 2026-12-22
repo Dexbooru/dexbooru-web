@@ -1,17 +1,17 @@
 <script lang="ts">
-	import type { LinkedUserAccount } from '$generated/prisma/browser';
-	import { addFriend, deleteFriend } from '$lib/client/api/friends';
-	import DefaultProfilePicture from '$lib/client/assets/default_profile_picture.webp';
+	import type { LinkedUserAccount } from '#generated/prisma/browser.ts';
+	import { addFriend, deleteFriend } from '#lib/client/api/friends.ts';
+	import DefaultProfilePicture from '#lib/client/assets/default_profile_picture.webp';
 	import {
 		REPORT_USER_LIST_MODAL_NAME,
 		REPORT_USER_MODAL_NAME,
-	} from '$lib/client/constants/layout';
-	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '$lib/client/constants/toasts';
-	import { getActiveModal, getAuthenticatedUser } from '$lib/client/helpers/context';
-	import { isModerationRole } from '$lib/shared/helpers/auth/role';
-	import { formatDate } from '$lib/shared/helpers/dates';
-	import type { TFriendStatus } from '$lib/shared/types/friends';
-	import type { TUser, TUserStatistics } from '$lib/shared/types/users';
+	} from '#lib/client/constants/layout.ts';
+	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
+	import { getActiveModal, getAuthenticatedUser } from '#lib/client/helpers/context.ts';
+	import { isModerationRole } from '#lib/shared/helpers/auth/role.ts';
+	import { formatDate } from '#lib/shared/helpers/dates.ts';
+	import type { TFriendStatus } from '#lib/shared/types/friends.ts';
+	import type { TUser, TUserStatistics } from '#lib/shared/types/users.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import Alert from 'flowbite-svelte/Alert.svelte';
 	import Avatar from 'flowbite-svelte/Avatar.svelte';
@@ -101,42 +101,42 @@
 				successMessage="Account id copied"
 			/>
 		</span>
-		<span class="text-sm text-gray-500 dark:text-gray-400"
-			>Account creation date:
-			<strong>{formatDate(new Date(targetUser.createdAt))}</strong></span
-		>
+		<span class="text-sm text-gray-500 dark:text-gray-400">
+			Account creation date:
+			<strong>{formatDate(new Date(targetUser.createdAt))}</strong>
+		</span>
 		{#if $user && $user.id === targetUser.id}
-			<span class="text-sm text-gray-500 dark:text-gray-400"
-				>Account last updated at date:
-				<strong>{formatDate(new Date(targetUser.updatedAt))}</strong></span
-			>
-			<span class="text-sm text-gray-500 dark:text-gray-400"
-				>Account email:
-				<strong>{targetUser.email.toLocaleLowerCase()}</strong></span
-			>
+			<span class="text-sm text-gray-500 dark:text-gray-400">
+				Account last updated at date:
+				<strong>{formatDate(new Date(targetUser.updatedAt))}</strong>
+			</span>
+			<span class="text-sm text-gray-500 dark:text-gray-400">
+				Account email:
+				<strong>{targetUser.email.toLocaleLowerCase()}</strong>
+			</span>
 		{/if}
 		<hr class="my-2 h-px border-0 bg-gray-300 dark:bg-gray-600" />
 
-		<span class="text-sm text-gray-500 dark:text-gray-400"
-			>Total posts:
-			<strong>{userStatistics.totalPosts}</strong></span
-		>
-		<span class="text-sm text-gray-500 dark:text-gray-400"
-			>Total views on all posts:
-			<strong>{userStatistics.totalViews}</strong></span
-		>
-		<span class="text-sm text-gray-500 dark:text-gray-400"
-			>Average views on all posts:
-			<strong>{userStatistics.averageViews}</strong></span
-		>
-		<span class="text-sm text-gray-500 dark:text-gray-400"
-			>Total likes on all posts:
-			<strong>{userStatistics.totalLikes}</strong></span
-		>
-		<span class="text-sm text-gray-500 dark:text-gray-400"
-			>Average likes on all posts:
-			<strong>{userStatistics.averageViews}</strong></span
-		>
+		<span class="text-sm text-gray-500 dark:text-gray-400">
+			Total posts:
+			<strong>{userStatistics.totalPosts}</strong>
+		</span>
+		<span class="text-sm text-gray-500 dark:text-gray-400">
+			Total views on all posts:
+			<strong>{userStatistics.totalViews}</strong>
+		</span>
+		<span class="text-sm text-gray-500 dark:text-gray-400">
+			Average views on all posts:
+			<strong>{userStatistics.averageViews}</strong>
+		</span>
+		<span class="text-sm text-gray-500 dark:text-gray-400">
+			Total likes on all posts:
+			<strong>{userStatistics.totalLikes}</strong>
+		</span>
+		<span class="text-sm text-gray-500 dark:text-gray-400">
+			Average likes on all posts:
+			<strong>{userStatistics.averageViews}</strong>
+		</span>
 
 		<div class="mt-5 flex flex-col space-y-3">
 			{#if $user && $user.id !== targetUser.id}
@@ -147,8 +147,10 @@
 							isOpen: true,
 							focusedModalName: REPORT_USER_MODAL_NAME,
 							modalData: { user: targetUser },
-						})}>Report user</Button
+						})}
 				>
+					Report user
+				</Button>
 			{/if}
 
 			{#if $user && isModerationRole($user.role)}
@@ -173,18 +175,18 @@
 					{:else if friendStatus === 'request-pending'}
 						<Button disabled>Friend request pending</Button>
 					{:else if friendStatus === 'are-friends'}
-						<Button disabled={deleteFriendLoading} href="/chat/{targetUser.username}"
-							>Chat with them</Button
-						>
+						<Button disabled={deleteFriendLoading} href="/chat/{targetUser.username}">
+							Chat with them
+						</Button>
 						<Button disabled={deleteFriendLoading} onclick={handleDeleteFriend}>Unfriend</Button>
 					{/if}
 
-					<Button href="/posts/uploaded/{targetUser.username}" color="blue"
-						>View uploaded posts</Button
-					>
-					<Button href="/collections/user/{targetUser.username}" color="blue"
-						>View created collections</Button
-					>
+					<Button href="/posts/uploaded/{targetUser.username}" color="blue">
+						View uploaded posts
+					</Button>
+					<Button href="/collections/user/{targetUser.username}" color="blue">
+						View created collections
+					</Button>
 				{:else}
 					<Button href="/posts/liked" color="red">Liked posts</Button>
 					<Button href="/posts/uploaded" color="blue">Uploaded posts</Button>

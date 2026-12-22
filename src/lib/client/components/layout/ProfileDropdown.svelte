@@ -1,11 +1,15 @@
 <script lang="ts">
-	import DefaultProfilePicture from '$lib/client/assets/default_profile_picture.webp';
-	import { CHANGELOG_MODAL_NAME } from '$lib/client/constants/layout';
-	import { getActiveModal, getAuthenticatedUser, getChangelog } from '$lib/client/helpers/context';
-	import { clearPostDraft } from '$lib/client/helpers/drafts';
-	import { notificationStore } from '$lib/client/notifications/notificationStore';
-	import { authenticateNotificationSession } from '$lib/client/api/notificationApi';
-	import { isOwnerRole } from '$lib/shared/helpers/auth/role';
+	import DefaultProfilePicture from '#lib/client/assets/default_profile_picture.webp';
+	import { CHANGELOG_MODAL_NAME } from '#lib/client/constants/layout.ts';
+	import {
+		getActiveModal,
+		getAuthenticatedUser,
+		getChangelog,
+	} from '#lib/client/helpers/context.ts';
+	import { clearPostDraft } from '#lib/client/helpers/drafts.ts';
+	import { notificationStore } from '#lib/client/notifications/notificationStore.ts';
+	import { authenticateNotificationSession } from '#lib/client/api/notificationApi.ts';
+	import { isOwnerRole } from '#lib/shared/helpers/auth/role.ts';
 	import DropdownDivider from 'flowbite-svelte/DropdownDivider.svelte';
 	import AngleDownOutline from 'flowbite-svelte-icons/AngleDownOutline.svelte';
 	import Avatar from 'flowbite-svelte/Avatar.svelte';
@@ -120,7 +124,7 @@
 				href="/profile/logout"
 				rel="external"
 				data-sveltekit-reload
-				data-sveltekit-preload-data="off"
+				data-sveltekit-preload-data="false"
 				class="text-gray-900 dark:text-white"
 				onclick={clearPostDraft}
 			>

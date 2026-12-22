@@ -1,6 +1,6 @@
-import { NULLABLE_USER, NULLABLE_USER_USER_PREFERENCES } from '$lib/shared/constants/auth';
-import { isModerationRole } from '$lib/shared/helpers/auth/role';
-import type { TPost } from '$lib/shared/types/posts';
+import { NULLABLE_USER, NULLABLE_USER_USER_PREFERENCES } from '#lib/shared/constants/auth.ts';
+import { isModerationRole } from '#lib/shared/helpers/auth/role.ts';
+import type { TPost } from '#lib/shared/types/posts.ts';
 import { isHttpError, type RequestEvent } from '@sveltejs/kit';
 import { PUBLIC_COMMENT_SELECTORS } from '../../constants/comments';
 import { PUBLIC_POST_SELECTORS, PUBLIC_POST_SOURCE_SELECTORS } from '../../constants/posts';

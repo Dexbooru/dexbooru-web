@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/server/runtimeEnv', () => ({
+vi.mock('#lib/server/runtimeEnv.ts', () => ({
 	APP_URL: 'https://test.example.com',
 	SMTP_HOST: 'localhost',
 	SMTP_PORT: '587',
@@ -8,13 +8,13 @@ vi.mock('$lib/server/runtimeEnv', () => ({
 	SMTP_PASSWORD: 'pass',
 }));
 
-vi.unmock('$lib/server/helpers/email');
+vi.unmock('#lib/server/helpers/email.ts');
 
 import {
 	buildEmailVerificationTemplate,
 	buildPasswordRecoveryEmailTemplate,
 	buildOauthPasswordEmailTemplate,
-} from '$lib/server/helpers/email';
+} from '#lib/server/helpers/email.ts';
 
 describe('email template builders', () => {
 	describe('buildEmailVerificationTemplate', () => {

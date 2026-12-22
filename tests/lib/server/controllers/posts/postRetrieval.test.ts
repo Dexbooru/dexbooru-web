@@ -16,9 +16,9 @@ import {
 	handleGetPostsWithCharacterName,
 	handleGetPostsWithSourceTitle,
 	handleGetPostsWithTagName,
-} from '$lib/server/controllers/posts';
+} from '#lib/server/controllers/posts/index.ts';
 import type { RequestEvent } from '@sveltejs/kit';
-import type { Prisma } from '$generated/prisma/client';
+import type { Prisma } from '#generated/prisma/client.ts';
 
 type TPostBase = Prisma.PostGetPayload<{
 	select: { id: true; tagString: true; artistString: true };

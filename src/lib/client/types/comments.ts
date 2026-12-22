@@ -1,4 +1,4 @@
-import type { TComment, TCommentOrderByColumn } from '$lib/shared/types/comments';
+import type { TComment, TCommentOrderByColumn } from '#lib/shared/types/comments.ts';
 
 /** JSON body from `GET /api/comments/{commentId}` success responses. */
 export type TCommentChainApiResponse = {

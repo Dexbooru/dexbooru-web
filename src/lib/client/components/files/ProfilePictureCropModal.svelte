@@ -7,7 +7,7 @@
 		PROFILE_PICTURE_CROP_ZOOM_MIN,
 		PROFILE_PICTURE_CROP_ZOOM_STEP,
 		PROFILE_PICTURE_CROP_ZOOM_WHEEL_DELTA,
-	} from '$lib/client/constants/images';
+	} from '#lib/client/constants/images.ts';
 	import Button from 'flowbite-svelte/Button.svelte';
 	import Modal from 'flowbite-svelte/Modal.svelte';
 	import Spinner from 'flowbite-svelte/Spinner.svelte';
@@ -206,8 +206,9 @@
 			}}
 			class="h-2 w-full cursor-pointer rounded-lg bg-gray-200 dark:bg-gray-700"
 		/>
-		<span class="min-w-10 text-sm text-gray-500 dark:text-gray-400">{Math.round(scale * 100)}%</span
-		>
+		<span class="min-w-10 text-sm text-gray-500 dark:text-gray-400">
+			{Math.round(scale * 100)}%
+		</span>
 	</div>
 
 	<div class="flex flex-col items-center gap-6 sm:flex-row">

@@ -1,4 +1,4 @@
-import { handleFetchResourceGenerics } from '$lib/server/controllers/general';
+import { handleFetchResourceGenerics } from '#lib/server/controllers/general/index.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async (event) => {

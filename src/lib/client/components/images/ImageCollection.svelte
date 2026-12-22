@@ -1,13 +1,13 @@
 <script lang="ts">
-	import DefaultPostPicture from '$lib/client/assets/default_post_picture.webp';
+	import DefaultPostPicture from '#lib/client/assets/default_post_picture.webp';
 	import {
 		POST_IMAGE_FALLBACK_HEIGHT,
 		POST_IMAGE_FALLBACK_WIDTH,
-	} from '$lib/client/constants/images';
+	} from '#lib/client/constants/images.ts';
 	import {
 		computeDownScaledImageRatios,
 		transformImageDimensions,
-	} from '$lib/client/helpers/images';
+	} from '#lib/client/helpers/images.ts';
 	import Alert from 'flowbite-svelte/Alert.svelte';
 	import Button from 'flowbite-svelte/Button.svelte';
 	import Img from 'flowbite-svelte/Img.svelte';
@@ -96,15 +96,15 @@
 <svelte:window onresize={onResize} />
 
 {#if resizedImages}
-	<Button size="sm" onclick={handleShowOriginalImageSizesClick}
-		>{showOriginalImageSizes ? 'Revert back to resized sizes' : 'Show original sizes'}</Button
-	>
+	<Button size="sm" onclick={handleShowOriginalImageSizesClick}>
+		{showOriginalImageSizes ? 'Revert back to resized sizes' : 'Show original sizes'}
+	</Button>
 {/if}
 {#if showResizeAlert && resizeRatios.length > 0}
 	<Alert class="gap-3 p-4 text-sm" color="yellow">
-		<span class="font-medium"
-			>Resize notice! Check the table below to view original uploaded files for this image</span
-		>
+		<span class="font-medium">
+			Resize notice! Check the table below to view original uploaded files for this image
+		</span>
 		<br />
 		The images were resized relative to the screen via these ratios respectively: {resizeRatios.join(
 			', ',

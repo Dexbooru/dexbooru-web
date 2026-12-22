@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { fileToBase64String } from '$lib/client/helpers/images';
-	import { getApplicationConfiguration } from '$lib/client/helpers/context';
+	import { fileToBase64String } from '#lib/client/helpers/images.ts';
+	import { getApplicationConfiguration } from '#lib/client/helpers/context.ts';
 	import Avatar from 'flowbite-svelte/Avatar.svelte';
 	import Fileupload from 'flowbite-svelte/Fileupload.svelte';
 	import ImagePlaceholder from 'flowbite-svelte/ImagePlaceholder.svelte';
@@ -85,9 +85,9 @@
 <Label style="margin-top: 0px;" class="space-y-2">
 	<span>Upload a profile picture{isChangingProfilePicture ? '' : ' (optional)'}</span>
 	<br />
-	<span
-		>The maximum size allowed is: {$applicationConfiguration.maximumProfilePictureImageUploadSizeMb} MB</span
-	>
+	<span>
+		The maximum size allowed is: {$applicationConfiguration.maximumProfilePictureImageUploadSizeMb} MB
+	</span>
 	<Fileupload id={inputId} name={inputName} accept="image/*" onchange={onProfilePictureChange} />
 </Label>
 

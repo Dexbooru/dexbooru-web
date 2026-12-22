@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { redaction } from '$lib/server/logging/redaction';
+import { redaction } from '#lib/server/logging/redaction.ts';
 
 describe('redaction', () => {
 	it.each([

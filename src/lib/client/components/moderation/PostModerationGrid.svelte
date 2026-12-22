@@ -1,12 +1,12 @@
 <script lang="ts">
-	import type { TPost } from '$lib/shared/types/posts';
-	import { getModerationPaginationData } from '$lib/client/helpers/context';
+	import type { TPost } from '#lib/shared/types/posts.ts';
+	import { getModerationPaginationData } from '#lib/client/helpers/context.ts';
 	import {
 		getModerationGridColumnCount,
 		MODERATION_GRID_ROW_ESTIMATED_HEIGHT,
 		MODERATION_VIRTUAL_LIST_HEIGHT,
-	} from '$lib/client/helpers/moderation';
-	import { chunkArray } from '$lib/shared/helpers/util';
+	} from '#lib/client/helpers/moderation.ts';
+	import { chunkArray } from '#lib/shared/helpers/util.ts';
 	import Spinner from 'flowbite-svelte/Spinner.svelte';
 	import ExclamationCircleSolid from 'flowbite-svelte-icons/ExclamationCircleSolid.svelte';
 	import { onMount } from 'svelte';

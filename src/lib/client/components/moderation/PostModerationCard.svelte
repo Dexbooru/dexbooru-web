@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { TPost } from '$lib/shared/types/posts';
-	import { formatDate } from '$lib/shared/helpers/dates';
-	import { capitalize } from '$lib/shared/helpers/util';
+	import type { TPost } from '#lib/shared/types/posts.ts';
+	import { formatDate } from '#lib/shared/helpers/dates.ts';
+	import { capitalize } from '#lib/shared/helpers/util.ts';
 	import Button from 'flowbite-svelte/Button.svelte';
 	import Card from 'flowbite-svelte/Card.svelte';
 	import Badge from 'flowbite-svelte/Badge.svelte';
@@ -11,7 +11,7 @@
 		IMAGE_FILTER_EXCLUSION_BASE_URLS,
 		NSFW_PREVIEW_IMAGE_SUFFIX,
 		PREVIEW_IMAGE_SUFFIX,
-	} from '$lib/shared/constants/images';
+	} from '#lib/shared/constants/images.ts';
 	import PostModerationModal from './PostModerationModal.svelte';
 
 	type Props = {

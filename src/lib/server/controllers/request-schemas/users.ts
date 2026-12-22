@@ -1,12 +1,15 @@
-import { BoolStrSchema, OptionalBoolStrSchema } from '$lib/server/constants/reusableSchemas';
-import { getApplicationConfigurationSync } from '$lib/server/applicationConfiguration';
-import type { TRequestSchema } from '$lib/server/types/controllers';
-import { ACCOUNT_DELETION_CONFIRMATION_TEXT, EMAIL_REQUIREMENTS } from '$lib/shared/constants/auth';
-import { TOTP_CODE_LENGTH } from '$lib/shared/constants/totp';
-import { getEmailRequirements } from '$lib/shared/helpers/auth/email';
-import { getPasswordRequirements } from '$lib/shared/helpers/auth/password';
-import { getUsernameRequirements } from '$lib/shared/helpers/auth/username';
-import { isFileImage } from '$lib/shared/helpers/images';
+import { BoolStrSchema, OptionalBoolStrSchema } from '#lib/server/constants/reusableSchemas.ts';
+import { getApplicationConfigurationSync } from '#lib/server/applicationConfiguration/index.ts';
+import type { TRequestSchema } from '#lib/server/types/controllers.ts';
+import {
+	ACCOUNT_DELETION_CONFIRMATION_TEXT,
+	EMAIL_REQUIREMENTS,
+} from '#lib/shared/constants/auth.ts';
+import { TOTP_CODE_LENGTH } from '#lib/shared/constants/totp.ts';
+import { getEmailRequirements } from '#lib/shared/helpers/auth/email.ts';
+import { getPasswordRequirements } from '#lib/shared/helpers/auth/password.ts';
+import { getUsernameRequirements } from '#lib/shared/helpers/auth/username.ts';
+import { isFileImage } from '#lib/shared/helpers/images.ts';
 import { z } from 'zod';
 
 const usernamePasswordFormSchema = z.object({

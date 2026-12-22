@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { getPostPaginationData } from '$lib/client/helpers/context';
-	import { buildUrl } from '$lib/client/helpers/urls';
-	import { MAXIMUM_POSTS_PER_PAGE } from '$lib/shared/constants/posts';
+	import { getPostPaginationData } from '#lib/client/helpers/context.ts';
+	import { buildUrl } from '#lib/client/helpers/urls.ts';
+	import { MAXIMUM_POSTS_PER_PAGE } from '#lib/shared/constants/posts.ts';
 	import ArrowLeftOutline from 'flowbite-svelte-icons/ArrowLeftOutline.svelte';
 	import ArrowRightOutline from 'flowbite-svelte-icons/ArrowRightOutline.svelte';
 	import Button from 'flowbite-svelte/Button.svelte';

@@ -1,14 +1,14 @@
 <script lang="ts">
-	import { fetchChangelogReleases, markChangelogVersionSeen } from '$lib/client/api/changelog';
-	import { CHANGELOG_MODAL_NAME } from '$lib/client/constants/layout';
-	import { setStoredLastSeenChangelogVersion } from '$lib/client/helpers/changelogStorage';
+	import { fetchChangelogReleases, markChangelogVersionSeen } from '#lib/client/api/changelog.ts';
+	import { CHANGELOG_MODAL_NAME } from '#lib/client/constants/layout.ts';
+	import { setStoredLastSeenChangelogVersion } from '#lib/client/helpers/changelogStorage.ts';
 	import {
 		getActiveModal,
 		getAuthenticatedUser,
 		getAuthenticatedUserPreferences,
 		getChangelog,
-	} from '$lib/client/helpers/context';
-	import type { TChangelogRelease } from '$lib/shared/types/changelog';
+	} from '#lib/client/helpers/context.ts';
+	import type { TChangelogRelease } from '#lib/shared/types/changelog.ts';
 	import Button from 'flowbite-svelte/Button.svelte';
 	import Modal from 'flowbite-svelte/Modal.svelte';
 	import Spinner from 'flowbite-svelte/Spinner.svelte';

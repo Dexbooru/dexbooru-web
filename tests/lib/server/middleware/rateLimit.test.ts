@@ -3,7 +3,7 @@ import {
 	consumeRateLimit,
 	rateLimitExceededApiResponse,
 	sanitizeClientAddressForRateLimitKey,
-} from '$lib/server/middleware/rateLimit';
+} from '#lib/server/middleware/rateLimit.ts';
 import { mockLogger } from '../../../mocks/logging/logger';
 
 describe('rateLimit middleware', () => {

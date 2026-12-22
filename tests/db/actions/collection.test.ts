@@ -1,5 +1,5 @@
-import type { CollectionModerationStatus } from '$generated/prisma/enums';
-import type { PostCollectionUncheckedCreateInput } from '$generated/prisma/models';
+import type { CollectionModerationStatus } from '#generated/prisma/enums.ts';
+import type { PostCollectionUncheckedCreateInput } from '#generated/prisma/models.ts';
 import {
 	addPostToCollection,
 	createCollection,
@@ -9,7 +9,7 @@ import {
 	removePostFromCollection,
 	updateCollection,
 	updateCollectionModerationStatus,
-} from '$lib/server/db/actions/collection';
+} from '#lib/server/db/actions/collection.ts';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { mockPrisma } from '../../mocks/prisma';
 

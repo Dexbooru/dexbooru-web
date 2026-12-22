@@ -1,6 +1,6 @@
 <script lang="ts">
-	import ApplicationLogo from '$lib/client/assets/app_logo.webp';
-	import LoginForm from '$lib/client/components/auth/LoginForm.svelte';
+	import ApplicationLogo from '#lib/client/assets/app_logo.webp';
+	import LoginForm from '#lib/client/components/auth/LoginForm.svelte';
 	import type { ActionData, PageData } from './$types';
 
 	type Props = {

@@ -1,5 +1,5 @@
-import type { TCommentOrderByTranslationMap } from '$lib/client/types/comments';
-import type { TCommentOrderByColumn } from '$lib/shared/types/comments';
+import type { TCommentOrderByTranslationMap } from '#lib/client/types/comments.ts';
+import type { TCommentOrderByColumn } from '#lib/shared/types/comments.ts';
 import type sanitize from 'sanitize-html';
 
 export const COMMENT_CONTAINER_EMOJI_CHUNK_SIZE = 6;

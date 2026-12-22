@@ -1,6 +1,6 @@
-import { JWT_PRIVATE_KEY } from '$lib/server/runtimeEnv';
-import { convertDataStructureToIncludeDatetimes } from '$lib/shared/helpers/dates';
-import type { TUser } from '$lib/shared/types/users';
+import { JWT_PRIVATE_KEY } from '#lib/server/runtimeEnv.ts';
+import { convertDataStructureToIncludeDatetimes } from '#lib/shared/helpers/dates.ts';
+import type { TUser } from '#lib/shared/types/users.ts';
 import jwt, { type JwtPayload } from 'jsonwebtoken';
 import {
 	SESSION_JWT_EXPIRES_IN_STANDARD_AGE,

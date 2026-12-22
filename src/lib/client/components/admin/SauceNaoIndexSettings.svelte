@@ -1,12 +1,12 @@
 <script lang="ts">
 	import Button from 'flowbite-svelte/Button.svelte';
 	import Checkbox from 'flowbite-svelte/Checkbox.svelte';
-	import { updateEnabledSauceNaoIndexes } from '$lib/client/api/sauceNao';
+	import { updateEnabledSauceNaoIndexes } from '#lib/client/api/sauceNao.ts';
 	import {
 		DEFAULT_SAUCENAO_ENABLED_INDEX_IDS,
 		getSauceNaoIndexWebsiteBaseUrl,
-	} from '$lib/shared/constants/sauceNao';
-	import type { TSauceNaoIndex } from '$lib/shared/types/sauceNao';
+	} from '#lib/shared/constants/sauceNao.ts';
+	import type { TSauceNaoIndex } from '#lib/shared/types/sauceNao.ts';
 
 	type Props = {
 		initialIndexes: TSauceNaoIndex[];

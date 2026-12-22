@@ -3,15 +3,15 @@
 		CollectionModerationStatus,
 		PostModerationStatus,
 		UserModerationStatus,
-	} from '$generated/prisma/browser';
+	} from '#generated/prisma/browser.ts';
 	import {
 		getOwnerResourceModerationStatus,
 		ownerAmendResourceModeration,
 		type TOwnerAmendResourceModerationBody,
-	} from '$lib/client/api/moderation';
-	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '$lib/client/constants/toasts';
-	import type { TApiResponse } from '$lib/shared/types/api';
-	import { capitalize } from '$lib/shared/helpers/util';
+	} from '#lib/client/api/moderation.ts';
+	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
+	import type { TApiResponse } from '#lib/shared/types/api.ts';
+	import { capitalize } from '#lib/shared/helpers/util.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import Alert from 'flowbite-svelte/Alert.svelte';
 	import Button from 'flowbite-svelte/Button.svelte';

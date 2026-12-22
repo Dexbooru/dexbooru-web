@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { mockPrisma } from '../../../mocks';
-import { buildDefaultApplicationConfiguration } from '$lib/shared/applicationConfiguration';
-import { validateApplicationConfigurationUpdate } from '$lib/server/applicationConfiguration';
+import { buildDefaultApplicationConfiguration } from '#lib/shared/applicationConfiguration/index.ts';
+import { validateApplicationConfigurationUpdate } from '#lib/server/applicationConfiguration/index.ts';
 
 describe('validateApplicationConfigurationUpdate', () => {
 	it('rejects invalid min-max auth relationships', async () => {

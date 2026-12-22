@@ -4,14 +4,14 @@
 		getAuthenticatedUser,
 		getCollectionPage,
 		getOriginalCollectionPage,
-	} from '$lib/client/helpers/context';
+	} from '#lib/client/helpers/context.ts';
 
 	import PlusOutline from 'flowbite-svelte-icons/PlusOutline.svelte';
 	import Button from 'flowbite-svelte/Button.svelte';
 	import { onMount } from 'svelte';
 	import { SvelteMap } from 'svelte/reactivity';
 	import CollectionCreateModal from '../CollectionCreateModal.svelte';
-	import MobileFiltersDrawer from '$lib/client/components/layout/MobileFiltersDrawer.svelte';
+	import MobileFiltersDrawer from '#lib/client/components/layout/MobileFiltersDrawer.svelte';
 	import CollectionPageSidebar from './CollectionPageSidebar.svelte';
 	import CollectionPaginator from './CollectionPaginator.svelte';
 	import CollectionsGrid from './CollectionsGrid.svelte';

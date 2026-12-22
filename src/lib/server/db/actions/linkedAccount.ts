@@ -1,4 +1,4 @@
-import type { Prisma, UserAuthenticationSource } from '$generated/prisma/client';
+import type { Prisma, UserAuthenticationSource } from '#generated/prisma/client.ts';
 import prisma from '../prisma';
 
 export const updateLinkedAccountsForUserFromId = async (

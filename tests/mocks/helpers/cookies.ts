@@ -4,4 +4,4 @@ export const mockCookieHelpers = {
 	buildCookieOptions: vi.fn(),
 };
 
-vi.mock('$lib/server/helpers/cookies', () => mockCookieHelpers);
+vi.mock('#lib/server/helpers/cookies.ts', () => mockCookieHelpers);

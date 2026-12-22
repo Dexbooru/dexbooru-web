@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { handleDeletePostComment } from '$lib/server/controllers/comments/deletePostComment';
+import { handleDeletePostComment } from '#lib/server/controllers/comments/deletePostComment.ts';
 import {
 	mockCommentActions,
 	mockControllerHelpers,

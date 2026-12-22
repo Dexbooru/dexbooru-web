@@ -1,7 +1,7 @@
-import { fetchTagRatingPredictionForTags, predictTagRating } from '$lib/client/api/mlApi';
+import { fetchTagRatingPredictionForTags, predictTagRating } from '#lib/client/api/mlApi.ts';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/client/constants/urls', () => ({
+vi.mock('#lib/client/constants/urls.ts', () => ({
 	ML_API_URL: 'https://ml.example',
 }));
 

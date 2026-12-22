@@ -1,7 +1,7 @@
 <script lang="ts">
-	import DefaultCollectionPicture from '$lib/client/assets/default_post_collection_picture.webp';
-	import DefaultPostPicture from '$lib/client/assets/default_post_picture.webp';
-	import type { TCarouselTransitionFunction } from '$lib/client/types/images';
+	import DefaultCollectionPicture from '#lib/client/assets/default_post_collection_picture.webp';
+	import DefaultPostPicture from '#lib/client/assets/default_post_picture.webp';
+	import type { TCarouselTransitionFunction } from '#lib/client/types/images.ts';
 	import {
 		COLLECTION_CAROUSEL_IMAGE_CLASS_NAME,
 		COLLECTION_THUMBNAIL_HEIGHT,
@@ -9,8 +9,8 @@
 		POST_CAROUSEL_IMAGE_CLASS_NAME,
 		POST_PICTURE_PREVIEW_HEIGHT,
 		POST_PICTURE_PREVIEW_WIDTH,
-	} from '$lib/shared/constants/images';
-	import { getAuthenticatedUserPreferences } from '$lib/client/helpers/context';
+	} from '#lib/shared/constants/images.ts';
+	import { getAuthenticatedUserPreferences } from '#lib/client/helpers/context.ts';
 	import Carousel from 'flowbite-svelte/Carousel.svelte';
 	import CarouselIndicators from 'flowbite-svelte/CarouselIndicators.svelte';
 	import Controls from 'flowbite-svelte/Controls.svelte';

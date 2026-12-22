@@ -2,8 +2,8 @@
 	import {
 		MAXIMUM_RENDERABLE_ARTISTS,
 		MAXIMUM_RENDERABLE_TAGS,
-	} from '$lib/client/constants/labels';
-	import { renderLabel } from '$lib/shared/helpers/labels';
+	} from '#lib/client/constants/labels.ts';
+	import { renderLabel } from '#lib/shared/helpers/labels.ts';
 	import Badge from 'flowbite-svelte/Badge.svelte';
 	import Button from 'flowbite-svelte/Button.svelte';
 
@@ -63,12 +63,13 @@
 			class="mr-1 mb-1 ml-1"
 			rounded
 			color={labelColor}
-			>{renderLabel(label, labelType, onPostsViewPage)}
+		>
+			{renderLabel(label, labelType, onPostsViewPage)}
 		</Badge>
 	{/each}
 </div>
 {#if sliceLabels && labels.length > maximumLabelsLength}
-	<Button size="sm" class="mr-1 mb-1 ml-1" onclick={() => (showAllLabels = !showAllLabels)}
-		>{showAllLabels ? 'Show less' : 'Show all'}
+	<Button size="sm" class="mr-1 mb-1 ml-1" onclick={() => (showAllLabels = !showAllLabels)}>
+		{showAllLabels ? 'Show less' : 'Show all'}
 	</Button>
 {/if}

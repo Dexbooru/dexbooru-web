@@ -1,14 +1,14 @@
 <script lang="ts">
-	import { getGlobalSearchResults } from '$lib/client/api/search';
-	import ApplicationLogo from '$lib/client/assets/app_logo.webp';
-	import SignWaifus from '$lib/client/components/index/SignWaifus.svelte';
-	import Searchbar from '$lib/client/components/reusable/Searchbar.svelte';
-	import SearchResultsDropdown from '$lib/client/components/search/SearchResultsDropdown.svelte';
-	import { SEARCH_DEBOUNCE_TIMEOUT_MS } from '$lib/client/constants/search';
-	import { formatNumberWithCommas } from '$lib/client/helpers/posts';
-	import { debounce } from '$lib/client/helpers/util';
-	import type { TApiResponse } from '$lib/shared/types/api';
-	import type { TAppSearchResult } from '$lib/shared/types/search';
+	import { getGlobalSearchResults } from '#lib/client/api/search.ts';
+	import ApplicationLogo from '#lib/client/assets/app_logo.webp';
+	import SignWaifus from '#lib/client/components/index/SignWaifus.svelte';
+	import Searchbar from '#lib/client/components/reusable/Searchbar.svelte';
+	import SearchResultsDropdown from '#lib/client/components/search/SearchResultsDropdown.svelte';
+	import { SEARCH_DEBOUNCE_TIMEOUT_MS } from '#lib/client/constants/search.ts';
+	import { formatNumberWithCommas } from '#lib/client/helpers/posts.ts';
+	import { debounce } from '#lib/client/helpers/util.ts';
+	import type { TApiResponse } from '#lib/shared/types/api.ts';
+	import type { TAppSearchResult } from '#lib/shared/types/search.ts';
 	import type { PageData } from './$types';
 
 	type Props = {

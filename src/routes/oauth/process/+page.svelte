@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { processOauthToken } from '$lib/client/api/oauth';
-	import { SESSION_ID_KEY } from '$lib/shared/constants/session';
-	import { capitalize } from '$lib/shared/helpers/util';
+	import { processOauthToken } from '#lib/client/api/oauth.ts';
+	import { SESSION_ID_KEY } from '#lib/shared/constants/session.ts';
+	import { capitalize } from '#lib/shared/helpers/util.ts';
 	import Spinner from 'flowbite-svelte/Spinner.svelte';
 	import { onMount } from 'svelte';
 

@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { ORDER_BY_TRANSLATION_MAP } from '$lib/client/constants/collections';
-	import { getCollectionPage } from '$lib/client/helpers/context';
-	import type { TCollectionOrderByColumn } from '$lib/shared/types/collections';
+	import { ORDER_BY_TRANSLATION_MAP } from '#lib/client/constants/collections.ts';
+	import { getCollectionPage } from '#lib/client/helpers/context.ts';
+	import type { TCollectionOrderByColumn } from '#lib/shared/types/collections.ts';
 	import OrderedListOutline from 'flowbite-svelte-icons/OrderedListOutline.svelte';
 	import UserSolid from 'flowbite-svelte-icons/UsersGroupOutline.svelte';
 	import Sidebar from 'flowbite-svelte/Sidebar.svelte';

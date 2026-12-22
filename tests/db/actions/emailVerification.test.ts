@@ -1,13 +1,13 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 
-vi.unmock('$lib/server/db/actions/emailVerification');
+vi.unmock('#lib/server/db/actions/emailVerification.ts');
 
 import { mockPrisma } from '../../mocks/prisma';
 import {
 	createEmailVerificationToken,
 	getEmailVerificationToken,
 	deleteEmailVerificationToken,
-} from '$lib/server/db/actions/emailVerification';
+} from '#lib/server/db/actions/emailVerification.ts';
 
 describe('emailVerification actions', () => {
 	beforeEach(() => {

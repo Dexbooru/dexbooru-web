@@ -2,7 +2,7 @@ import {
 	TOP_K_LABEL_COUNT,
 	TOP_K_POST_LIKE_COUNT,
 	TOP_K_POST_LOOKBACK_HOURS,
-} from '$lib/shared/constants/analytics';
+} from '#lib/shared/constants/analytics.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import {
 	findTopKMostLikedPosts,

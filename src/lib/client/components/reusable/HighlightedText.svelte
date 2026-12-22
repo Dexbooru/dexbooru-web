@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { getQueryParts } from '$lib/client/helpers/search';
-	import { normalizeQuery } from '$lib/shared/helpers/search';
+	import { getQueryParts } from '#lib/client/helpers/search.ts';
+	import { normalizeQuery } from '#lib/shared/helpers/search.ts';
 
 	type Props = {
 		query: string;

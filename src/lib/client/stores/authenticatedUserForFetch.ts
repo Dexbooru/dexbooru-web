@@ -1,5 +1,5 @@
-import { NULLABLE_USER } from '$lib/shared/constants/auth';
-import type { TUser } from '$lib/shared/types/users';
+import { NULLABLE_USER } from '#lib/shared/constants/auth.ts';
+import type { TUser } from '#lib/shared/types/users.ts';
 import { get } from 'svelte/store';
 import { writable } from 'svelte/store';
 

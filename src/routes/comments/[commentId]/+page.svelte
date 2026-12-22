@@ -1,7 +1,7 @@
 <script lang="ts">
-	import CommentsContainer from '$lib/client/components/comments/CommentsContainer.svelte';
-	import { getCommentTree } from '$lib/client/helpers/context';
-	import CommentTree from '$lib/shared/helpers/comments';
+	import CommentsContainer from '#lib/client/components/comments/CommentsContainer.svelte';
+	import { getCommentTree } from '#lib/client/helpers/context.ts';
+	import CommentTree from '#lib/shared/helpers/comments.ts';
 	import { onMount } from 'svelte';
 	import type { PageData } from './$types';
 

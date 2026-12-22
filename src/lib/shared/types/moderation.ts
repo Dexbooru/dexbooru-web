@@ -1,4 +1,4 @@
-import type { PostCollectionReport, PostReport, UserReport } from '$generated/prisma/client';
+import type { PostCollectionReport, PostReport, UserReport } from '#generated/prisma/client.ts';
 import type { TPost } from './posts';
 import type { TUser } from './users';
 

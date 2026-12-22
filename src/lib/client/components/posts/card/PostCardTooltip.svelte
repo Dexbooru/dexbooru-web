@@ -1,6 +1,6 @@
 <script lang="ts">
-	import LabelsDisplay from '$lib/client/components/labels/LabelsDisplay.svelte';
-	import type { TPost } from '$lib/shared/types/posts';
+	import LabelsDisplay from '#lib/client/components/labels/LabelsDisplay.svelte';
+	import type { TPost } from '#lib/shared/types/posts.ts';
 	import Tooltip from 'flowbite-svelte/Tooltip.svelte';
 	import { type Snippet } from 'svelte';
 

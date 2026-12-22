@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 
 const { getSafeNativeReturnUrl, getSafeRedirectTo } = await vi.importActual<
-	typeof import('$lib/server/helpers/redirect')
->('$lib/server/helpers/redirect');
+	typeof import('#lib/server/helpers/redirect.ts')
+>('#lib/server/helpers/redirect.ts');
 
 describe('getSafeRedirectTo', () => {
 	const defaultPath = '/home';

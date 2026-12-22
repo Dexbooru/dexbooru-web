@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { tableRequiresSearchableRebuild } from '$lib/server/applicationConfiguration/searchableColumns';
+import { tableRequiresSearchableRebuild } from '#lib/server/applicationConfiguration/searchableColumns.ts';
 
 describe('tableRequiresSearchableRebuild', () => {
 	it('returns true when altering searchable-dependent PostCollection columns', () => {

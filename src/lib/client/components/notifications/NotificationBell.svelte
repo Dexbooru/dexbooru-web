@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { normalizeCount } from '$lib/client/helpers/posts';
-	import { notificationStore } from '$lib/client/notifications/notificationStore';
+	import { normalizeCount } from '#lib/client/helpers/posts.ts';
+	import { notificationStore } from '#lib/client/notifications/notificationStore.ts';
 	import Indicator from 'flowbite-svelte/Indicator.svelte';
 	import BellSolid from 'flowbite-svelte-icons/BellSolid.svelte';
 
@@ -18,9 +18,9 @@
 			<div
 				class="relative end-2 -top-3 inline-flex h-4 w-4 rounded-full border-2 border-white bg-red-500 text-white dark:border-gray-900"
 			>
-				<Indicator color="blue" border size="xl" placement="top-right" class="text-xs font-bold"
-					>{normalizeCount($unreadCount)}</Indicator
-				>
+				<Indicator color="blue" border size="xl" placement="top-right" class="text-xs font-bold">
+					{normalizeCount($unreadCount)}
+				</Indicator>
 			</div>
 		{/if}
 	</div>

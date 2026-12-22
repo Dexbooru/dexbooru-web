@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { COMMENT_CONTAINER_EMOJI_CHUNK_SIZE } from '$lib/client/constants/comments';
-	import { FAILURE_TOAST_OPTIONS } from '$lib/client/constants/toasts';
-	import { chunkArray } from '$lib/shared/helpers/util';
+	import { COMMENT_CONTAINER_EMOJI_CHUNK_SIZE } from '#lib/client/constants/comments.ts';
+	import { FAILURE_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
+	import { chunkArray } from '#lib/shared/helpers/util.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import FaceGrinSolid from 'flowbite-svelte-icons/FaceGrinSolid.svelte';
 	import Button from 'flowbite-svelte/Button.svelte';
@@ -34,7 +34,7 @@
 		if (emojiEntries.length > 0 || loadingEmojis) return;
 		loadingEmojis = true;
 		try {
-			const module = await import('$lib/client/assets/emoji-set.json');
+			const module = await import('#lib/client/assets/emoji-set.json');
 			const emojiData = module.default || module;
 			emojiEntries = Object.entries(emojiData).filter(([key]) => key !== 'default') as [
 				string,

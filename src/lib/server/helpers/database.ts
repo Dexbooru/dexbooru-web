@@ -1,4 +1,4 @@
-import redis from '$lib/server/db/redis';
+import redis from '#lib/server/db/redis.ts';
 
 export async function cacheQuery<ArgsType>(args: ArgsType, query: CallableFunction) {
 	const stringifiedArgs = JSON.stringify(args);

@@ -4,8 +4,8 @@
 		buildPullRequestUrl,
 		CHANGELOG_AUDIENCE_LABELS,
 		CHANGELOG_CATEGORY_LABELS,
-	} from '$lib/shared/helpers/changelog';
-	import type { TChangelogCategory, TChangelogEntry } from '$lib/shared/types/changelog';
+	} from '#lib/shared/helpers/changelog.ts';
+	import type { TChangelogCategory, TChangelogEntry } from '#lib/shared/types/changelog.ts';
 	import Badge from 'flowbite-svelte/Badge.svelte';
 
 	type Props = {

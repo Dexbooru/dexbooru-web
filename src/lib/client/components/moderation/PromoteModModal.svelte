@@ -1,16 +1,16 @@
 <script lang="ts">
-	import { UserRole } from '$generated/prisma/browser';
-	import { updateUserRole } from '$lib/client/api/users';
-	import { PROMOTE_USER_MODAL_NAME } from '$lib/client/constants/layout';
-	import { MODERATION_NAME_MAP } from '$lib/client/constants/moderation';
-	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '$lib/client/constants/toasts';
+	import { UserRole } from '#generated/prisma/browser.ts';
+	import { updateUserRole } from '#lib/client/api/users.ts';
+	import { PROMOTE_USER_MODAL_NAME } from '#lib/client/constants/layout.ts';
+	import { MODERATION_NAME_MAP } from '#lib/client/constants/moderation.ts';
+	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
 	import {
 		getActiveModal,
 		getAuthenticatedUser,
 		getModerationPaginationData,
-	} from '$lib/client/helpers/context';
-	import type { TApiResponse } from '$lib/shared/types/api';
-	import type { TUser } from '$lib/shared/types/users';
+	} from '#lib/client/helpers/context.ts';
+	import type { TApiResponse } from '#lib/shared/types/api.ts';
+	import type { TUser } from '#lib/shared/types/users.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import Button from 'flowbite-svelte/Button.svelte';
 	import Alert from 'flowbite-svelte/Alert.svelte';
@@ -103,8 +103,8 @@
 	title="Promote/Demote a user for moderation"
 >
 	<Label class="mb-1" for="promotion-username">
-		Please enter the username or user id of who you want to promote:</Label
-	>
+		Please enter the username or user id of who you want to promote:
+	</Label>
 	<Input
 		id="promotion-username"
 		type="url"
@@ -146,8 +146,8 @@
 	{/if}
 
 	{#if $user && $user.username === promotionUsername && $user.role === 'OWNER'}
-		<Alert color="red"
-			>You cannot update your own role, as Dexbooru needs a single active owner every time</Alert
-		>
+		<Alert color="red">
+			You cannot update your own role, as Dexbooru needs a single active owner every time
+		</Alert>
 	{/if}
 </Modal>

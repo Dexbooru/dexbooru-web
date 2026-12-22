@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { RequestEvent } from '@sveltejs/kit';
-import type { TCreatePostStrategy } from '$lib/server/controllers/strategies/types';
+import type { TCreatePostStrategy } from '#lib/server/controllers/strategies/types.ts';
 
 const {
 	mockValidateAndHandleRequest,
@@ -19,18 +19,18 @@ const {
 	mockEmitUploadFailure: vi.fn(),
 }));
 
-vi.mock('$lib/server/helpers/controllers', () => ({
+vi.mock('#lib/server/helpers/controllers.ts', () => ({
 	validateAndHandleRequest: mockValidateAndHandleRequest,
 	createSuccessResponse: mockCreateSuccessResponse,
 	createErrorResponse: mockCreateErrorResponse,
 }));
 
-vi.mock('$lib/server/events/uploadStatus', () => ({
+vi.mock('#lib/server/events/uploadStatus.ts', () => ({
 	emitUploadProgress: mockEmitUploadProgress,
 	emitUploadFailure: mockEmitUploadFailure,
 }));
 
-vi.mock('$lib/server/logging/logger', () => ({
+vi.mock('#lib/server/logging/logger.ts', () => ({
 	default: {
 		info: vi.fn(),
 		error: vi.fn(),
@@ -39,7 +39,7 @@ vi.mock('$lib/server/logging/logger', () => ({
 	},
 }));
 
-import { createCreatePostHandler } from '$lib/server/controllers/strategies/createCreatePostHandler';
+import { createCreatePostHandler } from '#lib/server/controllers/strategies/createCreatePostHandler.ts';
 
 describe('createCreatePostHandler', () => {
 	const mockEvent = {

@@ -1,7 +1,7 @@
 import { DEXBOORU_NOTIFICATIONS_API_API_URL } from '../constants/notificationApi';
-import type { NotificationMarkAsReadIdKey } from '$lib/shared/constants/notifications';
-import type { TUserNotifications, TRealtimeNotification } from '$lib/shared/types/notifcations';
-import { buildUrl } from '$lib/client/helpers/urls';
+import type { NotificationMarkAsReadIdKey } from '#lib/shared/constants/notifications.ts';
+import type { TUserNotifications, TRealtimeNotification } from '#lib/shared/types/notifcations.ts';
+import { buildUrl } from '#lib/client/helpers/urls.ts';
 
 export const authenticateNotificationSession = async (): Promise<Response> => {
 	const url = `${DEXBOORU_NOTIFICATIONS_API_API_URL}/api/auth`;

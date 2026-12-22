@@ -1,4 +1,4 @@
-import type { $Enums } from '$generated/prisma/client';
+import type { $Enums } from '#generated/prisma/client.ts';
 import type { TChangelogAudience, TChangelogCategory, TChangelogRelease } from '../types/changelog';
 import { compareSemver, isValidSemver } from './semver';
 

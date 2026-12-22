@@ -1,5 +1,5 @@
-import { MAXIMUM_POSTS_PER_PAGE } from '$lib/shared/constants/posts';
-import type { TPostOrderByColumn, TPostPaginationData } from '$lib/shared/types/posts';
+import { MAXIMUM_POSTS_PER_PAGE } from '#lib/shared/constants/posts.ts';
+import type { TPostOrderByColumn, TPostPaginationData } from '#lib/shared/types/posts.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import { PAGE_SERVER_LOAD_POST_SELECTORS, PUBLIC_POST_SELECTORS } from '../../constants/posts';
 import {

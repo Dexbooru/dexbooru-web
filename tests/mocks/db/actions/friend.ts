@@ -4,4 +4,4 @@ export const mockFriendActions = {
 	checkIfUserIsFriended: vi.fn(),
 };
 
-vi.mock('$lib/server/db/actions/friend', () => mockFriendActions);
+vi.mock('#lib/server/db/actions/friend.ts', () => mockFriendActions);

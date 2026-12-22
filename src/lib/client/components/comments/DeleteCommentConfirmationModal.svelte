@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { deleteComment } from '$lib/client/api/comments';
-	import { DELETE_COMMENT_MODAL_NAME } from '$lib/client/constants/layout';
-	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '$lib/client/constants/toasts';
-	import { getActiveModal, getCommentTree } from '$lib/client/helpers/context';
-	import type { TComment } from '$lib/shared/types/comments';
+	import { deleteComment } from '#lib/client/api/comments.ts';
+	import { DELETE_COMMENT_MODAL_NAME } from '#lib/client/constants/layout.ts';
+	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
+	import { getActiveModal, getCommentTree } from '#lib/client/helpers/context.ts';
+	import type { TComment } from '#lib/shared/types/comments.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import Button from 'flowbite-svelte/Button.svelte';
 	import Modal from 'flowbite-svelte/Modal.svelte';
@@ -65,12 +65,19 @@
 		<h3 class="mb-5 text-lg font-normal text-gray-500 dark:text-gray-400">
 			Are you sure you want to delete this comment?
 		</h3>
-		<Button disabled={commentDeletionLoading} onclick={handleDeleteComment} color="red" class="me-2"
-			>Yes, I'm sure</Button
+		<Button
+			disabled={commentDeletionLoading}
+			onclick={handleDeleteComment}
+			color="red"
+			class="me-2"
 		>
+			Yes, I'm sure
+		</Button>
 		<Button
 			onclick={() => activeModal.set({ isOpen: false, focusedModalName: null })}
-			color="alternative">No, cancel</Button
+			color="alternative"
 		>
+			No, cancel
+		</Button>
 	</div>
 </Modal>

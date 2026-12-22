@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { getCommentPaginationData } from '$lib/client/helpers/context';
-	import { buildUrl } from '$lib/client/helpers/urls';
-	import { MAXIMUM_COMMENTS_PER_PAGE } from '$lib/shared/constants/comments';
+	import { getCommentPaginationData } from '#lib/client/helpers/context.ts';
+	import { buildUrl } from '#lib/client/helpers/urls.ts';
+	import { MAXIMUM_COMMENTS_PER_PAGE } from '#lib/shared/constants/comments.ts';
 	import ArrowLeftOutline from 'flowbite-svelte-icons/ArrowLeftOutline.svelte';
 	import ArrowRightOutline from 'flowbite-svelte-icons/ArrowRightOutline.svelte';
 	import Button from 'flowbite-svelte/Button.svelte';

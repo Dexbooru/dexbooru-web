@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { debounce, memoize } from '$lib/client/helpers/util';
+import { debounce, memoize } from '#lib/client/helpers/util.ts';
 
 describe('debounce', () => {
 	beforeEach(() => {

@@ -1,4 +1,4 @@
-import { POST_SOURCE_TYPES } from '$lib/shared/constants/posts';
+import { POST_SOURCE_TYPES } from '#lib/shared/constants/posts.ts';
 import { z } from 'zod';
 
 export const SauceNaoResultSchema = z.object({

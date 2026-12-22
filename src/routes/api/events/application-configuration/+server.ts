@@ -1,5 +1,5 @@
-import { getApplicationConfiguration } from '$lib/server/applicationConfiguration';
-import { applicationConfigurationEmitter } from '$lib/server/events/applicationConfiguration';
+import { getApplicationConfiguration } from '#lib/server/applicationConfiguration/index.ts';
+import { applicationConfigurationEmitter } from '#lib/server/events/applicationConfiguration.ts';
 import type { RequestHandler } from '@sveltejs/kit';
 
 export const GET: RequestHandler = async () => {

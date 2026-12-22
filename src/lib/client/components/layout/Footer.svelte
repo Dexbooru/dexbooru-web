@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { CHANGELOG_MODAL_NAME } from '$lib/client/constants/layout';
-	import { getActiveModal, getChangelog } from '$lib/client/helpers/context';
+	import { CHANGELOG_MODAL_NAME } from '#lib/client/constants/layout.ts';
+	import { getActiveModal, getChangelog } from '#lib/client/helpers/context.ts';
 	import Footer from 'flowbite-svelte/Footer.svelte';
 	import FooterCopyright from 'flowbite-svelte/FooterCopyright.svelte';
 	import FooterLinkGroup from 'flowbite-svelte/FooterLinkGroup.svelte';

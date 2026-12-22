@@ -3,7 +3,7 @@ import { access, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { Worker } from 'node:worker_threads';
-import { dev } from '$app/environment';
+import { dev } from '$app/env';
 import logger from '../logging/logger';
 
 export const WORKER_MODULE_NAMES = ['imageTransformWorker'] as const;
@@ -29,7 +29,6 @@ export const getWorkerModulePath = (moduleName: TWorkerModuleName): string => {
 
 export const getWorkerModuleUrl = (moduleName: TWorkerModuleName): URL =>
 	pathToFileURL(getWorkerModulePath(moduleName));
-
 export const getWorkersManifestPath = (): string =>
 	join(process.cwd(), WORKERS_BUILD_DIRECTORY, WORKERS_MANIFEST_FILENAME);
 
@@ -78,9 +77,7 @@ const assertWorkerModuleLoads = async (moduleName: TWorkerModuleName): Promise<v
 	const workerUrl = pathToFileURL(workerPath);
 
 	await new Promise<void>((resolve, reject) => {
-		const worker = new Worker(workerUrl, {
-			...(dev ? { execArgv: ['--import', 'tsx'] } : {}),
-		});
+		const worker = new Worker(workerUrl, { ...(dev ? { execArgv: ['--import', 'tsx'] } : {}) });
 
 		const timer = setTimeout(() => {
 			void worker.terminate();

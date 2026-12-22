@@ -5,7 +5,7 @@ import { mockLogger, mockPrisma } from '../../../../mocks';
 const FIXTURE = readFileSync('tests/fixtures/sauceNaoIndexDetails.txt', 'utf8');
 const NOW = new Date('2026-10-07T18:00:00.000Z');
 
-const loadCatalog = async () => import('$lib/server/helpers/sauceNao/indexCatalog');
+const loadCatalog = async () => import('#lib/server/helpers/sauceNao/indexCatalog.ts');
 
 describe('parseSauceNaoIndexDetails', () => {
 	it('reads mask bits from the mask column, including the shift after reserved index 17', async () => {

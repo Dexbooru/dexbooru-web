@@ -2,7 +2,7 @@ import type {
 	TSauceNaoImageSuggestions,
 	TSauceNaoIndex,
 	TSauceNaoMatch,
-} from '$lib/shared/types/sauceNao';
+} from '#lib/shared/types/sauceNao.ts';
 import type { TSauceNaoResult } from './schema';
 
 type TListField = {

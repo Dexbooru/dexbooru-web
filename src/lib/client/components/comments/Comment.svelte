@@ -1,22 +1,25 @@
 <script lang="ts">
-	import DefaultProfilePicture from '$lib/client/assets/default_profile_picture.webp';
-	import { DELETE_COMMENT_MODAL_NAME, EDIT_COMMENT_MODAL_NAME } from '$lib/client/constants/layout';
-	import { getCommentPermalinkUrl } from '$lib/client/constants/comments';
+	import DefaultProfilePicture from '#lib/client/assets/default_profile_picture.webp';
+	import {
+		DELETE_COMMENT_MODAL_NAME,
+		EDIT_COMMENT_MODAL_NAME,
+	} from '#lib/client/constants/layout.ts';
+	import { getCommentPermalinkUrl } from '#lib/client/constants/comments.ts';
 	import {
 		FAILURE_TOAST_OPTIONS,
 		SUCCESS_TOAST_OPTIONS,
 		TOAST_DEFAULT_OPTIONS,
-	} from '$lib/client/constants/toasts';
+	} from '#lib/client/constants/toasts.ts';
 	import {
 		getActiveModal,
 		getAuthenticatedUser,
 		getCommentTree,
-	} from '$lib/client/helpers/context';
-	import { DELETED_ACCOUNT_HEADING } from '$lib/shared/constants/auth';
-	import { MAXIMUM_COMMENTS_PER_POST } from '$lib/shared/constants/posts';
-	import { isModerationRole } from '$lib/shared/helpers/auth/role';
-	import { formatDate, getFormalDateTitle, ymdFormat } from '$lib/shared/helpers/dates';
-	import type { TComment } from '$lib/shared/types/comments';
+	} from '#lib/client/helpers/context.ts';
+	import { DELETED_ACCOUNT_HEADING } from '#lib/shared/constants/auth.ts';
+	import { MAXIMUM_COMMENTS_PER_POST } from '#lib/shared/constants/posts.ts';
+	import { isModerationRole } from '#lib/shared/helpers/auth/role.ts';
+	import { formatDate, getFormalDateTitle, ymdFormat } from '#lib/shared/helpers/dates.ts';
+	import type { TComment } from '#lib/shared/types/comments.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import ClipboardOutline from 'flowbite-svelte-icons/ClipboardOutline.svelte';
 	import MessagesSolid from 'flowbite-svelte-icons/MessagesSolid.svelte';
@@ -134,9 +137,9 @@
 				{/if}
 			</p>
 			<p class="flex flex-wrap items-center gap-x-2 text-sm text-gray-600 dark:text-gray-400">
-				<time datetime={ymdFormat(comment.createdAt)} title={getFormalDateTitle(comment.createdAt)}
-					>{formatDate(comment.createdAt)}</time
-				>
+				<time datetime={ymdFormat(comment.createdAt)} title={getFormalDateTitle(comment.createdAt)}>
+					{formatDate(comment.createdAt)}
+				</time>
 				<button
 					type="button"
 					class="inline-flex rounded p-0.5 text-gray-500 hover:bg-gray-200 hover:text-gray-800 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-gray-200"
@@ -172,15 +175,15 @@
 			<div class="mt-4 flex items-center space-x-3">
 				<Button class="flex space-x-2" color="blue" onclick={handleEditButtonClick}>
 					<PenSolid />
-					<span>Edit</span></Button
-				>
+					<span>Edit</span>
+				</Button>
 			</div>
 
 			<div class="mt-4 flex items-center space-x-3">
 				<Button class="flex space-x-2" color="red" onclick={handleDeleteButtonClick}>
 					<TrashBinSolid />
-					<span>Delete</span></Button
-				>
+					<span>Delete</span>
+				</Button>
 			</div>
 		{/if}
 	</div>

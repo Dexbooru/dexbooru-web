@@ -1,16 +1,16 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import { deleteCollection } from '$lib/client/api/collections';
-	import { DELETE_COLLECTION_MODAL_NAME } from '$lib/client/constants/layout';
-	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '$lib/client/constants/toasts';
+	import { deleteCollection } from '#lib/client/api/collections.ts';
+	import { DELETE_COLLECTION_MODAL_NAME } from '#lib/client/constants/layout.ts';
+	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
 	import {
 		getActiveModal,
 		getCollectionPage,
 		getCollectionPaginationData,
 		getOriginalCollectionPage,
 		getUserCollections,
-	} from '$lib/client/helpers/context';
-	import type { TPostCollection } from '$lib/shared/types/collections';
+	} from '#lib/client/helpers/context.ts';
+	import type { TPostCollection } from '#lib/shared/types/collections.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import ExclamationCircleOutline from 'flowbite-svelte-icons/ExclamationCircleOutline.svelte';
 	import Button from 'flowbite-svelte/Button.svelte';
@@ -97,11 +97,15 @@
 			disabled={collectionDeletionLoading}
 			onclick={handleDeleteCollection}
 			color="red"
-			class="me-2">Yes, I'm sure</Button
+			class="me-2"
 		>
+			Yes, I'm sure
+		</Button>
 		<Button
 			onclick={() => activeModal.set({ isOpen: false, focusedModalName: null })}
-			color="alternative">No, cancel</Button
+			color="alternative"
 		>
+			No, cancel
+		</Button>
 	</div>
 </Modal>

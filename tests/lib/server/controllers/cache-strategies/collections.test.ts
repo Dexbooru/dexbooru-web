@@ -3,7 +3,7 @@ import {
 	getCacheKeyForAuthorCollections,
 	getCacheKeyForCollectionsForPost,
 	getCacheKeyForGeneralCollectionPagination,
-} from '$lib/server/controllers/cache-strategies/collections';
+} from '#lib/server/controllers/cache-strategies/collections.ts';
 
 describe('collection cache strategy helpers', () => {
 	it('builds author collection keys from author, sort, and page', () => {

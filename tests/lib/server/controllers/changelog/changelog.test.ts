@@ -6,15 +6,18 @@ import {
 	handleGetChangelog,
 	handleGetChangelogPage,
 	handleMarkChangelogSeen,
-} from '$lib/server/controllers/changelog';
+} from '#lib/server/controllers/changelog/index.ts';
 import {
 	GetChangelogPageSchema,
 	GetChangelogSchema,
 	MarkChangelogSeenSchema,
-} from '$lib/server/controllers/request-schemas/changelog';
-import * as changelogLoad from '$lib/server/changelog/load';
-import { NULLABLE_USER } from '$lib/shared/constants/auth';
-import type { TChangelogPageData, TChangelogPaginatedResponse } from '$lib/shared/types/changelog';
+} from '#lib/server/controllers/request-schemas/changelog.ts';
+import * as changelogLoad from '#lib/server/changelog/load.ts';
+import { NULLABLE_USER } from '#lib/shared/constants/auth.ts';
+import type {
+	TChangelogPageData,
+	TChangelogPaginatedResponse,
+} from '#lib/shared/types/changelog.ts';
 import {
 	mockControllerHelpers,
 	mockPreferenceActions,

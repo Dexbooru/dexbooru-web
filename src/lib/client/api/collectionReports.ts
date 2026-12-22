@@ -1,4 +1,4 @@
-import type { PostCollectionReportCategory } from '$generated/prisma/browser';
+import type { PostCollectionReportCategory } from '#generated/prisma/browser.ts';
 import { createReportClientApi } from './reportClient';
 
 const collectionReportClient = createReportClientApi<PostCollectionReportCategory>({

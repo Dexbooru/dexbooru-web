@@ -1,5 +1,5 @@
 <script lang="ts">
-	import UploadForm from '$lib/client/components/posts/UploadForm.svelte';
+	import UploadForm from '#lib/client/components/posts/UploadForm.svelte';
 	import type { ActionData } from './$types';
 
 	type Props = {

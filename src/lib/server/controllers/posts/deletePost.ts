@@ -17,7 +17,7 @@ import {
 } from '../cache-strategies/posts';
 import { DeletePostSchema } from '../request-schemas/posts';
 import logger from '../../logging/logger';
-import { isModerationRole } from '$lib/shared/helpers/auth/role';
+import { isModerationRole } from '#lib/shared/helpers/auth/role.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 
 export const handleDeletePost = async (event: RequestEvent) => {

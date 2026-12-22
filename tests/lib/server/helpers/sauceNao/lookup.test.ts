@@ -2,8 +2,8 @@ import { describe, expect, it, vi } from 'vitest';
 import {
 	lookupSauceNaoSuggestions,
 	readCachedSauceNaoMatches,
-} from '$lib/server/helpers/sauceNao/search';
-import type { TSauceNaoIndex } from '$lib/shared/types/sauceNao';
+} from '#lib/server/helpers/sauceNao/search.ts';
+import type { TSauceNaoIndex } from '#lib/shared/types/sauceNao.ts';
 
 const IMAGE = new Uint8Array([1, 2, 3, 4]);
 const IMAGE_HASH = '9f64a747e1b97f131fabb6b447296c9b6f0201e79fb3c5356e6c77e89b6a806a';

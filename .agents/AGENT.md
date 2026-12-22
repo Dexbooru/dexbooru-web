@@ -8,7 +8,7 @@ Canonical instructions for AI agents working in this repository. Refresh this fi
 
 | Layer | Technology |
 |-------|------------|
-| UI | Svelte 5, SvelteKit 2, Tailwind CSS 4 |
+| UI | Svelte 5, SvelteKit 3, Tailwind CSS 4 |
 | Components | Flowbite-Svelte, Flowbite-Svelte-Icons |
 | Backend | Node.js ≥20, SvelteKit API routes |
 | Database | PostgreSQL, Prisma 7 |
@@ -16,7 +16,7 @@ Canonical instructions for AI agents working in this repository. Refresh this fi
 | Object storage | AWS S3 (Localstack locally) |
 | Messaging | RabbitMQ, AWS SQS |
 | Validation | Zod 4 |
-| Testing | Vitest 4 (unit); Playwright + Gherkin via playwright-bdd (E2E) |
+| Testing | Vitest 5 (unit); Playwright + Gherkin via playwright-bdd (E2E) |
 | Package manager | **pnpm only** (`preinstall` enforces this) |
 
 ---
@@ -110,7 +110,7 @@ scripts/            # One-off scripts, localstack init, data migrations
 
 ## lib/ Boundaries — Where Code Belongs
 
-### `$lib/client` — browser only
+### `#lib/client` — browser only
 
 Put code here when it uses DOM APIs, `fetch` wrappers for the UI, Svelte components, client-side state, or browser-only helpers.
 
@@ -124,9 +124,9 @@ client/
 └── types/          # Client-specific response shapes (ICoreApiResponse, etc.)
 ```
 
-**Never** import `$lib/server/*` from client code or `.svelte` files that ship to the browser.
+**Never** import `#lib/server/*` from client code or `.svelte` files that ship to the browser.
 
-### `$lib/server` — Node.js only
+### `#lib/server` — Node.js only
 
 Secrets, DB, auth, file processing, email, AWS, Redis, RabbitMQ.
 
@@ -150,7 +150,7 @@ server/
 
 ```typescript
 // src/routes/api/posts/+server.ts
-import { handleCreatePost, handleGetPosts } from '$lib/server/controllers/posts';
+import { handleCreatePost, handleGetPosts } from '#lib/server/controllers/posts/index.ts';
 import type { RequestHandler } from '@sveltejs/kit';
 
 export const GET: RequestHandler = async (request) => {
@@ -160,7 +160,7 @@ export const GET: RequestHandler = async (request) => {
 
 Business logic lives in `controllers/` and `db/actions/`, not in `+server.ts`.
 
-### `$lib/shared` — isomorphic
+### `#lib/shared` — isomorphic
 
 Pure functions, Zod-free or runtime-safe validation helpers, constants, and DTO types used by both client and server.
 
@@ -226,7 +226,7 @@ This codebase **prefers `type`** for data shapes, unions, and mapped types. **`i
 
 ### Request handling
 
-Controllers use `validateAndHandleRequest` with Zod schemas from `request-schemas/`. Handler variant is `'api-route'` or `'form-action'`. Use `createSuccessResponse` / `createErrorResponse` from `$lib/server/helpers/controllers`.
+Controllers use `validateAndHandleRequest` with Zod schemas from `request-schemas/`. Handler variant is `'api-route'` or `'form-action'`. Use `createSuccessResponse` / `createErrorResponse` from `#lib/server/helpers/controllers.ts`.
 
 ---
 
@@ -358,7 +358,7 @@ When changing user-visible auth or navigation, add or update a Gherkin scenario 
 - Reusable mocks in `tests/mocks/` — mirror `src/lib/server` structure
 - Configure behavior per test via exported mock objects from `tests/mocks/index.ts`
 - **Do not** add `vi.mock()` in test files for modules already globally mocked (hoisting issues)
-- To test real DB action logic: `vi.unmock('$lib/server/db/actions/…')` at top of file before imports
+- To test real DB action logic: `vi.unmock('#lib/server/db/actions/…')` at top of file before imports
 - When adding repository/helper methods, update corresponding mocks
 
 ### What to test
@@ -385,7 +385,7 @@ it('allows increased minimumUsernameLength when there are no users', async () =>
 - Encapsulate all Prisma access in `db/actions/`
 - Add `@@index` for columns used in `where`, `orderBy`, and join filters — see `prisma/schema/*.prisma`
 - Composite indexes for common filter + sort patterns (e.g. `[moderationStatus, createdAt(sort: Desc)]`)
-- Rate limiting via Redis (`consumeRateLimit` in `$lib/server/middleware/rateLimit.ts`) — respect `rateLimit` section in instance config
+- Rate limiting via Redis (`consumeRateLimit` in `#lib/server/middleware/rateLimit.ts`) — respect `rateLimit` section in instance config
 - Use `select`/`include` intentionally; avoid over-fetching large relations in list endpoints
 
 ---

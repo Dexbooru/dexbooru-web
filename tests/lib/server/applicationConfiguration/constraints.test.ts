@@ -1,4 +1,4 @@
-import { buildDefaultApplicationConfiguration } from '$lib/shared/applicationConfiguration';
+import { buildDefaultApplicationConfiguration } from '#lib/shared/applicationConfiguration/index.ts';
 import { describe, expect, it } from 'vitest';
 import { mockPrisma } from '../../../mocks';
 
@@ -15,7 +15,7 @@ describe('syncDatabaseVarcharConstraints', () => {
 	it('skips database work when no varchar limits changed', async () => {
 		mockPrisma.$executeRaw.mockResolvedValue(1);
 		const { syncDatabaseVarcharConstraints } =
-			await import('$lib/server/applicationConfiguration/constraints');
+			await import('#lib/server/applicationConfiguration/constraints.ts');
 		const configuration = buildDefaultApplicationConfiguration();
 
 		await syncDatabaseVarcharConstraints({
@@ -30,7 +30,7 @@ describe('syncDatabaseVarcharConstraints', () => {
 	it('alters only changed mapped varchar columns from the update payload', async () => {
 		mockPrisma.$executeRaw.mockResolvedValue(1);
 		const { syncDatabaseVarcharConstraints } =
-			await import('$lib/server/applicationConfiguration/constraints');
+			await import('#lib/server/applicationConfiguration/constraints.ts');
 		const previousConfiguration = buildDefaultApplicationConfiguration();
 		const nextConfiguration = {
 			...previousConfiguration,
@@ -53,7 +53,7 @@ describe('syncDatabaseVarcharConstraints', () => {
 	it('drops and recreates searchable when a searchable-dependent limit changes', async () => {
 		mockPrisma.$executeRaw.mockResolvedValue(1);
 		const { syncDatabaseVarcharConstraints } =
-			await import('$lib/server/applicationConfiguration/constraints');
+			await import('#lib/server/applicationConfiguration/constraints.ts');
 		const previousConfiguration = buildDefaultApplicationConfiguration();
 		const nextConfiguration = {
 			...previousConfiguration,

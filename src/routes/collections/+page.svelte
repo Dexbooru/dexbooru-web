@@ -1,7 +1,7 @@
 <script lang="ts">
-	import CollectionsWrapper from '$lib/client/components/collections/container/CollectionsWrapper.svelte';
-	import { ORDER_BY_TRANSLATION_MAP } from '$lib/client/constants/collections';
-	import { updateCollectionStores } from '$lib/client/helpers/collections';
+	import CollectionsWrapper from '#lib/client/components/collections/container/CollectionsWrapper.svelte';
+	import { ORDER_BY_TRANSLATION_MAP } from '#lib/client/constants/collections.ts';
+	import { updateCollectionStores } from '#lib/client/helpers/collections.ts';
 	import type { PageData } from './$types';
 
 	type Props = {

@@ -1,4 +1,4 @@
-import type { TCollectionPaginationData } from '$lib/shared/types/collections';
+import type { TCollectionPaginationData } from '#lib/shared/types/collections.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import { PUBLIC_POST_COLLECTION_SELECTORS } from '../../constants/collections';
 import { findCollections } from '../../db/actions/collection';

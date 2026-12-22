@@ -1,5 +1,5 @@
-import { handleGetPost } from '$lib/server/controllers/posts';
-import type { TPost } from '$lib/shared/types/posts';
+import { handleGetPost } from '#lib/server/controllers/posts/index.ts';
+import type { TPost } from '#lib/shared/types/posts.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async (event) => {

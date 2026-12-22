@@ -1,4 +1,4 @@
-import { LABEL_CUT_LENGTH, LABEL_CUT_THRESHOLD } from '$lib/client/constants/labels';
+import { LABEL_CUT_LENGTH, LABEL_CUT_THRESHOLD } from '#lib/client/constants/labels.ts';
 import {
 	MAXIMUM_COLLECTION_DESCRIPTION_LENGTH,
 	MAXIMUM_COLLECTION_TITLE_LENGTH,
