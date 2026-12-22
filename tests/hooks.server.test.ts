@@ -13,6 +13,10 @@ vi.mock('$app/env', () => ({
 	browser: false,
 }));
 
+vi.mock('#lib/server/rabbitmq/client.ts', () => ({
+	default: null,
+}));
+
 const { handleError } = await import('../src/hooks.server.ts');
 
 describe('handleError', () => {
