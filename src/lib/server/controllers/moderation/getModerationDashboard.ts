@@ -10,7 +10,8 @@ import {
 import logger from '../../logging/logger';
 import { GetModerationDashboardSchema } from '../request-schemas/moderation';
 
-export const handleGetModerationDashboard = async (event: RequestEvent) => {
+export async function handleGetModerationDashboard(event: RequestEvent): Promise<null>;
+export async function handleGetModerationDashboard(event: RequestEvent) {
 	return await validateAndHandleRequest(
 		event,
 		'page-server-load',
@@ -50,4 +51,4 @@ export const handleGetModerationDashboard = async (event: RequestEvent) => {
 		},
 		false,
 	);
-};
+}

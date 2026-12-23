@@ -1,16 +1,7 @@
+import { SAUCE_NAO_INDEX_SELECT } from '#lib/server/constants/sauceNao.ts';
 import prisma from '#lib/server/db/prisma.ts';
-import type { TSauceNaoIndex } from '#lib/shared/types/sauceNao.ts';
 
-const SAUCE_NAO_INDEX_SELECT = {
-	id: true,
-	maskBit: true,
-	name: true,
-	available: true,
-	enabled: true,
-	sourceType: true,
-} as const;
-
-export const listAvailableSauceNaoIndexes = async (): Promise<TSauceNaoIndex[]> => {
+export const listAvailableSauceNaoIndexes = async () => {
 	return await prisma.sauceNaoIndex.findMany({
 		where: { available: true },
 		orderBy: { id: 'asc' },
@@ -18,7 +9,7 @@ export const listAvailableSauceNaoIndexes = async (): Promise<TSauceNaoIndex[]> 
 	});
 };
 
-export const listEnabledSauceNaoIndexes = async (): Promise<TSauceNaoIndex[]> => {
+export const listEnabledSauceNaoIndexes = async () => {
 	return await prisma.sauceNaoIndex.findMany({
 		where: { available: true, enabled: true },
 		orderBy: { id: 'asc' },

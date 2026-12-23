@@ -11,12 +11,13 @@
 		getAuthenticatedUser,
 		getModerationPaginationData,
 	} from '#lib/client/helpers/context.ts';
+	import { readApiJson } from '#lib/client/helpers/apiJson.ts';
 	import { isModerationRole } from '#lib/shared/helpers/auth/role.ts';
 	import { MAXIMUM_POSTS_PER_PAGE } from '#lib/shared/constants/posts.ts';
 	import { MAXIMUM_REPORTS_PER_PAGE } from '#lib/shared/constants/reports.ts';
 	import type { TApiResponse } from '#lib/shared/types/api.ts';
 	import type { TPost } from '#lib/shared/types/posts.ts';
-	import type { TUser } from '#lib/shared/types/users.ts';
+	import type { TModeratorUser } from '#lib/shared/types/users.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import ExclamationCircleSolid from 'flowbite-svelte-icons/ExclamationCircleSolid.svelte';
 	import Button from 'flowbite-svelte/Button.svelte';
@@ -82,7 +83,7 @@
 
 		const response = await getPendingPosts(pendingPostsPageNumber);
 		if (response.ok) {
-			const responseData: TApiResponse<{ pendingPosts: TPost[] }> = await response.json();
+			const responseData = await readApiJson<TApiResponse<{ pendingPosts: TPost[] }>>(response);
 			const fetchedPosts = responseData.data.pendingPosts;
 			pendingPostsHasMore = fetchedPosts.length >= MAXIMUM_POSTS_PER_PAGE;
 			moderationData.update((data) => {
@@ -115,7 +116,7 @@
 
 		const response = await getPostsReports(postReportsPageNumber);
 		if (response.ok) {
-			const responseData: TApiResponse<{ postReports: PostReport[] }> = await response.json();
+			const responseData = await readApiJson<TApiResponse<{ postReports: PostReport[] }>>(response);
 			const fetchedReports = responseData.data.postReports;
 			postReportsHasMore = fetchedReports.length >= MAXIMUM_REPORTS_PER_PAGE;
 			moderationData.update((data) => {
@@ -148,8 +149,10 @@
 
 		const response = await getCollectionsReports(collectionReportsPageNumber);
 		if (response.ok) {
-			const responseData: TApiResponse<{ postCollectionReports: PostCollectionReport[] }> =
-				await response.json();
+			const responseData =
+				await readApiJson<TApiResponse<{ postCollectionReports: PostCollectionReport[] }>>(
+					response,
+				);
 			const fetchedReports = responseData.data.postCollectionReports;
 			postCollectionReportsHasMore = fetchedReports.length >= MAXIMUM_REPORTS_PER_PAGE;
 			moderationData.update((data) => {
@@ -182,7 +185,7 @@
 
 		const response = await getUsersReports(userReportsPageNumber);
 		if (response.ok) {
-			const responseData: TApiResponse<{ userReports: UserReport[] }> = await response.json();
+			const responseData = await readApiJson<TApiResponse<{ userReports: UserReport[] }>>(response);
 			const fetchedReports = responseData.data.userReports;
 			userReportsHasMore = fetchedReports.length >= MAXIMUM_REPORTS_PER_PAGE;
 			moderationData.update((data) => {
@@ -211,7 +214,8 @@
 
 		const response = await getModerators();
 		if (response.ok) {
-			const responseData: TApiResponse<{ moderators: TUser[] }> = await response.json();
+			const responseData =
+				await readApiJson<TApiResponse<{ moderators: TModeratorUser[] }>>(response);
 			moderationData.update((data) => {
 				if (!data) return null;
 				return {

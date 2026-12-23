@@ -2,7 +2,6 @@ import {
 	handleCreateCollection,
 	handleGetCollections,
 } from '#lib/server/controllers/collections/index.ts';
-import type { TCollectionPaginationData } from '#lib/shared/types/collections.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const actions: Actions = {
@@ -12,5 +11,5 @@ export const actions: Actions = {
 };
 
 export const load: PageServerLoad = async (event) => {
-	return (await handleGetCollections(event, 'page-server-load')) as TCollectionPaginationData;
+	return await handleGetCollections(event, 'page-server-load');
 };

@@ -2,6 +2,7 @@ import type {
 	TApplicationConfiguration,
 	TPartialApplicationConfiguration,
 } from '#lib/shared/applicationConfiguration/index.ts';
+import { readApiJson } from '../helpers/apiJson';
 import { getApiAuthHeaders } from '../helpers/auth';
 
 const APPLICATION_CONFIGURATION_API_URL = '/api/application-configuration';
@@ -31,7 +32,7 @@ export const updateApplicationConfiguration = async (
 		body: JSON.stringify(configuration),
 	});
 
-	const body = (await response.json()) as TApiResponse<TApplicationConfiguration>;
+	const body = await readApiJson<TApiResponse<TApplicationConfiguration>>(response);
 	if (!response.ok || !body?.data) {
 		throw new Error(body?.message ?? 'Failed to update application configuration.');
 	}

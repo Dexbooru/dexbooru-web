@@ -10,7 +10,9 @@
 	import SourceSuggestions from '#lib/client/components/posts/upload/SourceSuggestions.svelte';
 	import UploadStatusModal from '#lib/client/components/posts/upload/UploadStatusModal.svelte';
 	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
+	import { readApiJson } from '#lib/client/helpers/apiJson.ts';
 	import { getAuthenticatedUser } from '#lib/client/helpers/context.ts';
+	import type { TApiResponse } from '#lib/shared/types/api.ts';
 	import { clearPostDraft, loadPostDraft, savePostDraft } from '#lib/client/helpers/drafts.ts';
 	import { calculateHash } from '#lib/client/helpers/hashing.ts';
 	import { filesToBase64Strings } from '#lib/client/helpers/images.ts';
@@ -114,7 +116,8 @@
 				const hashes = await Promise.all(postImages.map((img) => calculateHash(img.file)));
 				const response = await checkDuplicatePosts(hashes);
 				if (response.ok) {
-					const data = await response.json();
+					const data =
+						await readApiJson<TApiResponse<{ duplicatePosts: TPostDuplicate[] }>>(response);
 					untrack(() => {
 						duplicates = data.data.duplicatePosts;
 					});

@@ -7,13 +7,13 @@
 		COLLECTION_TITLE_PREVIEW_LENGTH,
 	} from '#lib/shared/constants/collections.ts';
 	import { formatDate } from '#lib/shared/helpers/dates.ts';
-	import type { TPostCollection } from '#lib/shared/types/collections.ts';
+	import type { TCollectionListItem } from '#lib/shared/types/collections.ts';
 	import Avatar from 'flowbite-svelte/Avatar.svelte';
 	import Card from 'flowbite-svelte/Card.svelte';
 	import ImageCarousel from '../../images/ImageCarousel.svelte';
 
 	type Props = {
-		collection: TPostCollection;
+		collection: TCollectionListItem;
 	};
 
 	let { collection }: Props = $props();
@@ -72,18 +72,18 @@
 			<div class="mb-2 flex flex-wrap space-x-2 align-middle">
 				<a
 					class="inline-flex space-x-2 align-middle"
-					href={collection.authorId && `/profile/${collection.author.username}`}
+					href={collection.author ? `/profile/${collection.author.username}` : undefined}
 				>
 					<Avatar
 						size="md"
 						class="hide-alt-text"
-						src={collection.author.profilePictureUrl}
-						alt={collection.authorId
+						src={collection.author?.profilePictureUrl}
+						alt={collection.author
 							? `profile picture of ${collection.author.username}`
 							: 'default user account'}
 					/>
 					<p class="mt-2 dark:text-gray-300">
-						{collection.authorId ? collection.author.username : DELETED_ACCOUNT_HEADING}
+						{collection.author ? collection.author.username : DELETED_ACCOUNT_HEADING}
 					</p>
 				</a>
 			</div>

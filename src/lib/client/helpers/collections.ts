@@ -1,4 +1,7 @@
-import type { TCollectionPaginationData, TPostCollection } from '#lib/shared/types/collections.ts';
+import type {
+	TCollectionListItem,
+	TCollectionPaginationData,
+} from '#lib/shared/types/collections.ts';
 import { get } from 'svelte/store';
 import type { TCollectionOrderByColumn } from '../../shared/types/collections';
 import { ORDER_BY_TRANSLATION_MAP } from '../constants/collections';
@@ -15,7 +18,7 @@ export const generateCollectionWrapperMetadata = (
 	pageNumber: number,
 	orderBy: TCollectionOrderByColumn,
 	ascending: boolean,
-	collections: TPostCollection[],
+	collections: TCollectionListItem[],
 ) => {
 	const title = `Collections - Page ${pageNumber + 1}`;
 	let description = '';
@@ -38,8 +41,8 @@ export const updateCollectionStores = (
 	const userPreferences = get(getAuthenticatedUserPreferences());
 	const { browseInSafeMode } = userPreferences;
 
-	const nsfwCollections: TPostCollection[] = [];
-	const displayCollections: TPostCollection[] = [];
+	const nsfwCollections: TCollectionListItem[] = [];
+	const displayCollections: TCollectionListItem[] = [];
 	for (const collection of updateCollectionPaginationData.collections) {
 		let canDisplayPost: boolean;
 

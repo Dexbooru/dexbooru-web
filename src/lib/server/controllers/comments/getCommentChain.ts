@@ -1,4 +1,3 @@
-import type { TComment } from '#lib/shared/types/comments.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import { PUBLIC_COMMENT_SELECTORS } from '../../constants/comments';
 import { findCommentAncestorChain, findCommentById } from '../../db/actions/comment';
@@ -26,10 +25,7 @@ export const handleGetCommentChain = async (event: RequestEvent) => {
 				);
 			}
 
-			const commentChain = (await findCommentAncestorChain(
-				commentId,
-				PUBLIC_COMMENT_SELECTORS,
-			)) as TComment[];
+			const commentChain = await findCommentAncestorChain(commentId, PUBLIC_COMMENT_SELECTORS);
 			return createSuccessResponse('api-route', 'Comment chain fetched successfully', {
 				commentChain,
 			});

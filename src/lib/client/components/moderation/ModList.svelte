@@ -14,7 +14,7 @@
 	import { formatNumberWithCommas } from '#lib/client/helpers/posts.ts';
 	import { formatDate } from '#lib/shared/helpers/dates.ts';
 	import { capitalize } from '#lib/shared/helpers/util.ts';
-	import type { TUser } from '#lib/shared/types/users.ts';
+	import type { TModeratorUser } from '#lib/shared/types/users.ts';
 	import Avatar from 'flowbite-svelte/Avatar.svelte';
 	import Button from 'flowbite-svelte/Button.svelte';
 	import Select from 'flowbite-svelte/Select.svelte';
@@ -28,7 +28,7 @@
 
 	let { containerId }: Props = $props();
 
-	let moderators = $state<TUser[]>([]);
+	let moderators = $state<TModeratorUser[]>([]);
 	let filterRole = $state<UserRole | ''>('');
 	let sortingCriteria = $state<'username' | 'promotionDate' | ''>('');
 

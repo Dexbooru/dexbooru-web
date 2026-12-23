@@ -75,10 +75,10 @@ describe('user actions', () => {
 	describe('findUserById', () => {
 		it('should call prisma.user.findUnique', async () => {
 			mockPrisma.user.findUnique.mockResolvedValue({ id: 'u1' });
-			await findUserById('u1');
+			await findUserById('u1', { id: true });
 			expect(mockPrisma.user.findUnique).toHaveBeenCalledWith({
 				where: { id: 'u1' },
-				select: undefined,
+				select: { id: true },
 			});
 		});
 	});

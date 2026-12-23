@@ -1,6 +1,7 @@
 import { SESSION_ID_KEY } from '#lib/shared/constants/session.ts';
 import { isRedirect, redirect, type RequestEvent } from '@sveltejs/kit';
 import type { CookieSerializeOptions } from '../../constants/cookies';
+import { AUTH_USER_SELECTORS, PUBLIC_USER_SELECTORS } from '../../constants/users';
 import { findUserById, findUserByName } from '../../db/actions/user';
 import { updateUserPreferences } from '../../db/actions/preference';
 import {
@@ -46,7 +47,7 @@ export const handleProcessUserTotp = async (event: RequestEvent) => {
 					redirect(302, '/login');
 				}
 
-				const user = await findUserByName(username);
+				const user = await findUserByName(username, PUBLIC_USER_SELECTORS);
 				if (!user) {
 					redirect(302, '/login');
 				}
@@ -154,7 +155,7 @@ export const handleGenerateUserTotpData = async (event: RequestEvent) => {
 			const { password } = data.body;
 
 			try {
-				const user = await findUserById(event.locals.user.id);
+				const user = await findUserById(event.locals.user.id, AUTH_USER_SELECTORS);
 				if (!user) {
 					return createErrorResponse(
 						'api-route',

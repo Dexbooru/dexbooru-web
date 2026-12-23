@@ -1,4 +1,5 @@
 import type { TSauceNaoIndex } from '#lib/shared/types/sauceNao.ts';
+import { readApiJson } from '../helpers/apiJson';
 import { getApiAuthHeaders } from '../helpers/auth';
 
 const SAUCENAO_INDEXES_API_URL = '/api/sauce-nao/indexes';
@@ -21,7 +22,7 @@ export const updateEnabledSauceNaoIndexes = async (
 		body: JSON.stringify({ enabledIndexIds }),
 	});
 
-	const body = (await response.json()) as TApiResponse<TSauceNaoIndex[]>;
+	const body = await readApiJson<TApiResponse<TSauceNaoIndex[]>>(response);
 	if (!response.ok || !body?.data) {
 		throw new Error(body?.message ?? 'Failed to update SauceNAO indexes.');
 	}

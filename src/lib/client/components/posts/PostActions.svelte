@@ -35,7 +35,7 @@
 			id: string;
 			username: string;
 			profilePictureUrl: string;
-		};
+		} | null;
 		likedPost?: boolean;
 	};
 
@@ -161,7 +161,7 @@
 		</Button>
 	{/if}
 
-	{#if $user && ($user.id === author.id || $user.role === 'OWNER')}
+	{#if $user && (author?.id === $user.id || $user.role === 'OWNER')}
 		<div class="flex w-full flex-col gap-3 lg:w-auto lg:flex-row">
 			<Button
 				color="green"

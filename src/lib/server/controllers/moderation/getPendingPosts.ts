@@ -3,6 +3,7 @@ import type { TPost } from '#lib/shared/types/posts.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import { PUBLIC_POST_SELECTORS } from '../../constants/posts';
 import { findPostsByPage } from '../../db/actions/post';
+import { hydratePostsTagAndArtistEntities } from '../../helpers/postHydration';
 import {
 	createErrorResponse,
 	createSuccessResponse,
@@ -34,13 +35,15 @@ export const handleGetPendingPosts = async (event: RequestEvent) => {
 					cacheKey,
 					ttlSeconds: CACHE_TIME_PENDING_POSTS,
 					compute: async () => {
-						const pendingPosts = await findPostsByPage(
-							pageNumber,
-							MAXIMUM_POSTS_PER_PAGE,
-							'createdAt',
-							false,
-							PUBLIC_POST_SELECTORS,
-							['PENDING'],
+						const pendingPosts = hydratePostsTagAndArtistEntities(
+							await findPostsByPage(
+								pageNumber,
+								MAXIMUM_POSTS_PER_PAGE,
+								'createdAt',
+								false,
+								PUBLIC_POST_SELECTORS,
+								['PENDING'],
+							),
 						);
 						return { pendingPosts };
 					},

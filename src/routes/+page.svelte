@@ -5,6 +5,7 @@
 	import Searchbar from '#lib/client/components/reusable/Searchbar.svelte';
 	import SearchResultsDropdown from '#lib/client/components/search/SearchResultsDropdown.svelte';
 	import { SEARCH_DEBOUNCE_TIMEOUT_MS } from '#lib/client/constants/search.ts';
+	import { readApiJson } from '#lib/client/helpers/apiJson.ts';
 	import { formatNumberWithCommas } from '#lib/client/helpers/posts.ts';
 	import { debounce } from '#lib/client/helpers/util.ts';
 	import type { TApiResponse } from '#lib/shared/types/api.ts';
@@ -43,8 +44,10 @@
 			return;
 		}
 
-		const tagResponseData: TApiResponse<TAppSearchResult> = await searchResponses[0].json();
-		const artistResponseData: TApiResponse<TAppSearchResult> = await searchResponses[1].json();
+		const tagResponseData = await readApiJson<TApiResponse<TAppSearchResult>>(searchResponses[0]!);
+		const artistResponseData = await readApiJson<TApiResponse<TAppSearchResult>>(
+			searchResponses[1]!,
+		);
 
 		labelSearchResults = {
 			tags: tagResponseData.data.tags ?? [],

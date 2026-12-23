@@ -1,6 +1,6 @@
-import type { Tag } from '#generated/prisma/client.ts';
+import type { Prisma, Tag } from '#generated/prisma/client.ts';
 import { getApplicationConfiguration } from '#lib/server/applicationConfiguration/index.ts';
-import type { TPost, TPostOrderByColumn, TPostSelector } from '#lib/shared/types/posts.ts';
+import type { TPostOrderByColumn } from '#lib/shared/types/posts.ts';
 import prisma from '../prisma';
 
 export async function updateTagMetadata(tagName: string, description: string | null) {
@@ -57,15 +57,15 @@ export async function incrementTagPostCount(tags: string[]) {
 	});
 }
 
-export async function findPostsByTagName(
+export async function findPostsByTagName<S extends Prisma.PostSelect>(
 	tagName: string,
 	pageNumber: number,
 	pageLimit: number,
 	orderBy: TPostOrderByColumn,
 	ascending: boolean,
-	selectors?: TPostSelector,
-): Promise<TPost[]> {
-	const posts = await prisma.post.findMany({
+	selectors: S,
+) {
+	return await prisma.post.findMany({
 		where: {
 			moderationStatus: { in: ['PENDING', 'APPROVED'] },
 			tagString: {
@@ -79,8 +79,6 @@ export async function findPostsByTagName(
 			[orderBy]: ascending ? 'asc' : 'desc',
 		},
 	});
-
-	return posts as TPost[];
 }
 
 export async function getTagsWithStartingLetter(letter: string, pageNumber: number) {

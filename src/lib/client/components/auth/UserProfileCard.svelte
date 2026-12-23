@@ -11,7 +11,7 @@
 	import { isModerationRole } from '#lib/shared/helpers/auth/role.ts';
 	import { formatDate } from '#lib/shared/helpers/dates.ts';
 	import type { TFriendStatus } from '#lib/shared/types/friends.ts';
-	import type { TUser, TUserStatistics } from '#lib/shared/types/users.ts';
+	import type { TUserStatistics, TVisibleUserProfile } from '#lib/shared/types/users.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import Alert from 'flowbite-svelte/Alert.svelte';
 	import Avatar from 'flowbite-svelte/Avatar.svelte';
@@ -22,7 +22,7 @@
 	import OauthIcon from './OauthIcon.svelte';
 
 	type Props = {
-		targetUser: TUser;
+		targetUser: TVisibleUserProfile;
 		friendStatus: TFriendStatus;
 		userStatistics: TUserStatistics;
 		linkedAccounts: LinkedUserAccount[];
@@ -108,11 +108,11 @@
 		{#if $user && $user.id === targetUser.id}
 			<span class="text-sm text-gray-500 dark:text-gray-400">
 				Account last updated at date:
-				<strong>{formatDate(new Date(targetUser.updatedAt))}</strong>
+				<strong>{targetUser.updatedAt ? formatDate(new Date(targetUser.updatedAt)) : ''}</strong>
 			</span>
 			<span class="text-sm text-gray-500 dark:text-gray-400">
 				Account email:
-				<strong>{targetUser.email.toLocaleLowerCase()}</strong>
+				<strong>{targetUser.email?.toLocaleLowerCase() ?? ''}</strong>
 			</span>
 		{/if}
 		<hr class="my-2 h-px border-0 bg-gray-300 dark:bg-gray-600" />

@@ -1,4 +1,4 @@
-import type { TComment, TCommentPaginationData } from '#lib/shared/types/comments.ts';
+import type { TCommentPaginationData } from '#lib/shared/types/comments.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import { GENERAL_COMMENTS_SELECTORS } from '../../constants/comments';
 import { findComments } from '../../db/actions/comment';
@@ -16,10 +16,18 @@ import {
 import { GeneralCommentsSchema } from '../request-schemas/comments';
 import { withRemoteCache } from '../strategies/withRemoteCache';
 
-export const handleGetGeneralComments = async (
+export async function handleGetGeneralComments(
+	event: RequestEvent,
+	handlerType: 'page-server-load',
+): Promise<TCommentPaginationData>;
+export async function handleGetGeneralComments(
 	event: RequestEvent,
 	handlerType: TControllerHandlerVariant,
-) => {
+): Promise<unknown>;
+export async function handleGetGeneralComments(
+	event: RequestEvent,
+	handlerType: TControllerHandlerVariant,
+) {
 	return await validateAndHandleRequest(event, handlerType, GeneralCommentsSchema, async (data) => {
 		const { orderBy, ascending, pageNumber } = data.urlSearchParams;
 		const cacheKey = getCacheKeyWithCategory(pageNumber, orderBy, ascending);
@@ -29,12 +37,12 @@ export const handleGetGeneralComments = async (
 				cacheKey,
 				ttlSeconds: CACHE_TIME_CATEGORY_COMMENTS,
 				compute: async () => {
-					const comments = (await findComments(
+					const comments = await findComments(
 						pageNumber,
 						orderBy,
 						ascending,
 						GENERAL_COMMENTS_SELECTORS,
-					)) as TComment[];
+					);
 
 					return {
 						comments,
@@ -56,4 +64,4 @@ export const handleGetGeneralComments = async (
 			);
 		}
 	});
-};
+}

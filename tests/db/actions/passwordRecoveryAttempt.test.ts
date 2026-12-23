@@ -32,10 +32,10 @@ describe('passwordRecoveryAttempt actions', () => {
 	describe('getPasswordRecoveryAttempt', () => {
 		it('should call prisma.passwordRecoveryAttempt.findUnique', async () => {
 			mockPrisma.passwordRecoveryAttempt.findUnique.mockResolvedValue({});
-			await getPasswordRecoveryAttempt('id1');
+			await getPasswordRecoveryAttempt('id1', { id: true });
 			expect(mockPrisma.passwordRecoveryAttempt.findUnique).toHaveBeenCalledWith({
 				where: { id: 'id1' },
-				select: undefined,
+				select: { id: true },
 			});
 		});
 	});

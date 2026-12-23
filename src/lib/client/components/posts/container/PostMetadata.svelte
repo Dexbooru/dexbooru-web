@@ -4,13 +4,13 @@
 	import { DELETED_ACCOUNT_HEADING } from '#lib/shared/constants/auth.ts';
 	import { formatDate } from '#lib/shared/helpers/dates.ts';
 	import { capitalize } from '#lib/shared/helpers/util.ts';
-	import type { TPost } from '#lib/shared/types/posts.ts';
+	import type { TPostDetail, TSimilarityPost } from '#lib/shared/types/posts.ts';
 	import LabelContainer from '../../labels/LabelContainer.svelte';
 	import CopyToClipboardButton from '../../reusable/CopyToClipboardButton.svelte';
 
 	type Props = {
-		post: TPost;
-		similarPosts: TPost[];
+		post: TPostDetail;
+		similarPosts: TSimilarityPost[];
 		similarities: Record<string, number>;
 	};
 

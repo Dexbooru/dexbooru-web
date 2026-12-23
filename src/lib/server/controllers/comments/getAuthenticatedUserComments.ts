@@ -9,12 +9,21 @@ import {
 } from '../../helpers/controllers';
 import logger from '../../logging/logger';
 import type { TControllerHandlerVariant } from '../../types/controllers';
+import type { TCommentPaginationData } from '#lib/shared/types/comments.ts';
 import { GeneralCommentsSchema } from '../request-schemas/comments';
 
-export const handleGetAuthenticatedUserComments = async (
+export async function handleGetAuthenticatedUserComments(
+	event: RequestEvent,
+	handlerType: 'page-server-load',
+): Promise<TCommentPaginationData>;
+export async function handleGetAuthenticatedUserComments(
 	event: RequestEvent,
 	handlerType: TControllerHandlerVariant,
-) => {
+): Promise<unknown>;
+export async function handleGetAuthenticatedUserComments(
+	event: RequestEvent,
+	handlerType: TControllerHandlerVariant,
+) {
 	return await validateAndHandleRequest(
 		event,
 		handlerType,
@@ -53,4 +62,4 @@ export const handleGetAuthenticatedUserComments = async (
 		},
 		true,
 	);
-};
+}

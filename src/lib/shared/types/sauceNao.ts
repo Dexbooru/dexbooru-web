@@ -1,15 +1,20 @@
+import type { Prisma } from '#generated/prisma/browser.ts';
 import type { POST_SOURCE_TYPES } from '../constants/posts';
 
 export type TPostSourceType = (typeof POST_SOURCE_TYPES)[number];
 
-export type TSauceNaoIndex = {
-	id: number;
-	maskBit: number;
-	name: string;
-	available: boolean;
-	enabled: boolean;
-	sourceType: TPostSourceType | null;
-};
+export const SAUCE_NAO_INDEX_SELECT = {
+	id: true,
+	maskBit: true,
+	name: true,
+	available: true,
+	enabled: true,
+	sourceType: true,
+} as const satisfies Prisma.SauceNaoIndexSelect;
+
+export type TSauceNaoIndex = Prisma.SauceNaoIndexGetPayload<{
+	select: typeof SAUCE_NAO_INDEX_SELECT;
+}>;
 
 export type TPostSourceFields = {
 	characterName: string;

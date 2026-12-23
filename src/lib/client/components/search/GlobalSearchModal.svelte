@@ -6,6 +6,7 @@
 		SEARCH_DEBOUNCE_TIMEOUT_MS,
 	} from '#lib/client/constants/search.ts';
 	import { FAILURE_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
+	import { readApiJson } from '#lib/client/helpers/apiJson.ts';
 	import { getActiveModal, getGlobalQuery } from '#lib/client/helpers/context.ts';
 	import { debounce, memoize } from '#lib/client/helpers/util.ts';
 	import type { TApiResponse } from '#lib/shared/types/api.ts';
@@ -40,7 +41,7 @@
 	const fetchQueryResults = memoize(async (query: unknown) => {
 		const response = await getGlobalSearchResults(query as string);
 		if (response.ok) {
-			const responseData: TApiResponse<TAppSearchResult> = await response.json();
+			const responseData = await readApiJson<TApiResponse<TAppSearchResult>>(response);
 			return responseData.data;
 		} else {
 			toast.push(

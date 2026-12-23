@@ -1,3 +1,4 @@
+import { readApiJson } from '#lib/client/helpers/apiJson.ts';
 import type { TApiResponse } from '#lib/shared/types/api.ts';
 import type {
 	TCollectionPaginationData,
@@ -49,7 +50,7 @@ export const createGetCollectionsByAuthorPaginator = () => {
 		});
 
 		if (response.ok) {
-			const responseData: TApiResponse<TCollectionPaginationData> = await response.json();
+			const responseData = await readApiJson<TApiResponse<TCollectionPaginationData>>(response);
 			const collections = responseData.data.collections;
 			if (collections.length === 0 && pageNumber > 0) {
 				toast.push('There is no more collections to load', SUCCESS_TOAST_OPTIONS);

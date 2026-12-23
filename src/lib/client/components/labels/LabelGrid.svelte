@@ -4,6 +4,7 @@
 	import { getTags } from '#lib/client/api/tags.ts';
 	import { CHAR_OPTIONS_LOWERCASE } from '#lib/client/constants/labels.ts';
 	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
+	import { readApiJson } from '#lib/client/helpers/apiJson.ts';
 	import { formatNumberWithCommas } from '#lib/client/helpers/posts.ts';
 	import { MAXIMUM_LABELS_PER_PAGE } from '#lib/shared/constants/labels.ts';
 	import { renderLabel } from '#lib/shared/helpers/labels.ts';
@@ -48,7 +49,7 @@
 				: await getArtists(letter, pageNumber);
 
 		if (response.ok) {
-			const responseData: TApiResponse<(Tag & Artist)[]> = await response.json();
+			const responseData = await readApiJson<TApiResponse<(Tag & Artist)[]>>(response);
 			const rawLabels: (Tag & Artist)[] = responseData.data;
 
 			const rawLabelNames = rawLabels.map((rawLabel) => rawLabel.name);

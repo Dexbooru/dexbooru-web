@@ -9,7 +9,7 @@
 	import { DELETED_ACCOUNT_HEADING } from '#lib/shared/constants/auth.ts';
 	import { NSFW_PREVIEW_IMAGE_SUFFIX, PREVIEW_IMAGE_SUFFIX } from '#lib/shared/constants/images.ts';
 	import { formatDate } from '#lib/shared/helpers/dates.ts';
-	import type { TPost } from '#lib/shared/types/posts.ts';
+	import type { TPostDetail, TSimilarityPost } from '#lib/shared/types/posts.ts';
 	import Button from 'flowbite-svelte/Button.svelte';
 	import Modal from 'flowbite-svelte/Modal.svelte';
 	import { onMount } from 'svelte';
@@ -21,8 +21,8 @@
 
 	let { data }: Props = $props();
 
-	let post: TPost = $derived(data.post);
-	let similarPosts: TPost[] = $derived(data.similarPosts);
+	let post: TPostDetail = $derived(data.post);
+	let similarPosts: TSimilarityPost[] = $derived(data.similarPosts);
 	let similarities: Record<string, number> = $derived(data.similarities);
 	let uploadedSuccessfully = $derived(data.uploadedSuccessfully);
 	let hasLikedPost = $derived(data.hasLikedPost);
@@ -87,7 +87,7 @@
 	<meta property="article:published_time" content={formatDate(post.createdAt)} />
 </svelte:head>
 
-{#if uploadedSuccessfully && $user && $user.id === post.author.id}
+{#if uploadedSuccessfully && $user && $user.id === post.author?.id}
 	<Modal
 		title="Your post was uploaded succesfully! 🚀🚀"
 		open={uploadSuccessModalOpen}

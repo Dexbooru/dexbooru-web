@@ -1,5 +1,3 @@
-import type { Artist, Tag } from '#generated/prisma/client.ts';
-
 export type TSearchSection = 'posts' | 'tags' | 'artists' | 'users' | 'all';
 
 export type TAppSearchParams = {
@@ -8,11 +6,23 @@ export type TAppSearchParams = {
 	limit?: number;
 };
 
+export type TTagSearchResult = {
+	id: string;
+	name: string;
+	postCount: number;
+};
+
+export type TArtistSearchResult = {
+	id: string;
+	name: string;
+	postCount: number;
+};
+
 export type TAppSearchResult = {
 	posts?: TPostSearchResults;
 	users?: TUserSearchResults;
-	tags?: Tag[];
-	artists?: Artist[];
+	tags?: TTagSearchResult[];
+	artists?: TArtistSearchResult[];
 	collections?: TPostCollectionSearchResults;
 };
 

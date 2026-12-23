@@ -14,8 +14,18 @@ import { getCacheKeyForIndividualPostKeys } from '../cache-strategies/posts';
 import type { TPostsByLabelStrategy } from './types';
 import { withRemoteCache } from './withRemoteCache';
 
-export function createCachedPaginatedHandler(strategy: TPostsByLabelStrategy) {
-	return async (event: RequestEvent, handlerType: TControllerHandlerVariant) => {
+type TPaginatedPostsHandler = {
+	(
+		event: RequestEvent,
+		handlerType: 'page-server-load',
+	): Promise<TPostPaginationData & { author?: string }>;
+	(event: RequestEvent, handlerType: TControllerHandlerVariant): Promise<unknown>;
+};
+
+export function createCachedPaginatedHandler(
+	strategy: TPostsByLabelStrategy,
+): TPaginatedPostsHandler {
+	const handler = async (event: RequestEvent, handlerType: TControllerHandlerVariant) => {
 		return await validateAndHandleRequest(event, handlerType, strategy.schema, async (data) => {
 			const label = strategy.getLabel(data);
 			const { ascending, orderBy, pageNumber } = data.urlSearchParams as {
@@ -60,10 +70,10 @@ export function createCachedPaginatedHandler(strategy: TPostsByLabelStrategy) {
 							selectors,
 						});
 
-						hydratePostsTagAndArtistEntities(posts);
+						const hydratedPosts = hydratePostsTagAndArtistEntities(posts);
 
-						const pagination: TPostPaginationData = {
-							posts,
+						const pagination: TPostPaginationData<(typeof hydratedPosts)[number]> = {
+							posts: hydratedPosts,
 							pageNumber,
 							ascending,
 							orderBy: orderBy as TPostOrderByColumn,
@@ -88,4 +98,6 @@ export function createCachedPaginatedHandler(strategy: TPostsByLabelStrategy) {
 			}
 		});
 	};
+
+	return handler as TPaginatedPostsHandler;
 }

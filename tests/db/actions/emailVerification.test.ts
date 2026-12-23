@@ -42,11 +42,11 @@ describe('emailVerification actions', () => {
 				expiresAt: new Date(),
 			});
 
-			await getEmailVerificationToken('token-id');
+			await getEmailVerificationToken('token-id', { id: true, userId: true, expiresAt: true });
 
 			expect(mockPrisma.emailVerificationToken.findUnique).toHaveBeenCalledWith({
 				where: { id: 'token-id' },
-				select: undefined,
+				select: { id: true, userId: true, expiresAt: true },
 			});
 		});
 

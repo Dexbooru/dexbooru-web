@@ -16,13 +16,10 @@ export const EMPTY_POST: TPost = {
 		id: '',
 		username: '',
 		profilePictureUrl: '',
-		role: 'USER',
 	},
 	commentCount: 0,
-	authorId: '',
 	description: '',
 	imageUrls: [],
-	imageHashes: [],
 	imageHeights: [],
 	imageWidths: [],
 	artists: [],
@@ -34,8 +31,6 @@ export const EMPTY_POST: TPost = {
 	moderationStatus: 'PENDING',
 	tagString: '',
 	artistString: '',
-	comments: [],
-	sources: [],
 };
 
 export const POST_SOURCE_TYPES = ['VIDEOGAME', 'ANIME', 'MANGA', 'OTHER'] as const;

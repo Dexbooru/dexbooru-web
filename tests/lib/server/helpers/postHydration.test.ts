@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import type { TPost } from '#lib/shared/types/posts.ts';
 import {
 	assignTagAndArtistEntities,
 	hydratePostsTagAndArtistEntities,
@@ -10,23 +9,28 @@ describe('postHydration', () => {
 		const post = {
 			tagString: ' tag-a , tag-b , ',
 			artistString: ' artist-a,artist-b ',
-		} as TPost;
+		};
 
-		assignTagAndArtistEntities(post);
+		const hydratedPost = assignTagAndArtistEntities(post);
 
-		expect(post.tags).toEqual([{ name: 'tag-a' }, { name: 'tag-b' }]);
-		expect(post.artists).toEqual([{ name: 'artist-a' }, { name: 'artist-b' }]);
+		expect(hydratedPost.tags).toEqual([{ name: 'tag-a' }, { name: 'tag-b' }]);
+		expect(hydratedPost.artists).toEqual([{ name: 'artist-a' }, { name: 'artist-b' }]);
+		expect(post).toEqual({
+			tagString: ' tag-a , tag-b , ',
+			artistString: ' artist-a,artist-b ',
+		});
 	});
 
-	it('hydrates a list of posts in place', () => {
+	it('hydrates a list of posts without mutating the originals', () => {
 		const posts = [
 			{ tagString: 'a', artistString: 'b' },
 			{ tagString: 'c', artistString: 'd' },
-		] as TPost[];
+		];
 
-		hydratePostsTagAndArtistEntities(posts);
+		const hydratedPosts = hydratePostsTagAndArtistEntities(posts);
 
-		expect(posts[0]?.tags).toEqual([{ name: 'a' }]);
-		expect(posts[1]?.artists).toEqual([{ name: 'd' }]);
+		expect(hydratedPosts[0]?.tags).toEqual([{ name: 'a' }]);
+		expect(hydratedPosts[1]?.artists).toEqual([{ name: 'd' }]);
+		expect(posts[0]).toEqual({ tagString: 'a', artistString: 'b' });
 	});
 });

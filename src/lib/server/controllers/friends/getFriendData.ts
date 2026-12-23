@@ -3,11 +3,20 @@ import { findAllUserFriendRequests, findFriendsForUser } from '../../db/actions/
 import { createSuccessResponse, validateAndHandleRequest } from '../../helpers/controllers';
 import logger from '../../logging/logger';
 import type { TControllerHandlerVariant, TRequestSchema } from '../../types/controllers';
+import type { TFriendData } from '#lib/shared/types/friends.ts';
 
-export const handleGetFriendData = async (
+export async function handleGetFriendData(
+	event: RequestEvent,
+	handlerType: 'page-server-load',
+): Promise<TFriendData>;
+export async function handleGetFriendData(
 	event: RequestEvent,
 	handlerType: TControllerHandlerVariant,
-) => {
+): Promise<unknown>;
+export async function handleGetFriendData(
+	event: RequestEvent,
+	handlerType: TControllerHandlerVariant,
+) {
 	return await validateAndHandleRequest(
 		event,
 		handlerType,
@@ -38,7 +47,7 @@ export const handleGetFriendData = async (
 		},
 		true,
 	);
-};
+}
 
 // Internal import fix: need to import createErrorResponse
 import { createErrorResponse } from '../../helpers/controllers';

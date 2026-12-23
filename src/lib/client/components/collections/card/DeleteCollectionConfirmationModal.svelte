@@ -10,14 +10,14 @@
 		getOriginalCollectionPage,
 		getUserCollections,
 	} from '#lib/client/helpers/context.ts';
-	import type { TPostCollection } from '#lib/shared/types/collections.ts';
+	import type { TCollectionListItem } from '#lib/shared/types/collections.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import ExclamationCircleOutline from 'flowbite-svelte-icons/ExclamationCircleOutline.svelte';
 	import Button from 'flowbite-svelte/Button.svelte';
 	import Modal from 'flowbite-svelte/Modal.svelte';
 	import { onMount } from 'svelte';
 
-	let targetDeletionCollection: TPostCollection | null = $state(null);
+	let targetDeletionCollection: TCollectionListItem | null = $state(null);
 	let collectionId: string;
 	let collectionDeletionLoading = $state(false);
 
@@ -30,14 +30,14 @@
 	const modalStoreUnsubscribe = activeModal.subscribe((data) => {
 		if (data.focusedModalName === DELETE_COLLECTION_MODAL_NAME) {
 			const { collection: focusedDeletionCollection } = data.modalData as {
-				collection: TPostCollection;
+				collection: TCollectionListItem;
 			};
 			targetDeletionCollection = focusedDeletionCollection;
 			collectionId = targetDeletionCollection.id;
 		}
 	});
 
-	const updateCollections = (previousCollections: TPostCollection[]) => {
+	const updateCollections = (previousCollections: TCollectionListItem[]) => {
 		return previousCollections.filter((collection) => collection.id !== collectionId);
 	};
 

@@ -14,7 +14,7 @@
 		REPORT_POST_REASON_CATEGORIES,
 		REPORT_USER_REASON_CATEGORIES,
 	} from '#lib/shared/constants/reports.ts';
-	import type { TPostCollection } from '#lib/shared/types/collections.ts';
+	import type { TCollectionListItem } from '#lib/shared/types/collections.ts';
 	import type { TPost } from '#lib/shared/types/posts.ts';
 	import type { TUser } from '#lib/shared/types/users.ts';
 	import { toast } from '@zerodevx/svelte-toast';
@@ -48,7 +48,7 @@
 			if (reportType === 'post') {
 				entityId = (data.modalData as { post: TPost }).post.id;
 			} else if (reportType === 'collection') {
-				entityId = (data.modalData as { collection: TPostCollection }).collection.id;
+				entityId = (data.modalData as { collection: TCollectionListItem }).collection.id;
 			} else if (reportType === 'user') {
 				entityId = (data.modalData as { user: TUser }).user.username;
 			}

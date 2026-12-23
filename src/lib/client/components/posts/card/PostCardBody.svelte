@@ -1,9 +1,9 @@
 <script lang="ts">
-	import type { TPost } from '#lib/shared/types/posts.ts';
+	import type { TPostCard } from '#lib/shared/types/posts.ts';
 	import LabelContainer from '../../labels/LabelContainer.svelte';
 
 	type Props = {
-		post: TPost;
+		post: TPostCard;
 	};
 
 	let { post }: Props = $props();

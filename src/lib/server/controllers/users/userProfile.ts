@@ -194,7 +194,7 @@ export const handleChangeUsername = async (event: RequestEvent) => {
 			const { newUsername } = data.form;
 
 			try {
-				const existingUser = await findUserByName(newUsername);
+				const existingUser = await findUserByName(newUsername, { id: true });
 				if (existingUser) {
 					return createErrorResponse(
 						'form-action',

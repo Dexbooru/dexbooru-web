@@ -24,10 +24,18 @@ const isNotFound = (result: TCollectionCacheResult): result is { notFound: true 
 	return 'notFound' in result;
 };
 
-export const handleGetCollection = async (
+export async function handleGetCollection(
+	event: RequestEvent,
+	handlerType: 'page-server-load',
+): Promise<TPostCollection>;
+export async function handleGetCollection(
 	event: RequestEvent,
 	handlerType: TControllerHandlerVariant,
-) => {
+): Promise<unknown>;
+export async function handleGetCollection(
+	event: RequestEvent,
+	handlerType: TControllerHandlerVariant,
+) {
 	return await validateAndHandleRequest(event, handlerType, GetCollectionSchema, async (data) => {
 		const { collectionId } = data.pathParams;
 		const cacheKey = getCacheKeyForIndividualCollection(collectionId);
@@ -51,8 +59,10 @@ export const handleGetCollection = async (
 						return { notFound: true as const };
 					}
 
-					hydratePostsTagAndArtistEntities(collection.posts);
-					return collection;
+					return {
+						...collection,
+						posts: hydratePostsTagAndArtistEntities(collection.posts),
+					};
 				},
 			});
 
@@ -77,4 +87,4 @@ export const handleGetCollection = async (
 			);
 		}
 	});
-};
+}

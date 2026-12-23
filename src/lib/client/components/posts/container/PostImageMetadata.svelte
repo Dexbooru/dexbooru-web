@@ -5,7 +5,7 @@
 		ORIGINAL_IMAGE_SUFFIX,
 		PREVIEW_IMAGE_SUFFIX,
 	} from '#lib/shared/constants/images.ts';
-	import type { TPost } from '#lib/shared/types/posts.ts';
+	import type { TPostDetail } from '#lib/shared/types/posts.ts';
 	import Table from 'flowbite-svelte/Table.svelte';
 	import TableBody from 'flowbite-svelte/TableBody.svelte';
 	import TableBodyCell from 'flowbite-svelte/TableBodyCell.svelte';
@@ -16,11 +16,11 @@
 	import PostActions from '../PostActions.svelte';
 
 	type Props = {
-		post: TPost;
+		post: TPostDetail;
 		hasLikedPost?: boolean;
 	};
 
-	const getOriginalSizedImageUrls = (post: Partial<TPost>) => {
+	const getOriginalSizedImageUrls = (post: Partial<TPostDetail>) => {
 		return (post.imageUrls ?? []).filter((imageUrl) => {
 			if (imageUrl.includes(ORIGINAL_IMAGE_SUFFIX)) return true;
 			return (
@@ -41,7 +41,7 @@
 		return imagesMetadata.filter((metadata) => originalUrls.includes(metadata.imageUrl));
 	};
 
-	const getPostImageMetadata = (post: Partial<TPost>) => {
+	const getPostImageMetadata = (post: Partial<TPostDetail>) => {
 		return (post.imageUrls ?? []).map((imageUrl, index) => {
 			const imageUrlParts = imageUrl.split('/');
 			const imageFileName = `${imageUrlParts[imageUrlParts.length - 1]}.webp`;

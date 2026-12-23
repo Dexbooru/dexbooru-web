@@ -1,25 +1,21 @@
-import type { UserModerationStatus, UserRole } from '#generated/prisma/client.ts';
+import type { Prisma, UserModerationStatus, UserRole } from '#generated/prisma/client.ts';
 import { roundNumber } from '#lib/client/helpers/posts.ts';
-import type { TUserSelector } from '#lib/server/types/users.ts';
-import type { TPost, TPostOrderByColumn, TPostSelector } from '#lib/shared/types/posts.ts';
-import type { TUser } from '#lib/shared/types/users.ts';
+import { MODERATOR_USER_SELECTORS, USER_SELF_SELECTORS } from '#lib/server/constants/users.ts';
+import type { TPostOrderByColumn } from '#lib/shared/types/posts.ts';
 import prisma from '../prisma';
 
+type TUserSelect = Prisma.UserSelect;
+type TPostSelect = Prisma.PostSelect;
+
 export async function findAllModerators() {
-	return (await prisma.user.findMany({
+	return await prisma.user.findMany({
 		where: {
 			role: {
 				in: ['MODERATOR', 'OWNER'],
 			},
 		},
-		select: {
-			id: true,
-			username: true,
-			profilePictureUrl: true,
-			role: true,
-			superRolePromotionAt: true,
-		},
-	})) as TUser[];
+		select: MODERATOR_USER_SELECTORS,
+	});
 }
 
 export async function updateUserRoleById(id: string, newRole: UserRole) {
@@ -172,7 +168,11 @@ export async function deleteFriend(senderUserId: string, receiverUserId: string)
 	return !!modifiedReceiverUserRecord && !!modifiedSenderUserRecord;
 }
 
-export async function findLikedPostsFromSubset(userId: string, posts: TPost[]): Promise<TPost[]> {
+export async function findLikedPostsFromSubset<S extends TPostSelect>(
+	userId: string,
+	posts: { id: string }[],
+	selectors: S,
+) {
 	const postIds = posts.map((post) => post.id);
 	const likedPostsInSubsetData = await prisma.user.findUnique({
 		where: {
@@ -185,21 +185,22 @@ export async function findLikedPostsFromSubset(userId: string, posts: TPost[]): 
 						in: postIds,
 					},
 				},
+				select: selectors,
 			},
 		},
 	});
 
-	return (likedPostsInSubsetData ? likedPostsInSubsetData.likedPosts : []) as TPost[];
+	return likedPostsInSubsetData ? likedPostsInSubsetData.likedPosts : [];
 }
 
-export async function findLikedPostsByAuthorId(
+export async function findLikedPostsByAuthorId<S extends TPostSelect>(
 	pageNumber: number,
 	pageLimit: number,
 	authorId: string,
 	orderBy: TPostOrderByColumn,
 	ascending: boolean,
-	selectors?: TPostSelector,
-): Promise<TPost[]> {
+	selectors: S,
+) {
 	const data = await prisma.user.findFirst({
 		where: {
 			id: authorId,
@@ -218,51 +219,42 @@ export async function findLikedPostsByAuthorId(
 
 	if (!data) return [];
 
-	return data.likedPosts as TPost[];
+	return data.likedPosts;
 }
 
-export async function findUserById(id: string, selectors?: TUserSelector): Promise<TUser | null> {
-	return (await prisma.user.findUnique({
+export async function findUserById<S extends TUserSelect>(id: string, selectors: S) {
+	return await prisma.user.findUnique({
 		where: {
 			id,
 		},
 		select: selectors,
-	})) as TUser;
+	});
 }
 
-export async function findUserByEmail(
-	email: string,
-	selectors?: TUserSelector,
-): Promise<TUser | null> {
-	return (await prisma.user.findFirst({
+export async function findUserByEmail<S extends TUserSelect>(email: string, selectors: S) {
+	return await prisma.user.findFirst({
 		where: {
 			email,
 		},
 		select: selectors,
-	})) as TUser | null;
+	});
 }
 
-export async function findUserByName(
-	username: string,
-	selectors?: TUserSelector,
-): Promise<TUser | null> {
-	return (await prisma.user.findFirst({
+export async function findUserByName<S extends TUserSelect>(username: string, selectors: S) {
+	return await prisma.user.findFirst({
 		where: {
 			username,
 		},
 		select: selectors,
-	})) as TUser | null;
+	});
 }
 
-export async function findUserByNameOrEmail(
-	email: string,
-	username: string,
-): Promise<TUser | null> {
-	return (await prisma.user.findFirst({
+export async function findUserByNameOrEmail(email: string, username: string) {
+	return await prisma.user.findFirst({
 		where: {
 			OR: [{ email }, { username }],
 		},
-	})) as TUser | null;
+	});
 }
 
 export async function updatePasswordByUserId(
@@ -346,8 +338,8 @@ export async function createUser(
 	password: string,
 	profilePictureUrl: string,
 	emailVerified = false,
-): Promise<TUser> {
-	const newUser = await prisma.user.create({
+) {
+	return await prisma.user.create({
 		data: {
 			email,
 			username,
@@ -356,8 +348,6 @@ export async function createUser(
 			emailVerified,
 		},
 	});
-
-	return newUser as TUser;
 }
 
 export async function updateEmailVerifiedByUserId(userId: string, verified: boolean) {
@@ -368,32 +358,10 @@ export async function updateEmailVerifiedByUserId(userId: string, verified: bool
 }
 
 export async function findUserSelf(userId: string) {
-	const user = await prisma.user.findUnique({
-		select: {
-			id: true,
-			profilePictureUrl: true,
-			username: true,
-			email: true,
-			role: true,
-			createdAt: true,
-			updatedAt: true,
-			preferences: {
-				select: {
-					autoBlurNsfw: true,
-					twoFactorAuthenticationEnabled: true,
-					hidePostMetadataOnPreview: true,
-					hideCollectionMetadataOnPreview: true,
-					hideImageCarousel: false,
-					customSideWideCss: true,
-					blacklistedArtists: true,
-					blacklistedTags: true,
-				},
-			},
-		},
+	return await prisma.user.findUnique({
+		select: USER_SELF_SELECTORS,
 		where: {
 			id: userId,
 		},
 	});
-
-	return user;
 }

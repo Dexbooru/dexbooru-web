@@ -127,9 +127,9 @@ async function main() {
 			Prisma.sql`INSERT INTO ${Prisma.raw('"ApplicationConfiguration"')} ("id") VALUES (${APPLICATION_CONFIGURATION_SINGLETON_ID}) ON CONFLICT ("id") DO NOTHING`,
 		);
 
-		const currentRows = (await prisma.$queryRaw(
+		const currentRows = await prisma.$queryRaw<TApplicationConfiguration[]>(
 			Prisma.sql`SELECT * FROM ${Prisma.raw('"ApplicationConfiguration"')} WHERE "id" = ${APPLICATION_CONFIGURATION_SINGLETON_ID} LIMIT 1`,
-		)) as TApplicationConfiguration[];
+		);
 		const currentConfiguration = currentRows[0] ?? {
 			id: APPLICATION_CONFIGURATION_SINGLETON_ID,
 			...APPLICATION_CONFIGURATION_DEFAULTS,

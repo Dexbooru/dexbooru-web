@@ -1,8 +1,13 @@
 import type { PostModerationStatus, Prisma } from '#generated/prisma/client.ts';
-import { PUBLIC_POST_SELECTORS } from '#lib/server/constants/posts.ts';
+import {
+	DELETE_POST_SELECTORS,
+	PUBLIC_POST_SELECTORS,
+	SIMILARITY_CANDIDATE_SELECTORS,
+} from '#lib/server/constants/posts.ts';
 import { MAXIMUM_SIMILAR_POSTS_PER_POST } from '#lib/shared/constants/posts.ts';
-import type { TPost, TPostOrderByColumn, TPostSelector } from '#lib/shared/types/posts.ts';
+import type { TPostOrderByColumn } from '#lib/shared/types/posts.ts';
 import prisma from '../prisma';
+import { indexPayloadsById } from '../payloadId';
 import {
 	buildSimilaritySeed,
 	buildSimilarityWhereInput,
@@ -12,11 +17,12 @@ import {
 } from '#lib/server/helpers/postSimilarity.ts';
 import type {
 	TSimilarityPreferences,
-	TSimilarityRawCandidate,
 	TSimilaritySourceFields,
 } from '#lib/server/types/postSimilarity.ts';
 import { decrementArtistPostCount, incrementArtistPostCount } from './artist';
 import { decrementTagPostCount, incrementTagPostCount } from './tag';
+
+type TPostSelect = Prisma.PostSelect;
 
 export async function hasUserLikedPost(userId: string, postId: string) {
 	const post = await prisma.post.findFirst({
@@ -32,29 +38,18 @@ export async function hasUserLikedPost(userId: string, postId: string) {
 	return !!post;
 }
 
-export async function deletePostById(postId: string): Promise<TPost> {
+export async function deletePostById(postId: string) {
 	const deletedPost = await prisma.post.delete({
 		where: {
 			id: postId,
 		},
-		select: {
-			tags: {
-				select: {
-					name: true,
-				},
-			},
-			artists: {
-				select: {
-					name: true,
-				},
-			},
-		},
+		select: DELETE_POST_SELECTORS,
 	});
 
 	await decrementTagPostCount(deletedPost.tags.map((tag) => tag.name));
 	await decrementArtistPostCount(deletedPost.artists.map((artist) => artist.name));
 
-	return deletedPost as TPost;
+	return deletedPost;
 }
 
 export async function updatePost(postId: string, newData: Prisma.PostUpdateInput) {
@@ -70,15 +65,15 @@ export async function updatePost(postId: string, newData: Prisma.PostUpdateInput
 	return updatedPost;
 }
 
-export async function findPostsByPage(
+export async function findPostsByPage<S extends TPostSelect>(
 	pageNumber: number,
 	pageLimit: number,
 	orderBy: TPostOrderByColumn,
 	ascending: boolean,
-	selectors?: TPostSelector,
+	selectors: S,
 	moderationStatus?: PostModerationStatus[],
-): Promise<TPost[]> {
-	const pagePosts = await prisma.post.findMany({
+) {
+	return await prisma.post.findMany({
 		where: {
 			moderationStatus: moderationStatus
 				? { in: moderationStatus }
@@ -91,17 +86,15 @@ export async function findPostsByPage(
 			[orderBy]: ascending ? 'asc' : 'desc',
 		},
 	});
-
-	return pagePosts as TPost[];
 }
 
-export async function findPostByIdWithUpdatedViewCount(
+export async function findPostByIdWithUpdatedViewCount<S extends TPostSelect>(
 	postId: string,
-	selectors?: TPostSelector,
+	selectors: S,
 	moderationStatus?: PostModerationStatus[],
-): Promise<TPost | null> {
+) {
 	try {
-		const updatedPost = await prisma.post.update({
+		return await prisma.post.update({
 			relationLoadStrategy: 'join',
 			where: {
 				id: postId,
@@ -116,18 +109,17 @@ export async function findPostByIdWithUpdatedViewCount(
 			},
 			select: selectors,
 		});
-		return updatedPost as TPost;
 	} catch {
 		return null;
 	}
 }
 
-export async function findPostById(
+export async function findPostById<S extends TPostSelect>(
 	postId: string,
-	selectors?: TPostSelector,
+	selectors: S,
 	moderationStatus?: PostModerationStatus[],
-): Promise<TPost | null> {
-	return (await prisma.post.findUnique({
+) {
+	return await prisma.post.findUnique({
 		relationLoadStrategy: 'join',
 		where: {
 			id: postId,
@@ -136,19 +128,19 @@ export async function findPostById(
 				: { in: ['PENDING', 'APPROVED'] },
 		},
 		select: selectors,
-	})) as TPost | null;
+	});
 }
 
-export async function findPostsByIds(
+export async function findPostsByIds<S extends TPostSelect>(
 	postIds: string[],
-	selectors?: TPostSelector,
+	selectors: S,
 	moderationStatus?: PostModerationStatus[],
-): Promise<TPost[]> {
+) {
 	if (postIds.length === 0) {
 		return [];
 	}
 
-	const posts = await prisma.post.findMany({
+	return await prisma.post.findMany({
 		where: {
 			id: { in: postIds },
 			moderationStatus: moderationStatus
@@ -157,20 +149,18 @@ export async function findPostsByIds(
 		},
 		select: selectors,
 	});
-
-	return (posts ?? []) as TPost[];
 }
 
-export async function findPostsByAuthorId(
+export async function findPostsByAuthorId<S extends TPostSelect>(
 	pageNumber: number,
 	pageLimit: number,
 	authorId: string,
 	orderBy: TPostOrderByColumn,
 	ascending: boolean,
-	selectors?: TPostSelector,
+	selectors: S,
 	moderationStatus?: PostModerationStatus[],
-): Promise<TPost[]> {
-	const posts = await prisma.post.findMany({
+) {
+	return await prisma.post.findMany({
 		where: {
 			moderationStatus: moderationStatus
 				? { in: moderationStatus }
@@ -193,10 +183,6 @@ export async function findPostsByAuthorId(
 		},
 		select: selectors,
 	});
-
-	if (!posts) return [];
-
-	return posts as TPost[];
 }
 
 export async function likePostById(
@@ -283,10 +269,10 @@ export async function findTotalPostCount() {
 	return await prisma.post.count();
 }
 
-export async function findDuplicatePosts(
+export async function findDuplicatePosts<S extends TPostSelect>(
 	hashes: string[],
 	limit: number,
-	selectors?: TPostSelector,
+	selectors: S,
 ) {
 	return await prisma.post.findMany({
 		where: {
@@ -299,59 +285,49 @@ export async function findDuplicatePosts(
 	});
 }
 
-type TFindSimilarPostsInput = {
+type TFindSimilarPostsInput<S extends TPostSelect & { id: true }> = {
 	postId: string;
 	tagString: string;
 	artistString: string;
 	isNsfw: boolean;
 	sources: TSimilaritySourceFields[];
 	preferences: TSimilarityPreferences;
-	selectors?: TPostSelector;
+	selectors: S;
 };
 
 const MAXIMUM_SIMILARITY_CANDIDATE_POSTS = MAXIMUM_SIMILAR_POSTS_PER_POST * 50;
 
-export async function findSimilarPosts(input: TFindSimilarPostsInput) {
+export async function findSimilarPosts<S extends TPostSelect & { id: true }>(
+	input: TFindSimilarPostsInput<S>,
+) {
 	const seed = buildSimilaritySeed(input.tagString, input.artistString, input.sources);
 
 	if (shouldSkipSimilarityForSafeMode(input.isNsfw, input.preferences.browseInSafeMode)) {
 		return {
-			posts: [] as TPost[],
+			posts: [] as Prisma.PostGetPayload<{ select: S }>[],
 			similarities: {} as Record<string, number>,
 		};
 	}
 	if (isSimilaritySeedEmpty(seed)) {
 		return {
-			posts: [] as TPost[],
+			posts: [] as Prisma.PostGetPayload<{ select: S }>[],
 			similarities: {} as Record<string, number>,
 		};
 	}
 
-	const similarPosts = (await prisma.post.findMany({
+	const similarPosts = await prisma.post.findMany({
 		where: buildSimilarityWhereInput({
 			postId: input.postId,
 			isNsfw: input.isNsfw,
 			seed,
 			preferences: input.preferences,
 		}),
-		select: {
-			id: true,
-			tagString: true,
-			artistString: true,
-			createdAt: true,
-			sources: {
-				select: {
-					sourceTitle: true,
-					sourceType: true,
-					characterName: true,
-				},
-			},
-		},
+		select: SIMILARITY_CANDIDATE_SELECTORS,
 		orderBy: {
 			createdAt: 'desc',
 		},
 		take: MAXIMUM_SIMILARITY_CANDIDATE_POSTS,
-	})) as TSimilarityRawCandidate[];
+	});
 
 	const targetFeatures = {
 		tags: seed.tags,
@@ -366,12 +342,12 @@ export async function findSimilarPosts(input: TFindSimilarPostsInput) {
 
 	if (sortedIdsByScore.length === 0) {
 		return {
-			posts: [] as TPost[],
+			posts: [] as Prisma.PostGetPayload<{ select: S }>[],
 			similarities: {} as Record<string, number>,
 		};
 	}
 
-	const selectedPosts = (await prisma.post.findMany({
+	const selectedPosts = await prisma.post.findMany({
 		where: {
 			AND: [
 				{
@@ -387,15 +363,22 @@ export async function findSimilarPosts(input: TFindSimilarPostsInput) {
 				}),
 			],
 		},
-		select: input.selectors,
-	})) as TPost[];
+		select: {
+			...input.selectors,
+			id: true as const,
+		},
+	});
 
-	const postsById = new Map(selectedPosts.map((post) => [post.id, post]));
+	const postsById = indexPayloadsById(selectedPosts);
 	const filteredSimilarPosts = sortedIdsByScore
 		.map((postId) => postsById.get(postId))
-		.filter((post): post is TPost => !!post);
+		.filter((post): post is (typeof selectedPosts)[number] => !!post);
 	return {
 		posts: filteredSimilarPosts,
 		similarities: similarityMap,
 	};
+}
+
+export async function findAdvancedSearchPosts(ormQuery: Prisma.PostFindManyArgs) {
+	return await prisma.post.findMany(ormQuery);
 }

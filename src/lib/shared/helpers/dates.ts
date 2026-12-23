@@ -1,6 +1,13 @@
 import { MONTHS } from '../constants/dates';
 
-const DATE_KEYS = ['createdAt', 'updatedAt'];
+const DATE_KEYS = [
+	'createdAt',
+	'updatedAt',
+	'sentAt',
+	'expiresAt',
+	'superRolePromotionAt',
+	'lastSyncedAt',
+];
 
 const minute = 60 * 1000;
 const hour = 60 * minute;
@@ -80,6 +87,7 @@ export function getFormalDateTitle(date: Date) {
 const tryDateConvert = (key: string, target: unknown): Date | unknown => {
 	try {
 		if (!DATE_KEYS.includes(key)) return target;
+		if (target instanceof Date) return target;
 
 		const testDate = new Date(target as string | number | Date);
 		return testDate;
@@ -100,7 +108,7 @@ export const convertDataStructureToIncludeDatetimes = (target: object) => {
 
 	for (const [key, value] of Object.entries(target)) {
 		let convertedValue;
-		if (typeof value === 'object') {
+		if (value !== null && typeof value === 'object' && !(value instanceof Date)) {
 			convertedValue = convertDataStructureToIncludeDatetimes(value);
 		} else {
 			convertedValue = tryDateConvert(key, value);
@@ -114,4 +122,11 @@ export const convertDataStructureToIncludeDatetimes = (target: object) => {
 	}
 
 	return convertedObject;
+};
+
+export const reviveJsonDates = <T>(value: unknown): T => {
+	if (value === null || typeof value !== 'object') {
+		return value as T;
+	}
+	return convertDataStructureToIncludeDatetimes(value) as T;
 };

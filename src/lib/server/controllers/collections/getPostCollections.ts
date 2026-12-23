@@ -23,10 +23,18 @@ const isNotFound = (result: TPostCollectionsResult): result is { notFound: true 
 	return 'notFound' in result;
 };
 
-export const handleGetPostCollections = async (
+export async function handleGetPostCollections(
+	event: RequestEvent,
+	handlerType: 'page-server-load',
+): Promise<TCollectionPaginationData>;
+export async function handleGetPostCollections(
 	event: RequestEvent,
 	handlerType: TControllerHandlerVariant,
-) => {
+): Promise<unknown>;
+export async function handleGetPostCollections(
+	event: RequestEvent,
+	handlerType: TControllerHandlerVariant,
+) {
 	return await validateAndHandleRequest(
 		event,
 		handlerType,
@@ -90,4 +98,4 @@ export const handleGetPostCollections = async (
 			}
 		},
 	);
-};
+}

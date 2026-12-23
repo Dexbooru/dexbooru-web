@@ -4,6 +4,7 @@
 	import { getLabelMetadata } from '#lib/client/api/labels.ts';
 	import { LABEL_METADATA_MODAL_NAME } from '#lib/client/constants/layout.ts';
 	import { FAILURE_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
+	import { readApiJson } from '#lib/client/helpers/apiJson.ts';
 	import { getActiveModal } from '#lib/client/helpers/context.ts';
 	import type { TApiResponse } from '#lib/shared/types/api.ts';
 	import { toast } from '@zerodevx/svelte-toast';
@@ -35,7 +36,7 @@
 
 		const response = await getLabelMetadata(labelType, labelName);
 		if (response.ok) {
-			const responseData: TApiResponse<Tag & Artist> = await response.json();
+			const responseData = await readApiJson<TApiResponse<Tag & Artist>>(response);
 			metadata = responseData.data;
 			labelCache.set(`${labelType}-${labelName}`, metadata);
 		} else {

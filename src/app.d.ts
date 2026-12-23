@@ -1,7 +1,10 @@
 import type { UserPreference } from '#generated/prisma/client.ts';
-import type { TCollectionOrderByColumn, TPostCollection } from '#lib/shared/types/collections.ts';
-import type { TComment, TCommentOrderByColumn } from '#lib/shared/types/comments.ts';
-import type { TPost, TPostOrderByColumn } from '#lib/shared/types/posts.ts';
+import type {
+	TCollectionListItem,
+	TCollectionOrderByColumn,
+} from '#lib/shared/types/collections.ts';
+import type { TCommentOrderByColumn, TGeneralComment } from '#lib/shared/types/comments.ts';
+import type { TPageLoadPost, TPostOrderByColumn } from '#lib/shared/types/posts.ts';
 import type { TUser } from '#lib/shared/types/users.ts';
 
 declare global {
@@ -12,9 +15,9 @@ declare global {
 		interface PageData {
 			user: TUser;
 			userPreferences?: UserPreference;
-			comments?: TComment[];
-			posts?: TPost[];
-			collections?: TPostCollection[];
+			comments?: TGeneralComment[];
+			posts?: TPageLoadPost[];
+			collections?: TCollectionListItem[];
 			orderBy?: TPostOrderByColumn | TCollectionOrderByColumn | TCommentOrderByColumn;
 			ascending?: boolean;
 			pageNumber?: number;

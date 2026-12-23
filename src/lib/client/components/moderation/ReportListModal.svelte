@@ -5,10 +5,11 @@
 		REPORT_TYPE_TO_MODAL_CONFIG_KEY,
 	} from '#lib/client/constants/reports.ts';
 	import { FAILURE_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
+	import { readApiJson } from '#lib/client/helpers/apiJson.ts';
 	import { getActiveModal } from '#lib/client/helpers/context.ts';
 	import { capitalize } from '#lib/shared/helpers/util.ts';
 	import type { TApiResponse } from '#lib/shared/types/api.ts';
-	import type { TPostCollection } from '#lib/shared/types/collections.ts';
+	import type { TCollectionListItem } from '#lib/shared/types/collections.ts';
 	import type { TPost } from '#lib/shared/types/posts.ts';
 	import type { TUser } from '#lib/shared/types/users.ts';
 	import { toast } from '@zerodevx/svelte-toast';
@@ -42,14 +43,18 @@
 		const response = await apiFunction(entityId);
 		if (response.ok) {
 			if (reportType === 'userReports') {
-				const responseData: TApiResponse<{ userReports: UserReport[] }> = await response.json();
+				const responseData =
+					await readApiJson<TApiResponse<{ userReports: UserReport[] }>>(response);
 				reports = responseData.data.userReports;
 			} else if (reportType === 'postReports') {
-				const responseData: TApiResponse<{ postReports: PostReport[] }> = await response.json();
+				const responseData =
+					await readApiJson<TApiResponse<{ postReports: PostReport[] }>>(response);
 				reports = responseData.data.postReports;
 			} else if (reportType === 'postCollectionReports') {
-				const responseData: TApiResponse<{ postCollectionReports: PostCollectionReport[] }> =
-					await response.json();
+				const responseData =
+					await readApiJson<TApiResponse<{ postCollectionReports: PostCollectionReport[] }>>(
+						response,
+					);
 				reports = responseData.data.postCollectionReports;
 			}
 		} else {
@@ -73,7 +78,7 @@
 				entityId = focusedPost.id;
 			} else if (reportType === 'postCollectionReports') {
 				const { postCollection: focusedPostCollection } = data.modalData as {
-					postCollection: TPostCollection;
+					postCollection: TCollectionListItem;
 				};
 				entityId = focusedPostCollection.id;
 			} else if (reportType === 'userReports') {

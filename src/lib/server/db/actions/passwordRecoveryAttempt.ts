@@ -16,9 +16,9 @@ export async function createPasswordRecoveryAttempt(userId: string, ipAddress: s
 	});
 }
 
-export async function getPasswordRecoveryAttempt(
+export async function getPasswordRecoveryAttempt<S extends Prisma.PasswordRecoveryAttemptSelect>(
 	id: string,
-	selectors?: Prisma.PasswordRecoveryAttemptSelect,
+	selectors: S,
 ) {
 	return prisma.passwordRecoveryAttempt.findUnique({
 		where: {

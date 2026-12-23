@@ -48,7 +48,7 @@ export const handleDeletePost = async (event: RequestEvent) => {
 					);
 				}
 
-				const isAuthor = event.locals.user.id === post.author.id;
+				const isAuthor = event.locals.user.id === post.author?.id;
 				const isModerator = isModerationRole(event.locals.user.role);
 				if (!isAuthor && !isModerator) {
 					return createErrorResponse(

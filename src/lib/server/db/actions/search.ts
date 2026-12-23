@@ -1,8 +1,10 @@
-import { Prisma, type Artist, type Tag } from '#generated/prisma/client.ts';
+import { Prisma } from '#generated/prisma/client.ts';
 import type {
 	TAppSearchResult,
+	TArtistSearchResult,
 	TPostCollectionSearchResults,
 	TPostSearchResults,
+	TTagSearchResult,
 	TUserSearchResults,
 } from '#lib/shared/types/search.ts';
 import prisma from '../prisma';
@@ -21,7 +23,7 @@ export async function searchForTags(query: string, limit: number): Promise<TAppS
           ${limit}
     `;
 
-	const results = (await prisma.$queryRaw(searchStatement)) as Tag[];
+	const results = await prisma.$queryRaw<TTagSearchResult[]>(searchStatement);
 	return { tags: results };
 }
 
@@ -39,7 +41,7 @@ export async function searchForArtists(query: string, limit: number): Promise<TA
           ${limit}
     `;
 
-	const results = (await prisma.$queryRaw(searchStatement)) as Artist[];
+	const results = await prisma.$queryRaw<TArtistSearchResult[]>(searchStatement);
 	return { artists: results };
 }
 
@@ -71,7 +73,7 @@ export async function searchForCollections(
         ${limit}
     `;
 
-	const results = (await prisma.$queryRaw(searchStatement)) as TPostCollectionSearchResults;
+	const results = await prisma.$queryRaw<TPostCollectionSearchResults>(searchStatement);
 	return { collections: results };
 }
 
@@ -109,7 +111,7 @@ export async function searchForPosts(
           ${limit}
     `;
 
-	const results = (await prisma.$queryRaw(searchStatement)) as TPostSearchResults;
+	const results = await prisma.$queryRaw<TPostSearchResults>(searchStatement);
 	return { posts: results };
 }
 
@@ -127,7 +129,7 @@ export async function searchForUsers(query: string, limit: number): Promise<TApp
         ${limit}
     `;
 
-	const results = (await prisma.$queryRaw(searchStatement)) as TUserSearchResults;
+	const results = await prisma.$queryRaw<TUserSearchResults>(searchStatement);
 	return { users: results };
 }
 

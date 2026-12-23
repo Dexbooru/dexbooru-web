@@ -151,7 +151,7 @@ describe('changelog request schemas & controllers', () => {
 			const result = (await handleGetChangelogPage(
 				event,
 				'page-server-load',
-			)) as TMockApiResult<TChangelogPageData>;
+			)) as unknown as TMockApiResult<TChangelogPageData>;
 
 			expect(result.data.currentVersion).toBe('1.1.0');
 			expect(result.data.selectedAudience).toBeNull();
@@ -182,7 +182,7 @@ describe('changelog request schemas & controllers', () => {
 			const result = (await handleGetChangelogPage(
 				event,
 				'page-server-load',
-			)) as TMockApiResult<TChangelogPageData>;
+			)) as unknown as TMockApiResult<TChangelogPageData>;
 
 			expect(result.data.selectedAudience).toBe('admin');
 			expect(result.data.selectedCategory).toBe('feature');
@@ -209,7 +209,10 @@ describe('changelog request schemas & controllers', () => {
 			);
 
 			const event = { locals: { user: NULLABLE_USER } } as never;
-			const result = (await handleGetChangelogPage(event, 'page-server-load')) as TMockApiResult;
+			const result = (await handleGetChangelogPage(
+				event,
+				'page-server-load',
+			)) as unknown as TMockApiResult;
 
 			expect(result.status).toBe(500);
 			expect(result.message).toContain('no releases');

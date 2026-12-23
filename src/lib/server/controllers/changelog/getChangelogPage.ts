@@ -19,10 +19,18 @@ import type { TChangelogPageData } from '#lib/shared/types/changelog.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import { GetChangelogPageSchema } from '../request-schemas/changelog';
 
-export const handleGetChangelogPage = async (
+export async function handleGetChangelogPage(
+	event: RequestEvent,
+	handlerType: 'page-server-load',
+): Promise<TChangelogPageData>;
+export async function handleGetChangelogPage(
+	event: RequestEvent,
+	handlerType: TControllerHandlerVariant,
+): Promise<unknown>;
+export async function handleGetChangelogPage(
 	event: RequestEvent,
 	handlerType: TControllerHandlerVariant = 'page-server-load',
-) => {
+) {
 	return await validateAndHandleRequest(
 		event,
 		handlerType,
@@ -85,4 +93,4 @@ export const handleGetChangelogPage = async (
 			}
 		},
 	);
-};
+}

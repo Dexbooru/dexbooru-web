@@ -46,6 +46,7 @@ export const handlePasswordUpdateAccountRecovery = async (event: RequestEvent) =
 				}
 
 				const recoveryAttempt = await getPasswordRecoveryAttempt(passwordRecoveryAttemptId, {
+					id: true,
 					userId: true,
 					expiresAt: true,
 					senderIpAddress: true,

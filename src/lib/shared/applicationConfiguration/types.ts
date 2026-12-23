@@ -1,49 +1,6 @@
-export type TApplicationConfiguration = {
-	id: string;
-	maximumTagLength: number;
-	maximumArtistLength: number;
-	maximumTagDescriptionLength: number;
-	maximumArtistDescriptionLength: number;
-	maximumArtistSocialMediaLength: number;
-	maximumArtistSocialMediasLength: number;
-	maximumLabelsPerPage: number;
-	maximumBlacklistedTags: number;
-	maximumBlacklistedArtists: number;
-	maximumSourceLinkLength: number;
-	maximumPostsPerPage: number;
-	maximumSimilarPostsPerPost: number;
-	maximumTagsPerPost: number;
-	maximumArtistsPerPost: number;
-	maximumPostDescriptionLength: number;
-	maximumCommentsPerPost: number;
-	maximumDuplicatesToSearchOnPostUpload: number;
-	maximumImagesPerPost: number;
-	maximumPostImageUploadSizeMb: number;
-	maximumProfilePictureImageUploadSizeMb: number;
-	maximumCollectionThumbnailSizeMb: number;
-	maximumCommentContentLength: number;
-	maximumCommentsPerPage: number;
-	maximumCollectionTitleLength: number;
-	maximumCollectionDescriptionLength: number;
-	maximumPostsPerCollection: number;
-	maximumCollectionsPerPage: number;
-	minimumUsernameLength: number;
-	maximumUsernameLength: number;
-	minimumPasswordLength: number;
-	maximumPasswordLength: number;
-	maximumSiteWideCssLength: number;
-	maximumReportReasonDescriptionLength: number;
-	maximumReportsPerPage: number;
-	maximumTagsPerPage: number;
-	maximumArtistsPerPage: number;
-	likePostRateLimitMax: number;
-	likePostRateLimitWindowMs: number;
-	sauceNaoMinimumSimilarity: number;
-	autoOpenChangelogModalForUsers: boolean;
-	autoOpenChangelogModalForGuests: boolean;
-	createdAt: Date;
-	updatedAt: Date;
-};
+import type { ApplicationConfiguration } from '#generated/prisma/browser.ts';
+
+export type TApplicationConfiguration = ApplicationConfiguration;
 
 export type TCoreApplicationConfiguration = Omit<
 	TApplicationConfiguration,

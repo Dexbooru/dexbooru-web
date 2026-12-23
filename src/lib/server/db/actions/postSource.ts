@@ -1,11 +1,6 @@
-import type { PostSourceType } from '#generated/prisma/client.ts';
+import type { PostSourceType, Prisma } from '#generated/prisma/client.ts';
 import { transformLabel } from '#lib/shared/helpers/labels.ts';
-import type {
-	TPost,
-	TPostOrderByColumn,
-	TPostSelector,
-	TPostSourceInput,
-} from '#lib/shared/types/posts.ts';
+import type { TPostOrderByColumn, TPostSourceInput } from '#lib/shared/types/posts.ts';
 import logger from '../../logging/logger';
 import prisma from '../prisma';
 
@@ -128,16 +123,16 @@ export const createPostSources = async (results: TPostSourceInput[]) => {
 	return { count };
 };
 
-export async function findPostsByCharacterName(
+export async function findPostsByCharacterName<S extends Prisma.PostSelect>(
 	characterName: string,
 	pageNumber: number,
 	pageLimit: number,
 	orderBy: TPostOrderByColumn,
 	ascending: boolean,
-	selectors?: TPostSelector,
-): Promise<TPost[]> {
+	selectors: S,
+) {
 	const transformedName = transformLabel(characterName);
-	const posts = await prisma.post.findMany({
+	return await prisma.post.findMany({
 		where: {
 			moderationStatus: { in: ['PENDING', 'APPROVED'] },
 			sources: {
@@ -151,20 +146,18 @@ export async function findPostsByCharacterName(
 		take: pageLimit,
 		select: selectors,
 	});
-
-	return posts as TPost[];
 }
 
-export async function findPostsBySourceTitle(
+export async function findPostsBySourceTitle<S extends Prisma.PostSelect>(
 	sourceTitle: string,
 	pageNumber: number,
 	pageLimit: number,
 	orderBy: TPostOrderByColumn,
 	ascending: boolean,
-	selectors?: TPostSelector,
-): Promise<TPost[]> {
+	selectors: S,
+) {
 	const transformedTitle = transformLabel(sourceTitle);
-	const posts = await prisma.post.findMany({
+	return await prisma.post.findMany({
 		where: {
 			moderationStatus: { in: ['PENDING', 'APPROVED'] },
 			sources: {
@@ -178,6 +171,4 @@ export async function findPostsBySourceTitle(
 		take: pageLimit,
 		select: selectors,
 	});
-
-	return posts as TPost[];
 }

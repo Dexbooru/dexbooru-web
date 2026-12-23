@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { createComment, editComment } from '#lib/client/api/comments.ts';
 	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
+	import { readApiJson } from '#lib/client/helpers/apiJson.ts';
 	import { convertToMarkdown, htmlToMarkdown } from '#lib/client/helpers/comments.ts';
 	import {
 		getApplicationConfiguration,
@@ -76,7 +77,7 @@
 		commentEditing = true;
 		const response = await editComment(postId, commentId, commentContentMarkdown);
 		if (response.ok) {
-			const responseData: TApiResponse<TComment> = await response.json();
+			const responseData = await readApiJson<TApiResponse<TComment>>(response);
 			const newComment = responseData.data;
 
 			toast.push('The comment was edited successfully', SUCCESS_TOAST_OPTIONS);
@@ -112,16 +113,19 @@
 		if (response.ok) {
 			toast.push('The comment was posted successfully', SUCCESS_TOAST_OPTIONS);
 
-			const responseData: TApiResponse<TComment> = await response.json();
+			const responseData = await readApiJson<TApiResponse<TComment>>(response);
 			const newComment = responseData.data;
 
 			commentTree.update((commentTree) => {
 				commentTree.addComment({
 					...newComment,
-					createdAt: new Date(newComment.createdAt),
-					updatedAt: new Date(newComment.updatedAt),
-					authorId: $user?.id,
-					author: $user,
+					author: $user
+						? {
+								id: $user.id,
+								username: $user.username,
+								profilePictureUrl: $user.profilePictureUrl,
+							}
+						: newComment.author,
 				});
 				return commentTree;
 			});
