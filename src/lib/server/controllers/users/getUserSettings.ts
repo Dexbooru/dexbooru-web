@@ -9,7 +9,16 @@ import {
 	GoogleOauthProvider,
 } from '../../helpers/oauth';
 
-export const handleGetUserSettings = async (event: RequestEvent) => {
+export type TSettingsLoadData = {
+	linkedAccounts: Awaited<ReturnType<typeof findLinkedAccountsFromUserId>>;
+	googleAuthorizationUrl: string;
+	discordAuthorizationUrl: string;
+	githubAuthorizationUrl: string;
+	emailVerified: boolean;
+};
+
+export async function handleGetUserSettings(event: RequestEvent): Promise<TSettingsLoadData>;
+export async function handleGetUserSettings(event: RequestEvent) {
 	return await validateAndHandleRequest(event, 'page-server-load', {}, async (_) => {
 		if (event.locals.user.id === NULLABLE_USER.id) {
 			redirect(302, '/');
@@ -39,4 +48,4 @@ export const handleGetUserSettings = async (event: RequestEvent) => {
 			emailVerified: user?.emailVerified ?? false,
 		});
 	});
-};
+}

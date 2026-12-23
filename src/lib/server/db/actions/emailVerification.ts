@@ -15,9 +15,9 @@ export async function createEmailVerificationToken(userId: string) {
 	});
 }
 
-export async function getEmailVerificationToken(
+export async function getEmailVerificationToken<S extends Prisma.EmailVerificationTokenSelect>(
 	tokenId: string,
-	selectors?: Prisma.EmailVerificationTokenSelect,
+	selectors: S,
 ) {
 	return prisma.emailVerificationToken.findUnique({
 		where: {

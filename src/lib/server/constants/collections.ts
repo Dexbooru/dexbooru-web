@@ -1,7 +1,6 @@
 import type { Prisma } from '#generated/prisma/client.ts';
-import type { DefaultArgs } from '@prisma/client/runtime/client';
 
-export const PUBLIC_POST_COLLECTION_SELECTORS: Prisma.PostCollectionSelect<DefaultArgs> = {
+export const PUBLIC_POST_COLLECTION_SELECTORS = {
 	id: true,
 	title: true,
 	description: true,
@@ -23,4 +22,8 @@ export const PUBLIC_POST_COLLECTION_SELECTORS: Prisma.PostCollectionSelect<Defau
 			id: true,
 		},
 	},
-};
+} as const satisfies Prisma.PostCollectionSelect;
+
+export type PublicCollectionPayload = Prisma.PostCollectionGetPayload<{
+	select: typeof PUBLIC_POST_COLLECTION_SELECTORS;
+}>;

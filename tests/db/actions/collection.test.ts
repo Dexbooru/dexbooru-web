@@ -40,13 +40,13 @@ describe('collection actions', () => {
 			const mockCollection = { id: collectionId };
 			mockPrisma.postCollection.findFirst.mockResolvedValue(mockCollection);
 
-			const result = await findCollectionById(collectionId);
+			const result = await findCollectionById(collectionId, { id: true });
 
 			expect(result).toEqual(mockCollection);
 			expect(mockPrisma.postCollection.findFirst).toHaveBeenCalledWith({
 				relationLoadStrategy: 'join',
 				where: { id: collectionId },
-				select: undefined,
+				select: { id: true },
 			});
 		});
 	});
@@ -60,14 +60,16 @@ describe('collection actions', () => {
 			const mockCollections = [{ id: 'coll1' }];
 			mockPrisma.postCollection.findMany.mockResolvedValue(mockCollections);
 
-			const result = await findCollectionsByAuthorId(authorId, pageNumber, ascending, orderBy);
+			const result = await findCollectionsByAuthorId(authorId, pageNumber, ascending, orderBy, {
+				id: true,
+			});
 
 			expect(result).toEqual(mockCollections);
 			expect(mockPrisma.postCollection.findMany).toHaveBeenCalledWith({
 				where: { authorId },
 				skip: pageNumber * 28,
 				take: 28,
-				select: undefined,
+				select: { id: true },
 				orderBy: { [orderBy]: 'asc' },
 			});
 		});

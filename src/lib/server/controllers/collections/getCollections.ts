@@ -17,10 +17,18 @@ import {
 import { GetCollectionsSchema } from '../request-schemas/collections';
 import { withRemoteCache } from '../strategies/withRemoteCache';
 
-export const handleGetCollections = async (
+export async function handleGetCollections(
+	event: RequestEvent,
+	handlerType: 'page-server-load',
+): Promise<TCollectionPaginationData>;
+export async function handleGetCollections(
 	event: RequestEvent,
 	handlerType: TControllerHandlerVariant,
-) => {
+): Promise<unknown>;
+export async function handleGetCollections(
+	event: RequestEvent,
+	handlerType: TControllerHandlerVariant,
+) {
 	return await validateAndHandleRequest(event, handlerType, GetCollectionsSchema, async (data) => {
 		const { pageNumber, orderBy, ascending } = data.urlSearchParams;
 
@@ -66,4 +74,4 @@ export const handleGetCollections = async (
 			);
 		}
 	});
-};
+}

@@ -12,7 +12,7 @@
 
 	$effect(() => {
 		updatePostStores(data);
-		authorName = data.author;
+		authorName = data.author ?? '';
 	});
 </script>
 

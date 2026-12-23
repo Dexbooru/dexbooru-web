@@ -1,5 +1,37 @@
-import type { FriendRequest, Prisma } from '#generated/prisma/client.ts';
-import type { DefaultArgs } from '@prisma/client/runtime/client';
+import type { Prisma } from '#generated/prisma/browser.ts';
+
+const CHAT_FRIEND_SELECT = {
+	id: true,
+	username: true,
+	profilePictureUrl: true,
+} as const satisfies Prisma.UserSelect;
+
+export const FRIEND_REQUEST_LIST_SELECT = {
+	sentAt: true,
+	senderUser: {
+		select: CHAT_FRIEND_SELECT,
+	},
+	receiverUser: {
+		select: CHAT_FRIEND_SELECT,
+	},
+} as const satisfies Prisma.FriendRequestSelect;
+
+export const SENT_FRIEND_REQUEST_SELECT = {
+	sentAt: true,
+	receiverUser: {
+		select: CHAT_FRIEND_SELECT,
+	},
+} as const satisfies Prisma.FriendRequestSelect;
+
+export type TChatFriend = Prisma.UserGetPayload<{ select: typeof CHAT_FRIEND_SELECT }>;
+
+export type TFriendRequest = Prisma.FriendRequestGetPayload<{
+	select: typeof FRIEND_REQUEST_LIST_SELECT;
+}>;
+
+export type TSentFriendRequest = Prisma.FriendRequestGetPayload<{
+	select: typeof SENT_FRIEND_REQUEST_SELECT;
+}>;
 
 export type TFriendData = {
 	friends: TChatFriend[];
@@ -7,27 +39,7 @@ export type TFriendData = {
 	receivedFriendRequests: (TChatFriend & { sentAt: Date })[];
 };
 
-export type TFriendRequest = FriendRequest & {
-	sentAt: Date;
-	senderUser: {
-		id: string;
-		profilePictureUrl: string;
-		username: string;
-	};
-	receiverUser: {
-		id: string;
-		profilePictureUrl: string;
-		username: string;
-	};
-};
-
-export type TChatFriend = {
-	id: string;
-	username: string;
-	profilePictureUrl: string;
-};
-
-export type TFriendRequestSelector = Prisma.FriendRequestSelect<DefaultArgs>;
+export type TFriendRequestSelector = Prisma.FriendRequestSelect;
 
 export type TFriendRequestAction = 'accept' | 'decline';
 export type TFriendStatus =

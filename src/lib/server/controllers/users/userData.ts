@@ -1,7 +1,8 @@
 import { NULLABLE_USER } from '#lib/shared/constants/auth.ts';
 import { UUID_REGEX } from '#lib/shared/constants/search.ts';
+import type { LinkedUserAccount } from '#generated/prisma/client.ts';
 import type { TFriendStatus } from '#lib/shared/types/friends.ts';
-import type { TUser } from '#lib/shared/types/users.ts';
+import type { TUserStatistics, TVisibleUserProfile } from '#lib/shared/types/users.ts';
 import {
 	findUserById,
 	findUserByName,
@@ -15,7 +16,7 @@ import {
 	createSuccessResponse,
 	validateAndHandleRequest,
 } from '../../helpers/controllers';
-import { PUBLIC_USER_SELECTORS } from '../../constants/users';
+import { USER_PROFILE_SELECTORS } from '../../constants/users';
 import logger from '../../logging/logger';
 import type { TControllerHandlerVariant } from '../../types/controllers';
 import { GetUserSchema } from '../request-schemas/users';
@@ -52,10 +53,20 @@ export const handleGetSelfData = async (event: RequestEvent) => {
 	);
 };
 
-export const handleGetUser = async (
+export async function handleGetUser(
+	event: RequestEvent,
+	handlerType: 'page-server-load',
+): Promise<{
+	targetUser: TVisibleUserProfile;
+	friendStatus: TFriendStatus;
+	userStatistics: TUserStatistics;
+	linkedAccounts: LinkedUserAccount[];
+}>;
+export async function handleGetUser(
 	event: RequestEvent,
 	handlerType: TControllerHandlerVariant,
-) => {
+): Promise<unknown>;
+export async function handleGetUser(event: RequestEvent, handlerType: TControllerHandlerVariant) {
 	return await validateAndHandleRequest(event, handlerType, GetUserSchema, async (data) => {
 		const user = event.locals.user;
 		const targetUsername = data.pathParams.username;
@@ -65,18 +76,7 @@ export const handleGetUser = async (
 
 			const dbFinderFn = UUID_REGEX.test(targetUsername) ? findUserById : findUserByName;
 
-			const targetUser = (await dbFinderFn(targetUsername, {
-				...PUBLIC_USER_SELECTORS,
-				updatedAt: true,
-				linkedAccounts: {
-					select: {
-						id: true,
-						platform: true,
-						platformUsername: true,
-						isPublic: true,
-					},
-				},
-			})) as Partial<TUser>;
+			const targetUser = await dbFinderFn(targetUsername, USER_PROFILE_SELECTORS);
 
 			if (!targetUser) {
 				const errorResponse = createErrorResponse(
@@ -89,10 +89,10 @@ export const handleGetUser = async (
 				return errorResponse;
 			}
 
-			if (targetUser.id !== user.id) {
-				delete targetUser.email;
-				delete targetUser.updatedAt;
-			}
+			const visibleTargetUser =
+				targetUser.id !== user.id
+					? (({ email: _email, updatedAt: _updatedAt, ...rest }) => rest)(targetUser)
+					: targetUser;
 
 			const isSelf = event.locals.user.id === targetUser.id;
 			const linkedAccounts = (targetUser.linkedAccounts ?? []).filter(
@@ -121,7 +121,7 @@ export const handleGetUser = async (
 				handlerType,
 				`Successfully fetched user profile details for ${targetUsername}`,
 				{
-					targetUser,
+					targetUser: visibleTargetUser,
 					friendStatus: (user.id !== NULLABLE_USER.id
 						? friendStatus
 						: 'irrelevant') as TFriendStatus,
@@ -139,4 +139,4 @@ export const handleGetUser = async (
 			);
 		}
 	});
-};
+}

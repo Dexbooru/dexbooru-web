@@ -30,7 +30,9 @@ export const handleUpdatePost = async (event: RequestEvent) => {
 
 			try {
 				const currentPost = await findPostById(postId, {
+					id: true,
 					authorId: true,
+					description: true,
 					isNsfw: true,
 					imageUrls: true,
 					imageWidths: true,

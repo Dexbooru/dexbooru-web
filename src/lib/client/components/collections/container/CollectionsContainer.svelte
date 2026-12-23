@@ -37,7 +37,9 @@
 			{ id: string; username: string; profilePictureUrl: string }
 		>();
 		collections.forEach((collection) => {
-			collectionAuthorMap.set(collection.author.id, collection.author);
+			if (collection.author) {
+				collectionAuthorMap.set(collection.author.id, collection.author);
+			}
 		});
 
 		uniqueAuthors = Array.from(collectionAuthorMap.values());

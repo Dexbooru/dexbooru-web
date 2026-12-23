@@ -2,6 +2,7 @@
 	import type { Artist, Tag } from '#generated/prisma/browser.ts';
 	import { updateLabelMetadata } from '#lib/client/api/labels.ts';
 	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
+	import { readApiJson } from '#lib/client/helpers/apiJson.ts';
 	import { getAuthenticatedUser } from '#lib/client/helpers/context.ts';
 	import {
 		MAXIMUM_ARTIST_DESCRIPTION_LENGTH,
@@ -85,7 +86,7 @@
 		});
 
 		if (response.ok) {
-			const responseData: TApiResponse<Tag & Artist> = await response.json();
+			const responseData = await readApiJson<TApiResponse<Tag & Artist>>(response);
 			updateMetadata(responseData.data);
 			toast.push(`The ${labelType} metadata has been updated successfully`, SUCCESS_TOAST_OPTIONS);
 		} else {

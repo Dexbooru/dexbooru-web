@@ -1,18 +1,32 @@
-import type { TPost } from '#lib/shared/types/posts.ts';
-
-export const assignTagAndArtistEntities = (post: TPost) => {
-	post.tags = post.tagString
-		.split(',')
-		.map((tag) => tag.trim())
-		.filter((tag) => tag.length > 0)
-		.map((tag) => ({ name: tag }));
-	post.artists = post.artistString
-		.split(',')
-		.map((artist) => artist.trim())
-		.filter((artist) => artist.length > 0)
-		.map((artist) => ({ name: artist }));
+export type THydratablePost = {
+	tagString: string;
+	artistString: string;
 };
 
-export const hydratePostsTagAndArtistEntities = (posts: TPost[]) => {
-	posts.forEach(assignTagAndArtistEntities);
+export type THydratedPostLabels = {
+	tags: { name: string }[];
+	artists: { name: string }[];
+};
+
+const splitLabelString = (value: string) =>
+	value
+		.split(',')
+		.map((label) => label.trim())
+		.filter((label) => label.length > 0)
+		.map((name) => ({ name }));
+
+export const assignTagAndArtistEntities = <T extends THydratablePost>(
+	post: T,
+): T & THydratedPostLabels => {
+	return {
+		...post,
+		tags: splitLabelString(post.tagString),
+		artists: splitLabelString(post.artistString),
+	};
+};
+
+export const hydratePostsTagAndArtistEntities = <T extends THydratablePost>(
+	posts: T[],
+): Array<T & THydratedPostLabels> => {
+	return posts.map(assignTagAndArtistEntities);
 };

@@ -4,15 +4,20 @@ import { NULLABLE_USER, NULLABLE_USER_USER_PREFERENCES } from '#lib/shared/const
 import CommentTree from '#lib/shared/helpers/comments.ts';
 import type {
 	TCollectionHiddenPageData,
+	TCollectionListItem,
 	TCollectionPaginationData,
-	TPostCollection,
 } from '#lib/shared/types/collections.ts';
-import type { TComment, TCommentPaginationData } from '#lib/shared/types/comments.ts';
+import type { TCommentPaginationData, TGeneralComment } from '#lib/shared/types/comments.ts';
 import type { TFriendData } from '#lib/shared/types/friends.ts';
 import type { TModerationPaginationData } from '#lib/shared/types/moderation.ts';
 import type { TUserNotifications } from '#lib/shared/types/notifcations.ts';
 import type { TLayoutChangelogData } from '#lib/shared/types/changelog.ts';
-import type { THiddenPagePostData, TPost, TPostPaginationData } from '#lib/shared/types/posts.ts';
+import type {
+	THiddenPagePostData,
+	TPageLoadPost,
+	TPost,
+	TPostPaginationData,
+} from '#lib/shared/types/posts.ts';
 import type { TUser } from '#lib/shared/types/users.ts';
 import { getContext, setContext } from 'svelte';
 import { writable, type Writable } from 'svelte/store';
@@ -113,7 +118,7 @@ export const updateFriendsData = (friendsData: TFriendData | null) => {
 	setContext(FRIEND_DATA_CONTEXT_KEY, updatedFriendsData);
 };
 
-export const updateCommentsPage = (comments: TComment[]) => {
+export const updateCommentsPage = (comments: TGeneralComment[]) => {
 	const updatedComments = writable(comments);
 	setContext(COMMENTS_PAGE_CONTEXT_KEY, updatedComments);
 };
@@ -128,7 +133,7 @@ export const updateGlobalQuery = (query: string) => {
 	setContext(QUERY_CONTEXT_KEY, updatedQuery);
 };
 
-export const updateUserCollections = (collections: TPostCollection[]) => {
+export const updateUserCollections = (collections: TCollectionListItem[]) => {
 	const updatedCollections = writable(collections);
 	setContext(USER_COLLECTIONS_CONTEXT_KEY, updatedCollections);
 };
@@ -138,7 +143,7 @@ export const updateHiddenCollectionsPage = (collectionData: TCollectionHiddenPag
 	setContext(HIDDEN_COLLECTIONS_PAGE_CONTEXT_KEY, updatedCollections);
 };
 
-export const updateNsfwCollectionsPage = (collections: TPostCollection[]) => {
+export const updateNsfwCollectionsPage = (collections: TCollectionListItem[]) => {
 	const updatedCollections = writable(collections);
 	setContext(NSFW_COLLECTIONS_PAGE_CONTEXT_KEY, updatedCollections);
 };
@@ -148,12 +153,12 @@ export const updateCollectionPagination = (paginationData: TCollectionPagination
 	setContext(COLLECTION_PAGINATION_DATA_CONTEXT_KEY, updatedCollectionData);
 };
 
-export const updateOriginalCollectionPage = (collections: TPostCollection[]) => {
+export const updateOriginalCollectionPage = (collections: TCollectionListItem[]) => {
 	const updatedCollections = writable(collections);
 	setContext(ORIGINAL_COLLECTIONS_PAGE_CONTEXT_KEY, updatedCollections);
 };
 
-export const updateCollectionPage = (collections: TPostCollection[]) => {
+export const updateCollectionPage = (collections: TCollectionListItem[]) => {
 	const updatedCollections = writable(collections);
 	setContext(COLLECTIONS_PAGE_CONTEXT_KEY, updatedCollections);
 };
@@ -193,22 +198,22 @@ export const updatePostPagination = (paginationData: TPostPaginationData | null)
 	setContext(POST_PAGINATION_DATA_CONTEXT_KEY, updatedPaginationData);
 };
 
-export const updatePostsPage = (posts: TPost[]) => {
+export const updatePostsPage = (posts: TPageLoadPost[]) => {
 	const updatedPosts = writable(posts);
 	setContext(POSTS_PAGE_CONTEXT_KEY, updatedPosts);
 };
 
-export const updateOriginalPostsPage = (originalPosts: TPost[]) => {
+export const updateOriginalPostsPage = (originalPosts: TPageLoadPost[]) => {
 	const updatedOriginalPosts = writable(originalPosts);
 	setContext(ORIGINAL_POSTS_PAGE_CONTEXT_KEY, updatedOriginalPosts);
 };
 
-export const updateBlacklistedPostPage = (blacklistedPosts: TPost[]) => {
+export const updateBlacklistedPostPage = (blacklistedPosts: TPageLoadPost[]) => {
 	const updatedBlacklistedPosts = writable(blacklistedPosts);
 	setContext(BLACKLISTED_POST_PAGE_CONTEXT_KEY, updatedBlacklistedPosts);
 };
 
-export const updateNsfwPostPage = (nsfwPosts: TPost[]) => {
+export const updateNsfwPostPage = (nsfwPosts: TPageLoadPost[]) => {
 	const updatedNsfwPosts = writable(nsfwPosts);
 	setContext(NSFW_POST_PAGE_CONTEXT_KEY, updatedNsfwPosts);
 };
@@ -260,7 +265,7 @@ export const getFriendData = () => {
 };
 
 export const getCommentsPage = () => {
-	return getContext<Writable<TComment[]>>(COMMENTS_PAGE_CONTEXT_KEY);
+	return getContext<Writable<TGeneralComment[]>>(COMMENTS_PAGE_CONTEXT_KEY);
 };
 
 export const getCommentPaginationData = () => {
@@ -272,7 +277,7 @@ export const getGlobalQuery = () => {
 };
 
 export const getUserCollections = () => {
-	return getContext<Writable<TPostCollection[]>>(USER_COLLECTIONS_CONTEXT_KEY);
+	return getContext<Writable<TCollectionListItem[]>>(USER_COLLECTIONS_CONTEXT_KEY);
 };
 
 export const getHiddenCollectionsPage = () => {
@@ -280,15 +285,15 @@ export const getHiddenCollectionsPage = () => {
 };
 
 export const getNsfwCollectionPage = () => {
-	return getContext<Writable<TPostCollection[]>>(NSFW_COLLECTIONS_PAGE_CONTEXT_KEY);
+	return getContext<Writable<TCollectionListItem[]>>(NSFW_COLLECTIONS_PAGE_CONTEXT_KEY);
 };
 
 export const getOriginalCollectionPage = () => {
-	return getContext<Writable<TPostCollection[]>>(ORIGINAL_COLLECTIONS_PAGE_CONTEXT_KEY);
+	return getContext<Writable<TCollectionListItem[]>>(ORIGINAL_COLLECTIONS_PAGE_CONTEXT_KEY);
 };
 
 export const getCollectionPage = () => {
-	return getContext<Writable<TPostCollection[]>>(COLLECTIONS_PAGE_CONTEXT_KEY);
+	return getContext<Writable<TCollectionListItem[]>>(COLLECTIONS_PAGE_CONTEXT_KEY);
 };
 
 export const getCollectionPaginationData = () => {
@@ -340,19 +345,19 @@ export const getPostPaginationData = () => {
 };
 
 export const getPostsPage = () => {
-	return getContext<Writable<TPost[]>>(POSTS_PAGE_CONTEXT_KEY);
+	return getContext<Writable<TPageLoadPost[]>>(POSTS_PAGE_CONTEXT_KEY);
 };
 
 export const getOriginalPostsPage = () => {
-	return getContext<Writable<TPost[]>>(ORIGINAL_POSTS_PAGE_CONTEXT_KEY);
+	return getContext<Writable<TPageLoadPost[]>>(ORIGINAL_POSTS_PAGE_CONTEXT_KEY);
 };
 
 export const getBlacklistedPostPage = () => {
-	return getContext<Writable<TPost[]>>(BLACKLISTED_POST_PAGE_CONTEXT_KEY);
+	return getContext<Writable<TPageLoadPost[]>>(BLACKLISTED_POST_PAGE_CONTEXT_KEY);
 };
 
 export const getNsfwPostPage = () => {
-	return getContext<Writable<TPost[]>>(NSFW_POST_PAGE_CONTEXT_KEY);
+	return getContext<Writable<TPageLoadPost[]>>(NSFW_POST_PAGE_CONTEXT_KEY);
 };
 
 export const getHiddenPostsPage = () => {

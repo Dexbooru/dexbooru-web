@@ -18,7 +18,7 @@ export const handleGetUserLinkedAccounts = async (event: RequestEvent) => {
 			const username = data.pathParams.username;
 
 			try {
-				const user = await findUserByName(username);
+				const user = await findUserByName(username, { id: true });
 				if (!user) {
 					return createErrorResponse('api-route', 404, 'User not found');
 				}

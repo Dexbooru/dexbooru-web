@@ -7,7 +7,7 @@
 	import { generateCommentWrapperMetatags } from '#lib/client/helpers/comments.ts';
 	import { getCommentPaginationData } from '#lib/client/helpers/context.ts';
 	import { groupBy } from '#lib/shared/helpers/util.ts';
-	import type { TComment, TCommentOrderByColumn } from '#lib/shared/types/comments.ts';
+	import type { TCommentOrderByColumn, TGeneralComment } from '#lib/shared/types/comments.ts';
 	import Group from 'flowbite-svelte/Group.svelte';
 	import GroupItem from 'flowbite-svelte/GroupItem.svelte';
 	import ListPlaceholder from 'flowbite-svelte/ListPlaceholder.svelte';
@@ -17,24 +17,24 @@
 
 	const paginationData = getCommentPaginationData();
 
-	const groupByCommentDate = (currentComment: TComment, _: number) => {
+	const groupByCommentDate = (currentComment: TGeneralComment, _: number) => {
 		const createdAt = currentComment.createdAt;
 		return `${createdAt.getFullYear()}-${createdAt.getMonth() + 1}-${createdAt.getDate()}`;
 	};
 
-	const getParsedCommentInfo = (comment: TComment) => {
+	const getParsedCommentInfo = (comment: TGeneralComment) => {
 		const parsedContent = parseHtmlString(comment.content);
 		let parsedTitle: string;
 
 		const authorHeading = page.url.pathname.includes('/comments/created')
 			? 'You'
-			: comment.author.username;
+			: (comment.author?.username ?? 'deleted user');
 
 		if (comment.parentComment) {
 			parsedTitle = `
             <span class="font-bold text-blue-600">${authorHeading}</span> 
             replied to 
-            <span class="font-bold text-green-600">${comment.parentComment.author.username}</span>'s comment on 
+            <span class="font-bold text-green-600">${comment.parentComment.author?.username ?? 'deleted user'}</span>'s comment on 
             <a href="/posts/${comment.postId}" class="text-indigo-500 underline hover:text-indigo-700">this post</a>
         `;
 		} else {
@@ -116,8 +116,8 @@
 								return {
 									title: parsedTitle,
 									comment: parsedContent,
-									src: comment.author.profilePictureUrl ?? DefaultProfilePicture,
-									alt: `profile of ${comment.author.username}`,
+									src: comment.author?.profilePictureUrl ?? DefaultProfilePicture,
+									alt: `profile of ${comment.author?.username ?? 'deleted user'}`,
 									href: `/comments/${comment.id}`,
 									isPrivate: false,
 								};

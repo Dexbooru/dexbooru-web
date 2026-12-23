@@ -1,10 +1,13 @@
-import type { FriendRequest } from '#generated/prisma/client.ts';
-import type {
-	TChatFriend,
-	TFriendRequest,
-	TFriendRequestSelector,
-} from '#lib/shared/types/friends.ts';
+import type { FriendRequest, Prisma } from '#generated/prisma/client.ts';
+
+import {
+	CHAT_FRIEND_SELECTORS,
+	FRIEND_REQUEST_LIST_SELECTORS,
+	SENT_FRIEND_REQUEST_SELECTORS,
+} from '#lib/server/constants/friends.ts';
 import prisma from '../prisma';
+
+type TFriendRequestSelect = Prisma.FriendRequestSelect;
 
 export async function findAllUserFriendRequests(userId: string) {
 	const friendRequests = await prisma.friendRequest.findMany({
@@ -18,23 +21,7 @@ export async function findAllUserFriendRequests(userId: string) {
 				},
 			],
 		},
-		select: {
-			sentAt: true,
-			senderUser: {
-				select: {
-					id: true,
-					username: true,
-					profilePictureUrl: true,
-				},
-			},
-			receiverUser: {
-				select: {
-					id: true,
-					username: true,
-					profilePictureUrl: true,
-				},
-			},
-		},
+		select: FRIEND_REQUEST_LIST_SELECTORS,
 	});
 
 	const sentFriendRequests = friendRequests
@@ -51,33 +38,22 @@ export async function findAllUserFriendRequests(userId: string) {
 }
 
 export async function findFriendRequestsSent(senderUserId: string) {
-	const friendRequestsSent = await prisma.friendRequest.findMany({
+	return await prisma.friendRequest.findMany({
 		where: {
 			senderUserId,
 		},
 		orderBy: {
 			sentAt: 'desc',
 		},
-		select: {
-			sentAt: true,
-			receiverUser: {
-				select: {
-					id: true,
-					username: true,
-					profilePictureUrl: true,
-				},
-			},
-		},
+		select: SENT_FRIEND_REQUEST_SELECTORS,
 	});
-
-	return friendRequestsSent as TFriendRequest[];
 }
 
-export async function findFriendRequests(
+export async function findFriendRequests<S extends TFriendRequestSelect>(
 	receiverUserId: string,
-	selectors?: TFriendRequestSelector,
-): Promise<TFriendRequest[]> {
-	const friendRequestsReceived = await prisma.friendRequest.findMany({
+	selectors: S,
+) {
+	return await prisma.friendRequest.findMany({
 		where: {
 			receiverUserId,
 		},
@@ -86,8 +62,6 @@ export async function findFriendRequests(
 			sentAt: 'desc',
 		},
 	});
-
-	return friendRequestsReceived as TFriendRequest[];
 }
 
 export async function createFriendRequest(
@@ -140,18 +114,14 @@ export async function checkIfUserIsFriended(
 	return !!friendRequest;
 }
 
-export async function findFriendsForUser(userId: string): Promise<TChatFriend[]> {
+export async function findFriendsForUser(userId: string) {
 	const data = await prisma.user.findFirst({
 		where: {
 			id: userId,
 		},
 		select: {
 			friends: {
-				select: {
-					id: true,
-					username: true,
-					profilePictureUrl: true,
-				},
+				select: CHAT_FRIEND_SELECTORS,
 			},
 		},
 	});

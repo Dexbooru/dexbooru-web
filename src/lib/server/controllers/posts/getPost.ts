@@ -1,9 +1,7 @@
 import { NULLABLE_USER, NULLABLE_USER_USER_PREFERENCES } from '#lib/shared/constants/auth.ts';
 import { isModerationRole } from '#lib/shared/helpers/auth/role.ts';
-import type { TPost } from '#lib/shared/types/posts.ts';
 import { isHttpError, type RequestEvent } from '@sveltejs/kit';
-import { PUBLIC_COMMENT_SELECTORS } from '../../constants/comments';
-import { PUBLIC_POST_SELECTORS, PUBLIC_POST_SOURCE_SELECTORS } from '../../constants/posts';
+import { POST_DETAIL_SELECTORS, SIMILARITY_RESULT_SELECTORS } from '../../constants/posts';
 import {
 	findPostById,
 	findPostByIdWithUpdatedViewCount,
@@ -16,9 +14,15 @@ import {
 	createSuccessResponse,
 	validateAndHandleRequest,
 } from '../../helpers/controllers';
-import { assignTagAndArtistEntities } from '../../helpers/postHydration';
+import {
+	assignTagAndArtistEntities,
+	hydratePostsTagAndArtistEntities,
+	type THydratedPostLabels,
+} from '../../helpers/postHydration';
 import logger from '../../logging/logger';
 import type { TControllerHandlerVariant } from '../../types/controllers';
+import type { TPostDetailPageData } from '#lib/shared/types/posts.ts';
+import type { PostDetailPayload, SimilarityResultPayload } from '../../constants/posts';
 import {
 	CACHE_TIME_INDIVIDUAL_POST_FOUND,
 	CACHE_TIME_INDIVIDUAL_POST_NOT_FOUND,
@@ -31,18 +35,21 @@ import { GetPostSchema } from '../request-schemas/posts';
 import { withRemoteCache } from '../strategies/withRemoteCache';
 import { throwPostNotFoundError } from './helpers';
 
+type THydratedPostDetail = PostDetailPayload & THydratedPostLabels;
+type THydratedSimilarPost = SimilarityResultPayload & THydratedPostLabels;
+
 type TLegacyCachedPostPayload = {
-	post: TPost;
-	similarPosts?: TPost[];
+	post: THydratedPostDetail;
+	similarPosts?: THydratedSimilarPost[];
 	similarities?: Record<string, number>;
 };
 
 type TPrivilegedPostPayload = {
-	privilegedPost: TPost;
+	privilegedPost: THydratedPostDetail;
 };
 
 type TCachedIndividualPost =
-	TPost | TLegacyCachedPostPayload | TPrivilegedPostPayload | { notFound: true };
+	THydratedPostDetail | TLegacyCachedPostPayload | TPrivilegedPostPayload | { notFound: true };
 
 const isNotFoundCacheEntry = (value: TCachedIndividualPost): value is { notFound: true } => {
 	return 'notFound' in value && value.notFound === true;
@@ -65,7 +72,7 @@ const isLegacyCachedPostPayload = (
 	);
 };
 
-const resolvePostFromCacheEntry = (value: TCachedIndividualPost): TPost | null => {
+const resolvePostFromCacheEntry = (value: TCachedIndividualPost): THydratedPostDetail | null => {
 	if (isNotFoundCacheEntry(value)) return null;
 	if (isPrivilegedPostPayload(value)) return value.privilegedPost;
 	if (isLegacyCachedPostPayload(value)) return value.post;
@@ -76,23 +83,13 @@ const loadPostForRequest = async (
 	postId: string,
 	handlerType: TControllerHandlerVariant,
 	user: RequestEvent['locals']['user'],
-): Promise<{ post: TPost | null; isPrivileged: boolean }> => {
-	const selectors = {
-		...PUBLIC_POST_SELECTORS,
-		comments: {
-			select: PUBLIC_COMMENT_SELECTORS,
-		},
-		sources: {
-			select: PUBLIC_POST_SOURCE_SELECTORS,
-		},
-	};
-
+): Promise<{ post: PostDetailPayload | null; isPrivileged: boolean }> => {
 	const isModerator = user.id !== NULLABLE_USER.id && isModerationRole(user.role);
 
 	let post =
 		handlerType === 'api-route'
-			? await findPostById(postId, selectors)
-			: await findPostByIdWithUpdatedViewCount(postId, selectors);
+			? await findPostById(postId, POST_DETAIL_SELECTORS)
+			: await findPostByIdWithUpdatedViewCount(postId, POST_DETAIL_SELECTORS);
 
 	if (post) {
 		return { post, isPrivileged: false };
@@ -107,8 +104,8 @@ const loadPostForRequest = async (
 		if (rejectedPost && (isModerator || rejectedPost.authorId === user.id)) {
 			post =
 				handlerType === 'api-route'
-					? await findPostById(postId, selectors, ['PENDING', 'APPROVED', 'REJECTED'])
-					: await findPostByIdWithUpdatedViewCount(postId, selectors, [
+					? await findPostById(postId, POST_DETAIL_SELECTORS, ['PENDING', 'APPROVED', 'REJECTED'])
+					: await findPostByIdWithUpdatedViewCount(postId, POST_DETAIL_SELECTORS, [
 							'PENDING',
 							'APPROVED',
 							'REJECTED',
@@ -120,10 +117,15 @@ const loadPostForRequest = async (
 	return { post: null, isPrivileged: false };
 };
 
-export const handleGetPost = async (
+export async function handleGetPost(
+	event: RequestEvent,
+	handlerType: 'page-server-load',
+): Promise<TPostDetailPageData>;
+export async function handleGetPost(
 	event: RequestEvent,
 	handlerType: TControllerHandlerVariant,
-) => {
+): Promise<unknown>;
+export async function handleGetPost(event: RequestEvent, handlerType: TControllerHandlerVariant) {
 	return await validateAndHandleRequest(event, handlerType, GetPostSchema, async (data) => {
 		const postId = data.pathParams.postId;
 		const uploadedSuccessfully = data.urlSearchParams.uploadedSuccessfully === 'true';
@@ -134,7 +136,6 @@ export const handleGetPost = async (
 			const cachedResult = await withRemoteCache<TCachedIndividualPost>({
 				cacheKey,
 				ttlSeconds: CACHE_TIME_INDIVIDUAL_POST_FOUND,
-				// Never put owner/moderator-only rejected posts in the shared public cache.
 				shouldCache: (value) => !isPrivilegedPostPayload(value),
 				resolveTtl: (value) =>
 					isNotFoundCacheEntry(value)
@@ -150,11 +151,11 @@ export const handleGetPost = async (
 						return { notFound: true as const };
 					}
 
-					assignTagAndArtistEntities(loadedPost);
+					const hydratedPost = assignTagAndArtistEntities(loadedPost);
 					if (isPrivileged) {
-						return { privilegedPost: loadedPost };
+						return { privilegedPost: hydratedPost };
 					}
-					return loadedPost;
+					return hydratedPost;
 				},
 			});
 
@@ -162,12 +163,12 @@ export const handleGetPost = async (
 				return throwPostNotFoundError(handlerType, postId);
 			}
 
-			const post = resolvePostFromCacheEntry(cachedResult);
-			if (!post) {
+			const cachedPost = resolvePostFromCacheEntry(cachedResult);
+			if (!cachedPost) {
 				return throwPostNotFoundError(handlerType, postId);
 			}
 
-			assignTagAndArtistEntities(post);
+			const post = assignTagAndArtistEntities(cachedPost);
 
 			if (handlerType === 'api-route') {
 				return createSuccessResponse(
@@ -182,18 +183,6 @@ export const handleGetPost = async (
 					? NULLABLE_USER_USER_PREFERENCES
 					: await findUserPreferences(user.id);
 
-			const similaritySelectors = {
-				id: true,
-				createdAt: true,
-				tagString: true,
-				artistString: true,
-				imageUrls: true,
-				isNsfw: true,
-				sources: {
-					select: PUBLIC_POST_SOURCE_SELECTORS,
-				},
-			};
-
 			const similarityCacheKey = getCacheKeyForPostSimilarity(
 				post.id,
 				user.id === NULLABLE_USER.id ? null : user.id,
@@ -204,7 +193,7 @@ export const handleGetPost = async (
 				},
 			);
 			const cachedSimilarity = await withRemoteCache<{
-				similarPosts: TPost[];
+				similarPosts: THydratedSimilarPost[];
 				similarities: Record<string, number>;
 			}>({
 				cacheKey: similarityCacheKey,
@@ -227,10 +216,12 @@ export const handleGetPost = async (
 							blacklistedTags: userPreferences.blacklistedTags,
 							blacklistedArtists: userPreferences.blacklistedArtists,
 						},
-						selectors: similaritySelectors,
+						selectors: SIMILARITY_RESULT_SELECTORS,
 					});
-					similarPosts.forEach((similarPost) => assignTagAndArtistEntities(similarPost));
-					return { similarPosts, similarities };
+					return {
+						similarPosts: hydratePostsTagAndArtistEntities(similarPosts),
+						similarities,
+					};
 				},
 			});
 
@@ -238,10 +229,9 @@ export const handleGetPost = async (
 				user.id !== NULLABLE_USER.id ? await hasUserLikedPost(user.id, post.id) : false;
 			const finalData = {
 				post,
-				similarPosts: cachedSimilarity.similarPosts.map((similarPost) => {
-					assignTagAndArtistEntities(similarPost);
-					return similarPost;
-				}),
+				similarPosts: cachedSimilarity.similarPosts.map((similarPost) =>
+					assignTagAndArtistEntities(similarPost),
+				),
 				similarities: cachedSimilarity.similarities,
 				uploadedSuccessfully,
 				hasLikedPost,
@@ -267,4 +257,4 @@ export const handleGetPost = async (
 			return errorResponse;
 		}
 	});
-};
+}

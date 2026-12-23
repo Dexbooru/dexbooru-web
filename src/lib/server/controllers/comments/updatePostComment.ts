@@ -20,7 +20,11 @@ export const handleUpdatePostComment = async (event: RequestEvent) => {
 			const { commentId, content } = data.body;
 
 			try {
-				const comment = await findCommentById(commentId);
+				const comment = await findCommentById(commentId, {
+					id: true,
+					postId: true,
+					authorId: true,
+				});
 				if (!comment) {
 					return createErrorResponse(
 						'api-route',

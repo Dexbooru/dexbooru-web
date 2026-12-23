@@ -1,9 +1,10 @@
 import type { CollectionModerationStatus, Prisma } from '#generated/prisma/client.ts';
 import { PUBLIC_POST_COLLECTION_SELECTORS } from '#lib/server/constants/collections.ts';
 import { MAXIMUM_COLLECTIONS_PER_PAGE } from '#lib/shared/constants/collections.ts';
-import type { TCollectionOrderByColumn, TPostCollection } from '#lib/shared/types/collections.ts';
-import type { DefaultArgs } from '@prisma/client/runtime/client';
+import type { TCollectionOrderByColumn } from '#lib/shared/types/collections.ts';
 import prisma from '../prisma';
+
+type TCollectionSelect = Prisma.PostCollectionSelect;
 
 export async function createCollection(data: Prisma.PostCollectionUncheckedCreateInput) {
 	const newCollection = await prisma.postCollection.create({
@@ -14,27 +15,27 @@ export async function createCollection(data: Prisma.PostCollectionUncheckedCreat
 	return newCollection;
 }
 
-export async function findCollectionById(
+export async function findCollectionById<S extends TCollectionSelect>(
 	collectionId: string,
-	selectors?: Prisma.PostCollectionSelect<DefaultArgs>,
+	selectors: S,
 ) {
-	return (await prisma.postCollection.findFirst({
+	return await prisma.postCollection.findFirst({
 		relationLoadStrategy: 'join',
 		where: {
 			id: collectionId,
 		},
 		select: selectors,
-	})) as TPostCollection;
+	});
 }
 
-export async function findCollectionsByAuthorId(
+export async function findCollectionsByAuthorId<S extends TCollectionSelect>(
 	authorId: string,
 	pageNumber: number,
 	ascending: boolean,
 	orderBy: TCollectionOrderByColumn,
-	selectors?: Prisma.PostCollectionSelect<DefaultArgs>,
+	selectors: S,
 ) {
-	return (await prisma.postCollection.findMany({
+	return await prisma.postCollection.findMany({
 		where: {
 			authorId,
 		},
@@ -44,31 +45,31 @@ export async function findCollectionsByAuthorId(
 		orderBy: {
 			[orderBy]: ascending ? 'asc' : 'desc',
 		},
-	})) as TPostCollection[];
+	});
 }
 
-export async function findCollectionsFromIds(
+export async function findCollectionsFromIds<S extends TCollectionSelect>(
 	collectionIds: string[],
-	selectors?: Prisma.PostCollectionSelect<DefaultArgs>,
+	selectors: S,
 ) {
-	return (await prisma.postCollection.findMany({
+	return await prisma.postCollection.findMany({
 		where: {
 			id: {
 				in: collectionIds,
 			},
 		},
 		select: selectors,
-	})) as TPostCollection[];
+	});
 }
 
-export async function findCollectionsForPost(
+export async function findCollectionsForPost<S extends TCollectionSelect>(
 	postId: string,
 	pageNumber: number,
 	ascending: boolean,
 	orderBy: TCollectionOrderByColumn,
-	selectors?: Prisma.PostCollectionSelect<DefaultArgs>,
+	selectors: S,
 ) {
-	return (await prisma.postCollection.findMany({
+	return await prisma.postCollection.findMany({
 		where: {
 			posts: {
 				some: {
@@ -82,23 +83,23 @@ export async function findCollectionsForPost(
 		orderBy: {
 			[orderBy]: ascending ? 'asc' : 'desc',
 		},
-	})) as TPostCollection[];
+	});
 }
 
-export async function findCollections(
+export async function findCollections<S extends TCollectionSelect>(
 	pageNumber: number,
 	ascending: boolean,
 	orderBy: TCollectionOrderByColumn,
-	selectors?: Prisma.PostCollectionSelect<DefaultArgs>,
+	selectors: S,
 ) {
-	return (await prisma.postCollection.findMany({
+	return await prisma.postCollection.findMany({
 		skip: pageNumber * MAXIMUM_COLLECTIONS_PER_PAGE,
 		take: MAXIMUM_COLLECTIONS_PER_PAGE,
 		select: selectors,
 		orderBy: {
 			[orderBy]: ascending ? 'asc' : 'desc',
 		},
-	})) as TPostCollection[];
+	});
 }
 
 export async function updateCollection(id: string, title: string, description: string) {

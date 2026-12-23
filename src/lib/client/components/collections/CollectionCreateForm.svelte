@@ -15,7 +15,7 @@
 		FILE_IMAGE_ACCEPT,
 	} from '#lib/shared/constants/images.ts';
 	import { isFileImage } from '#lib/shared/helpers/images.ts';
-	import type { TPostCollection } from '#lib/shared/types/collections.ts';
+	import type { TCollectionListItem } from '#lib/shared/types/collections.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import CalendarEditSolid from 'flowbite-svelte-icons/CalendarEditSolid.svelte';
 	import Button from 'flowbite-svelte/Button.svelte';
@@ -145,7 +145,7 @@
 				resetFileUploadState();
 				closeModal();
 
-				const newCollection = result.data?.newCollection as TPostCollection;
+				const newCollection = result.data?.newCollection as TCollectionListItem;
 				originalCollectionPage.update((collections) => {
 					if (collections.find((collection) => collection.id === newCollection.id))
 						return collections;

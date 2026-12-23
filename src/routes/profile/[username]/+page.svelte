@@ -3,7 +3,7 @@
 	import DefaultProfilePicture from '#lib/client/assets/default_profile_picture.webp';
 	import UserProfileCard from '#lib/client/components/auth/UserProfileCard.svelte';
 	import type { TFriendStatus } from '#lib/shared/types/friends.ts';
-	import type { TUser, TUserStatistics } from '#lib/shared/types/users.ts';
+	import type { TUserStatistics, TVisibleUserProfile } from '#lib/shared/types/users.ts';
 	import type { PageData } from './$types';
 
 	type Props = {
@@ -12,7 +12,7 @@
 
 	let { data }: Props = $props();
 
-	let targetUser: TUser = $derived(data.targetUser);
+	let targetUser: TVisibleUserProfile = $derived(data.targetUser);
 	let friendStatus: TFriendStatus = $derived(data.friendStatus);
 	let userStatistics: TUserStatistics = $derived(data.userStatistics);
 	let linkedAccounts: LinkedUserAccount[] = $derived(data.linkedAccounts);

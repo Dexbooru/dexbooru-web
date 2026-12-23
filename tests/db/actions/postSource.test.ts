@@ -150,6 +150,7 @@ describe('postSource actions', () => {
 				pageLimit,
 				orderBy,
 				ascending,
+				{ id: true },
 			);
 
 			expect(result).toEqual(mockPosts);
@@ -163,7 +164,7 @@ describe('postSource actions', () => {
 				orderBy: { [orderBy]: 'desc' },
 				skip: pageNumber * pageLimit,
 				take: pageLimit,
-				select: undefined,
+				select: { id: true },
 			});
 		});
 
@@ -203,6 +204,7 @@ describe('postSource actions', () => {
 				pageLimit,
 				orderBy,
 				ascending,
+				{ id: true },
 			);
 
 			expect(result).toEqual(mockPosts);
@@ -216,7 +218,7 @@ describe('postSource actions', () => {
 				orderBy: { [orderBy]: 'asc' },
 				skip: pageNumber * pageLimit,
 				take: pageLimit,
-				select: undefined,
+				select: { id: true },
 			});
 		});
 

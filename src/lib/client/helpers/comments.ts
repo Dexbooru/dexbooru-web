@@ -1,5 +1,5 @@
 import { page } from '$app/state';
-import type { TComment, TCommentOrderByColumn } from '#lib/shared/types/comments.ts';
+import type { TCommentOrderByColumn, TGeneralComment } from '#lib/shared/types/comments.ts';
 import markdownit from 'markdown-it';
 import { full as emoji } from 'markdown-it-emoji';
 import sanitizeHtml from 'sanitize-html';
@@ -56,7 +56,7 @@ export async function convertToMarkdown(rawCommentContent: string): Promise<stri
 }
 
 export const generateCommentWrapperMetatags = (
-	comments: TComment[],
+	comments: TGeneralComment[],
 	orderBy: TCommentOrderByColumn,
 	pageNumber: number,
 	ascending: boolean,

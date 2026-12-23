@@ -1,6 +1,7 @@
 import { NULLABLE_USER } from '#lib/shared/constants/auth.ts';
 import { SESSION_ID_KEY } from '#lib/shared/constants/session.ts';
 import { isRedirect, redirect, type RequestEvent } from '@sveltejs/kit';
+import { AUTH_USER_SELECTORS } from '../../constants/users';
 import { findUserByName, findUserById, findUserByEmail } from '../../db/actions/user';
 import { findUserPreferences } from '../../db/actions/preference';
 import {
@@ -35,9 +36,9 @@ export const handleUserAuthFlowValidate = async (event: RequestEvent) => {
 			}
 
 			const users = await Promise.all([
-				findUserByName(user.username),
-				findUserById(user.id),
-				findUserByEmail(user.email),
+				findUserByName(user.username, { id: true }),
+				findUserById(user.id, { id: true }),
+				findUserByEmail(user.email, { id: true }),
 			]);
 			let dbUser: TUser | null = user;
 			for (const resultUser of users) {
@@ -73,7 +74,7 @@ export const handleUserAuthFlowForm = async (event: RequestEvent) => {
 		};
 
 		try {
-			const user = await findUserByName(username);
+			const user = await findUserByName(username, AUTH_USER_SELECTORS);
 			if (!user) {
 				return createErrorResponse('form-action', 401, 'The authentication failed', errorData);
 			}
@@ -118,7 +119,7 @@ export const handleUserAuthFlowEndpoint = async (event: RequestEvent) => {
 			const { username, password } = data.body;
 
 			try {
-				const user = await findUserByName(username);
+				const user = await findUserByName(username, AUTH_USER_SELECTORS);
 				if (!user) {
 					return createErrorResponse('api-route', 404, `A user called ${username} does not exist`);
 				}

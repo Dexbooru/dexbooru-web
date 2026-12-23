@@ -109,7 +109,7 @@ describe('tag actions', () => {
 
 			mockPrisma.post.findMany.mockResolvedValue([]);
 
-			await findPostsByTagName(tagName, pageNumber, pageLimit, orderBy, ascending);
+			await findPostsByTagName(tagName, pageNumber, pageLimit, orderBy, ascending, { id: true });
 
 			expect(mockPrisma.post.findMany).toHaveBeenCalledWith({
 				where: {
@@ -118,7 +118,7 @@ describe('tag actions', () => {
 						contains: tagName,
 					},
 				},
-				select: undefined,
+				select: { id: true },
 				skip: 0,
 				take: 10,
 				orderBy: {

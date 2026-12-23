@@ -2,7 +2,7 @@
 	import { getAuthenticatedUser, getCommentTree } from '#lib/client/helpers/context.ts';
 	import { MAXIMUM_COMMENTS_PER_POST } from '#lib/shared/constants/posts.ts';
 	import { isModerationRole } from '#lib/shared/helpers/auth/role.ts';
-	import type { TPost } from '#lib/shared/types/posts.ts';
+	import type { TPostDetail, TSimilarityPost } from '#lib/shared/types/posts.ts';
 	import ExclamationCircleSolid from 'flowbite-svelte-icons/ExclamationCircleSolid.svelte';
 	import Alert from 'flowbite-svelte/Alert.svelte';
 	import CommentTextbox from '../../comments/CommentTextbox.svelte';
@@ -11,8 +11,8 @@
 	import PostMetadata from './PostMetadata.svelte';
 
 	type Props = {
-		post: TPost;
-		similarPosts: TPost[];
+		post: TPostDetail;
+		similarPosts: TSimilarityPost[];
 		similarities: Record<string, number>;
 		totalPostCommentCount?: string;
 		hasLikedPost?: boolean;

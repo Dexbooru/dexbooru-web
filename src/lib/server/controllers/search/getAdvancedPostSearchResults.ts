@@ -1,8 +1,8 @@
 import { MAXIMUM_POSTS_PER_PAGE } from '#lib/shared/constants/posts.ts';
 import { isModerationRole } from '#lib/shared/helpers/auth/role.ts';
-import type { TPost } from '#lib/shared/types/posts.ts';
+import type { TPageLoadPost, TPost, TPostOrderByColumn } from '#lib/shared/types/posts.ts';
 import type { RequestEvent } from '@sveltejs/kit';
-import prisma from '../../db/prisma';
+import { findAdvancedSearchPosts } from '../../db/actions/post';
 import {
 	createErrorResponse,
 	createSuccessResponse,
@@ -20,17 +20,25 @@ import { AdvancedPostSearchResultsSchema } from '../request-schemas/search';
 import { withRemoteCache } from '../strategies/withRemoteCache';
 
 export type TSearchResults = {
-	posts: TPost[];
+	posts: Array<TPost | TPageLoadPost>;
 	limit: number;
 	pageNumber: number;
-	orderBy: string;
+	orderBy: TPostOrderByColumn;
 	ascending: boolean;
 };
 
-export const handleGetAdvancedPostSearchResults = async (
+export async function handleGetAdvancedPostSearchResults(
+	event: RequestEvent,
+	handlerType: 'page-server-load',
+): Promise<TSearchResults>;
+export async function handleGetAdvancedPostSearchResults(
 	event: RequestEvent,
 	handlerType: TControllerHandlerVariant,
-) => {
+): Promise<unknown>;
+export async function handleGetAdvancedPostSearchResults(
+	event: RequestEvent,
+	handlerType: TControllerHandlerVariant,
+) {
 	return await validateAndHandleRequest(
 		event,
 		handlerType,
@@ -65,12 +73,10 @@ export const handleGetAdvancedPostSearchResults = async (
 							includeRejectedPosts,
 						});
 						const ormQuery = builder.buildOrmQuery();
-						const searchResults = (await prisma.post.findMany(ormQuery)) as TPost[];
-
-						hydratePostsTagAndArtistEntities(searchResults);
+						const searchResults = await findAdvancedSearchPosts(ormQuery);
 
 						return {
-							posts: searchResults,
+							posts: hydratePostsTagAndArtistEntities(searchResults),
 							limit: finalLimit,
 							pageNumber,
 							orderBy,
@@ -94,4 +100,4 @@ export const handleGetAdvancedPostSearchResults = async (
 			}
 		},
 	);
-};
+}

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { getCommentChain } from '#lib/client/api/comments.ts';
+	import { readApiJson } from '#lib/client/helpers/apiJson.ts';
 	import { COMMENT_PERMALINK_FLASH_CLASS } from '#lib/client/constants/comments.ts';
 	import { getAuthenticatedUser, getCommentTree } from '#lib/client/helpers/context.ts';
 	import Searchbar from '#lib/client/components/reusable/Searchbar.svelte';
@@ -92,7 +93,7 @@
 				const response = await getCommentChain(commentId);
 				if (!response.ok) return false;
 
-				const responseBody = (await response.json()) as TCommentChainApiResponse;
+				const responseBody = await readApiJson<TCommentChainApiResponse>(response);
 				const commentChain = responseBody?.data?.commentChain ?? [];
 				if (commentChain.length === 0) return false;
 

@@ -39,16 +39,12 @@ export const NONEXISTENT_USER_ID = 'non-existent-id';
 export const NULLABLE_USER: TUser = {
 	id: NONEXISTENT_USER_ID,
 	createdAt: new Date(0),
-	updatedAt: new Date(0),
 	role: 'USER',
-	password: '',
 	profilePictureUrl: '',
 	username: '',
 	email: '',
 	emailVerified: false,
-	linkedAccounts: [],
 	moderationStatus: 'UNFLAGGED',
-	superRolePromotionAt: null,
 };
 export const NULLABLE_USER_USER_PREFERENCES: UserPreference = {
 	userId: NONEXISTENT_USER_ID,

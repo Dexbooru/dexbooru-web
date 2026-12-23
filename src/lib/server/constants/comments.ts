@@ -1,6 +1,6 @@
-import type { TCommentSelector } from '../types/comments';
+import type { Prisma } from '#generated/prisma/client.ts';
 
-export const GENERAL_COMMENTS_SELECTORS: TCommentSelector = {
+export const GENERAL_COMMENTS_SELECTORS = {
 	id: true,
 	content: true,
 	postId: true,
@@ -26,9 +26,9 @@ export const GENERAL_COMMENTS_SELECTORS: TCommentSelector = {
 			profilePictureUrl: true,
 		},
 	},
-};
+} as const satisfies Prisma.CommentSelect;
 
-export const PUBLIC_COMMENT_SELECTORS: TCommentSelector = {
+export const PUBLIC_COMMENT_SELECTORS = {
 	id: true,
 	postId: true,
 	parentCommentId: true,
@@ -43,8 +43,9 @@ export const PUBLIC_COMMENT_SELECTORS: TCommentSelector = {
 			profilePictureUrl: true,
 		},
 	},
-};
-export const PUBLIC_AUTHOR_COMMENT_SELECTIONS: TCommentSelector = {
+} as const satisfies Prisma.CommentSelect;
+
+export const PUBLIC_AUTHOR_COMMENT_SELECTIONS = {
 	id: true,
 	postId: true,
 	authorId: true,
@@ -63,4 +64,14 @@ export const PUBLIC_AUTHOR_COMMENT_SELECTIONS: TCommentSelector = {
 			},
 		},
 	},
-};
+} as const satisfies Prisma.CommentSelect;
+
+export type GeneralCommentPayload = Prisma.CommentGetPayload<{
+	select: typeof GENERAL_COMMENTS_SELECTORS;
+}>;
+export type PublicCommentPayload = Prisma.CommentGetPayload<{
+	select: typeof PUBLIC_COMMENT_SELECTORS;
+}>;
+export type AuthorCommentPayload = Prisma.CommentGetPayload<{
+	select: typeof PUBLIC_AUTHOR_COMMENT_SELECTIONS;
+}>;

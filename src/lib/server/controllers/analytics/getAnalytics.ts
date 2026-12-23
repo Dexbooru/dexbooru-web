@@ -17,16 +17,25 @@ import {
 } from '../../helpers/controllers';
 import logger from '../../logging/logger';
 import type { TControllerHandlerVariant } from '../../types/controllers';
+import type { TAnalyticsData } from '#lib/shared/types/analytics.ts';
 import {
 	CACHE_TIME_PRIMARY_ANALYTICS_SECONDS,
 	getAnalyticsCacheKey,
 } from '../cache-strategies/analytics';
 import { withRemoteCache } from '../strategies/withRemoteCache';
 
-export const handleGetAnalytics = async (
+export async function handleGetAnalytics(
+	event: RequestEvent,
+	handlerType: 'page-server-load',
+): Promise<TAnalyticsData>;
+export async function handleGetAnalytics(
 	event: RequestEvent,
 	handlerType: TControllerHandlerVariant,
-) => {
+): Promise<unknown>;
+export async function handleGetAnalytics(
+	event: RequestEvent,
+	handlerType: TControllerHandlerVariant,
+) {
 	return await validateAndHandleRequest(event, handlerType, {}, async (_) => {
 		try {
 			const cacheKey = getAnalyticsCacheKey();
@@ -69,4 +78,4 @@ export const handleGetAnalytics = async (
 			);
 		}
 	});
-};
+}

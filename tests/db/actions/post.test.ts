@@ -78,14 +78,14 @@ describe('post actions', () => {
 	describe('findPostsByPage', () => {
 		it('should call prisma.post.findMany with correct arguments', async () => {
 			mockPrisma.post.findMany.mockResolvedValue([]);
-			await findPostsByPage(1, 10, 'createdAt', false);
+			await findPostsByPage(1, 10, 'createdAt', false, { id: true });
 
 			expect(mockPrisma.post.findMany).toHaveBeenCalledWith({
 				where: { moderationStatus: { in: ['PENDING', 'APPROVED'] } },
 				skip: 10,
 				take: 10,
 				orderBy: { createdAt: 'desc' },
-				select: undefined,
+				select: { id: true },
 			});
 		});
 	});
@@ -96,7 +96,7 @@ describe('post actions', () => {
 			const mockPost = { id: postId };
 			mockPrisma.post.findUnique.mockResolvedValue(mockPost);
 
-			const result = await findPostById(postId);
+			const result = await findPostById(postId, { id: true });
 
 			expect(result).toEqual(mockPost);
 			expect(mockPrisma.post.findUnique).toHaveBeenCalledWith({
@@ -105,14 +105,14 @@ describe('post actions', () => {
 					id: postId,
 					moderationStatus: { in: ['PENDING', 'APPROVED'] },
 				},
-				select: undefined,
+				select: { id: true },
 			});
 		});
 	});
 
 	describe('findPostsByIds', () => {
 		it('should return an empty array when no ids are provided', async () => {
-			const result = await findPostsByIds([]);
+			const result = await findPostsByIds([], { id: true });
 
 			expect(result).toEqual([]);
 			expect(mockPrisma.post.findMany).not.toHaveBeenCalled();
@@ -200,6 +200,7 @@ describe('post actions', () => {
 					blacklistedTags: [],
 					blacklistedArtists: [],
 				},
+				selectors: { id: true },
 			});
 			expect(result.posts).toEqual([]);
 		});
@@ -225,6 +226,7 @@ describe('post actions', () => {
 					blacklistedTags: [],
 					blacklistedArtists: [],
 				},
+				selectors: { id: true },
 			});
 
 			expect(mockPrisma.post.findMany).toHaveBeenCalledWith(

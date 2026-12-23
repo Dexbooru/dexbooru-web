@@ -11,7 +11,7 @@ import {
 	SEPERATOR_CHARACTER_MAP,
 } from '../constants/labels';
 import { MAXIMUM_POST_DESCRIPTION_LENGTH } from '../constants/posts';
-import type { TPost } from '../types/posts';
+import type { THydratedPostLabels } from '../types/posts';
 
 export const isLabelAppropriate = (
 	label: string,
@@ -61,7 +61,10 @@ export const transformLabels = (labels: string | string[] | undefined): string[]
 	return Array.from(new Set(convertedLabels.map(transformLabel)));
 };
 
-export const getUniqueLabelsFromPosts = (posts: TPost[], labelType: 'tag' | 'artist'): string[] => {
+export const getUniqueLabelsFromPosts = (
+	posts: THydratedPostLabels[],
+	labelType: 'tag' | 'artist',
+): string[] => {
 	const allLabels = posts.map((post) => {
 		return labelType === 'tag'
 			? post.tags.map((tag) => tag.name)

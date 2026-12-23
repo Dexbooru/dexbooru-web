@@ -1,5 +1,7 @@
 import type { ModerationReportStatus } from '#generated/prisma/client.ts';
-import type { TPost, TPostOrderByColumn, TPostPaginationData } from '#lib/shared/types/posts.ts';
+import type { Prisma } from '#generated/prisma/client.ts';
+import type { TPostOrderByColumn, TPostPaginationData } from '#lib/shared/types/posts.ts';
+import type { THydratedPostLabels } from '#lib/server/helpers/postHydration.ts';
 import type { TPostSourceOverrides, TPostSourceType } from '#lib/shared/types/sauceNao.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import type {
@@ -30,20 +32,19 @@ export type TPostsByLabelStrategy = {
 		ascending: boolean,
 	) => string;
 	cacheTtlSeconds: number;
-	findPosts: (args: {
+	findPosts: <S extends Prisma.PostSelect>(args: {
 		label: string;
 		pageNumber: number;
 		pageLimit: number;
 		orderBy: TPostOrderByColumn;
 		ascending: boolean;
-		// eslint-disable-next-line @typescript-eslint/no-explicit-any
-		selectors?: any;
-	}) => Promise<TPost[]>;
+		selectors: S;
+	}) => Promise<Prisma.PostGetPayload<{ select: S }>[]>;
 	shouldCache?: (handlerType: TControllerHandlerVariant) => boolean;
 	enrichResponse?: (
-		pagination: TPostPaginationData,
+		pagination: TPostPaginationData<{ id: string } & THydratedPostLabels>,
 		label: string,
-	) => TPostPaginationData & Record<string, unknown>;
+	) => TPostPaginationData<{ id: string } & THydratedPostLabels> & Record<string, unknown>;
 	successMessage: (label: string) => string;
 	errorMessage: string;
 };

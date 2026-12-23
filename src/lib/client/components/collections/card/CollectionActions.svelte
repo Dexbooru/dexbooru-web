@@ -7,7 +7,7 @@
 	} from '#lib/client/constants/layout.ts';
 	import { getActiveModal, getAuthenticatedUser } from '#lib/client/helpers/context.ts';
 	import { isModerationRole } from '#lib/shared/helpers/auth/role.ts';
-	import type { TPostCollection } from '#lib/shared/types/collections.ts';
+	import type { TCollectionListItem } from '#lib/shared/types/collections.ts';
 	import ArrowRightAltSolid from 'flowbite-svelte-icons/ArrowRightAltSolid.svelte';
 	import ExclamationCircleSolid from 'flowbite-svelte-icons/ExclamationCircleSolid.svelte';
 	import PenSolid from 'flowbite-svelte-icons/PenSolid.svelte';
@@ -15,7 +15,7 @@
 	import Button from 'flowbite-svelte/Button.svelte';
 
 	type Props = {
-		collection: TPostCollection;
+		collection: TCollectionListItem;
 		onCollectionViewPage?: boolean;
 	};
 
@@ -24,7 +24,7 @@
 	const authenticatedUser = getAuthenticatedUser();
 	const activeModal = getActiveModal();
 
-	const handleModalOpen = (modalName: string, data: { collection: TPostCollection }) => {
+	const handleModalOpen = (modalName: string, data: { collection: TCollectionListItem }) => {
 		activeModal.set({ isOpen: true, focusedModalName: modalName, modalData: data });
 	};
 </script>

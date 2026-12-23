@@ -14,13 +14,13 @@
 		POST_PICTURE_PREVIEW_WIDTH,
 		PREVIEW_IMAGE_SUFFIX,
 	} from '#lib/shared/constants/images.ts';
-	import type { TPost } from '#lib/shared/types/posts.ts';
+	import type { TPostCard } from '#lib/shared/types/posts.ts';
 	import ExclamationCircleSolid from 'flowbite-svelte-icons/ExclamationCircleSolid.svelte';
 	import Card from 'flowbite-svelte/Card.svelte';
 	import Toast from 'flowbite-svelte/Toast.svelte';
 
 	type Props = {
-		post: TPost;
+		post: TPostCard;
 		onCollectionViewPage?: boolean;
 	};
 

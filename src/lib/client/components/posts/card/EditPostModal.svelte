@@ -8,6 +8,7 @@
 		getApplicationConfiguration,
 		getUpdatedPost,
 	} from '#lib/client/helpers/context.ts';
+	import { readApiJson } from '#lib/client/helpers/apiJson.ts';
 	import { ORIGINAL_IMAGE_SUFFIX } from '#lib/shared/constants/images.ts';
 	import { URL_REGEX } from '#lib/shared/constants/urls.ts';
 	import type { TApiResponse } from '#lib/shared/types/api.ts';
@@ -84,9 +85,8 @@
 		if (response.ok) {
 			toast.push('Edited the post successfully', SUCCESS_TOAST_OPTIONS);
 
-			const repsonseData: TApiResponse<TPost> = await response.json();
+			const repsonseData = await readApiJson<TApiResponse<TPost>>(response);
 			const updatedPost = repsonseData.data;
-			updatedPost.updatedAt = new Date(updatedPost.updatedAt);
 			updatedPostGlobal.set(updatedPost);
 
 			activeModal.set({ isOpen: false, focusedModalName: null });

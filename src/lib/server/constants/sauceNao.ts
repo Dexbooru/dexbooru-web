@@ -1,3 +1,5 @@
+import type { Prisma } from '#generated/prisma/client.ts';
+
 export const SAUCENAO_SEARCH_URL = 'https://saucenao.com/search.php';
 
 export const SAUCENAO_OUTPUT_TYPE_JSON = '2';
@@ -19,3 +21,16 @@ export const SAUCENAO_INDEX_CATALOG_SYNC_INTERVAL_MS = 24 * 60 * 60 * 1000;
 export const SAUCENAO_CACHE_KEY_PREFIX = 'saucenao:v2';
 export const SAUCENAO_CACHE_TTL_NONEMPTY_MS = 7 * 24 * 60 * 60 * 1000;
 export const SAUCENAO_CACHE_TTL_EMPTY_MS = 24 * 60 * 60 * 1000;
+
+export const SAUCE_NAO_INDEX_SELECT = {
+	id: true,
+	maskBit: true,
+	name: true,
+	available: true,
+	enabled: true,
+	sourceType: true,
+} as const satisfies Prisma.SauceNaoIndexSelect;
+
+export type SauceNaoIndexPayload = Prisma.SauceNaoIndexGetPayload<{
+	select: typeof SAUCE_NAO_INDEX_SELECT;
+}>;

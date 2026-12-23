@@ -9,7 +9,7 @@
 		getOriginalCollectionPage,
 		getUserCollections,
 	} from '#lib/client/helpers/context.ts';
-	import type { TPostCollection } from '#lib/shared/types/collections.ts';
+	import type { TCollectionListItem } from '#lib/shared/types/collections.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import Button from 'flowbite-svelte/Button.svelte';
 	import Input from 'flowbite-svelte/Input.svelte';
@@ -18,7 +18,7 @@
 	import Textarea from 'flowbite-svelte/Textarea.svelte';
 	import { onMount } from 'svelte';
 
-	let collection: TPostCollection;
+	let collection: TCollectionListItem;
 	let title: string = $state('');
 	let description: string = $state('');
 	let editingCollection: boolean = $state(false);
@@ -35,7 +35,7 @@
 	const modalStoreUnsubscribe = activeModal.subscribe((data) => {
 		if (data.focusedModalName === EDIT_COLLECTION_MODAL_NAME) {
 			const { collection: focusedEditCollection } = data.modalData as {
-				collection: TPostCollection;
+				collection: TCollectionListItem;
 			};
 			collection = focusedEditCollection;
 			title = focusedEditCollection.title;
@@ -43,7 +43,7 @@
 		}
 	});
 
-	const updateCollectionPage = (collections: TPostCollection[]) => {
+	const updateCollectionPage = (collections: TCollectionListItem[]) => {
 		const updatedCollections = collections.map((currentCollection) => {
 			if (currentCollection.id === collection.id) {
 				return {

@@ -1,5 +1,4 @@
 import { UUID_REGEX } from '#lib/shared/constants/search.ts';
-import type { TUser } from '#lib/shared/types/users.ts';
 import { findUserById, updateUserRoleById, updateUserRoleByUsername } from '../../db/actions/user';
 import {
 	createErrorResponse,
@@ -61,7 +60,7 @@ export const handleUpdateUserRole = async (event: RequestEvent) => {
 					await updateUserRoleById(event.locals.user.id, 'MODERATOR');
 				}
 
-				const filteredUser: Partial<TUser> = {
+				const filteredUser = {
 					id: updatedUser.id,
 					role: updatedUser.role,
 					username: updatedUser.username,

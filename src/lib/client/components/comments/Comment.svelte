@@ -125,7 +125,7 @@
 			>
 				<Avatar
 					src={comment.author?.profilePictureUrl ?? undefined}
-					alt={comment.authorId
+					alt={comment.author
 						? `profile picture of ${comment.author.username}`
 						: 'default user account'}
 					onerror={onImageError}
@@ -171,7 +171,7 @@
 			</div>
 		{/if}
 
-		{#if $user && (comment.author.id === $user.id || isModerationRole($user.role))}
+		{#if $user && comment.author && (comment.author.id === $user.id || isModerationRole($user.role))}
 			<div class="mt-4 flex items-center space-x-3">
 				<Button class="flex space-x-2" color="blue" onclick={handleEditButtonClick}>
 					<PenSolid />

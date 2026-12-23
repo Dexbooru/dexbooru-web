@@ -73,10 +73,18 @@ const loadAuthorCollections = async (
 	});
 };
 
-export const handleGetUserCollections = async (
+export async function handleGetUserCollections(
+	event: RequestEvent,
+	handlerType: 'page-server-load',
+): Promise<TCollectionPaginationData>;
+export async function handleGetUserCollections(
 	event: RequestEvent,
 	handlerType: TControllerHandlerVariant,
-) => {
+): Promise<unknown>;
+export async function handleGetUserCollections(
+	event: RequestEvent,
+	handlerType: TControllerHandlerVariant,
+) {
 	return await validateAndHandleRequest(
 		event,
 		handlerType,
@@ -92,7 +100,7 @@ export const handleGetUserCollections = async (
 					orderBy,
 					ascending,
 					async () => {
-						const user = await findUserByName(username);
+						const user = await findUserByName(username, { id: true });
 						return user?.id ?? null;
 					},
 				);
@@ -121,9 +129,12 @@ export const handleGetUserCollections = async (
 			}
 		},
 	);
-};
+}
 
-export const handleGetAuthenticatedUserCollections = async (event: RequestEvent) => {
+export async function handleGetAuthenticatedUserCollections(
+	event: RequestEvent,
+): Promise<TCollectionPaginationData>;
+export async function handleGetAuthenticatedUserCollections(event: RequestEvent) {
 	return await validateAndHandleRequest(
 		event,
 		'page-server-load',
@@ -171,4 +182,4 @@ export const handleGetAuthenticatedUserCollections = async (event: RequestEvent)
 			}
 		},
 	);
-};
+}

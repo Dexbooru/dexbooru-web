@@ -1,17 +1,20 @@
-import type { Comment } from '#generated/prisma/client.ts';
+import type { Prisma } from '#generated/prisma/client.ts';
 import { getApplicationConfiguration } from '#lib/server/applicationConfiguration/index.ts';
-import type { TCommentSelector } from '#lib/server/types/comments.ts';
+import { PUBLIC_COMMENT_SELECTORS } from '#lib/server/constants/comments.ts';
 import type { TCommentOrderByColumn } from '#lib/shared/types/comments.ts';
+import { indexPayloadsById } from '../payloadId';
 import prisma from '../prisma';
 
-export async function findComments(
+type TCommentSelect = Prisma.CommentSelect;
+
+export async function findComments<S extends TCommentSelect>(
 	pageNumber: number,
 	orderBy: TCommentOrderByColumn,
 	ascending: boolean,
-	selectors?: TCommentSelector,
+	selectors: S,
 ) {
 	const { maximumCommentsPerPage } = await getApplicationConfiguration();
-	const comments = await prisma.comment.findMany({
+	return await prisma.comment.findMany({
 		select: selectors,
 		skip: pageNumber * maximumCommentsPerPage,
 		take: maximumCommentsPerPage,
@@ -19,11 +22,9 @@ export async function findComments(
 			[orderBy]: ascending ? 'asc' : 'desc',
 		},
 	});
-
-	return comments;
 }
 
-export async function findCommentById(commentId: string, selectors?: TCommentSelector) {
+export async function findCommentById<S extends TCommentSelect>(commentId: string, selectors: S) {
 	return await prisma.comment.findFirst({
 		relationLoadStrategy: 'join',
 		where: {
@@ -33,7 +34,10 @@ export async function findCommentById(commentId: string, selectors?: TCommentSel
 	});
 }
 
-export async function findCommentsByIds(commentIds: string[], selectors?: TCommentSelector) {
+export async function findCommentsByIds<S extends TCommentSelect>(
+	commentIds: string[],
+	selectors: S,
+) {
 	if (commentIds.length === 0) {
 		return [];
 	}
@@ -46,7 +50,10 @@ export async function findCommentsByIds(commentIds: string[], selectors?: TComme
 	});
 }
 
-export async function findCommentAncestorChain(commentId: string, selectors?: TCommentSelector) {
+export async function findCommentAncestorChain<S extends TCommentSelect & { id: true }>(
+	commentId: string,
+	selectors: S,
+) {
 	const lineage: string[] = [];
 	const visited = new Set<string>();
 	let currentCommentId: string | null = commentId;
@@ -55,14 +62,20 @@ export async function findCommentAncestorChain(commentId: string, selectors?: TC
 		if (visited.has(currentCommentId)) break;
 		visited.add(currentCommentId);
 
-		const comment = await findCommentById(currentCommentId, {
-			id: true,
-			parentCommentId: true,
-		});
-		if (!comment) break;
+		const ancestor: { id: string; parentCommentId: string | null } | null =
+			await prisma.comment.findFirst({
+				where: {
+					id: currentCommentId,
+				},
+				select: {
+					id: true,
+					parentCommentId: true,
+				},
+			});
+		if (!ancestor) break;
 
-		lineage.push(comment.id);
-		currentCommentId = comment.parentCommentId;
+		lineage.push(ancestor.id);
+		currentCommentId = ancestor.parentCommentId;
 	}
 
 	if (lineage.length === 0) return [];
@@ -74,19 +87,19 @@ export async function findCommentAncestorChain(commentId: string, selectors?: TC
 				in: reversedLineage,
 			},
 		},
-		select: selectors,
+		select: {
+			...selectors,
+			id: true as const,
+		},
 	});
-	const commentsById = new Map(comments.map((comment) => [comment.id, comment]));
+	const commentsById = indexPayloadsById(comments);
 	return reversedLineage
 		.map((lineageCommentId) => commentsById.get(lineageCommentId))
-		.filter(Boolean);
+		.filter((comment) => comment !== undefined);
 }
 
-export async function editCommentContentById(
-	commentId: string,
-	updatedContent: string,
-): Promise<Partial<Comment>> {
-	const updatedComment = await prisma.comment.update({
+export async function editCommentContentById(commentId: string, updatedContent: string) {
+	return await prisma.comment.update({
 		where: {
 			id: commentId,
 		},
@@ -100,8 +113,6 @@ export async function editCommentContentById(
 			updatedAt: true,
 		},
 	});
-
-	return updatedComment;
 }
 
 export async function deleteCommentById(commentId: string, postId: string): Promise<boolean> {
@@ -138,14 +149,14 @@ export async function deleteCommentById(commentId: string, postId: string): Prom
 	return !!deletedComment;
 }
 
-export async function findCommentsByAuthorId(
+export async function findCommentsByAuthorId<S extends TCommentSelect>(
 	authorId: string,
 	pageNumber: number,
 	pageLimit: number,
 	orderBy: TCommentOrderByColumn,
-	selectors?: TCommentSelector,
+	selectors: S,
 ) {
-	const comments = await prisma.comment.findMany({
+	return await prisma.comment.findMany({
 		where: {
 			authorId,
 		},
@@ -156,12 +167,10 @@ export async function findCommentsByAuthorId(
 			[orderBy]: 'desc',
 		},
 	});
-
-	return comments;
 }
 
-export async function findCommentsByPostId(postId: string, selectors?: TCommentSelector) {
-	const comments = await prisma.comment.findMany({
+export async function findCommentsByPostId<S extends TCommentSelect>(postId: string, selectors: S) {
+	return await prisma.comment.findMany({
 		where: {
 			postId,
 		},
@@ -170,18 +179,16 @@ export async function findCommentsByPostId(postId: string, selectors?: TCommentS
 			createdAt: 'desc',
 		},
 	});
-
-	return comments;
 }
 
-export async function findPaginatedCommentsByPostId(
+export async function findPaginatedCommentsByPostId<S extends TCommentSelect>(
 	postId: string,
 	parentCommentId: string | null,
 	pageNumber: number,
 	pageLimit: number,
-	selectors?: TCommentSelector,
+	selectors: S,
 ) {
-	const comments = await prisma.comment.findMany({
+	return await prisma.comment.findMany({
 		where: {
 			postId,
 			parentCommentId,
@@ -193,8 +200,6 @@ export async function findPaginatedCommentsByPostId(
 			createdAt: 'desc',
 		},
 	});
-
-	return comments;
 }
 
 export async function updateParentCommentReplyCount(parentCommentId: string) {
@@ -228,7 +233,7 @@ export async function createComment(
 	postId: string,
 	content: string,
 	parentCommentId: string | null,
-): Promise<Comment> {
+) {
 	const newComment = await prisma.comment.create({
 		data: {
 			authorId,
@@ -236,6 +241,7 @@ export async function createComment(
 			content,
 			parentCommentId,
 		},
+		select: PUBLIC_COMMENT_SELECTORS,
 	});
 
 	if (parentCommentId) {

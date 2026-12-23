@@ -1,4 +1,3 @@
-import type { LinkedUserAccount } from '#generated/prisma/client.ts';
 import { handleUpdateLinkedAccounts } from '#lib/server/controllers/linkedAccounts/index.ts';
 import {
 	handleChangePassword,
@@ -61,14 +60,6 @@ export const actions: Actions = {
 	resendVerification: handleResendVerification,
 };
 
-type TSettingsLoadData = {
-	linkedAccounts: LinkedUserAccount[];
-	googleAuthorizationUrl: string;
-	discordAuthorizationUrl: string;
-	githubAuthorizationUrl: string;
-	emailVerified: boolean;
-};
-
 export const load: PageServerLoad = async (event) => {
-	return (await handleGetUserSettings(event)) as TSettingsLoadData;
+	return await handleGetUserSettings(event);
 };

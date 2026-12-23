@@ -1,4 +1,4 @@
-import { Prisma } from '#generated/prisma/client.ts';
+import { Prisma, type ApplicationConfiguration } from '#generated/prisma/client.ts';
 import {
 	APPLICATION_CONFIGURATION_DEFAULTS,
 	APPLICATION_CONFIGURATION_SINGLETON_ID,
@@ -10,9 +10,9 @@ import prisma from '../prisma';
 const TABLE_NAME = Prisma.raw('"ApplicationConfiguration"');
 
 export const findApplicationConfiguration = async (): Promise<TApplicationConfiguration | null> => {
-	const rows = (await prisma.$queryRaw(
+	const rows = await prisma.$queryRaw<ApplicationConfiguration[]>(
 		Prisma.sql`SELECT * FROM ${TABLE_NAME} WHERE "id" = ${APPLICATION_CONFIGURATION_SINGLETON_ID} LIMIT 1`,
-	)) as TApplicationConfiguration[] | undefined;
+	);
 
 	if (!Array.isArray(rows)) return null;
 	return rows[0] ?? null;
@@ -53,7 +53,7 @@ export const updateApplicationConfiguration = async (
 		', ',
 	);
 
-	const rows = (await prisma.$queryRaw(
+	const rows = await prisma.$queryRaw<ApplicationConfiguration[]>(
 		Prisma.sql`
 			UPDATE ${TABLE_NAME}
 			SET ${updates},
@@ -61,7 +61,7 @@ export const updateApplicationConfiguration = async (
 			WHERE "id" = ${APPLICATION_CONFIGURATION_SINGLETON_ID}
 			RETURNING *
 		`,
-	)) as TApplicationConfiguration[] | undefined;
+	);
 
 	const updatedConfiguration = Array.isArray(rows) ? rows[0] : null;
 	if (updatedConfiguration) return updatedConfiguration;

@@ -2,6 +2,21 @@ import type { TComment } from '#lib/shared/types/comments.ts';
 import { describe, expect, test } from 'vitest';
 import CommentTree from '../comments';
 
+const makeComment = (overrides: Partial<TComment> & Pick<TComment, 'id'>): TComment => ({
+	parentCommentId: null,
+	content: 'mock data',
+	postId: 'test-post-id',
+	author: {
+		id: 'test-user-id',
+		profilePictureUrl: 'url',
+		username: 'test-user',
+	},
+	createdAt: new Date(),
+	updatedAt: new Date(),
+	replyCount: 0,
+	...overrides,
+});
+
 describe('CommentTree', () => {
 	test('initializes constructor properly', () => {
 		const tree = new CommentTree();
@@ -12,49 +27,27 @@ describe('CommentTree', () => {
 
 	test('adds root comment nodes to the tree properly', () => {
 		const tree = new CommentTree();
-		const rootComment: TComment = {
+		const rootComment = makeComment({
 			id: 'root-comment-id',
-			parentCommentId: null,
-			content: 'mock data',
-			postId: 'test-post-id',
-			author: {
-				id: 'test-user-id',
-				profilePictureUrl: 'url',
-				username: 'test-user',
-				role: 'USER',
-			},
-			createdAt: new Date(),
-			updatedAt: new Date(),
-			replyCount: 0,
-			authorId: 'test-user-id',
-		};
+		});
 		tree.addComment(rootComment);
 	});
 
 	test('searches comments properly', () => {
 		const tree = new CommentTree();
-		const comment1: TComment = {
+		const comment1 = makeComment({
 			id: '1',
-			parentCommentId: null,
 			content: 'Hello World',
 			postId: 'p1',
-			author: { id: 'u1', username: 'user1', profilePictureUrl: '', role: 'USER' },
-			createdAt: new Date(),
-			authorId: 'u1',
-			updatedAt: new Date(),
-			replyCount: 0,
-		};
-		const comment2: TComment = {
+			author: { id: 'u1', username: 'user1', profilePictureUrl: '' },
+		});
+		const comment2 = makeComment({
 			id: '2',
 			parentCommentId: '1',
 			content: 'FOO BAR',
 			postId: 'p1',
-			author: { id: 'u2', username: 'user2', profilePictureUrl: '', role: 'USER' },
-			createdAt: new Date(),
-			authorId: 'u2',
-			updatedAt: new Date(),
-			replyCount: 0,
-		};
+			author: { id: 'u2', username: 'user2', profilePictureUrl: '' },
+		});
 
 		tree.addComment(comment1);
 		tree.addComment(comment2);
@@ -71,8 +64,8 @@ describe('CommentTree', () => {
 	test('compares comments correctly', () => {
 		const t1 = new Date('2023-01-01');
 		const t2 = new Date('2023-01-02');
-		const c1 = { createdAt: t1 } as TComment;
-		const c2 = { createdAt: t2 } as TComment;
+		const c1 = makeComment({ id: '1', createdAt: t1 });
+		const c2 = makeComment({ id: '2', createdAt: t2 });
 
 		// Newer (t2) should come before Older (t1) -> return -1
 		expect(CommentTree.compareComments(c2, c1)).toBe(-1);
@@ -82,17 +75,12 @@ describe('CommentTree', () => {
 
 	test('edits comment', () => {
 		const tree = new CommentTree();
-		const c1: TComment = {
+		const c1 = makeComment({
 			id: '1',
-			parentCommentId: null,
 			content: 'Original',
 			postId: 'p',
-			author: { id: 'u', username: 'u', profilePictureUrl: '', role: 'USER' },
-			createdAt: new Date(),
-			updatedAt: new Date(),
-			authorId: 'u',
-			replyCount: 0,
-		};
+			author: { id: 'u', username: 'u', profilePictureUrl: '' },
+		});
 		tree.addComment(c1);
 
 		const newTime = new Date();
@@ -108,20 +96,15 @@ describe('CommentTree', () => {
 
 	test('deletes comment recursively', () => {
 		const tree = new CommentTree();
-		const c1 = {
+		const c1 = makeComment({
 			id: '1',
-			parentCommentId: null,
 			content: '1',
-			createdAt: new Date(),
-			updatedAt: new Date(),
-		} as TComment;
-		const c2 = {
+		});
+		const c2 = makeComment({
 			id: '2',
 			parentCommentId: '1',
 			content: '2',
-			createdAt: new Date(),
-			updatedAt: new Date(),
-		} as TComment;
+		});
 
 		tree.addComment(c1);
 		tree.addComment(c2);
@@ -134,16 +117,14 @@ describe('CommentTree', () => {
 
 	test('gets replies', () => {
 		const tree = new CommentTree();
-		const c1 = {
+		const c1 = makeComment({
 			id: '1',
-			parentCommentId: null,
 			createdAt: new Date('2023-01-01'),
-		} as TComment;
-		const c2 = {
+		});
+		const c2 = makeComment({
 			id: '2',
-			parentCommentId: null,
 			createdAt: new Date('2023-01-02'),
-		} as TComment;
+		});
 
 		tree.addComment(c1);
 		tree.addComment(c2);
@@ -156,8 +137,8 @@ describe('CommentTree', () => {
 
 	test('gets level order', () => {
 		const tree = new CommentTree();
-		const c1 = { id: '1', parentCommentId: null, createdAt: new Date() } as TComment;
-		const c2 = { id: '2', parentCommentId: '1', createdAt: new Date() } as TComment;
+		const c1 = makeComment({ id: '1' });
+		const c2 = makeComment({ id: '2', parentCommentId: '1' });
 
 		tree.addComment(c1);
 		tree.addComment(c2);
@@ -169,7 +150,7 @@ describe('CommentTree', () => {
 	test('gets count', () => {
 		const tree = new CommentTree();
 		expect(tree.getCount()).toBe(0);
-		tree.addComment({ id: '1', parentCommentId: null } as TComment);
+		tree.addComment(makeComment({ id: '1' }));
 		expect(tree.getCount()).toBe(1);
 	});
 });

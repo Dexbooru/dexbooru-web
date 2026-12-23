@@ -9,8 +9,9 @@
 		getAuthenticatedUser,
 		getModerationPaginationData,
 	} from '#lib/client/helpers/context.ts';
+	import { readApiJson } from '#lib/client/helpers/apiJson.ts';
 	import type { TApiResponse } from '#lib/shared/types/api.ts';
-	import type { TUser } from '#lib/shared/types/users.ts';
+	import type { TModeratorUser } from '#lib/shared/types/users.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import Button from 'flowbite-svelte/Button.svelte';
 	import Alert from 'flowbite-svelte/Alert.svelte';
@@ -62,7 +63,7 @@
 
 		const response = await updateUserRole(promotionUsername, selectedNewRole);
 		if (response.ok) {
-			const responseData: TApiResponse<TUser> = await response.json();
+			const responseData = await readApiJson<TApiResponse<TModeratorUser>>(response);
 			const updatedUser = responseData.data;
 
 			moderationData.update((data) => {

@@ -24,6 +24,20 @@ type TPostBase = Prisma.PostGetPayload<{
 	select: { id: true; tagString: true; artistString: true };
 }>;
 
+const hydrateMockPost = <T extends { tagString: string; artistString: string }>(post: T) => ({
+	...post,
+	tags: post.tagString
+		.split(',')
+		.map((name) => name.trim())
+		.filter((name) => name.length > 0)
+		.map((name) => ({ name })),
+	artists: post.artistString
+		.split(',')
+		.map((name) => name.trim())
+		.filter((name) => name.length > 0)
+		.map((name) => ({ name })),
+});
+
 describe('post retrieval controllers', () => {
 	const mockUser = { id: 'u1', username: 'testuser', role: 'USER' };
 	const mockEvent = {
@@ -53,7 +67,7 @@ describe('post retrieval controllers', () => {
 			expect(mockControllerHelpers.createSuccessResponse).toHaveBeenCalledWith(
 				'api-route',
 				expect.any(String),
-				mockPost,
+				hydrateMockPost(mockPost),
 			);
 		});
 
@@ -73,7 +87,7 @@ describe('post retrieval controllers', () => {
 			expect(mockPostActions.findPostById).toHaveBeenCalledWith('p1', expect.any(Object));
 			expect(mockSessionHelpers.cacheResponseRemotely).toHaveBeenCalledWith(
 				'post-p1',
-				mockPost,
+				hydrateMockPost(mockPost),
 				expect.any(Number),
 			);
 		});
@@ -143,7 +157,7 @@ describe('post retrieval controllers', () => {
 			expect(mockControllerHelpers.createSuccessResponse).toHaveBeenCalledWith(
 				'api-route',
 				expect.any(String),
-				privilegedPost,
+				hydrateMockPost(privilegedPost),
 			);
 		});
 	});

@@ -1,13 +1,24 @@
 import type { ModerationReportStatus } from '#generated/prisma/client.ts';
 import { MAXIMUM_REPORTS_PER_PAGE } from '#lib/shared/constants/reports.ts';
 
-// Prisma delegate surface used by report CRUD. Kept loose on purpose so each
-// report model can share one factory without fighting Prisma's generated types.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-type TReportDelegate = any;
+type TReportDelegate<TReport> = {
+	findMany(args: {
+		where?: Record<string, unknown>;
+		skip?: number;
+		take?: number;
+		orderBy?: { createdAt: 'desc' | 'asc' };
+	}): Promise<TReport[]>;
+	findUnique(args: { where: { id: string } }): Promise<TReport | null>;
+	create(args: { data: Record<string, unknown> }): Promise<TReport>;
+	delete(args: { where: Record<string, unknown> }): Promise<TReport>;
+	update(args: {
+		where: { id: string };
+		data: { reviewStatus: ModerationReportStatus };
+	}): Promise<TReport>;
+};
 
 export function createReportActions<TCategory, TReport>(
-	delegate: TReportDelegate,
+	delegate: TReportDelegate<TReport>,
 	foreignKey: string,
 ) {
 	const findPaginated = async (
@@ -15,7 +26,7 @@ export function createReportActions<TCategory, TReport>(
 		reviewStatus: ModerationReportStatus,
 		category: TCategory | undefined,
 	): Promise<TReport[]> => {
-		return (await delegate.findMany({
+		return await delegate.findMany({
 			where: {
 				reviewStatus,
 				...(category ? { category } : {}),
@@ -25,15 +36,15 @@ export function createReportActions<TCategory, TReport>(
 			orderBy: {
 				createdAt: 'desc',
 			},
-		})) as TReport[];
+		});
 	};
 
 	const findByTargetId = async (targetId: string): Promise<TReport[]> => {
-		return (await delegate.findMany({
+		return await delegate.findMany({
 			where: {
 				[foreignKey]: targetId,
 			},
-		})) as TReport[];
+		});
 	};
 
 	const create = async ({
@@ -45,38 +56,38 @@ export function createReportActions<TCategory, TReport>(
 		category: TCategory;
 		targetId: string | null;
 	}): Promise<TReport> => {
-		return (await delegate.create({
+		return await delegate.create({
 			data: {
 				description,
 				category,
 				[foreignKey]: targetId,
 			},
-		})) as TReport;
+		});
 	};
 
 	const deleteByIds = async (targetId: string, reportId: string): Promise<TReport> => {
-		return (await delegate.delete({
+		return await delegate.delete({
 			where: {
 				id: reportId,
 				[foreignKey]: targetId,
 			},
-		})) as TReport;
+		});
 	};
 
 	const findById = async (reportId: string): Promise<TReport | null> => {
-		return (await delegate.findUnique({
+		return await delegate.findUnique({
 			where: { id: reportId },
-		})) as TReport | null;
+		});
 	};
 
 	const updateStatus = async (
 		reportId: string,
 		status: ModerationReportStatus,
 	): Promise<TReport> => {
-		return (await delegate.update({
+		return await delegate.update({
 			where: { id: reportId },
 			data: { reviewStatus: status },
-		})) as TReport;
+		});
 	};
 
 	return {

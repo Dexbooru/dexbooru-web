@@ -4,6 +4,7 @@ import { restoreCommentActionMocks } from '../../mocks/db/actions/comment';
 import {
 	findComments,
 	findCommentById,
+	findCommentAncestorChain,
 	editCommentContentById,
 	deleteCommentById,
 	createComment,
@@ -22,10 +23,10 @@ describe('comment actions', () => {
 			const ascending = false;
 			mockPrisma.comment.findMany.mockResolvedValue([]);
 
-			await findComments(pageNumber, orderBy, ascending);
+			await findComments(pageNumber, orderBy, ascending, { id: true });
 
 			expect(mockPrisma.comment.findMany).toHaveBeenCalledWith({
-				select: undefined,
+				select: { id: true },
 				skip: pageNumber * 35,
 				take: 35,
 				orderBy: { [orderBy]: 'desc' },
@@ -39,14 +40,44 @@ describe('comment actions', () => {
 			const mockComment = { id: commentId, content: 'test' };
 			mockPrisma.comment.findFirst.mockResolvedValue(mockComment);
 
-			const result = await findCommentById(commentId);
+			const result = await findCommentById(commentId, { id: true, content: true });
 
 			expect(result).toEqual(mockComment);
 			expect(mockPrisma.comment.findFirst).toHaveBeenCalledWith({
 				relationLoadStrategy: 'join',
 				where: { id: commentId },
-				select: undefined,
+				select: { id: true, content: true },
 			});
+		});
+	});
+
+	describe('findCommentAncestorChain', () => {
+		it('walks parents and returns the selected chain from root to target', async () => {
+			mockPrisma.comment.findFirst
+				.mockResolvedValueOnce({ id: 'child', parentCommentId: 'parent' })
+				.mockResolvedValueOnce({ id: 'parent', parentCommentId: null });
+			mockPrisma.comment.findMany.mockResolvedValue([
+				{ id: 'parent', content: 'root' },
+				{ id: 'child', content: 'reply' },
+			]);
+
+			const chain = await findCommentAncestorChain('child', { id: true, content: true });
+
+			expect(chain).toEqual([
+				{ id: 'parent', content: 'root' },
+				{ id: 'child', content: 'reply' },
+			]);
+			expect(mockPrisma.comment.findMany).toHaveBeenCalledWith({
+				where: { id: { in: ['parent', 'child'] } },
+				select: { id: true, content: true },
+			});
+		});
+
+		it('returns an empty chain when the target comment is missing', async () => {
+			mockPrisma.comment.findFirst.mockResolvedValue(null);
+
+			await expect(findCommentAncestorChain('missing', { id: true })).resolves.toEqual([]);
+			expect(mockPrisma.comment.findMany).not.toHaveBeenCalled();
 		});
 	});
 
@@ -113,6 +144,7 @@ describe('comment actions', () => {
 					content,
 					parentCommentId,
 				},
+				select: expect.any(Object),
 			});
 			expect(mockPrisma.comment.update).toHaveBeenCalledWith({
 				where: { id: parentCommentId },

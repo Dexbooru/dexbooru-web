@@ -8,13 +8,16 @@
 		getNsfwCollectionPage,
 		getOriginalCollectionPage,
 	} from '#lib/client/helpers/context.ts';
-	import type { TCollectionOrderByColumn, TPostCollection } from '#lib/shared/types/collections.ts';
+	import type {
+		TCollectionListItem,
+		TCollectionOrderByColumn,
+	} from '#lib/shared/types/collections.ts';
 	import { onMount } from 'svelte';
 	import CollectionsContainer from './CollectionsContainer.svelte';
 
 	type Props = {
 		containerTitle: string;
-		collections: TPostCollection[];
+		collections: TCollectionListItem[];
 	};
 
 	let { collections, containerTitle }: Props = $props();

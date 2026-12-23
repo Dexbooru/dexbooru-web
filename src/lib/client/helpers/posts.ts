@@ -1,4 +1,8 @@
-import type { TPost, TPostOrderByColumn, TPostPaginationData } from '#lib/shared/types/posts.ts';
+import type {
+	TPageLoadPost,
+	TPostOrderByColumn,
+	TPostPaginationData,
+} from '#lib/shared/types/posts.ts';
 import { get } from 'svelte/store';
 import { ORDER_BY_TRANSLATION_MAP } from '../constants/posts';
 import {
@@ -36,7 +40,7 @@ export const generatePostWrapperMetaTags = (
 	pageNumber: number,
 	ascending: boolean,
 	orderBy: TPostOrderByColumn,
-	posts: TPost[],
+	posts: TPageLoadPost[],
 ) => {
 	const title = `${postsSection} - Page ${pageNumber + 1}`;
 	let description = '';
@@ -56,9 +60,9 @@ export const updatePostStores = (updatePostPaginationData: TPostPaginationData) 
 	const userPreferences = get(getAuthenticatedUserPreferences());
 	const { blacklistedArtists, blacklistedTags, browseInSafeMode } = userPreferences;
 
-	const nsfwPosts: TPost[] = [];
-	const blacklistedPosts: TPost[] = [];
-	const displayPosts: TPost[] = [];
+	const nsfwPosts: TPageLoadPost[] = [];
+	const blacklistedPosts: TPageLoadPost[] = [];
+	const displayPosts: TPageLoadPost[] = [];
 	for (const post of updatePostPaginationData.posts) {
 		const containsBlacklistedTag = post.tags.some((tag) => blacklistedTags.includes(tag.name));
 		const containsBlacklistedArtist = post.artists.some((artist) =>

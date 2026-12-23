@@ -1,6 +1,6 @@
-import type { Artist } from '#generated/prisma/client.ts';
+import type { Artist, Prisma } from '#generated/prisma/client.ts';
 import { getApplicationConfiguration } from '#lib/server/applicationConfiguration/index.ts';
-import type { TPost, TPostOrderByColumn, TPostSelector } from '#lib/shared/types/posts.ts';
+import type { TPostOrderByColumn } from '#lib/shared/types/posts.ts';
 import prisma from '../prisma';
 
 export async function updateArtistMetadata(
@@ -64,15 +64,15 @@ export async function incrementArtistPostCount(artists: string[]) {
 	});
 }
 
-export async function findPostsByArtistName(
+export async function findPostsByArtistName<S extends Prisma.PostSelect>(
 	artistName: string,
 	pageNumber: number,
 	pageLimit: number,
 	orderBy: TPostOrderByColumn,
 	ascending: boolean,
-	selectors?: TPostSelector,
-): Promise<TPost[]> {
-	const posts = await prisma.post.findMany({
+	selectors: S,
+) {
+	return await prisma.post.findMany({
 		where: {
 			moderationStatus: { in: ['PENDING', 'APPROVED'] },
 			artistString: {
@@ -86,8 +86,6 @@ export async function findPostsByArtistName(
 		take: pageLimit,
 		select: selectors,
 	});
-
-	return posts as TPost[];
 }
 
 export async function getArtistsWithStartingLetter(letter: string, pageNumber: number) {

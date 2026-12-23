@@ -1,4 +1,3 @@
-import type { TComment } from '#lib/shared/types/comments.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import { PUBLIC_COMMENT_SELECTORS } from '../../constants/comments';
 import { findCommentById, findCommentsByPostId } from '../../db/actions/comment';
@@ -38,12 +37,12 @@ export const handleGetComment = async (
 				);
 			}
 
-			const allPostComments = (await findCommentsByPostId(
+			const allPostComments = await findCommentsByPostId(
 				targetComment.postId,
 				PUBLIC_COMMENT_SELECTORS,
-			)) as TComment[];
+			);
 
-			const thread: TComment[] = [];
+			const thread: typeof allPostComments = [];
 			const queue = [commentId];
 			const commentMap = new Map(allPostComments.map((c) => [c.id, c]));
 
