@@ -1,6 +1,8 @@
 import {
 	LOG_CIRCULAR_PLACEHOLDER,
-	LOG_JWT_REGEX,
+	LOG_DOTTED_TEXT_REGEX,
+	LOG_JWT_PREFIX,
+	LOG_JWT_SEGMENT_COUNT,
 	LOG_MAX_DEPTH,
 	LOG_REDACTED_PLACEHOLDER,
 	LOG_REDACT_SENSITIVE_KEY_SET,
@@ -13,9 +15,30 @@ const isSensitiveKey = (key: string) => LOG_REDACT_SENSITIVE_KEY_SET.has(key.toL
 const hasToJson = (value: object): value is { toJSON: () => unknown } =>
 	typeof (value as { toJSON?: unknown }).toJSON === 'function';
 
+// A single JWT regex backtracks quadratically on repeated prefixes, and this runs on
+// unauthenticated input, so each segment is scanned once instead.
+const redactJwts = (dottedText: string) => {
+	if (!dottedText.includes(LOG_JWT_PREFIX)) return dottedText;
+
+	const segments = dottedText.split('.');
+	const result: string[] = [];
+	for (let index = 0; index < segments.length; index++) {
+		const segment = segments[index] ?? '';
+		const prefixIndex = segment.indexOf(LOG_JWT_PREFIX);
+		const isJwt = prefixIndex >= 0 && index + LOG_JWT_SEGMENT_COUNT <= segments.length;
+		if (!isJwt) {
+			result.push(segment);
+			continue;
+		}
+		result.push(segment.slice(0, prefixIndex) + LOG_REDACTED_PLACEHOLDER);
+		index += LOG_JWT_SEGMENT_COUNT - 1;
+	}
+	return result.join('.');
+};
+
 export const redactText = (text: string) =>
 	text
-		.replace(LOG_JWT_REGEX, LOG_REDACTED_PLACEHOLDER)
+		.replace(LOG_DOTTED_TEXT_REGEX, redactJwts)
 		.replace(LOG_SENSITIVE_QUERY_PARAM_REGEX, `$1${LOG_REDACTED_PLACEHOLDER}`);
 
 const sanitizeEntries = (entries: [string, unknown][], ancestors: object[]) => {

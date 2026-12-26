@@ -37,7 +37,9 @@ export const LOG_REDACT_SENSITIVE_KEY_SET = new Set(
 	LOG_REDACT_SENSITIVE_KEYS.map((key) => key.toLowerCase()),
 );
 
-export const LOG_JWT_REGEX = /eyJ[\w-]+\.[\w-]+\.[\w-]+/g;
+export const LOG_JWT_PREFIX = 'eyJ';
+export const LOG_JWT_SEGMENT_COUNT = 3;
+export const LOG_DOTTED_TEXT_REGEX = /[\w-]+(?:\.[\w-]+)*/g;
 export const LOG_SENSITIVE_QUERY_PARAM_REGEX = new RegExp(
 	`([?&](?:${[...LOG_REDACT_SENSITIVE_KEYS, 'code', 'state'].join('|')})=)[^&#\\s"']+`,
 	'gi',

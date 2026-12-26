@@ -64,6 +64,30 @@ describe('redaction', () => {
 		expect(redaction('bad token eyJhbGci.eyJpZCI6.c2ln here')).toBe('bad token [REDACTED] here');
 	});
 
+	it.each([
+		{ name: 'after encoded characters', input: 'u%3DeyJh.eyJp.c2ln', output: 'u%3D[REDACTED]' },
+		{ name: 'after other segments', input: 'a.b.eyJh.eyJp.c2ln', output: 'a.b.[REDACTED]' },
+		{
+			name: 'more than once',
+			input: 'eyJh.eyJp.c2ln eyJx.eyJy.eno',
+			output: '[REDACTED] [REDACTED]',
+		},
+		{ name: 'but not incomplete tokens', input: 'eyJh.eyJp', output: 'eyJh.eyJp' },
+	])('redacts JWTs $name', ({ input, output }) => {
+		expect(redaction(input)).toBe(output);
+	});
+
+	it.each([
+		{ name: 'without dots', input: 'eyJ'.repeat(200_000) },
+		{ name: 'with one dot', input: `${'eyJ'.repeat(200_000)}.a` },
+		{ name: 'with many dots', input: 'eyJ.'.repeat(200_000) },
+		{ name: 'as query params', input: '?token='.repeat(100_000) },
+	])('stays fast on hostile input $name', ({ input }) => {
+		const startedAt = performance.now();
+		redaction(input);
+		expect(performance.now() - startedAt).toBeLessThan(1000);
+	});
+
 	it('keeps error details, codes and causes', () => {
 		const error = Object.assign(new Error('outer', { cause: new Error('inner') }), {
 			code: 'P2002',
