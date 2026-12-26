@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { updateCollectionModerationStatus } from '../../db/actions/collection';
 import { updatePost } from '../../db/actions/post';
 import { updateUserModerationStatus } from '../../db/actions/user';
@@ -60,7 +61,7 @@ export const handleOwnerAmendResourceModerationStatus = async (event: RequestEve
 
 				return createErrorResponse(
 					'api-route',
-					500,
+					HttpStatus.InternalServerError,
 					'An error occurred while updating moderation status.',
 				);
 			}

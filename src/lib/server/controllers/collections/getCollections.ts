@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import type { TCollectionPaginationData } from '#lib/shared/types/collections.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import { PUBLIC_POST_COLLECTION_SELECTORS } from '../../constants/collections';
@@ -69,7 +70,7 @@ export async function handleGetCollections(
 
 			return createErrorResponse(
 				handlerType,
-				500,
+				HttpStatus.InternalServerError,
 				'An unexpected error occured while fetching the collections',
 			);
 		}

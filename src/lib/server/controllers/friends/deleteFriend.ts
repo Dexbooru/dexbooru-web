@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import { deleteFriend, findUserByName } from '../../db/actions/user';
 import {
@@ -22,7 +23,7 @@ export const handleDeleteFriend = async (event: RequestEvent) => {
 				if (!friendUser) {
 					return createErrorResponse(
 						'api-route',
-						404,
+						HttpStatus.NotFound,
 						`A user called ${friendUsername} does not exist`,
 					);
 				}
@@ -31,7 +32,7 @@ export const handleDeleteFriend = async (event: RequestEvent) => {
 				if (!deletedFriend) {
 					return createErrorResponse(
 						'api-route',
-						409,
+						HttpStatus.Conflict,
 						`There was no relationship between ${user.id} and ${friendUser.id} found`,
 					);
 				}
@@ -45,7 +46,7 @@ export const handleDeleteFriend = async (event: RequestEvent) => {
 
 				return createErrorResponse(
 					'api-route',
-					500,
+					HttpStatus.InternalServerError,
 					'An unexpected error occured while trying to delete the friend',
 				);
 			}

@@ -11,6 +11,7 @@ declare global {
 	namespace App {
 		interface Locals {
 			user: TUser;
+			requestId?: string;
 		}
 		interface PageData {
 			user: TUser;

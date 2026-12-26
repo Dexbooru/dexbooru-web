@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { getApplicationConfiguration } from '#lib/server/applicationConfiguration/index.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import { GENERAL_COMMENTS_SELECTORS } from '../../constants/comments';
@@ -55,7 +56,7 @@ export async function handleGetAuthenticatedUserComments(
 
 				return createErrorResponse(
 					handlerType,
-					500,
+					HttpStatus.InternalServerError,
 					"An unexpected error occurred while fetching authenticated user's the comments",
 				);
 			}

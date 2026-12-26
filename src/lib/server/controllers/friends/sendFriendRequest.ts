@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import { createFriendRequest } from '../../db/actions/friend';
 import { findUserByName } from '../../db/actions/user';
@@ -26,7 +27,7 @@ export const handleSendFriendRequest = async (event: RequestEvent) => {
 				if (!receiverUser) {
 					return createErrorResponse(
 						'api-route',
-						404,
+						HttpStatus.NotFound,
 						`A user called ${receiverUsername} does not exist`,
 					);
 				}
@@ -34,7 +35,7 @@ export const handleSendFriendRequest = async (event: RequestEvent) => {
 				if (user.id === receiverUser.id) {
 					return createErrorResponse(
 						'api-route',
-						409,
+						HttpStatus.Conflict,
 						'You cannot send a friend request to yourself',
 					);
 				}
@@ -50,14 +51,14 @@ export const handleSendFriendRequest = async (event: RequestEvent) => {
 					'api-route',
 					`Successfully sent the friend request to ${receiverUsername}`,
 					{ friendRequest: newFriendRequest },
-					201,
+					HttpStatus.Created,
 				);
 			} catch (error) {
 				logger.error(error);
 
 				return createErrorResponse(
 					'api-route',
-					500,
+					HttpStatus.InternalServerError,
 					'An unexpected error occured while trying to send the friend request',
 				);
 			}

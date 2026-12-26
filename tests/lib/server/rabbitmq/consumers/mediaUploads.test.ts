@@ -40,16 +40,18 @@ vi.mock('#lib/server/uploads/strategies/index.ts', () => ({
 	}),
 }));
 
+import { getLogContext } from '#lib/server/logging/requestContext.ts';
 import { MediaUploadsConsumer } from '#lib/server/rabbitmq/consumers/mediaUploads.ts';
 
 class TestConsumer extends MediaUploadsConsumer {
-	run(contentType: string) {
+	run(contentType: string, requestId?: string) {
 		return this.handleMessage({
 			body: {
 				uploadId: 'u1',
 				attemptId: 'a1',
 				resourceType: 'posts',
 				isNsfw: false,
+				requestId,
 				images: [{ index: 0, tempObjectKey: 'key', contentType, sha256: 'hash' }],
 			},
 		} as AsyncMessage);
@@ -93,6 +95,21 @@ describe('MediaUploadsConsumer', () => {
 			'a1',
 			expect.objectContaining({ videoUrls: ['a_video'], imageHashes: ['hash'] }),
 		);
+	});
+
+	it.each([
+		{ name: 'the originating request id', requestId: 'request-1', expected: 'request-1' },
+		{ name: 'the upload id for jobs without one', requestId: undefined, expected: 'u1' },
+	])('processes the job under $name', async ({ requestId, expected }) => {
+		let contextId: string | undefined;
+		transform.mockImplementation(async () => {
+			contextId = getLogContext()?.id;
+			return imageData;
+		});
+
+		await new TestConsumer().run('image/png', requestId);
+
+		expect(contextId).toBe(expected);
 	});
 
 	it('leaves images out of the video pipeline', async () => {

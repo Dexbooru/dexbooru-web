@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import type { UserAuthenticationSource } from '#generated/prisma/client.ts';
 import { SESSION_ID_KEY } from '#lib/shared/constants/session.ts';
 import { redirect } from '@sveltejs/kit';
@@ -42,10 +43,10 @@ export const buildOauthErrorRedirect = (errorMessage: string, nativeReturnUrl?: 
 
 export const redirectToOauthDestination = (location: string): never => {
 	if (!location.startsWith('/') || location.startsWith('//')) {
-		redirect(302, location, { external: true });
+		redirect(HttpStatus.Found, location, { external: true });
 	}
 
-	redirect(302, location);
+	redirect(HttpStatus.Found, location);
 };
 
 export const handleAccountLink = async (
@@ -64,7 +65,7 @@ export const handleAccountLink = async (
 	if (!newAccountLink) {
 		return createErrorResponse(
 			'page-server-load',
-			500,
+			HttpStatus.InternalServerError,
 			`An error occurred while linking your ${matchingApplication} account`,
 		);
 	}

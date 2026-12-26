@@ -24,6 +24,7 @@ describe('MediaUploadsPublisher', () => {
 			attemptId: 'attempt-1',
 			resourceType: 'posts',
 			isNsfw: true,
+			requestId: 'request-1',
 			images: [
 				{
 					index: 0,

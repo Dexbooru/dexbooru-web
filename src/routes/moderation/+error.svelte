@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 	import { page } from '$app/state';
 	import Alert from 'flowbite-svelte/Alert.svelte';
 	import Button from 'flowbite-svelte/Button.svelte';
@@ -7,12 +8,14 @@
 	const message = $derived(page.error?.message ?? 'An unexpected error occurred.');
 
 	const title = $derived.by(() => {
-		if (page.status === 401) return 'Sign in required';
-		if (page.status === 403) return 'Access denied';
+		if (page.status === HttpStatus.Unauthorized) return 'Sign in required';
+		if (page.status === HttpStatus.Forbidden) return 'Access denied';
 		return 'Something went wrong';
 	});
 
-	const isAuthError = $derived(page.status === 401 || page.status === 403);
+	const isAuthError = $derived(
+		page.status === HttpStatus.Unauthorized || page.status === HttpStatus.Forbidden,
+	);
 </script>
 
 <main class="flex min-h-[calc(100vh-8rem)] flex-col items-center justify-center p-6">
@@ -27,7 +30,7 @@
 					{message}
 				</p>
 				<div class="flex flex-wrap justify-center gap-3 pt-1">
-					{#if page.status === 401}
+					{#if page.status === HttpStatus.Unauthorized}
 						<Button href="/login" color="blue">Sign in</Button>
 					{/if}
 					{#if isAuthError}

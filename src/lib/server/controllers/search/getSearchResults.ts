@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import type { TAppSearchResult } from '#lib/shared/types/search.ts';
 import { isModerationRole } from '#lib/shared/helpers/auth/role.ts';
 import type { RequestEvent } from '@sveltejs/kit';
@@ -64,7 +65,7 @@ export const handleGetSearchResults = async (event: RequestEvent) => {
 
 				return createErrorResponse(
 					'api-route',
-					500,
+					HttpStatus.InternalServerError,
 					'An unexpected error occured while fetching the search results',
 				);
 			}

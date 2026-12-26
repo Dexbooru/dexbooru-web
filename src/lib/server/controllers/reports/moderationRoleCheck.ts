@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { isModerationRole } from '#lib/shared/helpers/auth/role.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import { findUserById } from '../../db/actions/user';
@@ -10,13 +11,13 @@ export const handleModerationRoleCheck = async (
 ) => {
 	const user = await findUserById(event.locals.user.id, { role: true });
 	if (!user) {
-		return createErrorResponse(handlerType, 404, 'This user does not exist.');
+		return createErrorResponse(handlerType, HttpStatus.NotFound, 'This user does not exist.');
 	}
 
 	if (!isModerationRole(user.role)) {
 		return createErrorResponse(
 			handlerType,
-			403,
+			HttpStatus.Forbidden,
 			'You do not have permission to delete post reports.',
 		);
 	}

@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { updateUserPreferences } from '../../db/actions/preference';
 import {
 	createErrorResponse,
@@ -46,7 +47,7 @@ export const handleUpdateUserInterfacePreferences = async (event: RequestEvent) 
 
 				return createErrorResponse(
 					'form-action',
-					500,
+					HttpStatus.InternalServerError,
 					'An unexpected error occured while updating the user interface preferences of the user',
 				);
 			}
@@ -85,7 +86,7 @@ export const handleUpdatePostPreferences = async (event: RequestEvent) => {
 
 				return createErrorResponse(
 					'form-action',
-					500,
+					HttpStatus.InternalServerError,
 					'An unexpected error occured while updating the post preferences of the user',
 				);
 			}

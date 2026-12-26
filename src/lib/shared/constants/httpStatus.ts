@@ -1,0 +1,16 @@
+export enum HttpStatus {
+	Ok = 200,
+	Created = 201,
+	NoContent = 204,
+	Found = 302,
+	BadRequest = 400,
+	Unauthorized = 401,
+	Forbidden = 403,
+	NotFound = 404,
+	Conflict = 409,
+	UnsupportedMediaType = 415,
+	TooManyRequests = 429,
+	InternalServerError = 500,
+	BadGateway = 502,
+	ServiceUnavailable = 503,
+}

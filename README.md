@@ -140,6 +140,8 @@ JWT_PRIVATE_KEY=<generate yourself>
 OTP_PRIVATE_KEY=<generate yourself>
 APPLICATION_CONFIGURATION_YAML_PATH=./instance-configuration.yaml
 NODE_ENV=development
+# error, warn, info (default) or debug. Logs are JSON when NODE_ENV=production
+LOG_LEVEL=info
 
 # Node server (if you build the project locally)
 PORT=5173

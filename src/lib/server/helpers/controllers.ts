@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { NULLABLE_USER } from '#lib/shared/constants/auth.ts';
 import { SESSION_ID_KEY } from '#lib/shared/constants/session.ts';
 import { error, fail, type RequestEvent } from '@sveltejs/kit';
@@ -5,7 +6,6 @@ import type { z } from 'zod';
 import {
 	VALID_APPLICATION_REQUEST_TYPES,
 	VALID_FORM_APPLICATION_TYPES,
-	VALID_REQUEST_EVENT_KEYS,
 	VALID_REQUEST_TYPES,
 } from '../constants/controllers';
 import logger from '../logging/logger';
@@ -19,15 +19,6 @@ import type {
 	TValidationResult,
 } from '../types/controllers';
 import { getUserClaimsFromEncodedJWTToken } from './sessions';
-
-export const isRequestEvent = (object: unknown) => {
-	if (object === null || object === undefined) return false;
-	if (typeof object !== 'object') return false;
-
-	const objectKeys = Object.keys(object);
-	const validKeyNotInObject = VALID_REQUEST_EVENT_KEYS.some((key) => !objectKeys.includes(key));
-	return !validKeyNotInObject;
-};
 
 export const populateAuthenticatedUser = (event: RequestEvent) => {
 	event.locals.user = NULLABLE_USER;
@@ -70,7 +61,10 @@ const validatePart = <K extends keyof TRequestSchema>(
 
 	logger.warn(`Request validation failed for part: ${key}`, {
 		errors: parseResult.error.issues,
-		data: redaction(data),
+		// Query strings can carry OAuth codes, which share a key name with harmless error codes.
+		...(key === 'urlSearchParams'
+			? { receivedKeys: Object.keys(data as object) }
+			: { data: redaction(data) }),
 	});
 
 	return {
@@ -164,7 +158,7 @@ export const validateAndHandleRequest = async <T extends TRequestSchema>(
 	if (isProtected && event.locals.user.id === NULLABLE_USER.id) {
 		return createErrorResponse(
 			handlerType,
-			401,
+			HttpStatus.Unauthorized,
 			'The token cookie was either missing or containing an invalid/expired token',
 		);
 	}
@@ -173,7 +167,7 @@ export const validateAndHandleRequest = async <T extends TRequestSchema>(
 	if (!isMediaSupportedByServer(requestContentType)) {
 		return createErrorResponse(
 			handlerType,
-			415,
+			HttpStatus.UnsupportedMediaType,
 			'The following application type is not supported by the server',
 		);
 	}
@@ -194,14 +188,14 @@ export const validateAndHandleRequest = async <T extends TRequestSchema>(
 	const validationResult = validateRequest(rawRequestData, requestSchema);
 	if (!validationResult.success) {
 		logger.warn(`Request validation for endpoint failed`, {
-			url: event.url.toString(),
+			route: event.route?.id,
 			handlerType,
 			errors: validationResult.errors,
 		});
 
 		return createErrorResponse(
 			handlerType,
-			400,
+			HttpStatus.BadRequest,
 			'Request validation for this endpoint failed',
 			validationResult.errors,
 		);
@@ -234,7 +228,7 @@ export const createSuccessResponse = (
 	handlerType: TControllerHandlerVariant,
 	successMessage: string,
 	data: unknown = null,
-	status: number = 200,
+	status: number = HttpStatus.Ok,
 ) => {
 	if (handlerType === 'api-route') {
 		return new Response(JSON.stringify({ status, message: successMessage, data }), { status });

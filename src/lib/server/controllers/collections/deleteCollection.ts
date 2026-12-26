@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { deleteCollectionById, findCollectionById } from '../../db/actions/collection';
 import {
 	createErrorResponse,
@@ -35,7 +36,7 @@ export const handleDeleteCollection = async (event: RequestEvent) => {
 				if (!collection) {
 					return createErrorResponse(
 						'api-route',
-						404,
+						HttpStatus.NotFound,
 						`A collection with the id: ${collectionId} does not exist`,
 					);
 				}
@@ -43,7 +44,7 @@ export const handleDeleteCollection = async (event: RequestEvent) => {
 				if (collection.authorId !== event.locals.user.id) {
 					return createErrorResponse(
 						'api-route',
-						403,
+						HttpStatus.Forbidden,
 						`The user with the id: ${event.locals.user.id} is not the author of this collection`,
 					);
 				}
@@ -69,7 +70,7 @@ export const handleDeleteCollection = async (event: RequestEvent) => {
 
 				return createErrorResponse(
 					'api-route',
-					500,
+					HttpStatus.InternalServerError,
 					'An unexpected error occured while trying to delete the collection',
 				);
 			}

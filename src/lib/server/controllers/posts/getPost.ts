@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { NULLABLE_USER, NULLABLE_USER_USER_PREFERENCES } from '#lib/shared/constants/auth.ts';
 import { isModerationRole } from '#lib/shared/helpers/auth/role.ts';
 import { isHttpError, type RequestEvent } from '@sveltejs/kit';
@@ -249,7 +250,7 @@ export async function handleGetPost(event: RequestEvent, handlerType: TControlle
 
 			const errorResponse = createErrorResponse(
 				handlerType,
-				500,
+				HttpStatus.InternalServerError,
 				'An error occurred while fetching the post',
 			);
 			if (handlerType === 'page-server-load') throw errorResponse;

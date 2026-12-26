@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import { findAllUserFriendRequests, findFriendsForUser } from '../../db/actions/friend';
 import { createSuccessResponse, validateAndHandleRequest } from '../../helpers/controllers';
@@ -40,7 +41,7 @@ export async function handleGetFriendData(
 
 				return createErrorResponse(
 					handlerType,
-					500,
+					HttpStatus.InternalServerError,
 					'An unexpected error occured while trying to get the friend data',
 				);
 			}

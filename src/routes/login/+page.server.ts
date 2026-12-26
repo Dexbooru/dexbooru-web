@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { handleUserAuthFlowForm } from '#lib/server/controllers/users/index.ts';
 import {
 	DiscordOauthProvider,
@@ -18,7 +19,7 @@ export const actions = {
 
 export const load: PageServerLoad = async (event) => {
 	if (event.locals.user.id !== NULLABLE_USER.id) {
-		redirect(302, '/');
+		redirect(HttpStatus.Found, '/');
 	}
 
 	const redirectTo = event.url.searchParams.get('redirectTo') ?? '/';

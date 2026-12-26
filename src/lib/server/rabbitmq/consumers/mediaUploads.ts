@@ -26,6 +26,7 @@ import {
 } from '../../events/uploadStatus';
 import { processVideo } from '../../helpers/videos';
 import logger from '../../logging/logger';
+import { runWithLogContext } from '../../logging/requestContext';
 import type { TImageData } from '../../types/images';
 import type { TMediaUploadJob } from '../../types/upload';
 import { claimUploadResult, isUploadAttemptExpired } from '../../uploads/attemptLedger';
@@ -72,6 +73,12 @@ export class MediaUploadsConsumer extends BaseConsumer {
 			return ConsumerStatus.DROP;
 		}
 
+		return await runWithLogContext({ id: job.requestId ?? job.uploadId }, () =>
+			this.processJob(job),
+		);
+	}
+
+	private async processJob(job: TMediaUploadJob): Promise<ConsumerStatus> {
 		const strategy = getMediaUploadStrategy(job.resourceType);
 		if (!strategy) {
 			logger.error('Unknown media upload resource type', {

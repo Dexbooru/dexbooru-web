@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { Buffer } from 'node:buffer';
 import { findPostById, findPostsByIds } from '../../db/actions/post';
 import {
@@ -55,7 +56,7 @@ export const handleGetSimilarPosts = async (
 			if (providedFields !== 1) {
 				return createErrorResponse(
 					handlerType,
-					400,
+					HttpStatus.BadRequest,
 					'You must provide either an image file, an image url or a post id to get similar posts',
 				);
 			}
@@ -84,14 +85,18 @@ export const handleGetSimilarPosts = async (
 				if (!post) {
 					return createErrorResponse(
 						handlerType,
-						404,
+						HttpStatus.NotFound,
 						`A post with the id: ${postId} does not exist`,
 					);
 				}
 
 				const firstUrl = post.imageUrls[0];
 				if (!firstUrl) {
-					return createErrorResponse(handlerType, 400, 'That post has no images to search from');
+					return createErrorResponse(
+						handlerType,
+						HttpStatus.BadRequest,
+						'That post has no images to search from',
+					);
 				}
 
 				mlRequest = {
@@ -112,7 +117,7 @@ export const handleGetSimilarPosts = async (
 				if (!parsed) {
 					return createErrorResponse(
 						handlerType,
-						400,
+						HttpStatus.BadRequest,
 						'The provided image file was not in the correct base64 data URL format',
 					);
 				}
@@ -128,7 +133,7 @@ export const handleGetSimilarPosts = async (
 			} else {
 				return createErrorResponse(
 					handlerType,
-					400,
+					HttpStatus.BadRequest,
 					'You must provide either an image file, an image url or a post id to get similar posts',
 				);
 			}
@@ -138,7 +143,7 @@ export const handleGetSimilarPosts = async (
 			if (!response.ok) {
 				const message = await parseDexbooruMlErrorMessage(response);
 				const clientStatus =
-					response.status >= 400 && response.status < 500 ? response.status : 502;
+					response.status >= 400 && response.status < 500 ? response.status : HttpStatus.BadGateway;
 				return createErrorResponse(handlerType, clientStatus, message);
 			}
 

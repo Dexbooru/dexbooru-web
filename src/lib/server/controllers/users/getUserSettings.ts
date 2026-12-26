@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { NULLABLE_USER } from '#lib/shared/constants/auth.ts';
 import { redirect, type RequestEvent } from '@sveltejs/kit';
 import { findLinkedAccountsFromUserId } from '../../db/actions/linkedAccount';
@@ -21,7 +22,7 @@ export async function handleGetUserSettings(event: RequestEvent): Promise<TSetti
 export async function handleGetUserSettings(event: RequestEvent) {
 	return await validateAndHandleRequest(event, 'page-server-load', {}, async (_) => {
 		if (event.locals.user.id === NULLABLE_USER.id) {
-			redirect(302, '/');
+			redirect(HttpStatus.Found, '/');
 		}
 
 		const [linkedAccounts, user] = await Promise.all([

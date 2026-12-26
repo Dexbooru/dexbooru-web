@@ -55,6 +55,7 @@ export type TMediaUploadJob = {
 	attemptId: string;
 	resourceType: TMediaUploadResourceType;
 	isNsfw: boolean;
+	requestId?: string;
 	images: TMediaUploadItem[];
 };
 

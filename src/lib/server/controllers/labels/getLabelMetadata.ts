@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import { findArtistMetadata } from '../../db/actions/artist';
 import { findTagMetadata } from '../../db/actions/tag';
@@ -23,7 +24,7 @@ export const handleGetLabelMetadata = async (event: RequestEvent, labelType: 'ta
 				if (!labelResource) {
 					return createErrorResponse(
 						'api-route',
-						404,
+						HttpStatus.NotFound,
 						`The ${labelType} called ${name} does not exist!`,
 					);
 				}
@@ -38,7 +39,7 @@ export const handleGetLabelMetadata = async (event: RequestEvent, labelType: 'ta
 
 				return createErrorResponse(
 					'api-route',
-					500,
+					HttpStatus.InternalServerError,
 					`An unexpected error occurred while fetching the ${labelType} called ${name}.`,
 				);
 			}

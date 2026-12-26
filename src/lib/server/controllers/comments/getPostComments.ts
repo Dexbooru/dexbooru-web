@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { getApplicationConfiguration } from '#lib/server/applicationConfiguration/index.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import { PUBLIC_COMMENT_SELECTORS } from '../../constants/comments';
@@ -23,7 +24,7 @@ export const handleGetPostComments = async (event: RequestEvent) => {
 			if (!post) {
 				return createErrorResponse(
 					'api-route',
-					404,
+					HttpStatus.NotFound,
 					`A post with the id: ${postId} does not exist`,
 				);
 			}
@@ -42,7 +43,7 @@ export const handleGetPostComments = async (event: RequestEvent) => {
 
 			return createErrorResponse(
 				'api-route',
-				500,
+				HttpStatus.InternalServerError,
 				'An unexpected error occurred while fetching the comments',
 			);
 		}

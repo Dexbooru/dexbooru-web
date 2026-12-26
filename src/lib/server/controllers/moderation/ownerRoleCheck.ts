@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import { findUserById } from '../../db/actions/user';
 import { createErrorResponse } from '../../helpers/controllers';
@@ -9,10 +10,14 @@ export const handleOwnerRoleCheck = async (
 ) => {
 	const user = await findUserById(event.locals.user.id, { role: true });
 	if (!user) {
-		return createErrorResponse(handlerType, 404, 'This user does not exist.');
+		return createErrorResponse(handlerType, HttpStatus.NotFound, 'This user does not exist.');
 	}
 
 	if (user.role !== 'OWNER') {
-		return createErrorResponse(handlerType, 403, 'This action is restricted to the site owner.');
+		return createErrorResponse(
+			handlerType,
+			HttpStatus.Forbidden,
+			'This action is restricted to the site owner.',
+		);
 	}
 };

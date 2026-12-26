@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { emitUploadFailure, emitUploadProgress } from '#lib/server/events/uploadStatus.ts';
 import { ORIGINAL_IMAGE_SUFFIX } from '#lib/shared/constants/images.ts';
 import { isRedirect, redirect, type RequestEvent } from '@sveltejs/kit';
@@ -55,7 +56,7 @@ export function createCreatePostHandler(strategy: TCreatePostStrategy) {
 					if (!authorCheck.ok) {
 						return createErrorResponse(
 							handlerType,
-							403,
+							HttpStatus.Forbidden,
 							authorCheck.reason,
 							createPostFormErrorData(errorData, authorCheck.reason),
 						);
@@ -107,10 +108,15 @@ export function createCreatePostHandler(strategy: TCreatePostStrategy) {
 							logger.info('Cleaning up uploaded images due to duplicates', { uploadId });
 							void strategy.deleteUploadedImages(newPostMediaUrls);
 						}
-						return createErrorResponse(handlerType, 409, strategy.messages.duplicatesDetected, {
-							...errorData,
-							duplicatePosts,
-						});
+						return createErrorResponse(
+							handlerType,
+							HttpStatus.Conflict,
+							strategy.messages.duplicatesDetected,
+							{
+								...errorData,
+								duplicatePosts,
+							},
+						);
 					}
 
 					if (uploadId) {
@@ -168,10 +174,15 @@ export function createCreatePostHandler(strategy: TCreatePostStrategy) {
 							uploadId,
 							postId: newPostId,
 						});
-						redirect(302, strategy.getFormRedirectPath(newPost.id));
+						redirect(HttpStatus.Found, strategy.getFormRedirectPath(newPost.id));
 					}
 
-					return createSuccessResponse(handlerType, strategy.messages.success, { newPost }, 201);
+					return createSuccessResponse(
+						handlerType,
+						strategy.messages.success,
+						{ newPost },
+						HttpStatus.Created,
+					);
 				} catch (error) {
 					if (isRedirect(error)) throw error;
 
@@ -212,7 +223,7 @@ export function createCreatePostHandler(strategy: TCreatePostStrategy) {
 
 					return createErrorResponse(
 						handlerType,
-						mediaRejected ? 400 : 500,
+						mediaRejected ? HttpStatus.BadRequest : HttpStatus.InternalServerError,
 						userMessage,
 						createPostFormErrorData(errorData, userMessage),
 					);

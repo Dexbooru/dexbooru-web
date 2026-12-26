@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import type { Artist } from '#generated/prisma/client.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import { z } from 'zod';
@@ -31,7 +32,7 @@ export const handleUpdateLabelMetadata = async (
 				if (!labelResource) {
 					return createErrorResponse(
 						'api-route',
-						404,
+						HttpStatus.NotFound,
 						`The ${labelType} called ${name} does not exist!`,
 					);
 				}
@@ -42,14 +43,14 @@ export const handleUpdateLabelMetadata = async (
 					if (uniqueSocialMediaLinks.length !== socialMediaLinks.length) {
 						return createErrorResponse(
 							'api-route',
-							400,
+							HttpStatus.BadRequest,
 							'The social media links for an artist must be unique!',
 						);
 					}
 					if (socialMediaLinks.some((link) => currentSocialMediaLinks.includes(link))) {
 						return createErrorResponse(
 							'api-route',
-							400,
+							HttpStatus.BadRequest,
 							'The artist already has some of the social media links you provided!',
 						);
 					}
@@ -69,7 +70,7 @@ export const handleUpdateLabelMetadata = async (
 
 				return createErrorResponse(
 					'api-route',
-					500,
+					HttpStatus.InternalServerError,
 					`An unexpected error occurred while updating the ${labelType} called ${name}.`,
 				);
 			}

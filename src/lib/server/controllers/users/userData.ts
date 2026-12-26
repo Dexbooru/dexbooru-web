@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { NULLABLE_USER } from '#lib/shared/constants/auth.ts';
 import { UUID_REGEX } from '#lib/shared/constants/search.ts';
 import type { LinkedUserAccount } from '#generated/prisma/client.ts';
@@ -33,7 +34,7 @@ export const handleGetSelfData = async (event: RequestEvent) => {
 				if (!user) {
 					return createErrorResponse(
 						'api-route',
-						404,
+						HttpStatus.NotFound,
 						`A user with the id: ${event.locals.user.id} does not exist`,
 					);
 				}
@@ -44,7 +45,7 @@ export const handleGetSelfData = async (event: RequestEvent) => {
 
 				return createErrorResponse(
 					'api-route',
-					500,
+					HttpStatus.InternalServerError,
 					'An unexpected error occured while trying to fetch the user data',
 				);
 			}
@@ -81,7 +82,7 @@ export async function handleGetUser(event: RequestEvent, handlerType: TControlle
 			if (!targetUser) {
 				const errorResponse = createErrorResponse(
 					handlerType,
-					404,
+					HttpStatus.NotFound,
 					`A user named ${targetUsername} does not exist!`,
 				);
 				if (handlerType === 'page-server-load') throw errorResponse;
@@ -134,7 +135,7 @@ export async function handleGetUser(event: RequestEvent, handlerType: TControlle
 
 			return createErrorResponse(
 				handlerType,
-				500,
+				HttpStatus.InternalServerError,
 				'An unexpected error occured while trying to fetch the user profile details',
 			);
 		}

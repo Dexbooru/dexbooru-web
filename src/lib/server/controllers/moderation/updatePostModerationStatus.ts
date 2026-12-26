@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { isModerationRole } from '#lib/shared/helpers/auth/role.ts';
 import { updatePost } from '../../db/actions/post';
 import { findUserById } from '../../db/actions/user';
@@ -25,19 +26,19 @@ export const handleUpdatePostModerationStatus = async (event: RequestEvent) => {
 			try {
 				const user = await findUserById(event.locals.user.id, { role: true });
 				if (!user) {
-					return createErrorResponse('api-route', 404, 'This user does not exist.');
+					return createErrorResponse('api-route', HttpStatus.NotFound, 'This user does not exist.');
 				}
 				if (!isModerationRole(user.role)) {
 					return createErrorResponse(
 						'api-route',
-						403,
+						HttpStatus.Forbidden,
 						'You do not have permission to update post moderation status.',
 					);
 				}
 				if (status === 'PENDING' && user.role !== 'OWNER') {
 					return createErrorResponse(
 						'api-route',
-						403,
+						HttpStatus.Forbidden,
 						'Only the site owner can set a post back to pending moderation.',
 					);
 				}
@@ -58,7 +59,7 @@ export const handleUpdatePostModerationStatus = async (event: RequestEvent) => {
 
 				return createErrorResponse(
 					'api-route',
-					500,
+					HttpStatus.InternalServerError,
 					'An error occurred while updating post moderation status.',
 				);
 			}

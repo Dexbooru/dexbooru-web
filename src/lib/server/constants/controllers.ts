@@ -15,5 +15,3 @@ export const VALID_APPLICATION_REQUEST_TYPES = [
 	'application/json',
 	'application/text',
 ];
-
-export const VALID_REQUEST_EVENT_KEYS = ['locals', 'params', 'getClientAddress', 'request', 'url'];

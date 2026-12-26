@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { findPostById, deletePostById } from '../../db/actions/post';
 import {
 	createErrorResponse,
@@ -44,7 +45,7 @@ export const handleDeletePost = async (event: RequestEvent) => {
 				if (!post) {
 					return createErrorResponse(
 						'api-route',
-						404,
+						HttpStatus.NotFound,
 						`A post with the following id: ${postId} does not exist`,
 					);
 				}
@@ -54,7 +55,7 @@ export const handleDeletePost = async (event: RequestEvent) => {
 				if (!isAuthor && !isModerator) {
 					return createErrorResponse(
 						'api-route',
-						403,
+						HttpStatus.Forbidden,
 						'You are not authorized to delete this post, as you are not the author or a moderator',
 					);
 				}
@@ -80,7 +81,11 @@ export const handleDeletePost = async (event: RequestEvent) => {
 			} catch (error) {
 				logger.error(error);
 
-				return createErrorResponse('api-route', 500, 'An error occurred while deleting the post');
+				return createErrorResponse(
+					'api-route',
+					HttpStatus.InternalServerError,
+					'An error occurred while deleting the post',
+				);
 			}
 		},
 		true,

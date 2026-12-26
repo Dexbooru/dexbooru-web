@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import type { UserAuthenticationSource } from '#generated/prisma/client.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import {
@@ -57,7 +58,7 @@ export const handleUpdateLinkedAccounts = async (
 
 				return createErrorResponse(
 					handlerType,
-					500,
+					HttpStatus.InternalServerError,
 					'An unexpected error occurred while updating linked accounts',
 				);
 			}

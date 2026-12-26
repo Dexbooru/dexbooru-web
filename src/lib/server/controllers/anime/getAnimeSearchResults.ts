@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import { JikanApi } from '../../helpers/jikan';
 import {
@@ -36,7 +37,7 @@ export const handleGetAnimeSearchResults = async (
 			const errorMessage = (error as Error).message;
 			return createErrorResponse(
 				handlerType,
-				500,
+				HttpStatus.InternalServerError,
 				`An unexpected error occurred while fetching anime results: ${errorMessage}`,
 			);
 		}

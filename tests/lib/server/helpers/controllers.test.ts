@@ -21,7 +21,6 @@ mockControllerHelpers.createSuccessResponse.mockImplementation(realCreateSuccess
 
 import type { TRequestSchema } from '#lib/server/types/controllers.ts';
 import {
-	isRequestEvent,
 	populateAuthenticatedUser,
 	validateAndHandleRequest,
 	createErrorResponse,
@@ -71,38 +70,6 @@ describe('controllers', () => {
 		);
 		mockControllerHelpers.createErrorResponse.mockImplementation(actual.createErrorResponse);
 		mockControllerHelpers.createSuccessResponse.mockImplementation(actual.createSuccessResponse);
-	});
-
-	describe('isRequestEvent', () => {
-		it('returns false for null', () => {
-			expect(isRequestEvent(null)).toBe(false);
-		});
-
-		it('returns false for undefined', () => {
-			expect(isRequestEvent(undefined)).toBe(false);
-		});
-
-		it('returns false for non-objects', () => {
-			expect(isRequestEvent('string')).toBe(false);
-			expect(isRequestEvent(42)).toBe(false);
-		});
-
-		it('returns false when required keys are missing', () => {
-			expect(isRequestEvent({})).toBe(false);
-			expect(isRequestEvent({ locals: {} })).toBe(false);
-			expect(isRequestEvent({ locals: {}, params: {} })).toBe(false);
-		});
-
-		it('returns true for object with all valid keys', () => {
-			const validEvent = {
-				locals: {},
-				params: {},
-				getClientAddress: () => '',
-				request: new Request('http://localhost'),
-				url: new URL('http://localhost'),
-			};
-			expect(isRequestEvent(validEvent)).toBe(true);
-		});
 	});
 
 	describe('populateAuthenticatedUser', () => {

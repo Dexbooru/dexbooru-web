@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { findCollectionById } from '../../db/actions/collection';
 import { findPostById } from '../../db/actions/post';
 import { findUserById } from '../../db/actions/user';
@@ -30,7 +31,7 @@ export const handleGetOwnerResourceModerationStatus = async (event: RequestEvent
 						'REJECTED',
 					]);
 					if (!post) {
-						return createErrorResponse('api-route', 404, 'Post not found.');
+						return createErrorResponse('api-route', HttpStatus.NotFound, 'Post not found.');
 					}
 					return createSuccessResponse('api-route', 'Moderation status loaded.', {
 						moderationStatus: post.moderationStatus,
@@ -40,7 +41,7 @@ export const handleGetOwnerResourceModerationStatus = async (event: RequestEvent
 				if (resourceType === 'user') {
 					const targetUser = await findUserById(resourceId, { moderationStatus: true });
 					if (!targetUser) {
-						return createErrorResponse('api-route', 404, 'User not found.');
+						return createErrorResponse('api-route', HttpStatus.NotFound, 'User not found.');
 					}
 					return createSuccessResponse('api-route', 'Moderation status loaded.', {
 						moderationStatus: targetUser.moderationStatus,
@@ -49,7 +50,7 @@ export const handleGetOwnerResourceModerationStatus = async (event: RequestEvent
 
 				const collection = await findCollectionById(resourceId, { moderationStatus: true });
 				if (!collection) {
-					return createErrorResponse('api-route', 404, 'Collection not found.');
+					return createErrorResponse('api-route', HttpStatus.NotFound, 'Collection not found.');
 				}
 				return createSuccessResponse('api-route', 'Moderation status loaded.', {
 					moderationStatus: collection.moderationStatus,
@@ -59,7 +60,7 @@ export const handleGetOwnerResourceModerationStatus = async (event: RequestEvent
 
 				return createErrorResponse(
 					'api-route',
-					500,
+					HttpStatus.InternalServerError,
 					'An error occurred while loading moderation status.',
 				);
 			}

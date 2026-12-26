@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import type { TPostCollection } from '#lib/shared/types/collections.ts';
 import { isHttpError, type RequestEvent } from '@sveltejs/kit';
 import { PUBLIC_POST_COLLECTION_SELECTORS } from '../../constants/collections';
@@ -69,7 +70,7 @@ export async function handleGetCollection(
 			if (isNotFound(result)) {
 				return createErrorResponse(
 					handlerType,
-					404,
+					HttpStatus.NotFound,
 					`A collection with the id: ${collectionId} does not exist`,
 				);
 			}
@@ -82,7 +83,7 @@ export async function handleGetCollection(
 
 			return createErrorResponse(
 				handlerType,
-				500,
+				HttpStatus.InternalServerError,
 				'An unexpected error occured while fetching the collection',
 			);
 		}

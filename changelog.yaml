@@ -1,5 +1,22 @@
 repositoryUrl: https://github.com/Dexbooru/dexbooru-web
 releases:
+  - version: 1.1.1
+    date: 2026-12-26
+    title: 'Safer, Structured Logs'
+    summary: 'Server logs no longer record secrets from request URLs, and are easier to search and trace.'
+    entries:
+      - category: security
+        audience: admin
+        description: 'Server logs no longer record tokens and other secrets from request URLs. Delete older logs, or restrict access to them.'
+        commit: 1401f68f
+      - category: fix
+        audience: admin
+        description: 'Error logs now always include the error message, stack trace and cause.'
+        commit: 1401f68f
+      - category: patch
+        audience: admin
+        description: 'Logs are now one JSON object per line when NODE_ENV is production, with the status, duration and request ID of each request. The ID is also returned in the X-Request-Id header. Set LOG_LEVEL to change verbosity.'
+        commit: 1401f68f
   - version: 1.1.0
     date: '2026-12-25'
     title: 'Video Uploads'
