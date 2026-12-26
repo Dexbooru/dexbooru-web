@@ -1,3 +1,6 @@
+export const FFMPEG_COMMAND = 'ffmpeg';
+export const FFPROBE_COMMAND = 'ffprobe';
+
 export const VIDEO_PROBE_TIMEOUT_MS = 15_000;
 export const VIDEO_POSTER_TIMEOUT_MS = 60_000;
 export const VIDEO_TRANSCODE_TIMEOUT_MS = 240_000;

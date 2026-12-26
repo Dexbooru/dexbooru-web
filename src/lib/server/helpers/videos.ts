@@ -4,6 +4,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 import {
+	FFMPEG_COMMAND,
+	FFPROBE_COMMAND,
 	VIDEO_AUDIO_BITRATE,
 	VIDEO_BEST_CRF,
 	VIDEO_DURATION_TOLERANCE_SECONDS,
@@ -162,7 +164,7 @@ const isMissingBinaryError = (error: unknown) =>
 const probeMedia = async (inputPath: string): Promise<TMediaProbe> => {
 	try {
 		const { stdout } = await execFileAsync(
-			'ffprobe',
+			FFPROBE_COMMAND,
 			[
 				'-v',
 				'error',
@@ -197,11 +199,11 @@ export const processVideo = async (
 		const probe = await probeMedia(inputPath);
 		assertMediaAcceptable(probe, options.maximumDurationSeconds);
 
-		await execFileAsync('ffmpeg', buildTranscodeArgs(inputPath, outputPath, probe, options), {
+		await execFileAsync(FFMPEG_COMMAND, buildTranscodeArgs(inputPath, outputPath, probe, options), {
 			timeout: VIDEO_TRANSCODE_TIMEOUT_MS,
 			killSignal: 'SIGKILL',
 		});
-		await execFileAsync('ffmpeg', buildPosterArgs(outputPath, posterPath), {
+		await execFileAsync(FFMPEG_COMMAND, buildPosterArgs(outputPath, posterPath), {
 			timeout: VIDEO_POSTER_TIMEOUT_MS,
 			killSignal: 'SIGKILL',
 		});
@@ -216,8 +218,8 @@ export const processVideo = async (
 export const areVideoToolsAvailable = async (): Promise<boolean> => {
 	try {
 		await Promise.all(
-			['ffmpeg', 'ffprobe'].map((binary) =>
-				execFileAsync(binary, ['-version'], { timeout: VIDEO_PROBE_TIMEOUT_MS }),
+			[FFMPEG_COMMAND, FFPROBE_COMMAND].map((command) =>
+				execFileAsync(command, ['-version'], { timeout: VIDEO_PROBE_TIMEOUT_MS }),
 			),
 		);
 		return true;

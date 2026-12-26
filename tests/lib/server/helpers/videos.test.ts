@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import sharp from 'sharp';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { FFMPEG_COMMAND, FFPROBE_COMMAND } from '#lib/server/constants/videos.ts';
 import {
 	assertMediaAcceptable,
 	buildTranscodeArgs,
@@ -91,8 +92,8 @@ describe('buildTranscodeArgs', () => {
 	});
 });
 
-const hasFfmpeg = ['ffmpeg', 'ffprobe'].every(
-	(binary) => spawnSync(binary, ['-version']).status === 0,
+const hasFfmpeg = [FFMPEG_COMMAND, FFPROBE_COMMAND].every(
+	(command) => spawnSync(command, ['-version']).status === 0,
 );
 
 describe.skipIf(!hasFfmpeg)('processVideo with ffmpeg', () => {
@@ -100,7 +101,7 @@ describe.skipIf(!hasFfmpeg)('processVideo with ffmpeg', () => {
 
 	const generate = (name: string, args: string[]) => {
 		const path = join(directory, name);
-		execFileSync('ffmpeg', ['-loglevel', 'error', '-y', ...args, path]);
+		execFileSync(FFMPEG_COMMAND, ['-loglevel', 'error', '-y', ...args, path]);
 		return readFileSync(path);
 	};
 
@@ -108,7 +109,7 @@ describe.skipIf(!hasFfmpeg)('processVideo with ffmpeg', () => {
 		const path = join(directory, 'inspect.mp4');
 		writeFileSync(path, buffer);
 		return JSON.parse(
-			execFileSync('ffprobe', [
+			execFileSync(FFPROBE_COMMAND, [
 				...['-v', 'error', '-show_streams', '-show_format', '-of', 'json'],
 				path,
 			]).toString(),
