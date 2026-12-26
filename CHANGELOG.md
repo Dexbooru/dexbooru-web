@@ -4,13 +4,30 @@
 
 All notable changes to Dexbooru Web are documented here. This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-25 — Video Uploads
+
+Posts can now include MP4 videos, with size, length and compression controlled by the instance owner.
+
+### Features
+
+- Added MP4 video uploads to posts. Videos are compressed automatically and can be played on the post page. ([`09aba08`](https://github.com/Dexbooru/dexbooru-web/commit/09aba08))
+- **[Admin]** Added instance settings for maximum video size, maximum video length, and video and image compression quality. ([`09aba08`](https://github.com/Dexbooru/dexbooru-web/commit/09aba08))
+
+### Bug Fixes
+
+- Fixed remaining images showing the wrong dimensions after an image was removed from a post. ([`09aba08`](https://github.com/Dexbooru/dexbooru-web/commit/09aba08))
+
+### Patches & Improvements
+
+- **[Admin]** Video uploads require ffmpeg on the server (included in the Docker image), a database migration, and a BODY\_SIZE\_LIMIT large enough for a whole post. ([`09aba08`](https://github.com/Dexbooru/dexbooru-web/commit/09aba08))
+
 ## [1.0.1] - 2026-12-25 — Post Editing Security Fix
 
 Security patch for post editing, plus dependency upgrades.
 
 ### Security
 
-- Post edits can now only delete images that belong to the post being edited. ([`2c5a85b`](https://github.com/Dexbooru/dexbooru-web/commit/2c5a85b)) ([#37](https://github.com/Dexbooru/dexbooru-web/pull/37))
+- Post edits can now only delete images that belong to the post being edited. ([`7db8eac`](https://github.com/Dexbooru/dexbooru-web/commit/7db8eac)) ([#37](https://github.com/Dexbooru/dexbooru-web/pull/37))
 
 ### Patches & Improvements
 
