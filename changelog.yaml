@@ -21,6 +21,10 @@ releases:
         audience: all
         description: 'Fixed remaining images showing the wrong dimensions after an image was removed from a post.'
         commit: 09aba08
+      - category: fix
+        audience: all
+        description: 'Fixed post edits and deletions that could leave posts pointing at missing files when something failed partway.'
+        commit: 8fecb3c
   - version: 1.0.1
     date: '2026-12-25'
     title: 'Post Editing Security Fix'

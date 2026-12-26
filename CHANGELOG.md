@@ -16,6 +16,7 @@ Posts can now include MP4 videos on instances that turn on video uploads, with l
 ### Bug Fixes
 
 - Fixed remaining images showing the wrong dimensions after an image was removed from a post. ([`09aba08`](https://github.com/Dexbooru/dexbooru-web/commit/09aba08))
+- Fixed post edits and deletions that could leave posts pointing at missing files when something failed partway. ([`8fecb3c`](https://github.com/Dexbooru/dexbooru-web/commit/8fecb3c))
 
 ### Patches & Improvements
 
