@@ -54,6 +54,42 @@ export const INSTANCE_CONFIGURATION_SECTIONS: TSection[] = [
 				label: 'Maximum collection thumbnail size (MB)',
 				step: 0.1,
 			},
+			{
+				key: 'imageCompressionQuality',
+				label: 'Image compression quality (1-100)',
+				max: 100,
+				description:
+					'Lower values produce smaller files. 100 stores images losslessly. Applies to new uploads only.',
+			},
+		],
+	},
+	{
+		name: 'Videos',
+		fields: [
+			{
+				key: 'allowVideoUploads',
+				label: 'Allow video uploads',
+				inputType: 'boolean',
+				description:
+					'Requires ffmpeg and ffprobe on the server, which will not start without them while this is on.',
+			},
+			{
+				key: 'maximumVideoUploadSizeMb',
+				label: 'Maximum video upload size (MB)',
+				step: 0.1,
+				description:
+					'Applies per file, before compression. The server BODY_SIZE_LIMIT must be large enough for a whole post.',
+			},
+			{
+				key: 'maximumVideoDurationSeconds',
+				label: 'Maximum video length (seconds)',
+			},
+			{
+				key: 'videoCompressionQuality',
+				label: 'Video compression quality (1-100)',
+				max: 100,
+				description: 'Lower values produce smaller files. Applies to new uploads only.',
+			},
 		],
 	},
 	{

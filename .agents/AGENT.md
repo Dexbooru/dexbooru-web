@@ -28,6 +28,7 @@ Canonical instructions for AI agents working in this repository. Refresh this fi
 - Node.js ≥20
 - pnpm (`packageManager` in `package.json`)
 - Docker + Docker Compose
+- `ffmpeg` + `ffprobe` on `PATH` (only when `allowVideoUploads` is on; preflight fails without them)
 - `.env` at repo root (see `.env.example` and `README.md`)
 
 ### Core commands

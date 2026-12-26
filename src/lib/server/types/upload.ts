@@ -13,6 +13,7 @@ export type TMediaUploadResult = {
 	imageWidths: number[];
 	imageHeights: number[];
 	imageHashes: string[];
+	videoUrls?: string[];
 };
 
 /** @deprecated Prefer {@link TMediaUploadResult}; kept for createPost field mapping. */
@@ -21,10 +22,12 @@ export type TUploadCompletedResult = {
 	postImageWidths: number[];
 	postImageHeights: number[];
 	postImageHashes: string[];
+	postVideoUrls: string[];
 };
 
 export type TUploadCompletedEvent = {
 	uploadId: string;
+	attemptId: string;
 	kind: 'completed';
 	message: string;
 	result: TMediaUploadResult;
@@ -32,6 +35,7 @@ export type TUploadCompletedEvent = {
 
 export type TUploadFailedEvent = {
 	uploadId: string;
+	attemptId?: string;
 	kind: 'failed';
 	message: string;
 	errorCode?: string;
@@ -48,6 +52,7 @@ export type TMediaUploadItem = {
 
 export type TMediaUploadJob = {
 	uploadId: string;
+	attemptId: string;
 	resourceType: TMediaUploadResourceType;
 	isNsfw: boolean;
 	images: TMediaUploadItem[];
@@ -60,4 +65,5 @@ export const toPostUploadCompletedResult = (
 	postImageWidths: result.imageWidths,
 	postImageHeights: result.imageHeights,
 	postImageHashes: result.imageHashes,
+	postVideoUrls: result.videoUrls ?? [],
 });

@@ -1,6 +1,8 @@
 import { building } from '$app/env';
+import { loadApplicationConfiguration } from '../applicationConfiguration/load';
 import { assertS3BucketsReachable } from '../aws/actions/s3';
 import { assertChangelogReady } from '../changelog/load';
+import { assertVideoToolsAvailable } from '../helpers/videos';
 import logger from '../logging/logger';
 import { assertWorkerModulesReady } from '../workers/workerModules';
 
@@ -23,5 +25,7 @@ export const runStartupPreflightChecks = async (): Promise<void> => {
 	await assertS3BucketsReachable();
 	await assertWorkerModulesReady();
 	assertChangelogReady();
+	const { allowVideoUploads } = await loadApplicationConfiguration();
+	if (allowVideoUploads) await assertVideoToolsAvailable();
 	logger.info('Startup preflight checks passed');
 };

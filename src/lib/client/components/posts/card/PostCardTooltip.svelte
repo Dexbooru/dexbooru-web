@@ -18,7 +18,7 @@
 	let placement: TooltipPlacement = $state('right');
 </script>
 
-<div id={tooltipId} class="h-full w-full" role="group">
+<div id={tooltipId} class="relative h-full w-full" role="group">
 	{@render children()}
 </div>
 <Tooltip

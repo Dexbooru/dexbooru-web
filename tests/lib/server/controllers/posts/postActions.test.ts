@@ -10,7 +10,7 @@ import {
 	mockSessionHelpers,
 } from '../../../../mocks';
 import type { RequestEvent } from '@sveltejs/kit';
-import type { Prisma } from '#generated/prisma/client.ts';
+import { Prisma } from '#generated/prisma/client.ts';
 
 type TPostWithAuthor = Prisma.PostGetPayload<{
 	select: { id: true; imageUrls: true; author: { select: { id: true } } };
@@ -199,6 +199,7 @@ describe('post action controllers', () => {
 			expect(mockPostActions.updatePost).toHaveBeenCalledWith(
 				'p1',
 				expect.objectContaining({ description: 'new' }),
+				[],
 			);
 			expect(mockControllerHelpers.createSuccessResponse).toHaveBeenCalled();
 		});
@@ -251,6 +252,126 @@ describe('post action controllers', () => {
 			expect(mockPostActions.updatePost).toHaveBeenCalledWith(
 				'p1',
 				expect.objectContaining({ imageUrls: ['https://cdn/posts/own_preview'] }),
+				['https://cdn/posts/own_original', 'https://cdn/posts/own_preview'],
+			);
+		});
+	});
+
+	describe('posts with videos', () => {
+		const post = {
+			id: 'p1',
+			authorId: 'u1',
+			author: { id: 'u1' },
+			description: 'old',
+			imageUrls: ['a_original', 'a_preview', 'b_original', 'b_preview'],
+			imageWidths: [1, 2, 3, 4],
+			imageHeights: [5, 6, 7, 8],
+			videoUrls: ['a_video', 'b_video'],
+		};
+
+		it('deletes the video files along with the post', async () => {
+			mockPostActions.findPostById.mockResolvedValue(post);
+			mockControllerHelpers.validateAndHandleRequest.mockImplementation(
+				async (_event, _handlerType, _schema, callback) =>
+					callback({ pathParams: { postId: 'p1' } }),
+			);
+
+			await handleDeletePost(mockEvent);
+
+			expect(mockS3Actions.deleteBatchFromBucket).toHaveBeenCalledWith(expect.any(String), [
+				...post.imageUrls,
+				...post.videoUrls,
+			]);
+		});
+
+		it('keeps the post when its files cannot be deleted, so it can be retried', async () => {
+			mockPostActions.findPostById.mockResolvedValue(post);
+			mockS3Actions.deleteBatchFromBucket.mockRejectedValueOnce(new Error('s3 down'));
+			mockControllerHelpers.validateAndHandleRequest.mockImplementation(
+				async (_event, _handlerType, _schema, callback) =>
+					callback({ pathParams: { postId: 'p1' } }),
+			);
+
+			await handleDeletePost(mockEvent);
+
+			expect(mockPostActions.deletePostById).not.toHaveBeenCalled();
+			expect(mockControllerHelpers.createErrorResponse).toHaveBeenCalledWith(
+				'api-route',
+				500,
+				expect.any(String),
+			);
+		});
+
+		const removeFirstVideo = async () => {
+			mockPostActions.findPostById.mockResolvedValue(post);
+			mockControllerHelpers.validateAndHandleRequest.mockImplementation(
+				async (_event, _handlerType, _schema, callback) =>
+					callback({
+						pathParams: { postId: 'p1' },
+						body: { deletionPostImageUrls: ['a_original', 'a_preview'] },
+					}),
+			);
+			await handleUpdatePost(mockEvent);
+		};
+
+		it.each([
+			['the database fails', new Error('db down'), 500],
+			[
+				'the post changed in the meantime',
+				new Prisma.PrismaClientKnownRequestError('stale', { code: 'P2025', clientVersion: '7' }),
+				409,
+			],
+		])('deletes no files when %s', async (_label, error, status) => {
+			mockPostActions.updatePost.mockRejectedValueOnce(error);
+
+			await removeFirstVideo();
+
+			expect(mockS3Actions.deleteBatchFromBucket).not.toHaveBeenCalled();
+			expect(mockControllerHelpers.createErrorResponse).toHaveBeenCalledWith(
+				'api-route',
+				status,
+				expect.any(String),
+			);
+		});
+
+		it('still saves the edit when removing the old files fails', async () => {
+			mockS3Actions.deleteBatchFromBucket.mockRejectedValueOnce(new Error('s3 down'));
+
+			await removeFirstVideo();
+
+			expect(mockPostActions.updatePost).toHaveBeenCalled();
+			expect(mockControllerHelpers.createSuccessResponse).toHaveBeenCalled();
+		});
+
+		it('removes a video with its poster and keeps the remaining dimensions aligned', async () => {
+			mockPostActions.findPostById.mockResolvedValue(post);
+			mockS3Actions.deleteBatchFromBucket.mockImplementation(async (_bucket, urls: string[]) =>
+				urls.map(() => ({ $metadata: { httpStatusCode: 204 } })),
+			);
+			mockControllerHelpers.validateAndHandleRequest.mockImplementation(
+				async (_event, _handlerType, _schema, callback) =>
+					callback({
+						pathParams: { postId: 'p1' },
+						body: { deletionPostImageUrls: ['a_original', 'a_preview'] },
+					}),
+			);
+
+			await handleUpdatePost(mockEvent);
+
+			expect(mockS3Actions.deleteBatchFromBucket).toHaveBeenCalledWith(expect.any(String), [
+				'a_original',
+				'a_preview',
+				'a_video',
+			]);
+			expect(mockPostActions.updatePost).toHaveBeenCalledWith(
+				'p1',
+				expect.objectContaining({
+					imageUrls: ['b_original', 'b_preview'],
+					imageWidths: [3, 4],
+					imageHeights: [7, 8],
+					videoUrls: ['b_video'],
+				}),
+				post.imageUrls,
 			);
 		});
 	});

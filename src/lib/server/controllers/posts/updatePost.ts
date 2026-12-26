@@ -1,3 +1,4 @@
+import { Prisma } from '#generated/prisma/client.ts';
 import { findPostById, updatePost } from '../../db/actions/post';
 import {
 	createErrorResponse,
@@ -7,6 +8,7 @@ import {
 import { deleteBatchFromBucket } from '../../aws/actions/s3';
 import { AWS_POST_PICTURE_BUCKET_NAME } from '../../constants/aws';
 import { getApplicationConfiguration } from '#lib/server/applicationConfiguration/index.ts';
+import { getMediaGroupId } from '#lib/shared/helpers/media.ts';
 import { base64ToFile } from '../../helpers/images';
 import { invalidateCacheRemotely } from '../../helpers/sessions';
 import { getCacheKeyForIndividualPost } from '../cache-strategies/posts';
@@ -14,6 +16,18 @@ import { PostUpdateSchema } from '../request-schemas/posts';
 import logger from '../../logging/logger';
 import type { RequestEvent } from '@sveltejs/kit';
 import { uploadPostImages } from './helpers';
+
+const isRecordNotFoundError = (error: unknown) =>
+	error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2025';
+
+const deletePostMedia = async (postId: string, mediaUrls: string[]) => {
+	if (mediaUrls.length === 0) return;
+	try {
+		await deleteBatchFromBucket(AWS_POST_PICTURE_BUCKET_NAME, mediaUrls);
+	} catch (error) {
+		logger.error('Failed to delete post media from storage', { postId, mediaUrls, error });
+	}
+};
 
 export const handleUpdatePost = async (event: RequestEvent) => {
 	return await validateAndHandleRequest(
@@ -37,6 +51,7 @@ export const handleUpdatePost = async (event: RequestEvent) => {
 					imageUrls: true,
 					imageWidths: true,
 					imageHeights: true,
+					videoUrls: true,
 				});
 				if (!currentPost) {
 					return createErrorResponse(
@@ -69,24 +84,26 @@ export const handleUpdatePost = async (event: RequestEvent) => {
 					imageHeights: finalPostImageHeights,
 					imageWidths: finalPostImageWidths,
 				} = currentPost;
+				let finalPostVideoUrls = currentPost.videoUrls ?? [];
+
+				let removedMediaUrls: string[] = [];
+				let addedImageUrls: string[] = [];
 
 				if (deletionPostImageUrls.length > 0) {
-					const deletionResponses = await deleteBatchFromBucket(
-						AWS_POST_PICTURE_BUCKET_NAME,
-						deletionPostImageUrls,
-					);
-					const successfullyDeleted = deletionPostImageUrls.filter(
-						(_, index) => deletionResponses[index]?.$metadata.httpStatusCode === 204,
-					);
+					const deletionSet = new Set(deletionPostImageUrls);
+					const isRetained = (_: unknown, index: number) =>
+						!deletionSet.has(currentPost.imageUrls[index] ?? '');
+					finalPostImageUrls = finalPostImageUrls.filter(isRetained);
+					finalPostImageHeights = finalPostImageHeights.filter(isRetained);
+					finalPostImageWidths = finalPostImageWidths.filter(isRetained);
 
-					const deletionSet = new Set(successfullyDeleted);
-					finalPostImageUrls = finalPostImageUrls.filter((url) => !deletionSet.has(url));
-					finalPostImageHeights = finalPostImageHeights.filter(
-						(_, index) => index < finalPostImageUrls.length,
-					);
-					finalPostImageWidths = finalPostImageWidths.filter(
-						(_, index) => index < finalPostImageUrls.length,
-					);
+					const remainingGroupIds = new Set(finalPostImageUrls.map(getMediaGroupId));
+					const hasPoster = (videoUrl: string) => remainingGroupIds.has(getMediaGroupId(videoUrl));
+					removedMediaUrls = [
+						...deletionSet,
+						...finalPostVideoUrls.filter((videoUrl) => !hasPoster(videoUrl)),
+					];
+					finalPostVideoUrls = finalPostVideoUrls.filter(hasPoster);
 
 					totalImagesInPost = finalPostImageUrls.length;
 				}
@@ -108,6 +125,7 @@ export const handleUpdatePost = async (event: RequestEvent) => {
 						currentPost.isNsfw,
 					);
 
+					addedImageUrls = postImageUrls;
 					finalPostImageUrls = [...finalPostImageUrls, ...postImageUrls];
 					finalPostImageHeights = [...finalPostImageHeights, ...postImageHeights];
 					finalPostImageWidths = [...finalPostImageWidths, ...postImageWidths];
@@ -117,12 +135,32 @@ export const handleUpdatePost = async (event: RequestEvent) => {
 					description !== currentPost.description ||
 					finalPostImageUrls !== currentPost.imageUrls
 				) {
-					const updatedPost = await updatePost(postId, {
-						description,
-						imageUrls: finalPostImageUrls,
-						imageHeights: finalPostImageHeights,
-						imageWidths: finalPostImageWidths,
-					});
+					let updatedPost;
+					try {
+						updatedPost = await updatePost(
+							postId,
+							{
+								description,
+								imageUrls: finalPostImageUrls,
+								imageHeights: finalPostImageHeights,
+								imageWidths: finalPostImageWidths,
+								videoUrls: finalPostVideoUrls,
+							},
+							currentPost.imageUrls,
+						);
+					} catch (error) {
+						await deletePostMedia(postId, addedImageUrls);
+						if (isRecordNotFoundError(error)) {
+							return createErrorResponse(
+								'api-route',
+								409,
+								'This post was changed while you were editing it. Please reload it and try again.',
+							);
+						}
+						throw error;
+					}
+					await deletePostMedia(postId, removedMediaUrls);
+
 					return createSuccessResponse(
 						'api-route',
 						`Successfully updated the post with id: ${postId}`,

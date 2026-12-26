@@ -1,3 +1,4 @@
+import type { WebpOptions } from 'sharp';
 import type { TImageData } from '../types/images';
 import type { TImageTransformPreset } from '../types/upload';
 
@@ -6,6 +7,7 @@ export type TImageTransformWorkerRequest = {
 	buffer: Uint8Array;
 	isNsfw: boolean;
 	preset: TImageTransformPreset;
+	webpOptions: WebpOptions;
 };
 
 export type TImageTransformWorkerResponse =

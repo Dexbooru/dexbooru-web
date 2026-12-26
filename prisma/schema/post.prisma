@@ -35,6 +35,7 @@ model Post {
   imageHashes      String[]                 @default([])
   imageWidths      Int[]
   imageHeights     Int[]
+  videoUrls        String[]                 @default([])
   commentCount     Int                      @default(0)
   comments         Comment[]
   tags             Tag[]

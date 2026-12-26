@@ -5,6 +5,7 @@
 		ORIGINAL_IMAGE_SUFFIX,
 		PREVIEW_IMAGE_SUFFIX,
 	} from '#lib/shared/constants/images.ts';
+	import { findVideoUrlForImage } from '#lib/shared/helpers/media.ts';
 	import type { TPostDetail } from '#lib/shared/types/posts.ts';
 	import Table from 'flowbite-svelte/Table.svelte';
 	import TableBody from 'flowbite-svelte/TableBody.svelte';
@@ -65,11 +66,13 @@
 	);
 
 	const updatedPost = getUpdatedPost();
+	const videoUrls = $derived($updatedPost.videoUrls ?? post.videoUrls ?? []);
 </script>
 
 {#if Object.keys($updatedPost).length > 0 && $updatedPost.imageUrls !== undefined}
 	<ImageCollection
 		imageUrls={getOriginalSizedImageUrls($updatedPost)}
+		videoUrls={$updatedPost.videoUrls}
 		imageDimensions={getOriginalImageDimensions(
 			getPostImageMetadata($updatedPost),
 			getOriginalSizedImageUrls($updatedPost),
@@ -79,13 +82,14 @@
 {:else}
 	<ImageCollection
 		imageUrls={originalSizedImageUrls}
+		videoUrls={post.videoUrls}
 		imageDimensions={originalImageDimensions}
 		imagesAlt={post.description}
 	/>
 {/if}
 
 <p class="text-lg dark:text-white">
-	Total images in post: <span class=" dark:text-gray-400">
+	Total files in post: <span class=" dark:text-gray-400">
 		{Object.keys($updatedPost).length > 0 && $updatedPost.imageUrls !== undefined
 			? getOriginalSizedImageUrls($updatedPost).length
 			: originalSizedImageUrls.length}
@@ -129,6 +133,27 @@
 								</a>
 							</TableBodyCell>
 						</TableBodyRow>
+						{@const videoUrl = imageFileName.includes(ORIGINAL_IMAGE_SUFFIX)
+							? findVideoUrlForImage(imageUrl, videoUrls)
+							: undefined}
+						{#if videoUrl}
+							<TableBodyRow>
+								<TableBodyCell>
+									{videoUrl.split('/').at(-1)}.mp4
+								</TableBodyCell>
+								<TableBodyCell>{imageWidth}</TableBodyCell>
+								<TableBodyCell>{imageHeight}</TableBodyCell>
+								<TableBodyCell>
+									<a
+										target="_blank"
+										href={videoUrl}
+										class="text-primary-600 dark:text-primary-500 font-medium hover:underline"
+									>
+										Download video
+									</a>
+								</TableBodyCell>
+							</TableBodyRow>
+						{/if}
 					{/if}
 				{/each}
 			</TableBody>

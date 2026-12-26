@@ -23,6 +23,7 @@ export const PUBLIC_POST_SELECTORS = {
 	imageUrls: true,
 	imageHeights: true,
 	imageWidths: true,
+	videoUrls: true,
 	likes: true,
 	views: true,
 	commentCount: true,

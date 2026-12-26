@@ -30,6 +30,7 @@ export const APPLICATION_CONFIGURATION_SECTIONS = [
 	'labels',
 	'posts',
 	'images',
+	'videos',
 	'comments',
 	'collections',
 	'auth',

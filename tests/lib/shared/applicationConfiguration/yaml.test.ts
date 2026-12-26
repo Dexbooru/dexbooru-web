@@ -99,4 +99,38 @@ describe('application configuration YAML helpers', () => {
 			}),
 		).toThrow('Expected a boolean, received number');
 	});
+
+	it('supports the videos section and image compression', () => {
+		const flattened = flattenApplicationConfigurationYaml({
+			images: { imageCompressionQuality: 80 },
+			videos: {
+				allowVideoUploads: true,
+				maximumVideoUploadSizeMb: 50,
+				maximumVideoDurationSeconds: 90,
+			},
+		});
+
+		expect(flattened).toEqual({
+			imageCompressionQuality: 80,
+			allowVideoUploads: true,
+			maximumVideoUploadSizeMb: 50,
+			maximumVideoDurationSeconds: 90,
+		});
+		expect(nestApplicationConfiguration(buildDefaultApplicationConfiguration()).videos).toEqual({
+			allowVideoUploads: false,
+			maximumVideoUploadSizeMb: 25,
+			maximumVideoDurationSeconds: 60,
+			videoCompressionQuality: 75,
+		});
+	});
+
+	it.each([
+		{ videos: { maximumVideoDurationSeconds: 0 } },
+		{ videos: { maximumVideoDurationSeconds: 1.5 } },
+		{ videos: { maximumVideoUploadSizeMb: Number.POSITIVE_INFINITY } },
+		{ videos: { videoCompressionQuality: 101 } },
+		{ images: { imageCompressionQuality: Number.NaN } },
+	])('rejects out-of-range media settings: %o', (yaml) => {
+		expect(() => flattenApplicationConfigurationYaml(yaml)).toThrow('Invalid value for');
+	});
 });

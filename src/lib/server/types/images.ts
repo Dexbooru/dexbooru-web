@@ -9,6 +9,7 @@ export type TImageData = {
 		nsfwPreview?: TImageMetadata;
 		preview?: TImageMetadata;
 	};
+	video?: Buffer;
 };
 
 export type TImageMetadata = {

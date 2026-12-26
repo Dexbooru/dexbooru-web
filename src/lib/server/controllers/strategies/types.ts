@@ -109,6 +109,7 @@ export type TCreatePostRecord = {
 	id: string;
 	description: string;
 	imageUrls: string[];
+	videoUrls: string[];
 	createdAt: Date;
 	author?: {
 		id: string;
@@ -162,6 +163,7 @@ export type TCreatePostStrategy = {
 		imageWidths: number[];
 		imageHeights: number[];
 		imageHashes: string[];
+		videoUrls: string[];
 		authorId: string;
 	}) => Promise<TCreatePostRecord>;
 	deletePost: (postId: string) => Promise<unknown>;

@@ -42,7 +42,7 @@ WORKDIR /app
 
 # Coolify post-deploy may invoke pnpm; keep a preinstalled pnpm + bash available.
 # Avoid corepack runtime downloads (permission issues under USER node).
-RUN apk add --no-cache bash \
+RUN apk add --no-cache bash ffmpeg \
 	&& npm install --global pnpm@11.15.0 \
 	&& chown node:node /app
 

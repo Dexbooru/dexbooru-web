@@ -1,7 +1,10 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { mockPrisma } from '../../../mocks';
 import { buildDefaultApplicationConfiguration } from '#lib/shared/applicationConfiguration/index.ts';
+import { assertVideoToolsAvailable } from '#lib/server/helpers/videos.ts';
 import { validateApplicationConfigurationUpdate } from '#lib/server/applicationConfiguration/index.ts';
+
+vi.mock('#lib/server/helpers/videos.ts', () => ({ assertVideoToolsAvailable: vi.fn() }));
 
 describe('validateApplicationConfigurationUpdate', () => {
 	it('rejects invalid min-max auth relationships', async () => {
@@ -80,6 +83,32 @@ describe('validateApplicationConfigurationUpdate', () => {
 				},
 				buildDefaultApplicationConfiguration(),
 			),
+		).resolves.toBeUndefined();
+	});
+
+	it.each(['imageCompressionQuality', 'videoCompressionQuality'] as const)(
+		'keeps %s within 1..100',
+		async (key) => {
+			const current = buildDefaultApplicationConfiguration();
+			await expect(validateApplicationConfigurationUpdate({ [key]: 0 }, current)).rejects.toThrow(
+				`"${key}" must be greater than or equal to 1.`,
+			);
+			await expect(validateApplicationConfigurationUpdate({ [key]: 101 }, current)).rejects.toThrow(
+				`"${key}" must be less than or equal to 100.`,
+			);
+		},
+	);
+
+	it('only allows turning video uploads on when the video tools are available', async () => {
+		const current = buildDefaultApplicationConfiguration();
+		const enabled = { ...current, allowVideoUploads: true };
+		vi.mocked(assertVideoToolsAvailable).mockRejectedValue(new Error('missing tools'));
+
+		await expect(
+			validateApplicationConfigurationUpdate({ allowVideoUploads: true }, current),
+		).rejects.toThrow('missing tools');
+		await expect(
+			validateApplicationConfigurationUpdate({ allowVideoUploads: false }, enabled),
 		).resolves.toBeUndefined();
 	});
 });

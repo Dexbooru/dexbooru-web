@@ -1,5 +1,6 @@
 import { emitUploadProgress } from '#lib/server/events/uploadStatus.ts';
 import { pickSauceNaoPostSource, resolvePostSource } from '#lib/shared/helpers/sauceNao.ts';
+import { isVideoContentType } from '#lib/shared/helpers/media.ts';
 import type { TPostSourceFields, TPostSourceOverrides } from '#lib/shared/types/sauceNao.ts';
 import { deleteBatchFromBucket } from '../../aws/actions/s3';
 import { enqueueBatchUploadedPostImages } from '../../aws/actions/sqs';
@@ -27,6 +28,7 @@ const KNOWN_SOURCE_PROGRESS = 'Saving post source...';
 
 const detectCachedPostSource = async (postPictures: File[]): Promise<TPostSourceFields | null> => {
 	for (const file of postPictures) {
+		if (isVideoContentType(file.type)) continue;
 		const matches = await readCachedSauceNaoMatches(new Uint8Array(await file.arrayBuffer()));
 		const picked = pickSauceNaoPostSource(matches);
 		if (picked) return picked;
@@ -97,6 +99,7 @@ export const createPostStrategy: TCreatePostStrategy = {
 		imageWidths,
 		imageHeights,
 		imageHashes,
+		videoUrls,
 		authorId,
 	}) =>
 		createPost(
@@ -110,6 +113,7 @@ export const createPostStrategy: TCreatePostStrategy = {
 			imageHeights,
 			imageHashes,
 			authorId,
+			videoUrls,
 		),
 	deletePost: deletePostById,
 	afterCreate: async ({ post, originalImageUrls, uploadId, overrides, postPictures }) => {

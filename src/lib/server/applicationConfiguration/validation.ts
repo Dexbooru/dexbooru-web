@@ -5,7 +5,9 @@ import {
 	type TApplicationConfigurationKey,
 	type TPartialApplicationConfiguration,
 } from '#lib/shared/applicationConfiguration/index.ts';
+import { getMediaConfigurationError } from '#lib/shared/applicationConfiguration/limits.ts';
 import prisma from '../db/prisma';
+import { assertVideoToolsAvailable } from '../helpers/videos';
 
 const MINIMUM_LIMITS: Partial<Record<TApplicationConfigurationKey, number>> = {
 	maximumTagLength: 1,
@@ -74,6 +76,8 @@ const assertMinimumBounds = (updates: TPartialApplicationConfiguration) => {
 	for (const [key, value] of Object.entries(updates)) {
 		if (typeof value !== 'number') continue;
 		const configurationKey = key as TApplicationConfigurationKey;
+		const mediaError = getMediaConfigurationError(configurationKey, value);
+		if (mediaError) throw new Error(`"${key}" ${mediaError}.`);
 		const minimum = MINIMUM_LIMITS[configurationKey];
 		if (minimum !== undefined && value < minimum) {
 			throw new Error(`"${key}" must be greater than or equal to ${minimum}.`);
@@ -147,6 +151,7 @@ export const validateApplicationConfigurationUpdate = async (
 ) => {
 	assertMinimumBounds(updates);
 	assertRelationalLimits(updates, current);
+	if (updates.allowVideoUploads && !current.allowVideoUploads) await assertVideoToolsAvailable();
 	await assertExistingUsernamesMeetMinimumLength(updates, current);
 	await assertNotBelowExistingData(updates, current);
 };

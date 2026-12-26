@@ -205,8 +205,14 @@
 											);
 										}}
 										min={1}
+										max={field.max}
 										step={field.step ?? 1}
 									/>
+									{#if field.description}
+										<p class="text-xs text-gray-500 dark:text-gray-400">
+											{field.description}
+										</p>
+									{/if}
 								{/if}
 							</div>
 						{/each}

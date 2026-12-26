@@ -138,6 +138,7 @@ describe('handleCreatePost', () => {
 			postImageWidths: [100],
 			postImageHeights: [100],
 			postImageHashes: ['hash1'],
+			postVideoUrls: [],
 		});
 
 		mockPostActions.findDuplicatePosts.mockResolvedValue([]);
@@ -191,6 +192,7 @@ describe('handleCreatePost', () => {
 			postImageWidths: [100],
 			postImageHeights: [100],
 			postImageHashes: ['hash1'],
+			postVideoUrls: [],
 		});
 
 		mockPostActions.findDuplicatePosts.mockResolvedValue([
@@ -231,6 +233,7 @@ describe('handleCreatePost', () => {
 			postImageWidths: [100],
 			postImageHeights: [100],
 			postImageHashes: ['hash1'],
+			postVideoUrls: [],
 		});
 
 		mockPostActions.findDuplicatePosts.mockResolvedValue([]);
@@ -282,6 +285,7 @@ describe('handleCreatePost', () => {
 			postImageWidths: [100],
 			postImageHeights: [100],
 			postImageHashes: ['hash1'],
+			postVideoUrls: [],
 		});
 
 		mockPostActions.findDuplicatePosts.mockResolvedValue([]);
@@ -319,6 +323,7 @@ describe('handleCreatePost', () => {
 			postImageWidths: [100],
 			postImageHeights: [100],
 			postImageHashes: ['hash1'],
+			postVideoUrls: [],
 		});
 
 		mockPostActions.findDuplicatePosts.mockResolvedValue([]);
@@ -360,6 +365,7 @@ describe('handleCreatePost', () => {
 			postImageWidths: [100],
 			postImageHeights: [100],
 			postImageHashes: ['hash1'],
+			postVideoUrls: [],
 		});
 
 		mockPostActions.findDuplicatePosts.mockResolvedValue([]);
@@ -420,6 +426,7 @@ describe('handleCreatePost', () => {
 			postImageWidths: [100],
 			postImageHeights: [100],
 			postImageHashes: ['hash1'],
+			postVideoUrls: [],
 		});
 		mockPostActions.findDuplicatePosts.mockResolvedValue([]);
 		mockPostActions.createPost.mockResolvedValue(buildSuccessfulCreatedPost());

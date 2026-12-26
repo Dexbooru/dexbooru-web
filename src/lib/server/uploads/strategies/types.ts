@@ -16,6 +16,7 @@ export type TMediaUploadStrategy = {
 		imageUrls: string[];
 		imageWidths: number[];
 		imageHeights: number[];
+		videoUrls?: string[];
 		finalObjectKeys: string[];
 	}>;
 	toCompletionResult: (args: {
@@ -23,5 +24,6 @@ export type TMediaUploadStrategy = {
 		imageWidths: number[];
 		imageHeights: number[];
 		imageHashes: string[];
+		videoUrls?: string[];
 	}) => TMediaUploadResult;
 };

@@ -5,7 +5,8 @@ import {
 	MAXIMUM_POST_SOURCE_LABEL_LENGTH,
 	POST_SOURCE_TYPES,
 } from '#lib/shared/constants/posts.ts';
-import { isFileImage, isFileImageSmall } from '#lib/shared/helpers/images.ts';
+import { isFileImage } from '#lib/shared/helpers/images.ts';
+import { getPostMediaFileError } from '#lib/shared/helpers/media.ts';
 import { isLabelAppropriate, transformLabel, transformLabels } from '#lib/shared/helpers/labels.ts';
 import { z } from 'zod';
 
@@ -117,13 +118,19 @@ const CreatePostSchema = {
 				(val) => {
 					const configuration = getApplicationConfigurationSync();
 					if (val.length > configuration.maximumImagesPerPost) return false;
-					return !val.some((file) => {
-						const fileSizeMb = file.size / 1000 / 1000;
-						return !isFileImage(file) || fileSizeMb > configuration.maximumPostImageUploadSizeMb;
-					});
+					return !val.some((file) => getPostMediaFileError(file, configuration));
 				},
 				{
-					message: `At least one of the uploaded post picture was not an image format, exceeded the maximum size of ${getApplicationConfigurationSync().maximumPostImageUploadSizeMb} or the total number of images exceeded the maximum allowed size per post of ${getApplicationConfigurationSync().maximumImagesPerPost}`,
+					error: () => {
+						const configuration = getApplicationConfigurationSync();
+						const [supported, sizes] = configuration.allowVideoUploads
+							? [
+									'image or MP4 file',
+									`${configuration.maximumPostImageUploadSizeMb} MB for images, ${configuration.maximumVideoUploadSizeMb} MB for videos`,
+								]
+							: ['image', `${configuration.maximumPostImageUploadSizeMb} MB`];
+						return `At least one of the uploaded files was not a supported ${supported}, exceeded the maximum size (${sizes}) or the total number of files exceeded the maximum of ${configuration.maximumImagesPerPost} per post`;
+					},
 				},
 			),
 		isNsfw: BoolStrSchema,
@@ -171,9 +178,14 @@ const GetSourceSuggestionsSchema = {
 	form: z.object({
 		image: z
 			.instanceof(globalThis.File)
-			.refine((file) => isFileImage(file) && isFileImageSmall(file, 'post'), {
-				message: 'The uploaded image must be a supported image within the post upload size limit.',
-			}),
+			.refine(
+				(file) =>
+					isFileImage(file) && !getPostMediaFileError(file, getApplicationConfigurationSync()),
+				{
+					message:
+						'The uploaded image must be a supported image within the post upload size limit.',
+				},
+			),
 	}),
 } satisfies TRequestSchema;
 

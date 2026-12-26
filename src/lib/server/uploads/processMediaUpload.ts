@@ -3,7 +3,12 @@ import {
 	deleteTempArtifactsByUploadId,
 	uploadRawToArtifactsBucket,
 } from '../aws/actions/s3';
-import { USER_SAFE_UPLOAD_FAILURE_MESSAGE } from '../constants/upload';
+import {
+	UPLOAD_COMPLETION_TIMEOUT_MS,
+	USER_SAFE_UPLOAD_FAILURE_MESSAGE,
+	VIDEO_UPLOAD_EXTRA_TIMEOUT_MS,
+} from '../constants/upload';
+import { isVideoContentType } from '#lib/shared/helpers/media.ts';
 import {
 	emitUploadFailure,
 	emitUploadProgress,
@@ -17,6 +22,7 @@ import type {
 	TMediaUploadResourceType,
 	TMediaUploadResult,
 } from '../types/upload';
+import { expireUploadAttempt } from './attemptLedger';
 import { getMediaUploadStrategy } from './strategies';
 import { enqueueUploadQueue, leaveUploadQueue } from './uploadQueueLedger';
 
@@ -33,6 +39,7 @@ const stageRawMediaImages = async (
 	resourceType: TMediaUploadResourceType,
 	files: File[],
 	uploadId: string,
+	attemptId: string,
 ): Promise<TMediaUploadJob['images']> => {
 	const images: TMediaUploadJob['images'] = [];
 
@@ -44,7 +51,7 @@ const stageRawMediaImages = async (
 		const sha256 = await hashFile(file);
 		const arrayBuffer = await file.arrayBuffer();
 		const buffer = Buffer.from(arrayBuffer);
-		const tempObjectKey = buildTempUploadObjectKey(resourceType, uploadId, index);
+		const tempObjectKey = buildTempUploadObjectKey(resourceType, attemptId, index);
 		const contentType = file.type || 'application/octet-stream';
 
 		logger.info('Staging raw upload artifact to S3', {
@@ -82,6 +89,7 @@ export const processMediaUpload = async ({
 
 	const shouldEmitProgress = emitProgress ?? strategy.emitProgress;
 	const effectiveUploadId = uploadId ?? crypto.randomUUID();
+	const attemptId = crypto.randomUUID();
 
 	try {
 		if (shouldEmitProgress) {
@@ -95,18 +103,25 @@ export const processMediaUpload = async ({
 		});
 
 		if (shouldEmitProgress) {
-			await emitUploadProgress(effectiveUploadId, 'Uploading original images for processing...');
+			await emitUploadProgress(effectiveUploadId, 'Uploading original files for processing...');
 		}
-		const images = await stageRawMediaImages(resourceType, files, effectiveUploadId);
+		const images = await stageRawMediaImages(resourceType, files, effectiveUploadId, attemptId);
 
 		const job: TMediaUploadJob = {
 			uploadId: effectiveUploadId,
+			attemptId,
 			resourceType,
 			isNsfw,
 			images,
 		};
 
-		const completionPromise = waitForUploadCompletion(effectiveUploadId);
+		const videoCount = files.filter((file) => isVideoContentType(file.type)).length;
+		const completionPromise = waitForUploadCompletion(
+			attemptId,
+			UPLOAD_COMPLETION_TIMEOUT_MS + videoCount * VIDEO_UPLOAD_EXTRA_TIMEOUT_MS,
+		);
+		// Publishing can fail before the await below, which would leave the rejection unhandled.
+		completionPromise.catch(() => undefined);
 
 		let queued = false;
 		try {
@@ -127,8 +142,16 @@ export const processMediaUpload = async ({
 			isNsfw,
 		});
 		try {
-			await mediaUploadsPublisher.publish(MediaUploadsPublisher.ROUTING_KEY, job);
+			await mediaUploadsPublisher.publish(
+				videoCount > 0
+					? MediaUploadsPublisher.VIDEO_ROUTING_KEY
+					: MediaUploadsPublisher.ROUTING_KEY,
+				job,
+			);
 		} catch (publishError) {
+			await expireUploadAttempt(attemptId).catch((error) => {
+				logger.error('Failed to expire an unpublished upload attempt', { attemptId, error });
+			});
 			if (queued) {
 				await leaveUploadQueue(effectiveUploadId);
 			}
@@ -164,7 +187,7 @@ export const processMediaUpload = async ({
 		}
 		throw error instanceof Error ? error : new Error(message);
 	} finally {
-		const deleted = await deleteTempArtifactsByUploadId(resourceType, effectiveUploadId);
+		const deleted = await deleteTempArtifactsByUploadId(resourceType, attemptId);
 		logger.info('Temp artifact cleanup finished', {
 			uploadId: effectiveUploadId,
 			resourceType,
