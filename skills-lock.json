@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "skills": {
+    "prisma-cli": {
+      "source": "prisma/skills",
+      "sourceType": "github",
+      "skillPath": "prisma-cli/SKILL.md",
+      "computedHash": "1e398a068b84cdb10d44428b59da61601d4e134c95ad3f52aba41359ba2d1e3b"
+    },
+    "prisma-client-api": {
+      "source": "prisma/skills",
+      "sourceType": "github",
+      "skillPath": "prisma-client-api/SKILL.md",
+      "computedHash": "40162f31a5e6112cd07208b36ad3c7ee0cef6fa1275ae7679dec238bc5d44bf6"
+    }
+  }
+}
