@@ -54,6 +54,15 @@ export const handleUpdatePost = async (event: RequestEvent) => {
 					);
 				}
 
+				const ownedImageUrls = new Set(currentPost.imageUrls);
+				if (deletionPostImageUrls.some((url) => !ownedImageUrls.has(url))) {
+					return createErrorResponse(
+						'api-route',
+						400,
+						'At least one of the images marked for deletion does not belong to this post',
+					);
+				}
+
 				let totalImagesInPost = currentPost.imageUrls.length;
 				let {
 					imageUrls: finalPostImageUrls,
