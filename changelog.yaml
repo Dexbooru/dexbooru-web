@@ -18,112 +18,99 @@ releases:
         description: 'Logs are now one JSON object per line when NODE_ENV is production, with the status, duration and request ID of each request. The ID is also returned in the X-Request-Id header. Set LOG_LEVEL to change verbosity.'
         commit: 1401f68f
   - version: 1.1.0
-    date: 2026-12-25
-    title: Video Uploads
-    summary: Posts can now include MP4 videos on instances that turn on video uploads, with limits
-      controlled by the instance owner.
+    date: '2026-12-25'
+    title: 'Video Uploads'
+    summary: 'Posts can now include MP4 videos on instances that turn on video uploads, with limits controlled by the instance owner.'
     entries:
       - category: feature
         audience: all
-        description: Added MP4 video uploads to posts, on instances that allow them. Videos are compressed
-          automatically and can be played on the post page.
+        description: 'Added MP4 video uploads to posts, on instances that allow them. Videos are compressed automatically and can be played on the post page.'
         commit: 09aba08
       - category: feature
         audience: admin
-        description: Added instance settings to allow video uploads (off by default) and to control maximum
-          video size, maximum video length, and video and image compression quality.
+        description: 'Added instance settings to allow video uploads (off by default) and to control maximum video size, maximum video length, and video and image compression quality.'
         commit: 09aba08
       - category: patch
         audience: admin
-        description: Turning on video uploads requires ffmpeg and ffprobe on the server (included in the
-          Docker image), which will not start without them, and a BODY_SIZE_LIMIT large enough for a
-          whole post.
+        description: 'Turning on video uploads requires ffmpeg and ffprobe on the server (included in the Docker image), which will not start without them, and a BODY_SIZE_LIMIT large enough for a whole post.'
         commit: 09aba08
       - category: fix
         audience: all
-        description: Fixed remaining images showing the wrong dimensions after an image was removed from a post.
+        description: 'Fixed remaining images showing the wrong dimensions after an image was removed from a post.'
         commit: 09aba08
       - category: fix
         audience: all
-        description: Fixed post edits and deletions that could leave posts pointing at missing files when
-          something failed partway.
+        description: 'Fixed post edits and deletions that could leave posts pointing at missing files when something failed partway.'
         commit: 8fecb3c
   - version: 1.0.1
-    date: 2026-12-25
-    title: Post Editing Security Fix
-    summary: Security patch for post editing, plus dependency upgrades.
+    date: '2026-12-25'
+    title: 'Post Editing Security Fix'
+    summary: 'Security patch for post editing, plus dependency upgrades.'
     entries:
       - category: security
         audience: all
-        description: Post edits can now only delete images that belong to the post being edited.
+        description: 'Post edits can now only delete images that belong to the post being edited.'
         commit: 7db8eac
         pr: 37
       - category: patch
         audience: admin
-        description: Upgraded project dependencies, including the move to SvelteKit 3.
+        description: 'Upgraded project dependencies, including the move to SvelteKit 3.'
         commit: a923532
         pr: 34
   - version: 1.0.0
-    date: 2026-12-18
-    title: Dexbooru Web 1.0.0 Baseline Release
-    summary: Initial versioned release establishing SemVer tracking, SauceNAO source suggestions,
-      responsive mobile navigation, and instance administration tools.
+    date: '2026-12-18'
+    title: 'Dexbooru Web 1.0.0 Baseline Release'
+    summary: 'Initial versioned release establishing SemVer tracking, SauceNAO source suggestions, responsive mobile navigation, and instance administration tools.'
     entries:
       - category: feature
         audience: all
-        description: Added SauceNAO automatic source suggestions during post uploads.
+        description: 'Added SauceNAO automatic source suggestions during post uploads.'
         commit: ff78ffa
         pr: 32
       - category: feature
         audience: all
-        description: Added responsive mobile navigation and filter drawers with improved mobile spacing
-          across pages.
+        description: 'Added responsive mobile navigation and filter drawers with improved mobile spacing across pages.'
         commit: 9c754bf
         pr: 29
       - category: feature
         audience: all
-        description: Added one-click copy to clipboard buttons for post, user, and collection IDs.
+        description: 'Added one-click copy to clipboard buttons for post, user, and collection IDs.'
         commit: 05cb2dd
       - category: feature
         audience: all
-        description: Added asynchronous upload queue handling for posts, collections, and user profile pictures.
+        description: 'Added asynchronous upload queue handling for posts, collections, and user profile pictures.'
         commit: c4ffaae
         pr: 18
       - category: feature
         audience: admin
-        description: Added startup preflight checks for S3 buckets and worker thread modules, plus post
-          image similarity configuration.
+        description: 'Added startup preflight checks for S3 buckets and worker thread modules, plus post image similarity configuration.'
         commit: 11119b6
       - category: feature
         audience: admin
-        description: Added custom data migration tooling for database backfills and stricter username length
-          validation in instance configuration.
+        description: 'Added custom data migration tooling for database backfills and stricter username length validation in instance configuration.'
         commit: 934c78c
       - category: patch
         audience: admin
-        description: Added SauceNAO index links in Instance Configuration and scoped index controls to the
-          SauceNAO tab.
+        description: 'Added SauceNAO index links in Instance Configuration and scoped index controls to the SauceNAO tab.'
         commit: 34b958f
       - category: fix
         audience: all
-        description: Fixed form submit buttons remaining visually disabled after required fields were filled.
+        description: 'Fixed form submit buttons remaining visually disabled after required fields were filled.'
         commit: 5624dd3
       - category: fix
         audience: all
-        description: Fixed undefined comment IDs in the UI and restored post thumbnail rendering on
-          notification items.
+        description: 'Fixed undefined comment IDs in the UI and restored post thumbnail rendering on notification items.'
         commit: 1cc493e
       - category: security
         audience: all
-        description: Hardened full-text search against SQL injection and restricted search results to
-          appropriate post moderation statuses.
+        description: 'Hardened full-text search against SQL injection and restricted search results to appropriate post moderation statuses.'
         commit: ec08a6a
       - category: patch
         audience: moderator
-        description: Improved responsiveness of virtualized lists in moderation and post decision tabs.
+        description: 'Improved responsiveness of virtualized lists in moderation and post decision tabs.'
         commit: d463f93
       - category: patch
         audience: admin
-        description: Upgraded project dependencies to the latest patch releases.
+        description: 'Upgraded project dependencies to the latest patch releases.'
         commit: 9c4781b
         pr: 31
