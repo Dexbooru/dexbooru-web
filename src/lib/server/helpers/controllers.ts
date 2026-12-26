@@ -5,7 +5,6 @@ import type { z } from 'zod';
 import {
 	VALID_APPLICATION_REQUEST_TYPES,
 	VALID_FORM_APPLICATION_TYPES,
-	VALID_REQUEST_EVENT_KEYS,
 	VALID_REQUEST_TYPES,
 } from '../constants/controllers';
 import logger from '../logging/logger';
@@ -19,15 +18,6 @@ import type {
 	TValidationResult,
 } from '../types/controllers';
 import { getUserClaimsFromEncodedJWTToken } from './sessions';
-
-export const isRequestEvent = (object: unknown) => {
-	if (object === null || object === undefined) return false;
-	if (typeof object !== 'object') return false;
-
-	const objectKeys = Object.keys(object);
-	const validKeyNotInObject = VALID_REQUEST_EVENT_KEYS.some((key) => !objectKeys.includes(key));
-	return !validKeyNotInObject;
-};
 
 export const populateAuthenticatedUser = (event: RequestEvent) => {
 	event.locals.user = NULLABLE_USER;
@@ -70,7 +60,10 @@ const validatePart = <K extends keyof TRequestSchema>(
 
 	logger.warn(`Request validation failed for part: ${key}`, {
 		errors: parseResult.error.issues,
-		data: redaction(data),
+		// Query strings can carry OAuth codes, which share a key name with harmless error codes.
+		...(key === 'urlSearchParams'
+			? { receivedKeys: Object.keys(data as object) }
+			: { data: redaction(data) }),
 	});
 
 	return {
@@ -194,7 +187,7 @@ export const validateAndHandleRequest = async <T extends TRequestSchema>(
 	const validationResult = validateRequest(rawRequestData, requestSchema);
 	if (!validationResult.success) {
 		logger.warn(`Request validation for endpoint failed`, {
-			url: event.url.toString(),
+			route: event.route?.id,
 			handlerType,
 			errors: validationResult.errors,
 		});

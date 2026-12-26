@@ -16,6 +16,7 @@ import {
 } from '../events/uploadStatus';
 import { hashFile } from '../helpers/images';
 import logger from '../logging/logger';
+import { getLogContext } from '../logging/requestContext';
 import mediaUploadsPublisher, { MediaUploadsPublisher } from '../rabbitmq/publishers/mediaUploads';
 import type {
 	TMediaUploadJob,
@@ -112,6 +113,7 @@ export const processMediaUpload = async ({
 			attemptId,
 			resourceType,
 			isNsfw,
+			requestId: getLogContext()?.id,
 			images,
 		};
 

@@ -17,6 +17,7 @@ export class MediaUploadsPublisher extends BasePublisher<TMediaUploadJob> {
 			attemptId: job.attemptId,
 			resourceType: job.resourceType,
 			isNsfw: job.isNsfw,
+			requestId: job.requestId,
 			images: job.images.map((image) => ({
 				index: image.index,
 				tempObjectKey: image.tempObjectKey,

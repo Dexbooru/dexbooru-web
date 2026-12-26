@@ -49,6 +49,64 @@ describe('redaction', () => {
 		expect(out.rememberMe).toBe('on');
 	});
 
+	it('redacts session tokens and challenge ids by key', () => {
+		expect(redaction({ 'dexbooru-session': 'abc', challengeId: 'def' })).toEqual({
+			'dexbooru-session': '[REDACTED]',
+			challengeId: '[REDACTED]',
+		});
+	});
+
+	it('scrubs JWTs and sensitive query params inside strings', () => {
+		const url = '/oauth/process?application=google&dexbooru-session=abc.def&code=xyz&page=2';
+		expect(redaction(url)).toBe(
+			'/oauth/process?application=google&dexbooru-session=[REDACTED]&code=[REDACTED]&page=2',
+		);
+		expect(redaction('bad token eyJhbGci.eyJpZCI6.c2ln here')).toBe('bad token [REDACTED] here');
+	});
+
+	it('keeps error details, codes and causes', () => {
+		const error = Object.assign(new Error('outer', { cause: new Error('inner') }), {
+			code: 'P2002',
+		});
+		expect(redaction({ error })).toEqual({
+			error: {
+				name: 'Error',
+				message: 'outer',
+				stack: expect.stringContaining('outer'),
+				code: 'P2002',
+				cause: expect.objectContaining({ message: 'inner' }),
+			},
+		});
+	});
+
+	it('handles values JSON.stringify cannot or should not serialize', () => {
+		const circular: Record<string, unknown> = {
+			count: 1n,
+			bytes: Buffer.from('abc'),
+			invalidDate: new Date(NaN),
+			file: new File([], 'a.png'),
+		};
+		circular.self = circular;
+		expect(redaction(circular)).toEqual({
+			count: '1',
+			bytes: '[Binary:3 bytes]',
+			invalidDate: null,
+			file: '[File:a.png]',
+			self: '[Circular]',
+		});
+	});
+
+	it('does not mistake a repeated reference for a cycle', () => {
+		const shared = { id: 1 };
+		expect(redaction([shared, shared])).toEqual([shared, shared]);
+	});
+
+	it('truncates very deep objects', () => {
+		let deep: Record<string, unknown> = {};
+		for (let index = 0; index < 20; index++) deep = { deep };
+		expect(JSON.stringify(redaction(deep))).toContain('[Truncated]');
+	});
+
 	it('leaves scalars unchanged', () => {
 		expect(redaction('plain')).toBe('plain');
 		expect(redaction(null)).toBe(null);

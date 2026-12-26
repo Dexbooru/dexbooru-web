@@ -1,18 +1,18 @@
 import winston from 'winston';
-import formatData from './formatters';
+import { DEFAULT_LOG_LEVEL } from '../constants/logging';
+import { jsonFormat, prettyFormat } from './formatters';
 
-const loggerOptions: winston.LoggerOptions = {
-	format: winston.format.combine(
-		winston.format.errors({ stack: true }),
-		winston.format.splat(),
-		winston.format.colorize(),
-		winston.format.timestamp(),
-		winston.format.simple(),
-		formatData,
-	),
-	transports: [new winston.transports.Console()],
+export const resolveLogLevel = (level: string | undefined) => {
+	const normalizedLevel = level?.trim().toLowerCase() ?? '';
+	return Object.hasOwn(winston.config.npm.levels, normalizedLevel)
+		? normalizedLevel
+		: DEFAULT_LOG_LEVEL;
 };
 
-const logger = winston.createLogger(loggerOptions);
+const logger = winston.createLogger({
+	level: resolveLogLevel(process.env.LOG_LEVEL),
+	format: process.env.NODE_ENV === 'production' ? jsonFormat : prettyFormat,
+	transports: [new winston.transports.Console()],
+});
 
 export default logger;

@@ -2,6 +2,7 @@ import { Worker } from 'node:worker_threads';
 import { dev } from '$app/env';
 import { getWebpOptions, LOSSLESS_COMPRESSION_QUALITY } from '../constants/images';
 import logger from '../logging/logger';
+import { runOutsideLogContext } from '../logging/requestContext';
 import type { TImageData } from '../types/images';
 import type { TImageTransformPreset } from '../types/upload';
 import type {
@@ -20,7 +21,9 @@ const MAX_POOL_SIZE = 3;
 const createWorkerInstance = (): Worker => {
 	const workerUrl = getWorkerModuleUrl('imageTransformWorker');
 
-	return new Worker(workerUrl, { ...(dev ? { execArgv: ['--import', 'tsx'] } : {}) });
+	return runOutsideLogContext(
+		() => new Worker(workerUrl, { ...(dev ? { execArgv: ['--import', 'tsx'] } : {}) }),
+	);
 };
 
 class ImageTransformPool {
