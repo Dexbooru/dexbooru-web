@@ -10,17 +10,17 @@ Posts can now include MP4 videos on instances that turn on video uploads, with l
 
 ### Features
 
-- Added MP4 video uploads to posts, on instances that allow them. Videos are compressed automatically and can be played on the post page. ([`09aba08`](https://github.com/Dexbooru/dexbooru-web/commit/09aba08))
-- **[Admin]** Added instance settings to allow video uploads (off by default) and to control maximum video size, maximum video length, and video and image compression quality. ([`09aba08`](https://github.com/Dexbooru/dexbooru-web/commit/09aba08))
+- Added MP4 video uploads to posts, on instances that allow them. Videos are compressed automatically and can be played on the post page. ([`1eb9cd4`](https://github.com/Dexbooru/dexbooru-web/commit/1eb9cd4))
+- **[Admin]** Added instance settings to allow video uploads (off by default) and to control maximum video size, maximum video length, and video and image compression quality. ([`1eb9cd4`](https://github.com/Dexbooru/dexbooru-web/commit/1eb9cd4))
 
 ### Bug Fixes
 
-- Fixed remaining images showing the wrong dimensions after an image was removed from a post. ([`09aba08`](https://github.com/Dexbooru/dexbooru-web/commit/09aba08))
-- Fixed post edits and deletions that could leave posts pointing at missing files when something failed partway. ([`8fecb3c`](https://github.com/Dexbooru/dexbooru-web/commit/8fecb3c))
+- Fixed remaining images showing the wrong dimensions after an image was removed from a post. ([`1eb9cd4`](https://github.com/Dexbooru/dexbooru-web/commit/1eb9cd4))
+- Fixed post edits and deletions that could leave posts pointing at missing files when something failed partway. ([`1eb9cd4`](https://github.com/Dexbooru/dexbooru-web/commit/1eb9cd4))
 
 ### Patches & Improvements
 
-- **[Admin]** Turning on video uploads requires ffmpeg and ffprobe on the server (included in the Docker image), which will not start without them, and a BODY\_SIZE\_LIMIT large enough for a whole post. ([`09aba08`](https://github.com/Dexbooru/dexbooru-web/commit/09aba08))
+- **[Admin]** Turning on video uploads requires ffmpeg and ffprobe on the server (included in the Docker image), which will not start without them, and a BODY\_SIZE\_LIMIT large enough for a whole post. ([`1eb9cd4`](https://github.com/Dexbooru/dexbooru-web/commit/1eb9cd4))
 
 ## [1.0.1] - 2026-12-25 — Post Editing Security Fix
 
