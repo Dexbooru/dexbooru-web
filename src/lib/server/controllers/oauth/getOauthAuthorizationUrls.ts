@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import {
 	createErrorResponse,
@@ -42,7 +43,7 @@ export const handleGetOauthAuthorizationUrls = async (event: RequestEvent) => {
 				logger.error(error);
 				return createErrorResponse(
 					'api-route',
-					500,
+					HttpStatus.InternalServerError,
 					'An unexpected error occurred while fetching OAuth authorization URLs',
 				);
 			}

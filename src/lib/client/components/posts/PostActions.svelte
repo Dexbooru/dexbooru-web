@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 	import { likePost } from '#lib/client/api/posts.ts';
 	import {
 		COLLECTIONS_MODAL_NAME,
@@ -83,7 +84,7 @@
 				post.likes = likes;
 				return post;
 			});
-		} else if (response.status === 429) {
+		} else if (response.status === HttpStatus.TooManyRequests) {
 			likeShakeGeneration += 1;
 			toast.push(
 				'Whoa, eager beaver — give the heart (and our server) a moment to breathe. Try again shortly.',

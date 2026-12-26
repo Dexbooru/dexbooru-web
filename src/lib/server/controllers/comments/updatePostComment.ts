@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import { editCommentContentById, findCommentById } from '../../db/actions/comment';
 import {
@@ -28,7 +29,7 @@ export const handleUpdatePostComment = async (event: RequestEvent) => {
 				if (!comment) {
 					return createErrorResponse(
 						'api-route',
-						404,
+						HttpStatus.NotFound,
 						`A comment with the id: ${commentId} does not exist`,
 					);
 				}
@@ -36,7 +37,7 @@ export const handleUpdatePostComment = async (event: RequestEvent) => {
 				if (comment.postId !== postId) {
 					return createErrorResponse(
 						'api-route',
-						400,
+						HttpStatus.BadRequest,
 						`The comment's post id does not match: ${postId}`,
 					);
 				}
@@ -44,7 +45,7 @@ export const handleUpdatePostComment = async (event: RequestEvent) => {
 				if (comment.authorId !== event.locals.user.id) {
 					return createErrorResponse(
 						'api-route',
-						403,
+						HttpStatus.Forbidden,
 						`The authenticated user with id: ${event.locals.user.id} does not match the comment's author id`,
 					);
 				}
@@ -64,7 +65,7 @@ export const handleUpdatePostComment = async (event: RequestEvent) => {
 
 				return createErrorResponse(
 					'api-route',
-					500,
+					HttpStatus.InternalServerError,
 					'An unexpected error occured while trying to update the comment',
 				);
 			}

@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { Prisma, type ModerationReportStatus } from '#generated/prisma/client.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import {
@@ -31,7 +32,11 @@ export function createReportHandlers<TReport, TCategory>(
 				try {
 					const target = await strategy.resolveCreateTarget(pathParams);
 					if (!target) {
-						return createErrorResponse('api-route', 404, strategy.missingTargetMessage('create'));
+						return createErrorResponse(
+							'api-route',
+							HttpStatus.NotFound,
+							strategy.missingTargetMessage('create'),
+						);
 					}
 
 					const createdReport = await strategy.create({
@@ -44,14 +49,14 @@ export function createReportHandlers<TReport, TCategory>(
 						'api-route',
 						`Successfully created the ${strategy.entityLabel} report.`,
 						{ [strategy.responseCreatedKey]: createdReport },
-						201,
+						HttpStatus.Created,
 					);
 				} catch (error) {
 					logger.error(error);
 
 					return createErrorResponse(
 						'api-route',
-						500,
+						HttpStatus.InternalServerError,
 						`An unexpected error occurred while creating the ${strategy.entityLabel} report.`,
 					);
 				}
@@ -73,7 +78,11 @@ export function createReportHandlers<TReport, TCategory>(
 
 					const target = await strategy.resolveGetTarget(pathParams);
 					if (!target) {
-						return createErrorResponse(handlerType, 404, strategy.missingTargetMessage('get'));
+						return createErrorResponse(
+							handlerType,
+							HttpStatus.NotFound,
+							strategy.missingTargetMessage('get'),
+						);
 					}
 
 					const reports = await strategy.findByTargetId(target.id);
@@ -87,7 +96,7 @@ export function createReportHandlers<TReport, TCategory>(
 
 					return createErrorResponse(
 						handlerType,
-						500,
+						HttpStatus.InternalServerError,
 						`An unexpected error occurred while fetching the ${strategy.entityLabel} reports.`,
 					);
 				}
@@ -123,7 +132,7 @@ export function createReportHandlers<TReport, TCategory>(
 
 					return createErrorResponse(
 						'api-route',
-						500,
+						HttpStatus.InternalServerError,
 						`An unexpected error occurred while fetching the ${strategy.entityLabel} reports`,
 					);
 				}
@@ -147,7 +156,11 @@ export function createReportHandlers<TReport, TCategory>(
 
 					const target = await strategy.resolveDeleteTarget(pathParams);
 					if (!target) {
-						return createErrorResponse('api-route', 404, strategy.missingTargetMessage('delete'));
+						return createErrorResponse(
+							'api-route',
+							HttpStatus.NotFound,
+							strategy.missingTargetMessage('delete'),
+						);
 					}
 
 					const deletedReport = await strategy.deleteByIds(target.id, reportId);
@@ -163,14 +176,14 @@ export function createReportHandlers<TReport, TCategory>(
 					if (isPrismaRecordNotFound(error)) {
 						return createErrorResponse(
 							'api-route',
-							404,
+							HttpStatus.NotFound,
 							`The ${strategy.entityLabel} report you are trying to delete does not exist.`,
 						);
 					}
 
 					return createErrorResponse(
 						'api-route',
-						500,
+						HttpStatus.InternalServerError,
 						`An unexpected error occurred while deleting the ${strategy.entityLabel} report.`,
 					);
 				}
@@ -204,7 +217,7 @@ export function createReportHandlers<TReport, TCategory>(
 
 					return createErrorResponse(
 						'api-route',
-						500,
+						HttpStatus.InternalServerError,
 						`An unexpected error occurred while updating the ${strategy.entityLabel} report status.`,
 					);
 				}

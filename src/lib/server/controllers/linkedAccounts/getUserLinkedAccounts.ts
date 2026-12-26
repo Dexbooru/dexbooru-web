@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import { findLinkedAccountsFromUserId } from '../../db/actions/linkedAccount';
 import { findUserByName } from '../../db/actions/user';
@@ -20,7 +21,7 @@ export const handleGetUserLinkedAccounts = async (event: RequestEvent) => {
 			try {
 				const user = await findUserByName(username, { id: true });
 				if (!user) {
-					return createErrorResponse('api-route', 404, 'User not found');
+					return createErrorResponse('api-route', HttpStatus.NotFound, 'User not found');
 				}
 
 				const isSelf = user.id === event.locals.user.id;
@@ -34,7 +35,7 @@ export const handleGetUserLinkedAccounts = async (event: RequestEvent) => {
 
 				return createErrorResponse(
 					'api-route',
-					500,
+					HttpStatus.InternalServerError,
 					'An unexpected error occurred while fetching linked account',
 				);
 			}

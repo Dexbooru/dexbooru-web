@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { SESSION_ID_KEY } from '#lib/shared/constants/session.ts';
 import { isRedirect, redirect, type RequestEvent } from '@sveltejs/kit';
 import type { CookieSerializeOptions } from '../../constants/cookies';
@@ -39,24 +40,29 @@ export const handleProcessUserTotp = async (event: RequestEvent) => {
 			try {
 				const totpChallenge = await getTotpChallenge(challengeId);
 				if (!totpChallenge) {
-					redirect(302, '/login');
+					redirect(HttpStatus.Found, '/login');
 				}
 
 				const ipAddress = event.getClientAddress();
 				if (ipAddress !== totpChallenge.ipAddress) {
-					redirect(302, '/login');
+					redirect(HttpStatus.Found, '/login');
 				}
 
 				const user = await findUserByName(username, PUBLIC_USER_SELECTORS);
 				if (!user) {
-					redirect(302, '/login');
+					redirect(HttpStatus.Found, '/login');
 				}
 
 				const isTotpCodeValid = isValidOtpCode(user.username, otpCode);
 				if (!isTotpCodeValid) {
-					return createErrorResponse('form-action', 401, 'The provided TOTP code was incorrect', {
-						reason: 'The provided code was incorrect, please try again!',
-					});
+					return createErrorResponse(
+						'form-action',
+						HttpStatus.Unauthorized,
+						'The provided TOTP code was incorrect',
+						{
+							reason: 'The provided code was incorrect, please try again!',
+						},
+					);
 				}
 
 				const encodedAuthToken = generateEncodedUserTokenFromRecord(user, rememberMe);
@@ -68,14 +74,14 @@ export const handleProcessUserTotp = async (event: RequestEvent) => {
 
 				deleteTotpChallenge(challengeId);
 
-				redirect(302, `/posts`);
+				redirect(HttpStatus.Found, `/posts`);
 			} catch (error) {
 				if (isRedirect(error)) throw error;
 
 				logger.error(error);
 				return createErrorResponse(
 					'form-action',
-					500,
+					HttpStatus.InternalServerError,
 					'An unexpected error occured while submitting the user OTP',
 				);
 			}
@@ -95,11 +101,11 @@ export const handleGetUserTotp = async (
 				if (handlerType === 'api-route') {
 					return createErrorResponse(
 						handlerType,
-						404,
+						HttpStatus.NotFound,
 						'The TOTP challenge was not found or has expired',
 					);
 				}
-				redirect(302, '/login');
+				redirect(HttpStatus.Found, '/login');
 			}
 
 			const ipAddress = event.getClientAddress();
@@ -107,11 +113,11 @@ export const handleGetUserTotp = async (
 				if (handlerType === 'api-route') {
 					return createErrorResponse(
 						handlerType,
-						403,
+						HttpStatus.Forbidden,
 						'The TOTP challenge is not valid for this client',
 					);
 				}
-				redirect(302, '/login');
+				redirect(HttpStatus.Found, '/login');
 			}
 
 			if (handlerType === 'api-route') {
@@ -133,13 +139,13 @@ export const handleGetUserTotp = async (
 			if (handlerType === 'api-route') {
 				return createErrorResponse(
 					handlerType,
-					500,
+					HttpStatus.InternalServerError,
 					'An unexpected error occured while fetching the TOTP form',
 				);
 			}
 			throw createErrorResponse(
 				handlerType,
-				500,
+				HttpStatus.InternalServerError,
 				'An unexpected error occured while fetching the TOTP form',
 			);
 		}
@@ -159,7 +165,7 @@ export const handleGenerateUserTotpData = async (event: RequestEvent) => {
 				if (!user) {
 					return createErrorResponse(
 						'api-route',
-						404,
+						HttpStatus.NotFound,
 						`A user with the id: ${event.locals.user.id} does not exist`,
 					);
 				}
@@ -168,7 +174,7 @@ export const handleGenerateUserTotpData = async (event: RequestEvent) => {
 				if (!passwordsMatch) {
 					return createErrorResponse(
 						'api-route',
-						401,
+						HttpStatus.Unauthorized,
 						`The provided password for ${user.id} was incorrect`,
 					);
 				}
@@ -189,7 +195,7 @@ export const handleGenerateUserTotpData = async (event: RequestEvent) => {
 
 				return createErrorResponse(
 					'api-route',
-					500,
+					HttpStatus.InternalServerError,
 					'An unexpected error occured while generating the TOTP data for the user',
 				);
 			}
@@ -212,9 +218,14 @@ export const handleToggleUserTwoFactorAuthentication = async (event: RequestEven
 				if (otpCode) {
 					const isValidCode = isValidOtpCode(event.locals.user.email, otpCode);
 					if (!isValidCode) {
-						return createErrorResponse('form-action', 401, 'Incorrect OTP code', {
-							message: 'Incorrect OTP code provided',
-						});
+						return createErrorResponse(
+							'form-action',
+							HttpStatus.Unauthorized,
+							'Incorrect OTP code',
+							{
+								message: 'Incorrect OTP code provided',
+							},
+						);
 					}
 
 					twoFactorEnabled = true;
@@ -223,7 +234,7 @@ export const handleToggleUserTwoFactorAuthentication = async (event: RequestEven
 					if (!user) {
 						return createErrorResponse(
 							'form-action',
-							404,
+							HttpStatus.NotFound,
 							`The user called ${event.locals.user.username} does not exist`,
 						);
 					}
@@ -232,7 +243,7 @@ export const handleToggleUserTwoFactorAuthentication = async (event: RequestEven
 					if (!passwordsMatch) {
 						return createErrorResponse(
 							'form-action',
-							401,
+							HttpStatus.Unauthorized,
 							`The provided password for was incorrect`,
 						);
 					}
@@ -254,7 +265,9 @@ export const handleToggleUserTwoFactorAuthentication = async (event: RequestEven
 				logger.error(error);
 
 				const errorMessage = 'An unexpected error occured while trying to update the OTP settings';
-				return createErrorResponse('form-action', 500, errorMessage, { message: errorMessage });
+				return createErrorResponse('form-action', HttpStatus.InternalServerError, errorMessage, {
+					message: errorMessage,
+				});
 			}
 		},
 		true,

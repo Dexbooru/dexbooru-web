@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { MAXIMUM_POSTS_PER_PAGE } from '#lib/shared/constants/posts.ts';
 import type { TPost } from '#lib/shared/types/posts.ts';
 import type { RequestEvent } from '@sveltejs/kit';
@@ -59,7 +60,7 @@ export const handleGetPendingPosts = async (event: RequestEvent) => {
 
 				return createErrorResponse(
 					'api-route',
-					500,
+					HttpStatus.InternalServerError,
 					'An error occurred while fetching pending posts.',
 				);
 			}

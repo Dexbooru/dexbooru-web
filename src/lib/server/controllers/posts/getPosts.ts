@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import type { PostModerationStatus } from '#generated/prisma/client.ts';
 import { NULLABLE_USER } from '#lib/shared/constants/auth.ts';
 import { MAXIMUM_POSTS_PER_PAGE } from '#lib/shared/constants/posts.ts';
@@ -44,7 +45,7 @@ export async function handleGetPosts(
 		const user = event.locals.user;
 
 		if (user.id === NULLABLE_USER.id && ['uploaded', 'liked'].includes(category)) {
-			redirect(302, '/');
+			redirect(HttpStatus.Found, '/');
 		}
 
 		const cacheUserId =
@@ -131,7 +132,7 @@ export async function handleGetPosts(
 
 			const errorResponse = createErrorResponse(
 				handlerType,
-				500,
+				HttpStatus.InternalServerError,
 				'An unexpected error occurred while fetching the posts',
 			);
 			if (handlerType === 'page-server-load') {

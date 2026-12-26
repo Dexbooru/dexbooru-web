@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 	import { enhance } from '$app/forms';
 	import { generateUserTotp } from '#lib/client/api/auth.ts';
 	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
@@ -34,7 +35,7 @@
 			const responseData: TApiResponse<TGeneratedOtpData> = await response.json();
 			totpUri = responseData.data.totpUri;
 		} else {
-			if (response.status === 401) {
+			if (response.status === HttpStatus.Unauthorized) {
 				toast.push('The provided password to your account was incorrect!', FAILURE_TOAST_OPTIONS);
 			} else {
 				toast.push(

@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import type { PostSource } from '#generated/prisma/client.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import { getPostSourcesByPostId } from '../../db/actions/postSource';
@@ -34,7 +35,7 @@ export const handleGetPostSources = async (event: RequestEvent) => {
 
 			return createErrorResponse(
 				'api-route',
-				500,
+				HttpStatus.InternalServerError,
 				'An unexpected error occurred while fetching post sources',
 			);
 		}

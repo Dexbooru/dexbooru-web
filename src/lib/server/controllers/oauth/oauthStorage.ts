@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { SESSION_ID_KEY } from '#lib/shared/constants/session.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import type { CookieSerializeOptions } from '../../constants/cookies';
@@ -15,7 +16,7 @@ export const handleOauthStorage = async (event: RequestEvent) => {
 		const token = data.body.token;
 		const validatedUser = getUserClaimsFromEncodedJWTToken(token);
 		if (!validatedUser) {
-			return createErrorResponse('api-route', 401, 'Invalid token');
+			return createErrorResponse('api-route', HttpStatus.Unauthorized, 'Invalid token');
 		}
 
 		event.cookies.set(

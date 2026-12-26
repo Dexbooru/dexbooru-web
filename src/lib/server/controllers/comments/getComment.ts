@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import { PUBLIC_COMMENT_SELECTORS } from '../../constants/comments';
 import { findCommentById, findCommentsByPostId } from '../../db/actions/comment';
@@ -32,7 +33,7 @@ export const handleGetComment = async (
 			if (!targetComment) {
 				return createErrorResponse(
 					handlerType,
-					404,
+					HttpStatus.NotFound,
 					`A comment with the id: ${commentId} does not exist`,
 				);
 			}
@@ -66,7 +67,7 @@ export const handleGetComment = async (
 			logger.error(error);
 			return createErrorResponse(
 				handlerType,
-				500,
+				HttpStatus.InternalServerError,
 				'An unexpected error occurred while fetching the comment thread',
 			);
 		}

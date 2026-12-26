@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { loadChangelogDocument } from '#lib/server/changelog/load.ts';
 import { DEFAULT_CHANGELOG_PAGE_LIMIT } from '#lib/server/constants/changelog.ts';
 import { PUBLIC_USER_SELECTORS } from '#lib/server/constants/users.ts';
@@ -41,7 +42,11 @@ export async function handleGetChangelogPage(
 				const currentVersion = document.releases[0]?.version;
 				if (!currentVersion) {
 					logger.error('Changelog document contains no releases.');
-					return createErrorResponse(handlerType, 500, 'Changelog document contains no releases.');
+					return createErrorResponse(
+						handlerType,
+						HttpStatus.InternalServerError,
+						'Changelog document contains no releases.',
+					);
 				}
 
 				const user =
@@ -87,7 +92,7 @@ export async function handleGetChangelogPage(
 				logger.error('Failed to load changelog page data', error);
 				return createErrorResponse(
 					handlerType,
-					500,
+					HttpStatus.InternalServerError,
 					'An unexpected error occurred while loading the changelog page.',
 				);
 			}

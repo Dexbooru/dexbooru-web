@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { NULLABLE_USER } from '#lib/shared/constants/auth.ts';
 import { SESSION_ID_KEY } from '#lib/shared/constants/session.ts';
 import { error, fail, type RequestEvent } from '@sveltejs/kit';
@@ -157,7 +158,7 @@ export const validateAndHandleRequest = async <T extends TRequestSchema>(
 	if (isProtected && event.locals.user.id === NULLABLE_USER.id) {
 		return createErrorResponse(
 			handlerType,
-			401,
+			HttpStatus.Unauthorized,
 			'The token cookie was either missing or containing an invalid/expired token',
 		);
 	}
@@ -166,7 +167,7 @@ export const validateAndHandleRequest = async <T extends TRequestSchema>(
 	if (!isMediaSupportedByServer(requestContentType)) {
 		return createErrorResponse(
 			handlerType,
-			415,
+			HttpStatus.UnsupportedMediaType,
 			'The following application type is not supported by the server',
 		);
 	}
@@ -194,7 +195,7 @@ export const validateAndHandleRequest = async <T extends TRequestSchema>(
 
 		return createErrorResponse(
 			handlerType,
-			400,
+			HttpStatus.BadRequest,
 			'Request validation for this endpoint failed',
 			validationResult.errors,
 		);
@@ -227,7 +228,7 @@ export const createSuccessResponse = (
 	handlerType: TControllerHandlerVariant,
 	successMessage: string,
 	data: unknown = null,
-	status: number = 200,
+	status: number = HttpStatus.Ok,
 ) => {
 	if (handlerType === 'api-route') {
 		return new Response(JSON.stringify({ status, message: successMessage, data }), { status });

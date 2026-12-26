@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { MAXIMUM_POSTS_PER_COLLECTION } from '#lib/shared/constants/collections.ts';
 import {
 	addPostToCollection,
@@ -39,7 +40,7 @@ export const handleUpdateCollectionsPosts = async (event: RequestEvent) => {
 				if (matchingCollections.length !== collectionIds.length) {
 					return createErrorResponse(
 						'api-route',
-						404,
+						HttpStatus.NotFound,
 						'At least one of the provided collection ids does not match to an existing collection',
 					);
 				}
@@ -50,7 +51,7 @@ export const handleUpdateCollectionsPosts = async (event: RequestEvent) => {
 				if (userOwnedCollections.length !== collectionIds.length) {
 					return createErrorResponse(
 						'api-route',
-						403,
+						HttpStatus.Forbidden,
 						'At least one of the provided collection ids author does not match the authenticated user',
 					);
 				}
@@ -147,7 +148,7 @@ export const handleUpdateCollectionsPosts = async (event: RequestEvent) => {
 
 				return createErrorResponse(
 					'api-route',
-					500,
+					HttpStatus.InternalServerError,
 					'An unexpected error occured while trying to the collections posts',
 				);
 			}

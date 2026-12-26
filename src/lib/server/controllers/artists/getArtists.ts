@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import { getArtistsWithStartingLetter } from '../../db/actions/artist';
 import {
@@ -36,7 +37,7 @@ export const handleGetArtists = async (event: RequestEvent) => {
 
 			return createErrorResponse(
 				'api-route',
-				500,
+				HttpStatus.InternalServerError,
 				'An unexpected error occured while fetching the artists',
 			);
 		}

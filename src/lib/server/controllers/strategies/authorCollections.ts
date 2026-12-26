@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { NULLABLE_USER } from '#lib/shared/constants/auth.ts';
 import type { TCollectionPaginationData } from '#lib/shared/types/collections.ts';
 import { isRedirect, redirect, type RequestEvent } from '@sveltejs/kit';
@@ -108,7 +109,7 @@ export async function handleGetUserCollections(
 				if (isNotFoundResult(finalResponseData)) {
 					return createErrorResponse(
 						handlerType,
-						404,
+						HttpStatus.NotFound,
 						`A username called ${username} does not exist`,
 					);
 				}
@@ -123,7 +124,7 @@ export async function handleGetUserCollections(
 
 				return createErrorResponse(
 					handlerType,
-					500,
+					HttpStatus.InternalServerError,
 					'An unexpected error while fetching the user collections',
 				);
 			}
@@ -145,7 +146,7 @@ export async function handleGetAuthenticatedUserCollections(event: RequestEvent)
 
 			try {
 				if (user.id === NULLABLE_USER.id) {
-					redirect(302, '/');
+					redirect(HttpStatus.Found, '/');
 				}
 
 				const finalResponseData = await loadAuthorCollections(
@@ -159,7 +160,7 @@ export async function handleGetAuthenticatedUserCollections(event: RequestEvent)
 				if (isNotFoundResult(finalResponseData)) {
 					return createErrorResponse(
 						'page-server-load',
-						404,
+						HttpStatus.NotFound,
 						`A username called ${user.id} does not exist`,
 					);
 				}
@@ -176,7 +177,7 @@ export async function handleGetAuthenticatedUserCollections(event: RequestEvent)
 
 				return createErrorResponse(
 					'page-server-load',
-					500,
+					HttpStatus.InternalServerError,
 					'An unexpected error occured while fetching the user collections',
 				);
 			}

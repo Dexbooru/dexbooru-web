@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { DEXBOORU_ML_API_URL } from '#lib/server/runtimeEnv.ts';
 import { DEFAULT_POST_IMAGE_SIMILARITY_TOP_K } from '#lib/shared/constants/postImageSimilarity.ts';
 import type { TSimilaritySearchMlRequest } from '../types/mlApi';
@@ -10,7 +11,7 @@ const INDEX_POST_IMAGES_PATH = '/api/posts/index-images';
  */
 export const indexPostImages = async (postId: string, originalImageUrls: string[]) => {
 	if (originalImageUrls.length === 0) {
-		return new Response(null, { status: 204 });
+		return new Response(null, { status: HttpStatus.NoContent });
 	}
 	const url = `${DEXBOORU_ML_API_URL}${INDEX_POST_IMAGES_PATH}`;
 	return await fetch(url, {

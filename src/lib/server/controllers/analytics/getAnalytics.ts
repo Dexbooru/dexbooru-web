@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import {
 	TOP_K_LABEL_COUNT,
 	TOP_K_POST_LIKE_COUNT,
@@ -73,7 +74,7 @@ export async function handleGetAnalytics(
 
 			return createErrorResponse(
 				handlerType,
-				500,
+				HttpStatus.InternalServerError,
 				'An unexpected error occurred while fetching analytics data.',
 			);
 		}

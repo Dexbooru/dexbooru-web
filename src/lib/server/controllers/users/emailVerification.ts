@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { NULLABLE_USER } from '#lib/shared/constants/auth.ts';
 import { SESSION_ID_KEY } from '#lib/shared/constants/session.ts';
 import { redirect, type RequestEvent } from '@sveltejs/kit';
@@ -39,12 +40,12 @@ export const handleVerifyEmail = async (event: RequestEvent) => {
 			});
 
 			if (!token) {
-				redirect(302, '/posts?verificationExpired=true');
+				redirect(HttpStatus.Found, '/posts?verificationExpired=true');
 			}
 
 			if (Date.now() > token.expiresAt.getTime()) {
 				await deleteEmailVerificationToken(tokenId);
-				redirect(302, '/posts?verificationExpired=true');
+				redirect(HttpStatus.Found, '/posts?verificationExpired=true');
 			}
 
 			await updateEmailVerifiedByUserId(token.userId, true);
@@ -60,7 +61,7 @@ export const handleVerifyEmail = async (event: RequestEvent) => {
 				);
 			}
 
-			redirect(302, '/posts?emailVerified=true');
+			redirect(HttpStatus.Found, '/posts?emailVerified=true');
 		},
 	);
 };
@@ -75,7 +76,7 @@ export const handleResendVerificationEmail = async (event: RequestEvent) => {
 			if (user.id === NULLABLE_USER.id) {
 				return createErrorResponse(
 					'form-action',
-					401,
+					HttpStatus.Unauthorized,
 					'You must be logged in to resend the verification email',
 				);
 			}
@@ -87,7 +88,7 @@ export const handleResendVerificationEmail = async (event: RequestEvent) => {
 				username: true,
 			});
 			if (!dbUser) {
-				return createErrorResponse('form-action', 404, 'User not found');
+				return createErrorResponse('form-action', HttpStatus.NotFound, 'User not found');
 			}
 			if (dbUser.emailVerified) {
 				return createSuccessResponse('form-action', 'Your email is already verified');
@@ -109,7 +110,7 @@ export const handleResendVerificationEmail = async (event: RequestEvent) => {
 				logger.error('Failed to resend verification email', { error, userId: user.id });
 				return createErrorResponse(
 					'form-action',
-					500,
+					HttpStatus.InternalServerError,
 					'An unexpected error occurred while sending the verification email',
 				);
 			}

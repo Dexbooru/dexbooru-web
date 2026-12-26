@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import type { Handle, HandleServerError, ServerInit } from '@sveltejs/kit/hooks';
 import { randomUUID } from 'node:crypto';
 import { setInterval } from 'node:timers';
@@ -58,7 +59,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 	event.locals.requestId = context.id;
 
 	return await runWithLogContext(context, async () => {
-		let status = 500;
+		let status: number = HttpStatus.InternalServerError;
 		try {
 			await runOutsideLogContext(async () => {
 				await ensureApplicationConfigurationLoaded();

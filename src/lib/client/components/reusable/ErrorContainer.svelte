@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 	import { page } from '$app/state';
 	import Image404 from '#lib/client/assets/404graphic.webp';
 	import { ERROR_PAGE_TITLE_MAP } from '#lib/client/constants/pages.ts';
@@ -15,7 +16,7 @@
 
 <svelte:head>
 	<title
-		>{page.status === 500
+		>{page.status === HttpStatus.InternalServerError
 			? ERROR_PAGE_TITLE_MAP['internalServerError']
 			: ERROR_PAGE_TITLE_MAP[errorPageType]}</title
 	>
@@ -24,7 +25,7 @@
 <section
 	class="mt-20 flex flex-col items-center justify-center px-4 text-gray-900 sm:px-6 lg:px-8 dark:text-gray-100"
 >
-	{#if page.status === 404}
+	{#if page.status === HttpStatus.NotFound}
 		<Img
 			src={Image404}
 			alt="Error 404 Dexbooru Post"
@@ -56,7 +57,7 @@
 		{/if}
 
 		<Button color="blue" href="/">Go Home</Button>
-	{:else if page.status === 400}
+	{:else if page.status === HttpStatus.BadRequest}
 		<Img
 			src={Image404}
 			alt="Error 404 Dexbooru Post"
@@ -75,7 +76,7 @@
 				Invalid collection id provided. Please ensure that it is in a UUID format!
 			</p>
 		{/if}
-	{:else if page.status === 500}
+	{:else if page.status === HttpStatus.InternalServerError}
 		{page.error?.message}
 	{/if}
 </section>

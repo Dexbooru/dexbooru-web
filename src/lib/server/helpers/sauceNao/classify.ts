@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { SauceNaoResponseSchema, type TSauceNaoResult } from './schema';
 
 export type TSauceNaoRetryableCause =
@@ -19,7 +20,7 @@ export const classifySauceNaoAttempt = (input: TSauceNaoClassifyInput): TSauceNa
 	if (input.kind === 'timeout') return { status: 'retryable', cause: 'timeout' };
 
 	const parsed = SauceNaoResponseSchema.safeParse(input.body);
-	if (input.httpStatus === 429) {
+	if (input.httpStatus === HttpStatus.TooManyRequests) {
 		const longRemaining = parsed.success ? parsed.data.header.long_remaining : undefined;
 		if (longRemaining !== undefined && longRemaining <= 0) {
 			return { status: 'rate_limited', window: 'daily' };

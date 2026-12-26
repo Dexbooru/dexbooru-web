@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import {
 	createErrorResponse,
@@ -29,7 +30,7 @@ export const handleGetApplicationConfiguration = async (
 				logger.error(error);
 				return createErrorResponse(
 					handlerType,
-					500,
+					HttpStatus.InternalServerError,
 					'An unexpected error occurred while fetching application configuration.',
 				);
 			}

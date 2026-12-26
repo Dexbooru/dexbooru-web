@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import { z } from 'zod';
 import { NotificationMarkAsReadIdKey } from '#lib/shared/constants/notifications.ts';
@@ -41,11 +42,19 @@ export const handleMarkNotificationsAsRead = async (event: RequestEvent) => {
 				const sessionToken = event.cookies.get(DEXBOORU_NOTIFICATIONS_SESSION_COOKIE_KEY);
 
 				if (!DEXBOORU_NOTIFICATIONS_API_URL) {
-					return createErrorResponse('api-route', 503, 'Notifications service is not configured');
+					return createErrorResponse(
+						'api-route',
+						HttpStatus.ServiceUnavailable,
+						'Notifications service is not configured',
+					);
 				}
 
 				if (!sessionToken) {
-					return createErrorResponse('api-route', 401, 'Notification session not established');
+					return createErrorResponse(
+						'api-route',
+						HttpStatus.Unauthorized,
+						'Notification session not established',
+					);
 				}
 
 				const response = await fetch(`${DEXBOORU_NOTIFICATIONS_API_URL}/api/notifications`, {
@@ -73,7 +82,7 @@ export const handleMarkNotificationsAsRead = async (event: RequestEvent) => {
 
 				return createErrorResponse(
 					'api-route',
-					500,
+					HttpStatus.InternalServerError,
 					'An unexpected error occurred while marking notifications as read',
 				);
 			}

@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { findDuplicatePosts } from '../../db/actions/post';
 import {
 	createErrorResponse,
@@ -35,7 +36,7 @@ export const handleCheckForDuplicatePosts = async (
 
 				return createErrorResponse(
 					handlerType,
-					500,
+					HttpStatus.InternalServerError,
 					'An unexpected error occurred while checking for duplicate posts',
 				);
 			}

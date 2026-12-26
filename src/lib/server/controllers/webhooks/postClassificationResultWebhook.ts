@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { WEBHOOK_SECRET } from '#lib/server/runtimeEnv.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import { WEBHOOK_SECRET_REQUEST_HEADER } from '../../constants/webhooks';
@@ -21,11 +22,19 @@ export const handlePostClassificationResultWebhook = async (event: RequestEvent)
 				const receivedWebhookApiKey = headers.get(WEBHOOK_SECRET_REQUEST_HEADER);
 
 				if (!receivedWebhookApiKey) {
-					return createErrorResponse('api-route', 400, 'Missing webhook API key header');
+					return createErrorResponse(
+						'api-route',
+						HttpStatus.BadRequest,
+						'Missing webhook API key header',
+					);
 				}
 
 				if (receivedWebhookApiKey !== WEBHOOK_SECRET) {
-					return createErrorResponse('api-route', 401, 'Invalid webhook API key');
+					return createErrorResponse(
+						'api-route',
+						HttpStatus.Unauthorized,
+						'Invalid webhook API key',
+					);
 				}
 
 				const { results } = data.body;
@@ -43,14 +52,14 @@ export const handlePostClassificationResultWebhook = async (event: RequestEvent)
 					'api-route',
 					'Post classification results processed successfully',
 					{ recordsAdded: batchResult.count, postIdsServed: batchPostIds },
-					201,
+					HttpStatus.Created,
 				);
 			} catch (error) {
 				logger.error('Error handling post classification result webhook:', error);
 
 				return createErrorResponse(
 					'api-route',
-					500,
+					HttpStatus.InternalServerError,
 					'Failed to process post classification result webhook',
 				);
 			}

@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { MAXIMUM_POSTS_PER_PAGE } from '#lib/shared/constants/posts.ts';
 import type { TPostOrderByColumn, TPostPaginationData } from '#lib/shared/types/posts.ts';
 import type { RequestEvent } from '@sveltejs/kit';
@@ -89,7 +90,11 @@ export function createCachedPaginatedHandler(
 			} catch (error) {
 				logger.error(error);
 
-				const errorResponse = createErrorResponse(handlerType, 500, strategy.errorMessage);
+				const errorResponse = createErrorResponse(
+					handlerType,
+					HttpStatus.InternalServerError,
+					strategy.errorMessage,
+				);
 				if (handlerType === 'page-server-load') {
 					throw errorResponse;
 				}

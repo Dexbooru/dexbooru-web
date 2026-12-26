@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { FAILURE_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
 import { getIsAuthenticatedForFetch } from '#lib/client/stores/authenticatedUserForFetch.ts';
 import { toast } from '@zerodevx/svelte-toast';
@@ -72,7 +73,7 @@ function install(): void {
 			const alreadyOnLogin = pathname === '/login';
 			const onHomePage = pathname === '/';
 			if (
-				response.status === 401 &&
+				response.status === HttpStatus.Unauthorized &&
 				isSameOrigin(url) &&
 				getIsAuthenticatedForFetch() &&
 				!alreadyOnLogin &&

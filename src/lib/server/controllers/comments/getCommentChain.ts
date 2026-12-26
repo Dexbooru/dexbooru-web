@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import { PUBLIC_COMMENT_SELECTORS } from '../../constants/comments';
 import { findCommentAncestorChain, findCommentById } from '../../db/actions/comment';
@@ -20,7 +21,7 @@ export const handleGetCommentChain = async (event: RequestEvent) => {
 			if (!targetComment) {
 				return createErrorResponse(
 					'api-route',
-					404,
+					HttpStatus.NotFound,
 					`A comment with the id: ${commentId} does not exist`,
 				);
 			}
@@ -33,7 +34,7 @@ export const handleGetCommentChain = async (event: RequestEvent) => {
 			logger.error(error);
 			return createErrorResponse(
 				'api-route',
-				500,
+				HttpStatus.InternalServerError,
 				'An unexpected error occurred while fetching the comment chain',
 			);
 		}

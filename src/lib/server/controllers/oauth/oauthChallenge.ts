@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import type { UserAuthenticationSource } from '#generated/prisma/client.ts';
 import { DEFAULT_PASSWORD_LENGTH } from '#lib/shared/constants/auth.ts';
 import { isRedirect, type RequestEvent } from '@sveltejs/kit';
@@ -44,7 +45,7 @@ export const handleOauthChallenge = async (event: RequestEvent) => {
 				if (!matchingApplication) {
 					return createErrorResponse(
 						'page-server-load',
-						400,
+						HttpStatus.BadRequest,
 						'The provided state does not match any oauth application that is supported',
 					);
 				}
