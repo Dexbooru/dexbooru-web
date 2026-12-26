@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { MAXIMUM_COMMENTS_PER_POST } from '#lib/shared/constants/posts.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import { createComment, findCommentById } from '../../db/actions/comment';
@@ -35,7 +36,7 @@ export const handleCreatePostComment = async (event: RequestEvent) => {
 				if (!post) {
 					return createErrorResponse(
 						'api-route',
-						404,
+						HttpStatus.NotFound,
 						`A post with the id: ${postId} does not exist`,
 					);
 				}
@@ -43,7 +44,7 @@ export const handleCreatePostComment = async (event: RequestEvent) => {
 				if (post.commentCount === MAXIMUM_COMMENTS_PER_POST) {
 					return createErrorResponse(
 						'api-route',
-						400,
+						HttpStatus.BadRequest,
 						`The maximum number of comments that are allowed per post is: ${MAXIMUM_COMMENTS_PER_POST}`,
 					);
 				}
@@ -94,14 +95,14 @@ export const handleCreatePostComment = async (event: RequestEvent) => {
 					'api-route',
 					`Successfully created a new comment with id: ${newCommentId}`,
 					newComment,
-					201,
+					HttpStatus.Created,
 				);
 			} catch (error) {
 				logger.error(error);
 
 				return createErrorResponse(
 					'api-route',
-					500,
+					HttpStatus.InternalServerError,
 					'An unexpected error occured while creating the comment',
 				);
 			}

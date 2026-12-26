@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { dev } from '$app/env';
 import { SESSION_ID_KEY } from '#lib/shared/constants/session.ts';
 import { isRedirect, redirect, type RequestEvent } from '@sveltejs/kit';
@@ -41,7 +42,7 @@ export const handleDeleteUser = async (event: RequestEvent) => {
 				if (!user) {
 					return createErrorResponse(
 						'form-action',
-						404,
+						HttpStatus.NotFound,
 						`A user with the id: ${event.locals.user.id} could not be found`,
 					);
 				}
@@ -50,7 +51,7 @@ export const handleDeleteUser = async (event: RequestEvent) => {
 				if (!passwordsMatch) {
 					return createErrorResponse(
 						'form-action',
-						401,
+						HttpStatus.Unauthorized,
 						'The provided password does not match, so deleting the account is unauthorized',
 					);
 				}
@@ -58,12 +59,12 @@ export const handleDeleteUser = async (event: RequestEvent) => {
 				await deleteUserById(event.locals.user.id);
 				clearSessionIdCookie(event.cookies);
 
-				redirect(302, '/posts');
+				redirect(HttpStatus.Found, '/posts');
 			} catch (error) {
 				if (isRedirect(error)) throw error;
 				return createErrorResponse(
 					'form-action',
-					500,
+					HttpStatus.InternalServerError,
 					'An unexpected error occured while trying to delete the user',
 				);
 			}
@@ -80,11 +81,16 @@ export const handleCreateUser = async (event: RequestEvent) => {
 
 		if (password !== confirmedPassword) {
 			logger.warn('Registration failed: password mismatch', { username });
-			return createErrorResponse('form-action', 400, 'Invalid registration data', {
-				email,
-				username,
-				reason: 'The password does not match the confirmed password!',
-			});
+			return createErrorResponse(
+				'form-action',
+				HttpStatus.BadRequest,
+				'Invalid registration data',
+				{
+					email,
+					username,
+					reason: 'The password does not match the confirmed password!',
+				},
+			);
 		}
 
 		try {
@@ -94,11 +100,16 @@ export const handleCreateUser = async (event: RequestEvent) => {
 				logger.warn('Registration failed: username or email already exists', {
 					username,
 				});
-				return createErrorResponse('form-action', 409, 'Invalid registration data', {
-					email,
-					username,
-					reason: 'An account with this username or email already exists!',
-				});
+				return createErrorResponse(
+					'form-action',
+					HttpStatus.Conflict,
+					'Invalid registration data',
+					{
+						email,
+						username,
+						reason: 'An account with this username or email already exists!',
+					},
+				);
 			}
 
 			let finalProfilePictureUrl = '';
@@ -179,7 +190,7 @@ export const handleCreateUser = async (event: RequestEvent) => {
 			}
 
 			logger.info('Registration completed, redirecting to posts', { userId: newUser.id });
-			redirect(302, `/posts`);
+			redirect(HttpStatus.Found, `/posts`);
 		} catch (error) {
 			if (isRedirect(error)) throw error;
 
@@ -189,7 +200,7 @@ export const handleCreateUser = async (event: RequestEvent) => {
 			});
 			return createErrorResponse(
 				'form-action',
-				500,
+				HttpStatus.InternalServerError,
 				'An unexpected error occured during user account registration',
 			);
 		}

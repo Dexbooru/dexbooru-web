@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import type { TCommentPaginationData } from '#lib/shared/types/comments.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import { GENERAL_COMMENTS_SELECTORS } from '../../constants/comments';
@@ -59,7 +60,7 @@ export async function handleGetGeneralComments(
 
 			return createErrorResponse(
 				handlerType,
-				500,
+				HttpStatus.InternalServerError,
 				'An unexpected error occurred while fetching the comments',
 			);
 		}

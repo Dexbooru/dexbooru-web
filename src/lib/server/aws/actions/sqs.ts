@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import type { Post } from '#generated/prisma/client.ts';
 import { AWS_SQS_POST_CLASSIFICATION_QUEUE_URL } from '#lib/server/runtimeEnv.ts';
 import type { TPostImageSqsMessage } from '#lib/server/types/aws.ts';
@@ -14,7 +15,7 @@ export const enqueueUploadedPostImage = async (
 		QueueUrl: AWS_SQS_POST_CLASSIFICATION_QUEUE_URL,
 	};
 	const response = await sqsClient.send(new SendMessageCommand(params));
-	return response.$metadata.httpStatusCode === 200;
+	return response.$metadata.httpStatusCode === HttpStatus.Ok;
 };
 
 export const enqueueBatchUploadedPostImages = async (

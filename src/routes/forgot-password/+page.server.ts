@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { handleSendForgotPasswordEmail } from '#lib/server/controllers/users/index.ts';
 import { NULLABLE_USER } from '#lib/shared/constants/auth.ts';
 import { redirect } from '@sveltejs/kit';
@@ -13,6 +14,6 @@ export const actions: Actions = {
 
 export const load: PageServerLoad = async (event) => {
 	if (event.locals.user.id !== NULLABLE_USER.id) {
-		redirect(302, '/');
+		redirect(HttpStatus.Found, '/');
 	}
 };

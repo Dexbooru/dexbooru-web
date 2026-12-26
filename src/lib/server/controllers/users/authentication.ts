@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { NULLABLE_USER } from '#lib/shared/constants/auth.ts';
 import { SESSION_ID_KEY } from '#lib/shared/constants/session.ts';
 import { isRedirect, redirect, type RequestEvent } from '@sveltejs/kit';
@@ -32,7 +33,7 @@ export const handleUserAuthFlowValidate = async (event: RequestEvent) => {
 
 			if (user.id === NULLABLE_USER.id) {
 				isValidUser = false;
-				error = createErrorResponse('api-route', 401, 'Invalid user');
+				error = createErrorResponse('api-route', HttpStatus.Unauthorized, 'Invalid user');
 			}
 
 			const users = await Promise.all([
@@ -49,7 +50,7 @@ export const handleUserAuthFlowValidate = async (event: RequestEvent) => {
 
 			if (!dbUser) {
 				isValidUser = false;
-				error = createErrorResponse('api-route', 404, 'User does not exist');
+				error = createErrorResponse('api-route', HttpStatus.NotFound, 'User does not exist');
 			}
 
 			if (!isValidUser) {
@@ -76,19 +77,29 @@ export const handleUserAuthFlowForm = async (event: RequestEvent) => {
 		try {
 			const user = await findUserByName(username, AUTH_USER_SELECTORS);
 			if (!user) {
-				return createErrorResponse('form-action', 401, 'The authentication failed', errorData);
+				return createErrorResponse(
+					'form-action',
+					HttpStatus.Unauthorized,
+					'The authentication failed',
+					errorData,
+				);
 			}
 
 			const passwordMatchConfirmed = await doPasswordsMatch(password, user.password);
 			if (!passwordMatchConfirmed) {
-				return createErrorResponse('form-action', 401, 'The authentication failed', errorData);
+				return createErrorResponse(
+					'form-action',
+					HttpStatus.Unauthorized,
+					'The authentication failed',
+					errorData,
+				);
 			}
 
 			const preferences = await findUserPreferences(user.id);
 			if (preferences && preferences.twoFactorAuthenticationEnabled) {
 				const ipAddress = event.getClientAddress();
 				const newTotpChallengeId = await createTotpChallenge(user.username, ipAddress, rememberMe);
-				redirect(302, `/login/totp/${newTotpChallengeId}`);
+				redirect(HttpStatus.Found, `/login/totp/${newTotpChallengeId}`);
 			}
 
 			const encodedAuthToken = generateEncodedUserTokenFromRecord(user, rememberMe);
@@ -98,12 +109,12 @@ export const handleUserAuthFlowForm = async (event: RequestEvent) => {
 				buildCookieOptions(rememberMe) as CookieSerializeOptions & { path: string },
 			);
 			const redirectTo = getSafeRedirectTo(rawRedirectTo, '/posts');
-			redirect(302, redirectTo);
+			redirect(HttpStatus.Found, redirectTo);
 		} catch (error) {
 			if (isRedirect(error)) throw error;
 			return createErrorResponse(
 				'form-action',
-				500,
+				HttpStatus.InternalServerError,
 				'An unexpected error occured while trying to authenticate',
 			);
 		}
@@ -121,14 +132,18 @@ export const handleUserAuthFlowEndpoint = async (event: RequestEvent) => {
 			try {
 				const user = await findUserByName(username, AUTH_USER_SELECTORS);
 				if (!user) {
-					return createErrorResponse('api-route', 404, `A user called ${username} does not exist`);
+					return createErrorResponse(
+						'api-route',
+						HttpStatus.NotFound,
+						`A user called ${username} does not exist`,
+					);
 				}
 
 				const passwordsMatch = await doPasswordsMatch(password, user.password);
 				if (!passwordsMatch) {
 					return createErrorResponse(
 						'api-route',
-						401,
+						HttpStatus.Unauthorized,
 						'The provided password was incorrect, so the authentication failed',
 					);
 				}
@@ -151,7 +166,7 @@ export const handleUserAuthFlowEndpoint = async (event: RequestEvent) => {
 
 				return createErrorResponse(
 					'api-route',
-					500,
+					HttpStatus.InternalServerError,
 					'An unexpected error occured while trying to authenticate',
 				);
 			}

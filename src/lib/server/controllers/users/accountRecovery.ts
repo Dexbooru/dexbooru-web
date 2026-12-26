@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import {
 	createPasswordRecoveryAttempt,
 	deletePasswordRecoveryAttempt,
@@ -36,7 +37,7 @@ export const handlePasswordUpdateAccountRecovery = async (event: RequestEvent) =
 				if (newPassword !== confirmedNewPassword) {
 					return createErrorResponse(
 						'form-action',
-						400,
+						HttpStatus.BadRequest,
 						'The new password does not match the confirmed new password',
 						{
 							type: 'password',
@@ -55,7 +56,7 @@ export const handlePasswordUpdateAccountRecovery = async (event: RequestEvent) =
 				if (!recoveryAttempt) {
 					return createErrorResponse(
 						'form-action',
-						404,
+						HttpStatus.NotFound,
 						'The password recovery session could not be found',
 					);
 				}
@@ -63,7 +64,7 @@ export const handlePasswordUpdateAccountRecovery = async (event: RequestEvent) =
 				if (recoveryAttempt.userId !== userId) {
 					return createErrorResponse(
 						'form-action',
-						403,
+						HttpStatus.Forbidden,
 						'The password recovery session is unauthorized',
 					);
 				}
@@ -72,7 +73,7 @@ export const handlePasswordUpdateAccountRecovery = async (event: RequestEvent) =
 				if (clientIpAddress !== recoveryAttempt.senderIpAddress) {
 					return createErrorResponse(
 						'form-action',
-						403,
+						HttpStatus.Forbidden,
 						'The password recovery session is unauthorized',
 					);
 				}
@@ -83,7 +84,7 @@ export const handlePasswordUpdateAccountRecovery = async (event: RequestEvent) =
 
 					return createErrorResponse(
 						'form-action',
-						403,
+						HttpStatus.Forbidden,
 						'This password recovery session is expired',
 					);
 				}
@@ -94,7 +95,7 @@ export const handlePasswordUpdateAccountRecovery = async (event: RequestEvent) =
 				if (!updatedPassword) {
 					return createErrorResponse(
 						'form-action',
-						404,
+						HttpStatus.NotFound,
 						`A user with the id: ${userId} does not exist!`,
 						{
 							type: 'password',
@@ -113,7 +114,7 @@ export const handlePasswordUpdateAccountRecovery = async (event: RequestEvent) =
 
 				return createErrorResponse(
 					'form-action',
-					500,
+					HttpStatus.InternalServerError,
 					'An unexpected error occured while updating the password',
 				);
 			}
@@ -145,7 +146,7 @@ export const handleGetPasswordRecoverySession = async (event: RequestEvent) => {
 				if (!recoveryAttempt) {
 					return createErrorResponse(
 						'page-server-load',
-						404,
+						HttpStatus.NotFound,
 						'The password recovery session could not be found',
 					);
 				}
@@ -154,7 +155,7 @@ export const handleGetPasswordRecoverySession = async (event: RequestEvent) => {
 				if (clientIpAddress !== recoveryAttempt.senderIpAddress) {
 					return createErrorResponse(
 						'page-server-load',
-						403,
+						HttpStatus.Forbidden,
 						'The password recovery session is unauthorized',
 					);
 				}
@@ -169,7 +170,7 @@ export const handleGetPasswordRecoverySession = async (event: RequestEvent) => {
 
 				return createErrorResponse(
 					'page-server-load',
-					500,
+					HttpStatus.InternalServerError,
 					'An unexpected error occured while trying to fetch the password recovery session',
 				);
 			}
@@ -190,7 +191,7 @@ export const handleSendForgotPasswordEmail = async (event: RequestEvent) => {
 				if (!user) {
 					return createErrorResponse(
 						'form-action',
-						404,
+						HttpStatus.NotFound,
 						`A user with the email: ${email} does not exist!`,
 					);
 				}
@@ -217,7 +218,7 @@ export const handleSendForgotPasswordEmail = async (event: RequestEvent) => {
 
 				return createErrorResponse(
 					'form-action',
-					500,
+					HttpStatus.InternalServerError,
 					'An unexpected error occured while sending the password recovery email',
 				);
 			}

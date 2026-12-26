@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import type { TUserNotifications } from '#lib/shared/types/notifcations.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import {
@@ -25,11 +26,19 @@ export const handleGetNotifications = async (event: RequestEvent) => {
 				const sessionToken = event.cookies.get(DEXBOORU_NOTIFICATIONS_SESSION_COOKIE_KEY);
 
 				if (!DEXBOORU_NOTIFICATIONS_API_URL) {
-					return createErrorResponse('api-route', 503, 'Notifications service is not configured');
+					return createErrorResponse(
+						'api-route',
+						HttpStatus.ServiceUnavailable,
+						'Notifications service is not configured',
+					);
 				}
 
 				if (!sessionToken) {
-					return createErrorResponse('api-route', 401, 'Notification session not established');
+					return createErrorResponse(
+						'api-route',
+						HttpStatus.Unauthorized,
+						'Notification session not established',
+					);
 				}
 
 				const url = new URL(`${DEXBOORU_NOTIFICATIONS_API_URL}/api/notifications`);
@@ -64,7 +73,7 @@ export const handleGetNotifications = async (event: RequestEvent) => {
 
 				return createErrorResponse(
 					'api-route',
-					500,
+					HttpStatus.InternalServerError,
 					'An unexpected error occured while fetching the user notifications',
 				);
 			}

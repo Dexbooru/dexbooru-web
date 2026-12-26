@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { NULLABLE_USER } from '#lib/shared/constants/auth.ts';
 import { isModerationRole } from '#lib/shared/helpers/auth/role.ts';
 import { type RequestEvent } from '@sveltejs/kit';
@@ -21,7 +22,7 @@ export async function handleGetModerationDashboard(event: RequestEvent) {
 				if (event.locals.user.id === NULLABLE_USER.id) {
 					return createErrorResponse(
 						'page-server-load',
-						401,
+						HttpStatus.Unauthorized,
 						'You must be signed in to access the moderation dashboard.',
 					);
 				}
@@ -30,7 +31,7 @@ export async function handleGetModerationDashboard(event: RequestEvent) {
 				if (!user || !isModerationRole(user.role)) {
 					return createErrorResponse(
 						'page-server-load',
-						403,
+						HttpStatus.Forbidden,
 						'You do not have permission to access this page. Moderator or site owner access is required.',
 					);
 				}
@@ -44,7 +45,7 @@ export async function handleGetModerationDashboard(event: RequestEvent) {
 
 				return createErrorResponse(
 					'page-server-load',
-					500,
+					HttpStatus.InternalServerError,
 					'An error occurred while loading the moderation dashboard.',
 				);
 			}

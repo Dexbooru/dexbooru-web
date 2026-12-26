@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { loadChangelogDocument } from '#lib/server/changelog/load.ts';
 import { PUBLIC_USER_SELECTORS } from '#lib/server/constants/users.ts';
 import { findUserById } from '#lib/server/db/actions/user.ts';
@@ -27,7 +28,11 @@ export const handleGetChangelog = async (
 			const currentVersion = document.releases[0]?.version;
 			if (!currentVersion) {
 				logger.error('Changelog document contains no releases.');
-				return createErrorResponse(handlerType, 500, 'Changelog document contains no releases.');
+				return createErrorResponse(
+					handlerType,
+					HttpStatus.InternalServerError,
+					'Changelog document contains no releases.',
+				);
 			}
 
 			const user =
@@ -61,7 +66,7 @@ export const handleGetChangelog = async (
 			logger.error('Failed to fetch changelog releases', error);
 			return createErrorResponse(
 				handlerType,
-				500,
+				HttpStatus.InternalServerError,
 				'An unexpected error occurred while fetching changelog releases.',
 			);
 		}

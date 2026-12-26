@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import {
 	listAvailableSauceNaoIndexes,
@@ -29,7 +30,7 @@ export const handleSetEnabledSauceNaoIndexes = async (event: RequestEvent) => {
 				if (unknownIds.length > 0) {
 					return createErrorResponse(
 						'api-route',
-						400,
+						HttpStatus.BadRequest,
 						`Unknown SauceNAO index id: ${unknownIds.join(', ')}`,
 					);
 				}
@@ -45,7 +46,7 @@ export const handleSetEnabledSauceNaoIndexes = async (event: RequestEvent) => {
 				logger.error(error);
 				return createErrorResponse(
 					'api-route',
-					500,
+					HttpStatus.InternalServerError,
 					'An unexpected error occurred while updating SauceNAO indexes.',
 				);
 			}

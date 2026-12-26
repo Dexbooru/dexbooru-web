@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import type { TCollectionPaginationData } from '#lib/shared/types/collections.ts';
 import { isHttpError, type RequestEvent } from '@sveltejs/kit';
 import { PUBLIC_POST_COLLECTION_SELECTORS } from '../../constants/collections';
@@ -75,7 +76,7 @@ export async function handleGetPostCollections(
 				if (isNotFound(result)) {
 					return createErrorResponse(
 						handlerType,
-						404,
+						HttpStatus.NotFound,
 						`A post with the id: ${postId} does not exist`,
 					);
 				}
@@ -92,7 +93,7 @@ export async function handleGetPostCollections(
 
 				return createErrorResponse(
 					handlerType,
-					500,
+					HttpStatus.InternalServerError,
 					'An unexpected error occured while fetching the collections for the post',
 				);
 			}

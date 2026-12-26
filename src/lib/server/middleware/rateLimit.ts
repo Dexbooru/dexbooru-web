@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import logger from '../logging/logger';
 
 export type RateLimitRule = {
@@ -72,12 +73,12 @@ const RATE_LIMIT_MESSAGE = 'Too many requests. Try again later.';
 
 export function rateLimitExceededApiResponse(retryAfterSeconds: number): Response {
 	const body = JSON.stringify({
-		status: 429,
+		status: HttpStatus.TooManyRequests,
 		message: RATE_LIMIT_MESSAGE,
 		data: null,
 	});
 	return new Response(body, {
-		status: 429,
+		status: HttpStatus.TooManyRequests,
 		headers: {
 			'Retry-After': String(retryAfterSeconds),
 		},

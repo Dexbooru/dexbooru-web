@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import { getApplicationConfiguration } from '#lib/server/applicationConfiguration/index.ts';
 import redis from '../../db/redis';
@@ -65,7 +66,7 @@ export const handleLikePost = async (event: RequestEvent) => {
 				if (!post) {
 					return createErrorResponse(
 						'api-route',
-						404,
+						HttpStatus.NotFound,
 						`A post with the id: ${postId} does not exist`,
 					);
 				}
@@ -74,7 +75,7 @@ export const handleLikePost = async (event: RequestEvent) => {
 				if (!likedPost) {
 					return createErrorResponse(
 						'api-route',
-						500,
+						HttpStatus.InternalServerError,
 						'An unexpected error occured while liking the post',
 					);
 				}
@@ -111,7 +112,7 @@ export const handleLikePost = async (event: RequestEvent) => {
 
 				return createErrorResponse(
 					'api-route',
-					500,
+					HttpStatus.InternalServerError,
 					'An unexpected error occured while liking the post',
 				);
 			}

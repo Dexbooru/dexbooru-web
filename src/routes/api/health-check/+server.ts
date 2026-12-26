@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import awsS3 from '#lib/server/aws/s3.ts';
 import { getCurrentAppVersion } from '#lib/server/changelog/load.ts';
 import { AWS_BUCKET_NAMES } from '#lib/server/constants/aws.ts';
@@ -47,7 +48,7 @@ export const GET: RequestHandler = async (request) => {
 				if (missingBuckets.length) {
 					return createErrorResponse(
 						'api-route',
-						500,
+						HttpStatus.InternalServerError,
 						`Missing required S3 buckets: ${missingBuckets.join(', ')}`,
 					);
 				}
@@ -59,7 +60,11 @@ export const GET: RequestHandler = async (request) => {
 
 			return createSuccessResponse('api-route', 'Dexbooru services statuses', servicesStatus);
 		} catch (error) {
-			return createErrorResponse('api-route', 500, (error as Error).message);
+			return createErrorResponse(
+				'api-route',
+				HttpStatus.InternalServerError,
+				(error as Error).message,
+			);
 		}
 	})) as ReturnType<RequestHandler>;
 };

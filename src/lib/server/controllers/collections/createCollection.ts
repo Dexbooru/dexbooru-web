@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { isRedirect, type RequestEvent } from '@sveltejs/kit';
 import { deleteBatchFromBucket } from '../../aws/actions/s3';
 import { AWS_COLLECTION_PICTURE_BUCKET_NAME } from '../../constants/aws';
@@ -63,7 +64,7 @@ export const handleCreateCollection = async (
 					handlerType,
 					'Collection created successfully',
 					{ newCollection },
-					201,
+					HttpStatus.Created,
 				);
 			} catch (error) {
 				if (isRedirect(error)) throw error;
@@ -81,7 +82,7 @@ export const handleCreateCollection = async (
 				const message = 'An unexpected error occurred while creating the collection';
 				return createErrorResponse(
 					handlerType,
-					500,
+					HttpStatus.InternalServerError,
 					message,
 					createCollectionFormErrorData(errorData, message),
 				);

@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import type { TSauceNaoSuggestionsResponse } from '#lib/shared/types/sauceNao.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import {
@@ -23,7 +24,11 @@ export const handleGetSourceSuggestions = async (
 				const bytes = new Uint8Array(await data.form.image.arrayBuffer());
 				const result = await lookupSauceNaoSuggestions(bytes);
 				if (result.status === 'unavailable') {
-					return createErrorResponse(handlerType, 502, 'Could not fetch source suggestions.');
+					return createErrorResponse(
+						handlerType,
+						HttpStatus.BadGateway,
+						'Could not fetch source suggestions.',
+					);
 				}
 				const response: TSauceNaoSuggestionsResponse = result;
 				return createSuccessResponse(
@@ -33,7 +38,11 @@ export const handleGetSourceSuggestions = async (
 				);
 			} catch (error) {
 				logger.error(error);
-				return createErrorResponse(handlerType, 502, 'Could not fetch source suggestions.');
+				return createErrorResponse(
+					handlerType,
+					HttpStatus.BadGateway,
+					'Could not fetch source suggestions.',
+				);
 			}
 		},
 		true,

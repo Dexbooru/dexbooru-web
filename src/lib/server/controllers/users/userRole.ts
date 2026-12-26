@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { UUID_REGEX } from '#lib/shared/constants/search.ts';
 import { findUserById, updateUserRoleById, updateUserRoleByUsername } from '../../db/actions/user';
 import {
@@ -23,7 +24,7 @@ export const handleUpdateUserRole = async (event: RequestEvent) => {
 				if (!user) {
 					return createErrorResponse(
 						'api-route',
-						404,
+						HttpStatus.NotFound,
 						`A user with the id: ${event.locals.user.id} does not exist`,
 					);
 				}
@@ -31,7 +32,7 @@ export const handleUpdateUserRole = async (event: RequestEvent) => {
 				if (user.role !== 'OWNER') {
 					return createErrorResponse(
 						'api-route',
-						403,
+						HttpStatus.Forbidden,
 						'Only imageboard owners are authorized to promote/demote user roles',
 					);
 				}
@@ -39,7 +40,7 @@ export const handleUpdateUserRole = async (event: RequestEvent) => {
 				if (user.username === targetUsername && newRole !== 'OWNER') {
 					return createErrorResponse(
 						'api-route',
-						403,
+						HttpStatus.Forbidden,
 						'Imageboard owners cannot demote themselves to a lower role',
 					);
 				}
@@ -51,7 +52,7 @@ export const handleUpdateUserRole = async (event: RequestEvent) => {
 				if (!updatedUser) {
 					return createErrorResponse(
 						'api-route',
-						404,
+						HttpStatus.NotFound,
 						`A user with the name: ${targetUsername} does not exist`,
 					);
 				}
@@ -78,7 +79,7 @@ export const handleUpdateUserRole = async (event: RequestEvent) => {
 
 				return createErrorResponse(
 					'api-route',
-					500,
+					HttpStatus.InternalServerError,
 					'An unexpected error occured while trying to update the user role',
 				);
 			}

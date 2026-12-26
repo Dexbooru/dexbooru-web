@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { loadChangelogDocument } from '#lib/server/changelog/load.ts';
 import {
 	CHANGELOG_SEEN_RATE_LIMIT_KEY_PREFIX,
@@ -43,7 +44,7 @@ export const handleMarkChangelogSeen = async (event: RequestEvent) => {
 				if (!knownVersion) {
 					return createErrorResponse(
 						'api-route',
-						400,
+						HttpStatus.BadRequest,
 						`Unknown changelog version "${requestedVersion}".`,
 					);
 				}
@@ -62,7 +63,7 @@ export const handleMarkChangelogSeen = async (event: RequestEvent) => {
 				logger.error('Failed to mark changelog version as seen', error);
 				return createErrorResponse(
 					'api-route',
-					500,
+					HttpStatus.InternalServerError,
 					'An unexpected error occurred while updating changelog read state.',
 				);
 			}

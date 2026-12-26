@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { MAXIMUM_POSTS_PER_PAGE } from '#lib/shared/constants/posts.ts';
 import { isModerationRole } from '#lib/shared/helpers/auth/role.ts';
 import type { TPageLoadPost, TPost, TPostOrderByColumn } from '#lib/shared/types/posts.ts';
@@ -94,7 +95,7 @@ export async function handleGetAdvancedPostSearchResults(
 				const searchErrorMessage = (error as Error).message;
 				return createErrorResponse(
 					handlerType,
-					500,
+					HttpStatus.InternalServerError,
 					`An unexpected error occured while fetching the search results: ${searchErrorMessage}`,
 				);
 			}

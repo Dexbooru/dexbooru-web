@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { Prisma } from '#generated/prisma/client.ts';
 import { findPostById, updatePost } from '../../db/actions/post';
 import {
@@ -56,7 +57,7 @@ export const handleUpdatePost = async (event: RequestEvent) => {
 				if (!currentPost) {
 					return createErrorResponse(
 						'api-route',
-						404,
+						HttpStatus.NotFound,
 						`A post with the id: ${postId} does not exist`,
 					);
 				}
@@ -64,7 +65,7 @@ export const handleUpdatePost = async (event: RequestEvent) => {
 				if (user.id !== currentPost.authorId) {
 					return createErrorResponse(
 						'api-route',
-						403,
+						HttpStatus.Forbidden,
 						`The currently authenticated user id does not match the post's author id: ${currentPost.authorId}`,
 					);
 				}
@@ -73,7 +74,7 @@ export const handleUpdatePost = async (event: RequestEvent) => {
 				if (deletionPostImageUrls.some((url) => !ownedImageUrls.has(url))) {
 					return createErrorResponse(
 						'api-route',
-						400,
+						HttpStatus.BadRequest,
 						'At least one of the images marked for deletion does not belong to this post',
 					);
 				}
@@ -112,7 +113,7 @@ export const handleUpdatePost = async (event: RequestEvent) => {
 					if (totalImagesInPost + newPostImagesContent.length > maximumImagesPerPost) {
 						return createErrorResponse(
 							'api-route',
-							400,
+							HttpStatus.BadRequest,
 							`The total number of images in the post exceeds the maximum allowed size of ${maximumImagesPerPost}`,
 						);
 					}
@@ -153,7 +154,7 @@ export const handleUpdatePost = async (event: RequestEvent) => {
 						if (isRecordNotFoundError(error)) {
 							return createErrorResponse(
 								'api-route',
-								409,
+								HttpStatus.Conflict,
 								'This post was changed while you were editing it. Please reload it and try again.',
 							);
 						}
@@ -180,7 +181,7 @@ export const handleUpdatePost = async (event: RequestEvent) => {
 
 				return createErrorResponse(
 					'api-route',
-					500,
+					HttpStatus.InternalServerError,
 					'An unexpected error occurred while trying to update the post',
 				);
 			}

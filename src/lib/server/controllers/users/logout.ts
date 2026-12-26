@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { DEXBOORU_NOTIFICATIONS_SESSION_COOKIE_KEY } from '#lib/server/constants/notifications.ts';
 import {
 	clearNotificationSessionCookie,
@@ -19,12 +20,12 @@ export async function handleLogout(event: RequestEvent): Promise<never> {
 			await invalidateRemoteNotificationSession(notificationSessionToken);
 		}
 
-		redirect(302, '/');
+		redirect(HttpStatus.Found, '/');
 	} catch (error) {
 		if (isRedirect(error)) {
 			throw error;
 		}
 		logger.error('Unexpected error during logout', error);
-		redirect(302, '/');
+		redirect(HttpStatus.Found, '/');
 	}
 }

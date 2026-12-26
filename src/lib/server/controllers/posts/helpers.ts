@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { createErrorResponse } from '../../helpers/controllers';
 import type { TControllerHandlerVariant } from '../../types/controllers';
 import type { TUploadCompletedResult } from '../../types/upload';
@@ -7,7 +8,7 @@ import { processMediaUpload } from '../../uploads/processMediaUpload';
 export const throwPostNotFoundError = (handlerType: TControllerHandlerVariant, postId: string) => {
 	const errorResponse = createErrorResponse(
 		handlerType,
-		404,
+		HttpStatus.NotFound,
 		`A post with the following id: ${postId} does not exist`,
 	);
 	if (handlerType === 'page-server-load') throw errorResponse;

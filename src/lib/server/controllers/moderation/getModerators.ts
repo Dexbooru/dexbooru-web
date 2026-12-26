@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import { findAllModerators } from '../../db/actions/user';
 import {
 	createErrorResponse,
@@ -28,7 +29,7 @@ export const handleGetModerators = async (event: RequestEvent) => {
 
 				return createErrorResponse(
 					'api-route',
-					500,
+					HttpStatus.InternalServerError,
 					'An error occurred while fetching moderators.',
 				);
 			}

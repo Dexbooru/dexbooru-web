@@ -1,3 +1,4 @@
+import { HttpStatus } from '#lib/shared/constants/httpStatus.ts';
 import {
 	findUserById,
 	findUserByName,
@@ -35,7 +36,7 @@ export const handleChangeProfilePicture = async (event: RequestEvent) => {
 			if (!removeProfilePicture && newProfilePicture.size === 0) {
 				return createErrorResponse(
 					'form-action',
-					400,
+					HttpStatus.BadRequest,
 					'No new profile picture was provided to update the user profile picture',
 				);
 			}
@@ -45,7 +46,7 @@ export const handleChangeProfilePicture = async (event: RequestEvent) => {
 				if (!user) {
 					return createErrorResponse(
 						'form-action',
-						404,
+						HttpStatus.NotFound,
 						`A user with the id: ${userId} does not exist!`,
 						{
 							type: 'profilePicture',
@@ -95,7 +96,7 @@ export const handleChangeProfilePicture = async (event: RequestEvent) => {
 
 				return createErrorResponse(
 					'form-action',
-					500,
+					HttpStatus.InternalServerError,
 					'An unexpected error occured while changing the profile picture',
 				);
 			}
@@ -116,7 +117,7 @@ export const handleChangePassword = async (event: RequestEvent) => {
 				if (newPassword !== confirmedNewPassword) {
 					return createErrorResponse(
 						'form-action',
-						400,
+						HttpStatus.BadRequest,
 						'The new password does not match the confirmed new password',
 						{
 							type: 'password',
@@ -129,7 +130,7 @@ export const handleChangePassword = async (event: RequestEvent) => {
 				if (!user) {
 					return createErrorResponse(
 						'form-action',
-						404,
+						HttpStatus.NotFound,
 						`A user with the id: ${event.locals.user.id} does not exist!`,
 						{
 							type: 'password',
@@ -141,7 +142,7 @@ export const handleChangePassword = async (event: RequestEvent) => {
 				if (!doPasswordsMatch(oldPassword, user.password)) {
 					return createErrorResponse(
 						'form-action',
-						401,
+						HttpStatus.Unauthorized,
 						'The old password does not match the current password',
 						{
 							type: 'password',
@@ -159,7 +160,7 @@ export const handleChangePassword = async (event: RequestEvent) => {
 				if (!updatedPassword) {
 					return createErrorResponse(
 						'form-action',
-						404,
+						HttpStatus.NotFound,
 						`A user with the id: ${event.locals.user.id} does not exist!`,
 						{
 							type: 'password',
@@ -176,7 +177,7 @@ export const handleChangePassword = async (event: RequestEvent) => {
 
 				return createErrorResponse(
 					'form-action',
-					500,
+					HttpStatus.InternalServerError,
 					'An unexpected error occured while changing the password',
 				);
 			}
@@ -198,7 +199,7 @@ export const handleChangeUsername = async (event: RequestEvent) => {
 				if (existingUser) {
 					return createErrorResponse(
 						'form-action',
-						409,
+						HttpStatus.Conflict,
 						`A user with the name: ${newUsername} already exists!`,
 						{
 							newUsername,
@@ -212,7 +213,7 @@ export const handleChangeUsername = async (event: RequestEvent) => {
 				if (!updatedUsername) {
 					return createErrorResponse(
 						'form-action',
-						404,
+						HttpStatus.NotFound,
 						`A user with the id: ${event.locals.user.id} does not exist!`,
 						{
 							newUsername,
@@ -233,7 +234,7 @@ export const handleChangeUsername = async (event: RequestEvent) => {
 
 				return createErrorResponse(
 					'form-action',
-					500,
+					HttpStatus.InternalServerError,
 					'An unexpected error occured while changing the username',
 				);
 			}
