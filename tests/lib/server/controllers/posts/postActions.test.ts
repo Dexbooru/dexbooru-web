@@ -202,6 +202,57 @@ describe('post action controllers', () => {
 			);
 			expect(mockControllerHelpers.createSuccessResponse).toHaveBeenCalled();
 		});
+
+		const submitDeletion = async (deletionPostImageUrls: string[]) => {
+			mockPostActions.findPostById.mockResolvedValue({
+				id: 'p1',
+				authorId: 'u1',
+				description: 'old',
+				imageUrls: ['https://cdn/posts/own_original', 'https://cdn/posts/own_preview'],
+				imageHeights: [1, 1],
+				imageWidths: [1, 1],
+			} as unknown as TPostBase);
+			mockS3Actions.deleteBatchFromBucket.mockImplementation(
+				async (_bucket: string, urls: string[]) =>
+					urls.map(() => ({ $metadata: { httpStatusCode: 204 } })),
+			);
+			mockControllerHelpers.validateAndHandleRequest.mockImplementation(
+				async (_event, _handlerType, _schema, callback) =>
+					callback({ pathParams: { postId: 'p1' }, body: { deletionPostImageUrls } }),
+			);
+			await handleUpdatePost(mockEvent);
+		};
+
+		it.each([
+			['only foreign images', ['https://cdn/posts/other_original']],
+			[
+				'a mix of owned and foreign images',
+				['https://cdn/posts/own_original', 'https://cdn/posts/other_original'],
+			],
+			['a different host for an owned key', ['https://evil/posts/own_original']],
+		])('should delete nothing when given %s', async (_label, urls) => {
+			await submitDeletion(urls);
+
+			expect(mockControllerHelpers.createErrorResponse).toHaveBeenCalledWith(
+				'api-route',
+				400,
+				expect.any(String),
+			);
+			expect(mockS3Actions.deleteBatchFromBucket).not.toHaveBeenCalled();
+			expect(mockPostActions.updatePost).not.toHaveBeenCalled();
+		});
+
+		it('should delete images that belong to the post', async () => {
+			await submitDeletion(['https://cdn/posts/own_original']);
+
+			expect(mockS3Actions.deleteBatchFromBucket).toHaveBeenCalledWith(expect.any(String), [
+				'https://cdn/posts/own_original',
+			]);
+			expect(mockPostActions.updatePost).toHaveBeenCalledWith(
+				'p1',
+				expect.objectContaining({ imageUrls: ['https://cdn/posts/own_preview'] }),
+			);
+		});
 	});
 
 	describe('handleCheckForDuplicatePosts', () => {
