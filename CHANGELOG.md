@@ -4,6 +4,18 @@
 
 All notable changes to Dexbooru Web are documented here. This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-25 — Post Editing Security Fix
+
+Security patch for post editing, plus dependency upgrades.
+
+### Security
+
+- Post edits can now only delete images that belong to the post being edited. ([`2c5a85b`](https://github.com/Dexbooru/dexbooru-web/commit/2c5a85b)) ([#37](https://github.com/Dexbooru/dexbooru-web/pull/37))
+
+### Patches & Improvements
+
+- **[Admin]** Upgraded project dependencies, including the move to SvelteKit 3. ([`a923532`](https://github.com/Dexbooru/dexbooru-web/commit/a923532)) ([#34](https://github.com/Dexbooru/dexbooru-web/pull/34))
+
 ## [1.0.0] - 2026-12-18 — Dexbooru Web 1.0.0 Baseline Release
 
 Initial versioned release establishing SemVer tracking, SauceNAO source suggestions, responsive mobile navigation, and instance administration tools.

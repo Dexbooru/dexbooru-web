@@ -1,5 +1,20 @@
 repositoryUrl: https://github.com/Dexbooru/dexbooru-web
 releases:
+  - version: 1.0.1
+    date: '2026-12-25'
+    title: 'Post Editing Security Fix'
+    summary: 'Security patch for post editing, plus dependency upgrades.'
+    entries:
+      - category: security
+        audience: all
+        description: 'Post edits can now only delete images that belong to the post being edited.'
+        commit: 2c5a85b
+        pr: 37
+      - category: patch
+        audience: admin
+        description: 'Upgraded project dependencies, including the move to SvelteKit 3.'
+        commit: a923532
+        pr: 34
   - version: 1.0.0
     date: '2026-12-18'
     title: 'Dexbooru Web 1.0.0 Baseline Release'
