@@ -4,6 +4,22 @@
 
 All notable changes to Dexbooru Web are documented here. This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2026-12-26 — Safer, Structured Logs
+
+Server logs no longer record secrets from request URLs, and are easier to search and trace.
+
+### Security
+
+- **[Admin]** Server logs no longer record tokens and other secrets from request URLs. Delete older logs, or restrict access to them. ([`1401f68`](https://github.com/Dexbooru/dexbooru-web/commit/1401f68f))
+
+### Bug Fixes
+
+- **[Admin]** Error logs now always include the error message, stack trace and cause. ([`1401f68`](https://github.com/Dexbooru/dexbooru-web/commit/1401f68f))
+
+### Patches & Improvements
+
+- **[Admin]** Logs are now one JSON object per line when NODE\_ENV is production, with the status, duration and request ID of each request. The ID is also returned in the X-Request-Id header. Set LOG\_LEVEL to change verbosity. ([`1401f68`](https://github.com/Dexbooru/dexbooru-web/commit/1401f68f))
+
 ## [1.1.0] - 2026-12-25 — Video Uploads
 
 Posts can now include MP4 videos on instances that turn on video uploads, with limits controlled by the instance owner.
