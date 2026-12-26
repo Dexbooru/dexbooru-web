@@ -6,6 +6,7 @@ import {
 	type TPartialApplicationConfiguration,
 } from '#lib/shared/applicationConfiguration/index.ts';
 import prisma from '../db/prisma';
+import { assertVideoToolsAvailable } from '../helpers/videos';
 
 const MINIMUM_LIMITS: Partial<Record<TApplicationConfigurationKey, number>> = {
 	maximumTagLength: 1,
@@ -153,6 +154,7 @@ export const validateApplicationConfigurationUpdate = async (
 ) => {
 	assertMinimumBounds(updates);
 	assertRelationalLimits(updates, current);
+	if (updates.allowVideoUploads && !current.allowVideoUploads) await assertVideoToolsAvailable();
 	await assertExistingUsernamesMeetMinimumLength(updates, current);
 	await assertNotBelowExistingData(updates, current);
 };

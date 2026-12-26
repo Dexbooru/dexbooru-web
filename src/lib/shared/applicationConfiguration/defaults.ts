@@ -26,6 +26,7 @@ export const APPLICATION_CONFIGURATION_DEFAULTS: TCoreApplicationConfiguration =
 	maximumProfilePictureImageUploadSizeMb: 1.75,
 	maximumCollectionThumbnailSizeMb: 3.5,
 	imageCompressionQuality: 100,
+	allowVideoUploads: false,
 	maximumVideoUploadSizeMb: 25,
 	maximumVideoDurationSeconds: 60,
 	videoCompressionQuality: 75,

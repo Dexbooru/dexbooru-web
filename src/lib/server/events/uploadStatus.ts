@@ -5,7 +5,6 @@ import {
 	USER_SAFE_UPLOAD_FAILURE_MESSAGE,
 } from '../constants/upload';
 import redis from '../db/redis';
-import { MEDIA_REJECTED_ERROR_CODE, MediaRejectedError } from '../uploads/errors';
 import logger from '../logging/logger';
 import type {
 	TMediaUploadResult,
@@ -87,11 +86,8 @@ export const waitForUploadCompletion = (
 
 			if (event.kind === 'failed') {
 				cleanup();
-				const message = event.message || USER_SAFE_UPLOAD_FAILURE_MESSAGE;
 				reject(
-					event.errorCode === MEDIA_REJECTED_ERROR_CODE
-						? new MediaRejectedError(message)
-						: new Error(message),
+					new Error(event.message || USER_SAFE_UPLOAD_FAILURE_MESSAGE, { cause: event.errorCode }),
 				);
 			}
 		};

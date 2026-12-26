@@ -3,19 +3,19 @@ releases:
   - version: 1.1.0
     date: '2026-12-25'
     title: 'Video Uploads'
-    summary: 'Posts can now include MP4 videos, with size, length and compression controlled by the instance owner.'
+    summary: 'Posts can now include MP4 videos on instances that turn on video uploads, with limits controlled by the instance owner.'
     entries:
       - category: feature
         audience: all
-        description: 'Added MP4 video uploads to posts. Videos are compressed automatically and can be played on the post page.'
+        description: 'Added MP4 video uploads to posts, on instances that allow them. Videos are compressed automatically and can be played on the post page.'
         commit: 09aba08
       - category: feature
         audience: admin
-        description: 'Added instance settings for maximum video size, maximum video length, and video and image compression quality.'
+        description: 'Added instance settings to allow video uploads (off by default) and to control maximum video size, maximum video length, and video and image compression quality.'
         commit: 09aba08
       - category: patch
         audience: admin
-        description: 'Video uploads require ffmpeg on the server (included in the Docker image), a database migration, and a BODY_SIZE_LIMIT large enough for a whole post.'
+        description: 'Turning on video uploads requires ffmpeg and ffprobe on the server (included in the Docker image), which will not start without them, and a BODY_SIZE_LIMIT large enough for a whole post.'
         commit: 09aba08
       - category: fix
         audience: all

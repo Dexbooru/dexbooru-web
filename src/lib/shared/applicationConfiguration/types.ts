@@ -47,7 +47,10 @@ export type TApplicationConfigurationSection = {
 	>;
 	videos: Pick<
 		TCoreApplicationConfiguration,
-		'maximumVideoUploadSizeMb' | 'maximumVideoDurationSeconds' | 'videoCompressionQuality'
+		| 'allowVideoUploads'
+		| 'maximumVideoUploadSizeMb'
+		| 'maximumVideoDurationSeconds'
+		| 'videoCompressionQuality'
 	>;
 	comments: Pick<
 		TCoreApplicationConfiguration,

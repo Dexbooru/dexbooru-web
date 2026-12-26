@@ -67,6 +67,13 @@ export const INSTANCE_CONFIGURATION_SECTIONS: TSection[] = [
 		name: 'Videos',
 		fields: [
 			{
+				key: 'allowVideoUploads',
+				label: 'Allow video uploads',
+				inputType: 'boolean',
+				description:
+					'Requires ffmpeg and ffprobe on the server, which will not start without them while this is on.',
+			},
+			{
 				key: 'maximumVideoUploadSizeMb',
 				label: 'Maximum video upload size (MB)',
 				step: 0.1,

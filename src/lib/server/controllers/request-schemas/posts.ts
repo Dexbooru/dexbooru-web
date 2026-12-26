@@ -123,7 +123,13 @@ const CreatePostSchema = {
 				{
 					error: () => {
 						const configuration = getApplicationConfigurationSync();
-						return `At least one of the uploaded files was not a supported image or MP4 file, exceeded the maximum size (${configuration.maximumPostImageUploadSizeMb} MB for images, ${configuration.maximumVideoUploadSizeMb} MB for videos) or the total number of files exceeded the maximum of ${configuration.maximumImagesPerPost} per post`;
+						const [supported, sizes] = configuration.allowVideoUploads
+							? [
+									'image or MP4 file',
+									`${configuration.maximumPostImageUploadSizeMb} MB for images, ${configuration.maximumVideoUploadSizeMb} MB for videos`,
+								]
+							: ['image', `${configuration.maximumPostImageUploadSizeMb} MB`];
+						return `At least one of the uploaded files was not a supported ${supported}, exceeded the maximum size (${sizes}) or the total number of files exceeded the maximum of ${configuration.maximumImagesPerPost} per post`;
 					},
 				},
 			),

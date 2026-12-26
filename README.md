@@ -37,7 +37,7 @@ To run this project, it is highly recommended to do these tasks first, depending
 For everyone:
 
 - Install the correct version of Node (>= >=18.0.0 according to the specification in the `package.json` file)
-- `ffmpeg` and `ffprobe` on your `PATH`, which are used to compress MP4 uploads (https://ffmpeg.org/download.html)
+- `ffmpeg` and `ffprobe` on your `PATH`, only needed if you turn on `allowVideoUploads` (https://ffmpeg.org/download.html)
 - Docker Desktop and `docker` and `docker-compose` CLI tools (https://www.docker.com/products/docker-desktop/)
 
 For **Windows** users:
@@ -180,6 +180,7 @@ images:
   imageCompressionQuality: 90 # 1-100, 100 is lossless
 
 videos:
+  allowVideoUploads: true # needs ffmpeg and ffprobe, the server will not start without them
   maximumVideoUploadSizeMb: 50
   maximumVideoDurationSeconds: 120
   videoCompressionQuality: 75 # 1-100, lower means smaller files

@@ -15,8 +15,8 @@ import {
 	VIDEO_TRANSCODE_TIMEOUT_MS,
 	VIDEO_WORST_CRF,
 } from '../constants/videos';
+import { MEDIA_REJECTED_ERROR_CODE } from '../constants/upload';
 import type { TMediaProbe, TProbedStream } from '../types/videos';
-import { MediaRejectedError } from '../uploads/errors';
 
 const execFileAsync = promisify(execFile);
 
@@ -76,14 +76,19 @@ export const parseProbe = (raw: TRawProbe): TMediaProbe => {
 
 export const assertMediaAcceptable = (probe: TMediaProbe, maximumDurationSeconds: number) => {
 	if (!probe.video) {
-		throw new MediaRejectedError('The uploaded file does not contain any video.');
+		throw new Error('The uploaded file does not contain any video.', {
+			cause: MEDIA_REJECTED_ERROR_CODE,
+		});
 	}
 	if (probe.durationSeconds === null) {
-		throw new MediaRejectedError('The length of the uploaded video could not be determined.');
+		throw new Error('The length of the uploaded video could not be determined.', {
+			cause: MEDIA_REJECTED_ERROR_CODE,
+		});
 	}
 	if (probe.durationSeconds > maximumDurationSeconds + VIDEO_DURATION_TOLERANCE_SECONDS) {
-		throw new MediaRejectedError(
+		throw new Error(
 			`The uploaded video is ${Math.ceil(probe.durationSeconds)} seconds long, which exceeds the maximum length of ${maximumDurationSeconds} seconds.`,
+			{ cause: MEDIA_REJECTED_ERROR_CODE },
 		);
 	}
 };
@@ -180,11 +185,12 @@ const probeMedia = async (inputPath: string): Promise<TMediaProbe> => {
 		return parseProbe(JSON.parse(stdout) as TRawProbe);
 	} catch (error) {
 		if (isMissingBinaryError(error)) throw error;
-		throw new MediaRejectedError('The uploaded file is not a valid MP4 file.');
 	}
+	throw new Error('The uploaded file is not a valid MP4 file.', {
+		cause: MEDIA_REJECTED_ERROR_CODE,
+	});
 };
 
-/** Validates and compresses an MP4 file, and renders a still poster image for it. */
 export const processVideo = async (
 	input: Buffer,
 	options: TProcessVideoOptions,
@@ -215,15 +221,17 @@ export const processVideo = async (
 	}
 };
 
-export const areVideoToolsAvailable = async (): Promise<boolean> => {
+export const assertVideoToolsAvailable = async (): Promise<void> => {
 	try {
 		await Promise.all(
 			[FFMPEG_COMMAND, FFPROBE_COMMAND].map((command) =>
 				execFileAsync(command, ['-version'], { timeout: VIDEO_PROBE_TIMEOUT_MS }),
 			),
 		);
-		return true;
-	} catch {
-		return false;
+	} catch (error) {
+		throw new Error(
+			`Video uploads require ${FFMPEG_COMMAND} and ${FFPROBE_COMMAND} on PATH. Install them, or set "allowVideoUploads" to false.`,
+			{ cause: error },
+		);
 	}
 };

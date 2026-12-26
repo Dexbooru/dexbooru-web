@@ -7,7 +7,7 @@ import {
 	validateAndHandleRequest,
 } from '../../helpers/controllers';
 import logger from '../../logging/logger';
-import { MediaRejectedError } from '../../uploads/errors';
+import { MEDIA_REJECTED_ERROR_CODE } from '../../constants/upload';
 import type { TControllerHandlerVariant } from '../../types/controllers';
 import { createPostFormErrorData } from '../posts/helpers';
 import type { TCreatePostFormInput, TCreatePostStrategy } from './types';
@@ -199,7 +199,7 @@ export function createCreatePostHandler(strategy: TCreatePostStrategy) {
 						error instanceof Error && error.message
 							? error.message
 							: strategy.messages.unexpectedError;
-					const mediaRejected = error instanceof MediaRejectedError;
+					const mediaRejected = error instanceof Error && error.cause === MEDIA_REJECTED_ERROR_CODE;
 					const pipelineError = mediaRejected || isPipelineErrorMessage(message);
 					const userMessage = pipelineError ? message : strategy.messages.unexpectedError;
 

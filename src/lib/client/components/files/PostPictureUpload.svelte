@@ -35,6 +35,8 @@
 		maximumImagesAllowed ?? $applicationConfiguration.maximumImagesPerPost,
 	);
 
+	const videosEnabled = $derived(allowVideos && $applicationConfiguration.allowVideoUploads);
+
 	const resetFileUploadState = (
 		target: HTMLInputElement,
 		startedChangingFiles: boolean = false,
@@ -72,7 +74,7 @@
 			return;
 		}
 
-		if (!allowVideos && files.some((file) => !isFileImage(file))) {
+		if (!videosEnabled && files.some((file) => !isFileImage(file))) {
 			toast.push('Only image files can be added here', FAILURE_TOAST_OPTIONS);
 			resetFileUploadState(target);
 			return;
@@ -114,7 +116,7 @@
 
 <Label class="space-y-2 ">
 	<span>
-		{#if allowVideos}
+		{#if videosEnabled}
 			Upload up to {maximumFiles} files. Images can be up to {$applicationConfiguration.maximumPostImageUploadSizeMb}
 			MB, and MP4 videos up to {$applicationConfiguration.maximumVideoUploadSizeMb} MB and
 			{$applicationConfiguration.maximumVideoDurationSeconds} seconds long:
@@ -126,7 +128,7 @@
 	<Fileupload
 		id="postPicturesInput"
 		name="postPictures"
-		accept={(allowVideos ? FILE_POST_MEDIA_ACCEPT : FILE_IMAGE_ACCEPT).join(',')}
+		accept={(videosEnabled ? FILE_POST_MEDIA_ACCEPT : FILE_IMAGE_ACCEPT).join(',')}
 		multiple
 		onchange={onFileChange}
 	/>
@@ -135,7 +137,7 @@
 {#if loadingPictures}
 	<Spinner class="mr-auto ml-auto block" size="10" />
 {:else if images.length > 0}
-	<P size="2xl" class="mt-5 text-center">{allowVideos ? 'Files' : 'Images'} Preview</P>
+	<P size="2xl" class="mt-5 text-center">{videosEnabled ? 'Files' : 'Images'} Preview</P>
 	<div class="flex flex-wrap space-x-3">
 		{#each images as { id, imageBase64, file } (id)}
 			{#if isFileImage(file)}

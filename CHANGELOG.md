@@ -6,12 +6,12 @@ All notable changes to Dexbooru Web are documented here. This project adheres to
 
 ## [1.1.0] - 2026-12-25 — Video Uploads
 
-Posts can now include MP4 videos, with size, length and compression controlled by the instance owner.
+Posts can now include MP4 videos on instances that turn on video uploads, with limits controlled by the instance owner.
 
 ### Features
 
-- Added MP4 video uploads to posts. Videos are compressed automatically and can be played on the post page. ([`09aba08`](https://github.com/Dexbooru/dexbooru-web/commit/09aba08))
-- **[Admin]** Added instance settings for maximum video size, maximum video length, and video and image compression quality. ([`09aba08`](https://github.com/Dexbooru/dexbooru-web/commit/09aba08))
+- Added MP4 video uploads to posts, on instances that allow them. Videos are compressed automatically and can be played on the post page. ([`09aba08`](https://github.com/Dexbooru/dexbooru-web/commit/09aba08))
+- **[Admin]** Added instance settings to allow video uploads (off by default) and to control maximum video size, maximum video length, and video and image compression quality. ([`09aba08`](https://github.com/Dexbooru/dexbooru-web/commit/09aba08))
 
 ### Bug Fixes
 
@@ -19,7 +19,7 @@ Posts can now include MP4 videos, with size, length and compression controlled b
 
 ### Patches & Improvements
 
-- **[Admin]** Video uploads require ffmpeg on the server (included in the Docker image), a database migration, and a BODY\_SIZE\_LIMIT large enough for a whole post. ([`09aba08`](https://github.com/Dexbooru/dexbooru-web/commit/09aba08))
+- **[Admin]** Turning on video uploads requires ffmpeg and ffprobe on the server (included in the Docker image), which will not start without them, and a BODY\_SIZE\_LIMIT large enough for a whole post. ([`09aba08`](https://github.com/Dexbooru/dexbooru-web/commit/09aba08))
 
 ## [1.0.1] - 2026-12-25 — Post Editing Security Fix
 

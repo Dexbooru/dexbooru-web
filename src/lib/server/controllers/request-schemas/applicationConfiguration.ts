@@ -29,6 +29,7 @@ const ApplicationConfigurationUpdateSchema = {
 			maximumProfilePictureImageUploadSizeMb: OptionalNumber.optional(),
 			maximumCollectionThumbnailSizeMb: OptionalNumber.optional(),
 			imageCompressionQuality: CompressionQuality.optional(),
+			allowVideoUploads: z.boolean().optional(),
 			maximumVideoUploadSizeMb: OptionalNumber.optional(),
 			maximumVideoDurationSeconds: z.number().int().positive().optional(),
 			videoCompressionQuality: CompressionQuality.optional(),

@@ -5,11 +5,21 @@ import {
 	getPostMediaFileError,
 } from '#lib/shared/helpers/media.ts';
 
-const limits = { maximumPostImageUploadSizeMb: 1, maximumVideoUploadSizeMb: 2 };
+const limits = {
+	allowVideoUploads: true,
+	maximumPostImageUploadSizeMb: 1,
+	maximumVideoUploadSizeMb: 2,
+};
 const fileOf = (type: string, sizeMb: number) =>
 	new File([new Uint8Array(sizeMb * 1_000_000)], 'file', { type });
 
 describe('getPostMediaFileError', () => {
+	it('refuses videos but not images when video uploads are off', () => {
+		const imagesOnly = { ...limits, allowVideoUploads: false };
+		expect(getPostMediaFileError(fileOf('video/mp4', 1), imagesOnly)).toContain('not enabled');
+		expect(getPostMediaFileError(fileOf('image/png', 1), imagesOnly)).toBeNull();
+	});
+
 	it('accepts MP4 up to the video limit', () => {
 		expect(getPostMediaFileError(fileOf('video/mp4', 2), limits)).toBeNull();
 		expect(getPostMediaFileError(fileOf('video/mp4', 2.1), limits)).toContain('2 MB');

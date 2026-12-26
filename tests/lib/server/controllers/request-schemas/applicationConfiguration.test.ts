@@ -51,6 +51,7 @@ describe('application configuration update schema', () => {
 
 	it('accepts video limits and compression qualities', () => {
 		const result = ApplicationConfigurationUpdateSchema.body.safeParse({
+			allowVideoUploads: true,
 			maximumVideoUploadSizeMb: 12.5,
 			maximumVideoDurationSeconds: 30,
 			videoCompressionQuality: 1,
@@ -61,6 +62,7 @@ describe('application configuration update schema', () => {
 	});
 
 	it.each([
+		{ allowVideoUploads: 'true' },
 		{ videoCompressionQuality: 0 },
 		{ videoCompressionQuality: 101 },
 		{ imageCompressionQuality: 50.5 },

@@ -15,7 +15,10 @@ import {
 	VIDEO_UPLOADS_QUEUE,
 	VIDEO_UPLOADS_ROUTING_KEY,
 } from '../../constants/rabbitmq';
-import { USER_SAFE_UPLOAD_FAILURE_MESSAGE } from '../../constants/upload';
+import {
+	MEDIA_REJECTED_ERROR_CODE,
+	USER_SAFE_UPLOAD_FAILURE_MESSAGE,
+} from '../../constants/upload';
 import {
 	emitUploadCompleted,
 	emitUploadFailure,
@@ -25,7 +28,6 @@ import { processVideo } from '../../helpers/videos';
 import logger from '../../logging/logger';
 import type { TImageData } from '../../types/images';
 import type { TMediaUploadJob } from '../../types/upload';
-import { MEDIA_REJECTED_ERROR_CODE, MediaRejectedError } from '../../uploads/errors';
 import { getMediaUploadStrategy } from '../../uploads/strategies';
 import { leaveUploadQueue } from '../../uploads/uploadQueueLedger';
 import { imageTransformPool } from '../../workers/imageTransformPool';
@@ -204,7 +206,7 @@ export class MediaUploadsConsumer extends BaseConsumer {
 			}
 
 			await deleteTempArtifactsByUploadId(resourceType, uploadId);
-			if (error instanceof MediaRejectedError) {
+			if (error instanceof Error && error.cause === MEDIA_REJECTED_ERROR_CODE) {
 				await emitUploadFailure(uploadId, error.message, MEDIA_REJECTED_ERROR_CODE);
 			} else {
 				await emitUploadFailure(uploadId, USER_SAFE_UPLOAD_FAILURE_MESSAGE, 'TRANSFORM_FAILED');

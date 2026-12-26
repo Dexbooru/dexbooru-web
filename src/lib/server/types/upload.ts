@@ -13,7 +13,6 @@ export type TMediaUploadResult = {
 	imageWidths: number[];
 	imageHeights: number[];
 	imageHashes: string[];
-	/** Only set by resource types that accept videos. */
 	videoUrls?: string[];
 };
 

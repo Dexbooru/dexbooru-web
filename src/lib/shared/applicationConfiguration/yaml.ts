@@ -42,7 +42,12 @@ const SECTION_CONFIGURATION_KEYS = {
 		'maximumCollectionThumbnailSizeMb',
 		'imageCompressionQuality',
 	],
-	videos: ['maximumVideoUploadSizeMb', 'maximumVideoDurationSeconds', 'videoCompressionQuality'],
+	videos: [
+		'allowVideoUploads',
+		'maximumVideoUploadSizeMb',
+		'maximumVideoDurationSeconds',
+		'videoCompressionQuality',
+	],
 	comments: ['maximumCommentContentLength', 'maximumCommentsPerPage'],
 	collections: [
 		'maximumCollectionTitleLength',
@@ -65,6 +70,7 @@ const SECTION_CONFIGURATION_KEYS = {
 } as const satisfies TSectionConfigurationMap;
 
 const BOOLEAN_CONFIGURATION_KEYS = new Set<TApplicationConfigurationKey>([
+	'allowVideoUploads',
 	'autoOpenChangelogModalForUsers',
 	'autoOpenChangelogModalForGuests',
 ]);

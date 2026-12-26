@@ -39,7 +39,7 @@ vi.mock('#lib/server/logging/logger.ts', () => ({
 	},
 }));
 
-import { MediaRejectedError } from '#lib/server/uploads/errors.ts';
+import { MEDIA_REJECTED_ERROR_CODE } from '#lib/server/constants/upload.ts';
 import { createCreatePostHandler } from '#lib/server/controllers/strategies/createCreatePostHandler.ts';
 
 describe('createCreatePostHandler', () => {
@@ -227,7 +227,9 @@ describe('createCreatePostHandler', () => {
 	});
 
 	it('returns 400 with the reason when a video is rejected', async () => {
-		uploadImages.mockRejectedValue(new MediaRejectedError('The video is too long.'));
+		uploadImages.mockRejectedValue(
+			new Error('The video is too long.', { cause: MEDIA_REJECTED_ERROR_CODE }),
+		);
 
 		const result = await submitVideo();
 

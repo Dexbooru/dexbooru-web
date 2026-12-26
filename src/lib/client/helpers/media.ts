@@ -6,7 +6,6 @@ const POSTER_SEEK_SECONDS = 1;
 
 export type TUploadFilePreview = {
 	id: string;
-	/** Data URL of the image or video frame. Empty when the browser cannot render one. */
 	imageBase64: string;
 	file: File;
 };
@@ -37,7 +36,6 @@ const waitForMediaEvent = (video: HTMLVideoElement, eventName: 'loadeddata' | 's
 		);
 	});
 
-/** Files the browser cannot decode yield an unknown duration and are left to the server to check. */
 const readVideoPreview = async (file: File): Promise<TVideoPreview> => {
 	const video = document.createElement('video');
 	const objectUrl = URL.createObjectURL(file);

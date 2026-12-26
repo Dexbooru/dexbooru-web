@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { mockS3Actions } from '../../../../mocks/aws/s3';
 import { mockUploadStatus } from '../../../../mocks/events/uploadStatus';
 import { buildDefaultApplicationConfiguration } from '#lib/shared/applicationConfiguration/index.ts';
-import { MediaRejectedError } from '#lib/server/uploads/errors.ts';
+import { MEDIA_REJECTED_ERROR_CODE } from '#lib/server/constants/upload.ts';
 
 const { processVideo, transform, uploadFinals } = vi.hoisted(() => ({
 	processVideo: vi.fn(),
@@ -92,7 +92,7 @@ describe('MediaUploadsConsumer', () => {
 	});
 
 	it('tells the uploader why a video was rejected', async () => {
-		processVideo.mockRejectedValue(new MediaRejectedError('too long'));
+		processVideo.mockRejectedValue(new Error('too long', { cause: MEDIA_REJECTED_ERROR_CODE }));
 
 		const status = await new TestConsumer().run('video/mp4');
 

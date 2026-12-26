@@ -103,15 +103,21 @@ describe('application configuration YAML helpers', () => {
 	it('supports the videos section and image compression', () => {
 		const flattened = flattenApplicationConfigurationYaml({
 			images: { imageCompressionQuality: 80 },
-			videos: { maximumVideoUploadSizeMb: 50, maximumVideoDurationSeconds: 90 },
+			videos: {
+				allowVideoUploads: true,
+				maximumVideoUploadSizeMb: 50,
+				maximumVideoDurationSeconds: 90,
+			},
 		});
 
 		expect(flattened).toEqual({
 			imageCompressionQuality: 80,
+			allowVideoUploads: true,
 			maximumVideoUploadSizeMb: 50,
 			maximumVideoDurationSeconds: 90,
 		});
 		expect(nestApplicationConfiguration(buildDefaultApplicationConfiguration()).videos).toEqual({
+			allowVideoUploads: false,
 			maximumVideoUploadSizeMb: 25,
 			maximumVideoDurationSeconds: 60,
 			videoCompressionQuality: 75,

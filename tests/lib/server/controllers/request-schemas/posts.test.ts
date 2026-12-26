@@ -1,5 +1,6 @@
 import { CreatePostSchema } from '#lib/server/controllers/request-schemas/posts.ts';
-import { describe, expect, it } from 'vitest';
+import { setApplicationConfigurationInMemory } from '#lib/server/applicationConfiguration/index.ts';
+import { beforeEach, describe, expect, it } from 'vitest';
 
 const image = new File([Uint8Array.from([1, 2, 3])], 'pic.png', { type: 'image/png' });
 
@@ -49,6 +50,17 @@ describe('CreatePostSchema media files', () => {
 		CreatePostSchema.form.safeParse({ ...baseForm, postPictures });
 	const video = (sizeMb: number) =>
 		new File([new Uint8Array(sizeMb * 1_000_000)], 'clip.mp4', { type: 'video/mp4' });
+
+	beforeEach(() => setApplicationConfigurationInMemory({ allowVideoUploads: true }));
+
+	it('rejects videos when video uploads are off', () => {
+		setApplicationConfigurationInMemory({ allowVideoUploads: false });
+		const result = parse(video(1));
+
+		expect(result.success).toBe(false);
+		expect(result.error?.issues[0]?.message).not.toContain('MP4');
+		expect(parse(image).success).toBe(true);
+	});
 
 	it('accepts videos above the image limit and mixed posts', () => {
 		expect(parse(video(10), image).success).toBe(true);

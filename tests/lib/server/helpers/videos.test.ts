@@ -12,7 +12,7 @@ import {
 	parseProbe,
 	processVideo,
 } from '#lib/server/helpers/videos.ts';
-import { MediaRejectedError } from '#lib/server/uploads/errors.ts';
+import { MEDIA_REJECTED_ERROR_CODE } from '#lib/server/constants/upload.ts';
 
 const h264 = { index: 0, codec: 'h264', bitrate: 500_000 };
 const aac = { index: 1, codec: 'aac', bitrate: 64_000 };
@@ -61,9 +61,11 @@ describe('assertMediaAcceptable', () => {
 	});
 
 	it('rejects files without streams or a known length', () => {
-		expect(() => assertMediaAcceptable({ ...probe, video: null }, 60)).toThrow(MediaRejectedError);
+		expect(() => assertMediaAcceptable({ ...probe, video: null }, 60)).toThrow(
+			expect.objectContaining({ cause: MEDIA_REJECTED_ERROR_CODE }),
+		);
 		expect(() => assertMediaAcceptable({ ...probe, durationSeconds: null }, 60)).toThrow(
-			MediaRejectedError,
+			expect.objectContaining({ cause: MEDIA_REJECTED_ERROR_CODE }),
 		);
 	});
 });
@@ -196,6 +198,6 @@ describe.skipIf(!hasFfmpeg)('processVideo with ffmpeg', () => {
 		const playlist = Buffer.from('#EXTM3U\n#EXTINF:1,\nfile:///etc/passwd\n#EXT-X-ENDLIST\n');
 		await expect(
 			processVideo(playlist, { compressionQuality: 75, maximumDurationSeconds: 5 }),
-		).rejects.toBeInstanceOf(MediaRejectedError);
+		).rejects.toMatchObject({ cause: MEDIA_REJECTED_ERROR_CODE });
 	});
 });
