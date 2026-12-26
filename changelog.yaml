@@ -1,5 +1,26 @@
 repositoryUrl: https://github.com/Dexbooru/dexbooru-web
 releases:
+  - version: 1.1.0
+    date: '2026-12-25'
+    title: 'Video Uploads'
+    summary: 'Posts can now include MP4 videos, with size, length and compression controlled by the instance owner.'
+    entries:
+      - category: feature
+        audience: all
+        description: 'Added MP4 video uploads to posts. Videos are compressed automatically and can be played on the post page.'
+        commit: 09aba08
+      - category: feature
+        audience: admin
+        description: 'Added instance settings for maximum video size, maximum video length, and video and image compression quality.'
+        commit: 09aba08
+      - category: patch
+        audience: admin
+        description: 'Video uploads require ffmpeg on the server (included in the Docker image), a database migration, and a BODY_SIZE_LIMIT large enough for a whole post.'
+        commit: 09aba08
+      - category: fix
+        audience: all
+        description: 'Fixed remaining images showing the wrong dimensions after an image was removed from a post.'
+        commit: 09aba08
   - version: 1.0.1
     date: '2026-12-25'
     title: 'Post Editing Security Fix'
@@ -8,7 +29,7 @@ releases:
       - category: security
         audience: all
         description: 'Post edits can now only delete images that belong to the post being edited.'
-        commit: 2c5a85b
+        commit: 7db8eac
         pr: 37
       - category: patch
         audience: admin

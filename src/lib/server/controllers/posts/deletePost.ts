@@ -34,6 +34,7 @@ export const handleDeletePost = async (event: RequestEvent) => {
 				const post = await findPostById(postId, {
 					id: true,
 					imageUrls: true,
+					videoUrls: true,
 					author: {
 						select: {
 							id: true,
@@ -60,8 +61,9 @@ export const handleDeletePost = async (event: RequestEvent) => {
 
 				await deletePostById(postId);
 
-				if (post.imageUrls.length > 0) {
-					deleteBatchFromBucket(AWS_POST_PICTURE_BUCKET_NAME, post.imageUrls);
+				const mediaUrls = [...post.imageUrls, ...(post.videoUrls ?? [])];
+				if (mediaUrls.length > 0) {
+					deleteBatchFromBucket(AWS_POST_PICTURE_BUCKET_NAME, mediaUrls);
 				}
 
 				invalidateCacheRemotely(cacheKey);

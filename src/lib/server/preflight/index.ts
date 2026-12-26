@@ -1,6 +1,7 @@
 import { building } from '$app/env';
 import { assertS3BucketsReachable } from '../aws/actions/s3';
 import { assertChangelogReady } from '../changelog/load';
+import { areVideoToolsAvailable } from '../helpers/videos';
 import logger from '../logging/logger';
 import { assertWorkerModulesReady } from '../workers/workerModules';
 
@@ -23,5 +24,8 @@ export const runStartupPreflightChecks = async (): Promise<void> => {
 	await assertS3BucketsReachable();
 	await assertWorkerModulesReady();
 	assertChangelogReady();
+	if (!(await areVideoToolsAvailable())) {
+		logger.warn('ffmpeg and ffprobe were not found on PATH. MP4 uploads will fail.');
+	}
 	logger.info('Startup preflight checks passed');
 };

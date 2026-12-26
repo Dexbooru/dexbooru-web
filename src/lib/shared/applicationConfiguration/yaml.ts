@@ -40,7 +40,9 @@ const SECTION_CONFIGURATION_KEYS = {
 		'maximumPostImageUploadSizeMb',
 		'maximumProfilePictureImageUploadSizeMb',
 		'maximumCollectionThumbnailSizeMb',
+		'imageCompressionQuality',
 	],
+	videos: ['maximumVideoUploadSizeMb', 'maximumVideoDurationSeconds', 'videoCompressionQuality'],
 	comments: ['maximumCommentContentLength', 'maximumCommentsPerPage'],
 	collections: [
 		'maximumCollectionTitleLength',

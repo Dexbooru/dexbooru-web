@@ -9,6 +9,8 @@ export type TImageData = {
 		nsfwPreview?: TImageMetadata;
 		preview?: TImageMetadata;
 	};
+	/** The compressed MP4, set when the image is its poster. */
+	video?: Buffer;
 };
 
 export type TImageMetadata = {

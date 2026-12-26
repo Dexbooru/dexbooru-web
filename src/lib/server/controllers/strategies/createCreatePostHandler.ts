@@ -7,6 +7,7 @@ import {
 	validateAndHandleRequest,
 } from '../../helpers/controllers';
 import logger from '../../logging/logger';
+import { MediaRejectedError } from '../../uploads/errors';
 import type { TControllerHandlerVariant } from '../../types/controllers';
 import { createPostFormErrorData } from '../posts/helpers';
 import type { TCreatePostFormInput, TCreatePostStrategy } from './types';
@@ -70,16 +71,21 @@ export function createCreatePostHandler(strategy: TCreatePostStrategy) {
 				});
 
 				let newPostId: string | null = null;
-				let newPostImageUrls: string[] = [];
+				let newPostMediaUrls: string[] = [];
 
 				try {
 					logger.info('Processing and uploading post images...', { uploadId });
-					const { postImageUrls, postImageWidths, postImageHeights, postImageHashes } =
-						await strategy.uploadImages(postPictures, isNsfw, uploadId);
-					newPostImageUrls = postImageUrls;
+					const {
+						postImageUrls,
+						postImageWidths,
+						postImageHeights,
+						postImageHashes,
+						postVideoUrls,
+					} = await strategy.uploadImages(postPictures, isNsfw, uploadId);
+					newPostMediaUrls = [...postImageUrls, ...postVideoUrls];
 					logger.info('Images processed and uploaded successfully', {
 						uploadId,
-						urls: newPostImageUrls,
+						urls: newPostMediaUrls,
 					});
 
 					if (uploadId) {
@@ -97,9 +103,9 @@ export function createCreatePostHandler(strategy: TCreatePostStrategy) {
 							duplicateCount: duplicatePosts.length,
 							duplicateIds: duplicatePosts.map((post) => post.id),
 						});
-						if (newPostImageUrls.length > 0) {
+						if (newPostMediaUrls.length > 0) {
 							logger.info('Cleaning up uploaded images due to duplicates', { uploadId });
-							void strategy.deleteUploadedImages(newPostImageUrls);
+							void strategy.deleteUploadedImages(newPostMediaUrls);
 						}
 						return createErrorResponse(handlerType, 409, strategy.messages.duplicatesDetected, {
 							...errorData,
@@ -121,6 +127,7 @@ export function createCreatePostHandler(strategy: TCreatePostStrategy) {
 						imageWidths: postImageWidths,
 						imageHeights: postImageHeights,
 						imageHashes: postImageHashes,
+						videoUrls: postVideoUrls,
 						authorId: user.id,
 					});
 					newPostId = newPost.id;
@@ -181,18 +188,19 @@ export function createCreatePostHandler(strategy: TCreatePostStrategy) {
 						});
 						void strategy.deletePost(newPostId);
 					}
-					if (newPostImageUrls.length > 0) {
+					if (newPostMediaUrls.length > 0) {
 						logger.info('Rolling back: deleting uploaded images from S3', {
-							urls: newPostImageUrls,
+							urls: newPostMediaUrls,
 						});
-						void strategy.deleteUploadedImages(newPostImageUrls);
+						void strategy.deleteUploadedImages(newPostMediaUrls);
 					}
 
 					const message =
 						error instanceof Error && error.message
 							? error.message
 							: strategy.messages.unexpectedError;
-					const pipelineError = isPipelineErrorMessage(message);
+					const mediaRejected = error instanceof MediaRejectedError;
+					const pipelineError = mediaRejected || isPipelineErrorMessage(message);
 					const userMessage = pipelineError ? message : strategy.messages.unexpectedError;
 
 					if (uploadId) {
@@ -204,7 +212,7 @@ export function createCreatePostHandler(strategy: TCreatePostStrategy) {
 
 					return createErrorResponse(
 						handlerType,
-						500,
+						mediaRejected ? 400 : 500,
 						userMessage,
 						createPostFormErrorData(errorData, userMessage),
 					);

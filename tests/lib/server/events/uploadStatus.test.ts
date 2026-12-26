@@ -89,4 +89,17 @@ describe('uploadStatus events', () => {
 
 		expect(messages).toEqual(['Hashing original files...', 'Processing images...']);
 	});
+
+	it('rejects with MediaRejectedError when the file itself was unacceptable', async () => {
+		const { emitUploadFailure, waitForUploadCompletion } =
+			await import('#lib/server/events/uploadStatus.ts');
+		const { MEDIA_REJECTED_ERROR_CODE, MediaRejectedError } =
+			await import('#lib/server/uploads/errors.ts');
+
+		const uploadId = crypto.randomUUID();
+		const waitPromise = waitForUploadCompletion(uploadId, 2_000);
+		await emitUploadFailure(uploadId, 'The video is too long.', MEDIA_REJECTED_ERROR_CODE);
+
+		await expect(waitPromise).rejects.toBeInstanceOf(MediaRejectedError);
+	});
 });

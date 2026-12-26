@@ -43,3 +43,26 @@ describe('CreatePostSchema source fields', () => {
 		expect(valid.data.sourceType).toBe('ANIME');
 	});
 });
+
+describe('CreatePostSchema media files', () => {
+	const parse = (...postPictures: File[]) =>
+		CreatePostSchema.form.safeParse({ ...baseForm, postPictures });
+	const video = (sizeMb: number) =>
+		new File([new Uint8Array(sizeMb * 1_000_000)], 'clip.mp4', { type: 'video/mp4' });
+
+	it('accepts videos above the image limit and mixed posts', () => {
+		expect(parse(video(10), image).success).toBe(true);
+	});
+
+	it('rejects videos above the video limit with the configured sizes', () => {
+		const result = parse(video(26));
+
+		expect(result.success).toBe(false);
+		expect(result.error?.issues[0]?.message).toContain('25 MB for videos');
+	});
+
+	it('rejects unsupported containers and too many files', () => {
+		expect(parse(new File(['x'], 'clip.webm', { type: 'video/webm' })).success).toBe(false);
+		expect(parse(image, image, image, image).success).toBe(false);
+	});
+});

@@ -75,4 +75,22 @@ describe('processMediaUpload', () => {
 			'upload-collections',
 		);
 	});
+
+	it('routes jobs containing a video to their own queue with a longer timeout', async () => {
+		const { processMediaUpload } = await import('#lib/server/uploads/processMediaUpload.ts');
+		const image = new File(['png'], 'a.png', { type: 'image/png' });
+		const video = new File(['mp4'], 'a.mp4', { type: 'video/mp4' });
+
+		await processMediaUpload({ resourceType: 'posts', files: [image], uploadId: 'images' });
+		await processMediaUpload({ resourceType: 'posts', files: [image, video], uploadId: 'mixed' });
+
+		expect(mockMediaUploadsPublish.mock.calls.map(([routingKey]) => routingKey)).toEqual([
+			'media_uploads',
+			'video_uploads',
+		]);
+		const [imageTimeout, videoTimeout] = mockUploadStatus.waitForUploadCompletion.mock.calls.map(
+			([, timeoutMs]) => timeoutMs as number,
+		);
+		expect(videoTimeout).toBeGreaterThan(imageTimeout!);
+	});
 });

@@ -99,4 +99,22 @@ describe('application configuration YAML helpers', () => {
 			}),
 		).toThrow('Expected a boolean, received number');
 	});
+
+	it('supports the videos section and image compression', () => {
+		const flattened = flattenApplicationConfigurationYaml({
+			images: { imageCompressionQuality: 80 },
+			videos: { maximumVideoUploadSizeMb: 50, maximumVideoDurationSeconds: 90 },
+		});
+
+		expect(flattened).toEqual({
+			imageCompressionQuality: 80,
+			maximumVideoUploadSizeMb: 50,
+			maximumVideoDurationSeconds: 90,
+		});
+		expect(nestApplicationConfiguration(buildDefaultApplicationConfiguration()).videos).toEqual({
+			maximumVideoUploadSizeMb: 25,
+			maximumVideoDurationSeconds: 60,
+			videoCompressionQuality: 75,
+		});
+	});
 });

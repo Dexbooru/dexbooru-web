@@ -39,6 +39,7 @@ vi.mock('#lib/server/logging/logger.ts', () => ({
 	},
 }));
 
+import { MediaRejectedError } from '#lib/server/uploads/errors.ts';
 import { createCreatePostHandler } from '#lib/server/controllers/strategies/createCreatePostHandler.ts';
 
 describe('createCreatePostHandler', () => {
@@ -87,6 +88,7 @@ describe('createCreatePostHandler', () => {
 			postImageWidths: [100],
 			postImageHeights: [80],
 			postImageHashes: ['hash'],
+			postVideoUrls: [],
 		});
 		findDuplicates.mockResolvedValue([]);
 		createPost.mockResolvedValue({
@@ -193,5 +195,43 @@ describe('createCreatePostHandler', () => {
 		expect(result.status).toBe(409);
 		expect(deleteUploadedImages).toHaveBeenCalledWith(['https://cdn.example/a_original']);
 		expect(createPost).not.toHaveBeenCalled();
+	});
+
+	const submitVideo = async () => {
+		mockValidateAndHandleRequest.mockImplementation(
+			async (_event, _handlerType, _schema, callback) =>
+				callback({ form: { tags: [], artists: [], postPictures: [], uploadId: 'upload-1' } }),
+		);
+		return (await createCreatePostHandler(strategy)(mockEvent, 'api-route')) as { status: number };
+	};
+
+	it('stores video urls and removes them when the post cannot be created', async () => {
+		uploadImages.mockResolvedValue({
+			postImageUrls: ['https://cdn.example/a_original'],
+			postImageWidths: [100],
+			postImageHeights: [80],
+			postImageHashes: ['hash'],
+			postVideoUrls: ['https://cdn.example/a_video'],
+		});
+		createPost.mockRejectedValue(new Error('db down'));
+
+		await submitVideo();
+
+		expect(createPost).toHaveBeenCalledWith(
+			expect.objectContaining({ videoUrls: ['https://cdn.example/a_video'] }),
+		);
+		expect(deleteUploadedImages).toHaveBeenCalledWith([
+			'https://cdn.example/a_original',
+			'https://cdn.example/a_video',
+		]);
+	});
+
+	it('returns 400 with the reason when a video is rejected', async () => {
+		uploadImages.mockRejectedValue(new MediaRejectedError('The video is too long.'));
+
+		const result = await submitVideo();
+
+		expect(result.status).toBe(400);
+		expect(mockEmitUploadFailure).toHaveBeenCalledWith('upload-1', 'The video is too long.');
 	});
 });

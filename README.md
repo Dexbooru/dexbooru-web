@@ -37,6 +37,7 @@ To run this project, it is highly recommended to do these tasks first, depending
 For everyone:
 
 - Install the correct version of Node (>= >=18.0.0 according to the specification in the `package.json` file)
+- `ffmpeg` and `ffprobe` on your `PATH`, which are used to compress MP4 uploads (https://ffmpeg.org/download.html)
 - Docker Desktop and `docker` and `docker-compose` CLI tools (https://www.docker.com/products/docker-desktop/)
 
 For **Windows** users:
@@ -176,6 +177,12 @@ images:
   maximumPostImageUploadSizeMb: 5
   maximumProfilePictureImageUploadSizeMb: 2
   maximumCollectionThumbnailSizeMb: 5
+  imageCompressionQuality: 90 # 1-100, 100 is lossless
+
+videos:
+  maximumVideoUploadSizeMb: 50
+  maximumVideoDurationSeconds: 120
+  videoCompressionQuality: 75 # 1-100, lower means smaller files
 
 comments:
   maximumCommentContentLength: 2000
@@ -205,6 +212,8 @@ rateLimit:
   likePostRateLimitMax: 20
   likePostRateLimitWindowMs: 60000
 ```
+
+The `BODY_SIZE_LIMIT` environment variable (bytes) caps each request in production builds. Raise it, and any reverse proxy limit, so it fits `maximumImagesPerPost` files of `maximumVideoUploadSizeMb`.
 
 ### Local database configuration:
 

@@ -4,6 +4,7 @@ export type TField = {
 	key: TApplicationConfigurationKey;
 	label: string;
 	step?: number;
+	max?: number;
 	inputType?: 'number' | 'boolean';
 	description?: string;
 };

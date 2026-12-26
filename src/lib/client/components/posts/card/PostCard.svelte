@@ -1,6 +1,7 @@
 <script lang="ts">
 	import DefaultPostPicture from '#lib/client/assets/default_post_picture.webp';
 	import ImageCarousel from '#lib/client/components/images/ImageCarousel.svelte';
+	import VideoBadge from '#lib/client/components/posts/card/VideoBadge.svelte';
 	import PostCardBody from '#lib/client/components/posts/card/PostCardBody.svelte';
 	import PostCardTooltip from '#lib/client/components/posts/card/PostCardTooltip.svelte';
 	import { HIDDEN_POSTS_MODAL_NAME } from '#lib/client/constants/layout.ts';
@@ -63,6 +64,7 @@
 
 {#if $userPreferences.hidePostMetadataOnPreview && !onCollectionViewPage}
 	<PostCardTooltip {artists} {tags}>
+		<VideoBadge videoUrls={post.videoUrls} />
 		{#if showCarousel}
 			<ImageCarousel
 				resourceType="posts"
@@ -92,7 +94,8 @@
 		{/if}
 	</PostCardTooltip>
 {:else}
-	<Card class="self-start">
+	<Card class="relative self-start">
+		<VideoBadge videoUrls={post.videoUrls} />
 		{#if isNsfw && $userPreferences.autoBlurNsfw && $activeModal.focusedModalName !== HIDDEN_POSTS_MODAL_NAME}
 			<Toast
 				dismissable={false}

@@ -255,6 +255,63 @@ describe('post action controllers', () => {
 		});
 	});
 
+	describe('posts with videos', () => {
+		const post = {
+			id: 'p1',
+			authorId: 'u1',
+			author: { id: 'u1' },
+			description: 'old',
+			imageUrls: ['a_original', 'a_preview', 'b_original', 'b_preview'],
+			imageWidths: [1, 2, 3, 4],
+			imageHeights: [5, 6, 7, 8],
+			videoUrls: ['a_video', 'b_video'],
+		};
+
+		it('deletes the video files along with the post', async () => {
+			mockPostActions.findPostById.mockResolvedValue(post);
+			mockControllerHelpers.validateAndHandleRequest.mockImplementation(
+				async (_event, _handlerType, _schema, callback) =>
+					callback({ pathParams: { postId: 'p1' } }),
+			);
+
+			await handleDeletePost(mockEvent);
+
+			expect(mockS3Actions.deleteBatchFromBucket).toHaveBeenCalledWith(expect.any(String), [
+				...post.imageUrls,
+				...post.videoUrls,
+			]);
+		});
+
+		it('removes a video with its poster and keeps the remaining dimensions aligned', async () => {
+			mockPostActions.findPostById.mockResolvedValue(post);
+			mockS3Actions.deleteBatchFromBucket.mockImplementation(async (_bucket, urls: string[]) =>
+				urls.map(() => ({ $metadata: { httpStatusCode: 204 } })),
+			);
+			mockControllerHelpers.validateAndHandleRequest.mockImplementation(
+				async (_event, _handlerType, _schema, callback) =>
+					callback({
+						pathParams: { postId: 'p1' },
+						body: { deletionPostImageUrls: ['a_original', 'a_preview'] },
+					}),
+			);
+
+			await handleUpdatePost(mockEvent);
+
+			expect(mockS3Actions.deleteBatchFromBucket).toHaveBeenCalledWith(expect.any(String), [
+				'a_video',
+			]);
+			expect(mockPostActions.updatePost).toHaveBeenCalledWith(
+				'p1',
+				expect.objectContaining({
+					imageUrls: ['b_original', 'b_preview'],
+					imageWidths: [3, 4],
+					imageHeights: [7, 8],
+					videoUrls: ['b_video'],
+				}),
+			);
+		});
+	});
+
 	describe('handleCheckForDuplicatePosts', () => {
 		it('should return duplicates if found', async () => {
 			const mockDuplicates = [{ id: 'p2' } as TDuplicatePost];

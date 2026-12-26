@@ -29,6 +29,10 @@ const MINIMUM_LIMITS: Partial<Record<TApplicationConfigurationKey, number>> = {
 	maximumPostImageUploadSizeMb: 0.1,
 	maximumProfilePictureImageUploadSizeMb: 0.1,
 	maximumCollectionThumbnailSizeMb: 0.1,
+	imageCompressionQuality: 1,
+	maximumVideoUploadSizeMb: 0.1,
+	maximumVideoDurationSeconds: 1,
+	videoCompressionQuality: 1,
 	maximumCommentContentLength: 1,
 	maximumCommentsPerPage: 1,
 	maximumCollectionTitleLength: 1,
@@ -51,6 +55,8 @@ const MINIMUM_LIMITS: Partial<Record<TApplicationConfigurationKey, number>> = {
 
 const MAXIMUM_LIMITS: Partial<Record<TApplicationConfigurationKey, number>> = {
 	sauceNaoMinimumSimilarity: 100,
+	imageCompressionQuality: 100,
+	videoCompressionQuality: 100,
 };
 
 const assertRelationalLimits = (

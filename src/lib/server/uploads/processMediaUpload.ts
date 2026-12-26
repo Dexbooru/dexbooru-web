@@ -3,7 +3,12 @@ import {
 	deleteTempArtifactsByUploadId,
 	uploadRawToArtifactsBucket,
 } from '../aws/actions/s3';
-import { USER_SAFE_UPLOAD_FAILURE_MESSAGE } from '../constants/upload';
+import {
+	UPLOAD_COMPLETION_TIMEOUT_MS,
+	USER_SAFE_UPLOAD_FAILURE_MESSAGE,
+	VIDEO_UPLOAD_EXTRA_TIMEOUT_MS,
+} from '../constants/upload';
+import { isVideoContentType } from '#lib/shared/helpers/media.ts';
 import {
 	emitUploadFailure,
 	emitUploadProgress,
@@ -95,7 +100,7 @@ export const processMediaUpload = async ({
 		});
 
 		if (shouldEmitProgress) {
-			await emitUploadProgress(effectiveUploadId, 'Uploading original images for processing...');
+			await emitUploadProgress(effectiveUploadId, 'Uploading original files for processing...');
 		}
 		const images = await stageRawMediaImages(resourceType, files, effectiveUploadId);
 
@@ -106,7 +111,11 @@ export const processMediaUpload = async ({
 			images,
 		};
 
-		const completionPromise = waitForUploadCompletion(effectiveUploadId);
+		const videoCount = files.filter((file) => isVideoContentType(file.type)).length;
+		const completionPromise = waitForUploadCompletion(
+			effectiveUploadId,
+			UPLOAD_COMPLETION_TIMEOUT_MS + videoCount * VIDEO_UPLOAD_EXTRA_TIMEOUT_MS,
+		);
 
 		let queued = false;
 		try {
@@ -127,7 +136,12 @@ export const processMediaUpload = async ({
 			isNsfw,
 		});
 		try {
-			await mediaUploadsPublisher.publish(MediaUploadsPublisher.ROUTING_KEY, job);
+			await mediaUploadsPublisher.publish(
+				videoCount > 0
+					? MediaUploadsPublisher.VIDEO_ROUTING_KEY
+					: MediaUploadsPublisher.ROUTING_KEY,
+				job,
+			);
 		} catch (publishError) {
 			if (queued) {
 				await leaveUploadQueue(effectiveUploadId);

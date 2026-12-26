@@ -48,4 +48,25 @@ describe('application configuration update schema', () => {
 
 		expect(result.success).toBe(false);
 	});
+
+	it('accepts video limits and compression qualities', () => {
+		const result = ApplicationConfigurationUpdateSchema.body.safeParse({
+			maximumVideoUploadSizeMb: 12.5,
+			maximumVideoDurationSeconds: 30,
+			videoCompressionQuality: 1,
+			imageCompressionQuality: 100,
+		});
+
+		expect(result.success).toBe(true);
+	});
+
+	it.each([
+		{ videoCompressionQuality: 0 },
+		{ videoCompressionQuality: 101 },
+		{ imageCompressionQuality: 50.5 },
+		{ maximumVideoDurationSeconds: 1.5 },
+		{ maximumVideoUploadSizeMb: 0 },
+	])('rejects %o', (body) => {
+		expect(ApplicationConfigurationUpdateSchema.body.safeParse(body).success).toBe(false);
+	});
 });
