@@ -1,3 +1,4 @@
+import { getMediaConfigurationError } from './limits';
 import { buildDefaultApplicationConfiguration } from './defaults';
 import { APPLICATION_CONFIGURATION_SECTIONS } from './registry';
 import type {
@@ -123,6 +124,11 @@ export const flattenApplicationConfigurationYaml = (
 				throw new Error(
 					`Invalid value for "${section}.${key}". Expected a ${expectedType}, received ${typeof value}.`,
 				);
+			}
+			const limitError =
+				typeof value === 'number' ? getMediaConfigurationError(configKey, value) : null;
+			if (limitError) {
+				throw new Error(`Invalid value for "${section}.${key}". It ${limitError}.`);
 			}
 			(flattened as Record<string, number | boolean>)[configKey] = value;
 		}

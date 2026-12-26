@@ -6,6 +6,7 @@ import {
 } from '../constants/upload';
 import redis from '../db/redis';
 import logger from '../logging/logger';
+import { expireUploadAttempt } from '../uploads/attemptLedger';
 import type {
 	TMediaUploadResult,
 	TUploadCompletedEvent,
@@ -22,6 +23,9 @@ const LOCAL_EVENT = 'upload-status';
 export const emitLocalUploadStatus = (event: TUploadStatusEvent) => {
 	uploadStatusEmitter.emit(LOCAL_EVENT, event);
 	uploadStatusEmitter.emit(event.uploadId, event);
+	if (event.kind !== 'progress' && event.attemptId) {
+		uploadStatusEmitter.emit(event.attemptId, event);
+	}
 };
 
 const publishUploadStatus = async (event: TUploadStatusEvent) => {
@@ -44,12 +48,14 @@ export const emitUploadProgress = async (uploadId: string, message: string) => {
 
 export const emitUploadCompleted = async (
 	uploadId: string,
+	attemptId: string,
 	result: TMediaUploadResult,
 	message: string = 'Media processed successfully',
 ) => {
 	logger.info('Upload completed', { uploadId, imageUrlCount: result.imageUrls.length });
 	await publishUploadStatus({
 		uploadId,
+		attemptId,
 		kind: 'completed',
 		message,
 		result,
@@ -60,10 +66,12 @@ export const emitUploadFailure = async (
 	uploadId: string,
 	message: string = USER_SAFE_UPLOAD_FAILURE_MESSAGE,
 	errorCode?: string,
+	attemptId?: string,
 ) => {
 	logger.error('Upload failed', { uploadId, message, errorCode });
 	await publishUploadStatus({
 		uploadId,
+		attemptId,
 		kind: 'failed',
 		message,
 		errorCode,
@@ -71,12 +79,12 @@ export const emitUploadFailure = async (
 };
 
 export const waitForUploadCompletion = (
-	uploadId: string,
+	attemptId: string,
 	timeoutMs: number = UPLOAD_COMPLETION_TIMEOUT_MS,
 ): Promise<TMediaUploadResult> => {
 	return new Promise((resolve, reject) => {
 		const onEvent = (event: TUploadStatusEvent) => {
-			if (event.uploadId !== uploadId) return;
+			if (event.kind === 'progress' || event.attemptId !== attemptId) return;
 
 			if (event.kind === 'completed') {
 				cleanup();
@@ -93,16 +101,22 @@ export const waitForUploadCompletion = (
 		};
 
 		const timeout = setTimeout(() => {
-			cleanup();
-			reject(new Error('Media processing timed out. Please try again.'));
+			const timeoutError = new Error('Media processing timed out. Please try again.');
+			void expireUploadAttempt(attemptId)
+				.then((result) => (result ? resolve(result) : reject(timeoutError)))
+				.catch((error) => {
+					logger.error('Failed to expire a timed out upload attempt', { attemptId, error });
+					reject(timeoutError);
+				})
+				.finally(cleanup);
 		}, timeoutMs);
 
 		const cleanup = () => {
 			clearTimeout(timeout);
-			uploadStatusEmitter.off(uploadId, onEvent);
+			uploadStatusEmitter.off(attemptId, onEvent);
 		};
 
-		uploadStatusEmitter.on(uploadId, onEvent);
+		uploadStatusEmitter.on(attemptId, onEvent);
 	});
 };
 

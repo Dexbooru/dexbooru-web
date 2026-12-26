@@ -5,7 +5,7 @@ import {
 	MAXIMUM_POST_SOURCE_LABEL_LENGTH,
 	POST_SOURCE_TYPES,
 } from '#lib/shared/constants/posts.ts';
-import { isFileImage, isFileImageSmall } from '#lib/shared/helpers/images.ts';
+import { isFileImage } from '#lib/shared/helpers/images.ts';
 import { getPostMediaFileError } from '#lib/shared/helpers/media.ts';
 import { isLabelAppropriate, transformLabel, transformLabels } from '#lib/shared/helpers/labels.ts';
 import { z } from 'zod';
@@ -178,9 +178,14 @@ const GetSourceSuggestionsSchema = {
 	form: z.object({
 		image: z
 			.instanceof(globalThis.File)
-			.refine((file) => isFileImage(file) && isFileImageSmall(file, 'post'), {
-				message: 'The uploaded image must be a supported image within the post upload size limit.',
-			}),
+			.refine(
+				(file) =>
+					isFileImage(file) && !getPostMediaFileError(file, getApplicationConfigurationSync()),
+				{
+					message:
+						'The uploaded image must be a supported image within the post upload size limit.',
+				},
+			),
 	}),
 } satisfies TRequestSchema;
 

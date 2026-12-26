@@ -1,4 +1,7 @@
-import { CreatePostSchema } from '#lib/server/controllers/request-schemas/posts.ts';
+import {
+	CreatePostSchema,
+	GetSourceSuggestionsSchema,
+} from '#lib/server/controllers/request-schemas/posts.ts';
 import { setApplicationConfigurationInMemory } from '#lib/server/applicationConfiguration/index.ts';
 import { beforeEach, describe, expect, it } from 'vitest';
 
@@ -76,5 +79,17 @@ describe('CreatePostSchema media files', () => {
 	it('rejects unsupported containers and too many files', () => {
 		expect(parse(new File(['x'], 'clip.webm', { type: 'video/webm' })).success).toBe(false);
 		expect(parse(image, image, image, image).success).toBe(false);
+	});
+});
+
+describe('GetSourceSuggestionsSchema', () => {
+	it('uses the configured image size limit', () => {
+		const file = new File([new Uint8Array(4_000_000)], 'a.png', { type: 'image/png' });
+		const isAccepted = () => GetSourceSuggestionsSchema.form.safeParse({ image: file }).success;
+
+		setApplicationConfigurationInMemory({ maximumPostImageUploadSizeMb: 5 });
+		expect(isAccepted()).toBe(true);
+		setApplicationConfigurationInMemory({ maximumPostImageUploadSizeMb: 3.5 });
+		expect(isAccepted()).toBe(false);
 	});
 });

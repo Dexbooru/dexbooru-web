@@ -59,12 +59,11 @@ export const handleDeletePost = async (event: RequestEvent) => {
 					);
 				}
 
-				await deletePostById(postId);
-
 				const mediaUrls = [...post.imageUrls, ...(post.videoUrls ?? [])];
 				if (mediaUrls.length > 0) {
-					deleteBatchFromBucket(AWS_POST_PICTURE_BUCKET_NAME, mediaUrls);
+					await deleteBatchFromBucket(AWS_POST_PICTURE_BUCKET_NAME, mediaUrls);
 				}
+				await deletePostById(postId);
 
 				invalidateCacheRemotely(cacheKey);
 

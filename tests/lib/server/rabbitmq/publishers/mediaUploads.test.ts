@@ -21,6 +21,7 @@ describe('MediaUploadsPublisher', () => {
 
 		const job: TMediaUploadJob = {
 			uploadId: 'upload-1',
+			attemptId: 'attempt-1',
 			resourceType: 'posts',
 			isNsfw: true,
 			images: [

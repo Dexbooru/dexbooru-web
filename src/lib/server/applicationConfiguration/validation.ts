@@ -5,6 +5,7 @@ import {
 	type TApplicationConfigurationKey,
 	type TPartialApplicationConfiguration,
 } from '#lib/shared/applicationConfiguration/index.ts';
+import { getMediaConfigurationError } from '#lib/shared/applicationConfiguration/limits.ts';
 import prisma from '../db/prisma';
 import { assertVideoToolsAvailable } from '../helpers/videos';
 
@@ -30,10 +31,6 @@ const MINIMUM_LIMITS: Partial<Record<TApplicationConfigurationKey, number>> = {
 	maximumPostImageUploadSizeMb: 0.1,
 	maximumProfilePictureImageUploadSizeMb: 0.1,
 	maximumCollectionThumbnailSizeMb: 0.1,
-	imageCompressionQuality: 1,
-	maximumVideoUploadSizeMb: 0.1,
-	maximumVideoDurationSeconds: 1,
-	videoCompressionQuality: 1,
 	maximumCommentContentLength: 1,
 	maximumCommentsPerPage: 1,
 	maximumCollectionTitleLength: 1,
@@ -56,8 +53,6 @@ const MINIMUM_LIMITS: Partial<Record<TApplicationConfigurationKey, number>> = {
 
 const MAXIMUM_LIMITS: Partial<Record<TApplicationConfigurationKey, number>> = {
 	sauceNaoMinimumSimilarity: 100,
-	imageCompressionQuality: 100,
-	videoCompressionQuality: 100,
 };
 
 const assertRelationalLimits = (
@@ -81,6 +76,8 @@ const assertMinimumBounds = (updates: TPartialApplicationConfiguration) => {
 	for (const [key, value] of Object.entries(updates)) {
 		if (typeof value !== 'number') continue;
 		const configurationKey = key as TApplicationConfigurationKey;
+		const mediaError = getMediaConfigurationError(configurationKey, value);
+		if (mediaError) throw new Error(`"${key}" ${mediaError}.`);
 		const minimum = MINIMUM_LIMITS[configurationKey];
 		if (minimum !== undefined && value < minimum) {
 			throw new Error(`"${key}" must be greater than or equal to ${minimum}.`);

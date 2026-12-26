@@ -52,10 +52,15 @@ export async function deletePostById(postId: string) {
 	return deletedPost;
 }
 
-export async function updatePost(postId: string, newData: Prisma.PostUpdateInput) {
+export async function updatePost(
+	postId: string,
+	newData: Prisma.PostUpdateInput,
+	expectedImageUrls?: string[],
+) {
 	const updatedPost = await prisma.post.update({
 		where: {
 			id: postId,
+			...(expectedImageUrls && { imageUrls: { equals: expectedImageUrls } }),
 		},
 		data: {
 			...newData,

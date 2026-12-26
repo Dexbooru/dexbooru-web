@@ -123,4 +123,14 @@ describe('application configuration YAML helpers', () => {
 			videoCompressionQuality: 75,
 		});
 	});
+
+	it.each([
+		{ videos: { maximumVideoDurationSeconds: 0 } },
+		{ videos: { maximumVideoDurationSeconds: 1.5 } },
+		{ videos: { maximumVideoUploadSizeMb: Number.POSITIVE_INFINITY } },
+		{ videos: { videoCompressionQuality: 101 } },
+		{ images: { imageCompressionQuality: Number.NaN } },
+	])('rejects out-of-range media settings: %o', (yaml) => {
+		expect(() => flattenApplicationConfigurationYaml(yaml)).toThrow('Invalid value for');
+	});
 });

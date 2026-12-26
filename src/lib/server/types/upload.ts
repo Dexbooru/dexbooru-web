@@ -27,6 +27,7 @@ export type TUploadCompletedResult = {
 
 export type TUploadCompletedEvent = {
 	uploadId: string;
+	attemptId: string;
 	kind: 'completed';
 	message: string;
 	result: TMediaUploadResult;
@@ -34,6 +35,7 @@ export type TUploadCompletedEvent = {
 
 export type TUploadFailedEvent = {
 	uploadId: string;
+	attemptId?: string;
 	kind: 'failed';
 	message: string;
 	errorCode?: string;
@@ -50,6 +52,7 @@ export type TMediaUploadItem = {
 
 export type TMediaUploadJob = {
 	uploadId: string;
+	attemptId: string;
 	resourceType: TMediaUploadResourceType;
 	isNsfw: boolean;
 	images: TMediaUploadItem[];

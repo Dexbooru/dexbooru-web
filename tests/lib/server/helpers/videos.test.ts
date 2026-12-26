@@ -3,10 +3,11 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import sharp from 'sharp';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { FFMPEG_COMMAND, FFPROBE_COMMAND } from '#lib/server/constants/videos.ts';
 import {
 	assertMediaAcceptable,
+	assertVideoToolsAvailable,
 	buildTranscodeArgs,
 	compressionQualityToCrf,
 	parseProbe,
@@ -94,6 +95,45 @@ describe('buildTranscodeArgs', () => {
 	});
 });
 
+describe('video tool failures', () => {
+	let directory: string;
+	const useFakeTools = (script: string) => {
+		for (const command of [FFMPEG_COMMAND, FFPROBE_COMMAND]) {
+			writeFileSync(join(directory, command), `#!/bin/sh\n${script}\n`, { mode: 0o755 });
+		}
+	};
+
+	beforeEach(() => {
+		directory = mkdtempSync(join(tmpdir(), 'video-tools-test-'));
+		vi.stubEnv('PATH', directory);
+	});
+	afterEach(() => {
+		vi.unstubAllEnvs();
+		rmSync(directory, { recursive: true, force: true });
+	});
+
+	const process = () =>
+		processVideo(Buffer.from('x'), { compressionQuality: 75, maximumDurationSeconds: 5 });
+
+	it('only blames the file when ffprobe itself rejects it', async () => {
+		useFakeTools('exit 1');
+		await expect(process()).rejects.toMatchObject({ cause: MEDIA_REJECTED_ERROR_CODE });
+
+		useFakeTools('kill -9 $$');
+		await expect(process()).rejects.not.toMatchObject({ cause: MEDIA_REJECTED_ERROR_CODE });
+	});
+
+	it('distinguishes missing tools from tools that cannot run', async () => {
+		await expect(assertVideoToolsAvailable()).rejects.toThrow('ffmpeg, which was not found');
+
+		useFakeTools('exit 3');
+		await expect(assertVideoToolsAvailable()).rejects.toThrow('ffmpeg, which could not be run');
+
+		useFakeTools('exit 0');
+		await expect(assertVideoToolsAvailable()).resolves.toBeUndefined();
+	});
+});
+
 const hasFfmpeg = [FFMPEG_COMMAND, FFPROBE_COMMAND].every(
 	(command) => spawnSync(command, ['-version']).status === 0,
 );
@@ -152,6 +192,18 @@ describe.skipIf(!hasFfmpeg)('processVideo with ffmpeg', () => {
 			width: output.streams[0]?.width,
 			height: output.streams[0]?.height,
 		});
+	});
+
+	it('gives the poster the display shape of a video with non-square pixels', async () => {
+		const input = generate('anamorphic.mp4', [
+			...['-f', 'lavfi', '-i', 'testsrc2=size=320x240:rate=24:duration=1'],
+			...['-vf', 'setsar=2/1', '-c:v', 'libx264'],
+		]);
+		const { poster } = await processVideo(input, {
+			compressionQuality: 75,
+			maximumDurationSeconds: 5,
+		});
+		expect(await sharp(poster).metadata()).toMatchObject({ width: 640, height: 240 });
 	});
 
 	it('produces smaller files at lower quality', async () => {

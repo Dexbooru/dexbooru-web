@@ -5,15 +5,22 @@ import { mockUploadStatus } from '../../../../mocks/events/uploadStatus';
 import { buildDefaultApplicationConfiguration } from '#lib/shared/applicationConfiguration/index.ts';
 import { MEDIA_REJECTED_ERROR_CODE } from '#lib/server/constants/upload.ts';
 
-const { processVideo, transform, uploadFinals } = vi.hoisted(() => ({
-	processVideo: vi.fn(),
-	transform: vi.fn(),
-	uploadFinals: vi.fn(),
-}));
+const { claimUploadResult, isUploadAttemptExpired, processVideo, transform, uploadFinals } =
+	vi.hoisted(() => ({
+		claimUploadResult: vi.fn(),
+		isUploadAttemptExpired: vi.fn(),
+		processVideo: vi.fn(),
+		transform: vi.fn(),
+		uploadFinals: vi.fn(),
+	}));
 
 vi.mock('#lib/server/rabbitmq/client.ts', () => ({ default: null }));
 vi.mock('#lib/server/helpers/videos.ts', () => ({ processVideo }));
 vi.mock('#lib/server/workers/imageTransformPool.ts', () => ({ imageTransformPool: { transform } }));
+vi.mock('#lib/server/uploads/attemptLedger.ts', () => ({
+	claimUploadResult,
+	isUploadAttemptExpired,
+}));
 vi.mock('#lib/server/uploads/uploadQueueLedger.ts', () => ({ leaveUploadQueue: vi.fn() }));
 vi.mock('#lib/server/applicationConfiguration/index.ts', () => ({
 	getApplicationConfiguration: vi.fn(async () => ({
@@ -40,6 +47,7 @@ class TestConsumer extends MediaUploadsConsumer {
 		return this.handleMessage({
 			body: {
 				uploadId: 'u1',
+				attemptId: 'a1',
 				resourceType: 'posts',
 				isNsfw: false,
 				images: [{ index: 0, tempObjectKey: 'key', contentType, sha256: 'hash' }],
@@ -56,6 +64,8 @@ describe('MediaUploadsConsumer', () => {
 
 	beforeEach(() => {
 		vi.clearAllMocks();
+		claimUploadResult.mockResolvedValue(true);
+		isUploadAttemptExpired.mockResolvedValue(false);
 		mockS3Actions.downloadObjectBuffer.mockResolvedValue(raw);
 		processVideo.mockResolvedValue({ video, poster });
 		transform.mockResolvedValue(imageData);
@@ -80,6 +90,7 @@ describe('MediaUploadsConsumer', () => {
 		expect(uploadFinals).toHaveBeenCalledWith([{ ...imageData, video }]);
 		expect(mockUploadStatus.emitUploadCompleted).toHaveBeenCalledWith(
 			'u1',
+			'a1',
 			expect.objectContaining({ videoUrls: ['a_video'], imageHashes: ['hash'] }),
 		);
 	});
@@ -101,6 +112,7 @@ describe('MediaUploadsConsumer', () => {
 			'u1',
 			'too long',
 			'MEDIA_REJECTED',
+			'a1',
 		);
 	});
 
@@ -113,6 +125,26 @@ describe('MediaUploadsConsumer', () => {
 			'u1',
 			'Media processing failed. Please try again.',
 			'TRANSFORM_FAILED',
+			'a1',
 		);
+	});
+
+	it('skips jobs whose request already expired', async () => {
+		isUploadAttemptExpired.mockResolvedValue(true);
+
+		expect(await new TestConsumer().run('video/mp4')).toBe(ConsumerStatus.DROP);
+		expect(processVideo).not.toHaveBeenCalled();
+		expect(uploadFinals).not.toHaveBeenCalled();
+	});
+
+	it('deletes the final files when the request expired during processing', async () => {
+		claimUploadResult.mockResolvedValue(false);
+
+		expect(await new TestConsumer().run('video/mp4')).toBe(ConsumerStatus.DROP);
+		expect(mockS3Actions.deleteBatchFromBucket).toHaveBeenCalledWith('posts', [
+			'a_original',
+			'a_video',
+		]);
+		expect(mockUploadStatus.emitUploadCompleted).not.toHaveBeenCalled();
 	});
 });

@@ -14,6 +14,7 @@ export class MediaUploadsPublisher extends BasePublisher<TMediaUploadJob> {
 		const job = data as TMediaUploadJob;
 		return {
 			uploadId: job.uploadId,
+			attemptId: job.attemptId,
 			resourceType: job.resourceType,
 			isNsfw: job.isNsfw,
 			images: job.images.map((image) => ({

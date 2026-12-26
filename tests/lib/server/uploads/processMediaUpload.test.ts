@@ -3,6 +3,9 @@ import { mockS3Actions } from '../../../mocks/aws/s3';
 import { mockUploadStatus } from '../../../mocks/events/uploadStatus';
 import { mockMediaUploadsPublish } from '../../../mocks/rabbitmq/publishers/mediaUploads';
 
+const { expireUploadAttempt } = vi.hoisted(() => ({ expireUploadAttempt: vi.fn() }));
+
+vi.mock('#lib/server/uploads/attemptLedger.ts', () => ({ expireUploadAttempt }));
 vi.mock('#lib/server/uploads/uploadQueueLedger.ts', () => ({
 	enqueueUploadQueue: vi.fn().mockResolvedValue(undefined),
 	leaveUploadQueue: vi.fn().mockResolvedValue(undefined),
@@ -11,6 +14,7 @@ vi.mock('#lib/server/uploads/uploadQueueLedger.ts', () => ({
 describe('processMediaUpload', () => {
 	beforeEach(async () => {
 		vi.clearAllMocks();
+		expireUploadAttempt.mockResolvedValue(null);
 		const { mockImageHelpers } = await import('../../../mocks/helpers/images');
 		mockImageHelpers.hashFile.mockResolvedValue('sha256-hash');
 		mockS3Actions.uploadRawToArtifactsBucket.mockResolvedValue('http://example/temp');
@@ -43,7 +47,7 @@ describe('processMediaUpload', () => {
 				resourceType: 'posts',
 				images: [
 					expect.objectContaining({
-						tempObjectKey: 'uploads/posts/upload-posts/0',
+						tempObjectKey: expect.stringMatching(/^uploads\/posts\/[0-9a-f-]{36}\/0$/),
 					}),
 				],
 			}),
@@ -72,7 +76,7 @@ describe('processMediaUpload', () => {
 		);
 		expect(mockS3Actions.deleteTempArtifactsByUploadId).toHaveBeenCalledWith(
 			'collections',
-			'upload-collections',
+			mockMediaUploadsPublish.mock.calls[0]?.[1].attemptId,
 		);
 	});
 
@@ -92,5 +96,41 @@ describe('processMediaUpload', () => {
 			([, timeoutMs]) => timeoutMs as number,
 		);
 		expect(videoTimeout).toBeGreaterThan(imageTimeout!);
+	});
+
+	it('uses a fresh attempt for every request, even when the upload id is reused', async () => {
+		const { processMediaUpload } = await import('#lib/server/uploads/processMediaUpload.ts');
+		const files = [new File(['png'], 'a.png', { type: 'image/png' })];
+
+		await processMediaUpload({ resourceType: 'posts', files, uploadId: 'same' });
+		await processMediaUpload({ resourceType: 'posts', files, uploadId: 'same' });
+
+		const attemptIds = mockMediaUploadsPublish.mock.calls.map(([, job]) => job.attemptId);
+		expect(new Set(attemptIds).size).toBe(2);
+		expect(mockUploadStatus.waitForUploadCompletion.mock.calls.map(([id]) => id)).toEqual(
+			attemptIds,
+		);
+	});
+
+	it('expires the attempt and leaves no unhandled rejection when publishing fails', async () => {
+		const { processMediaUpload } = await import('#lib/server/uploads/processMediaUpload.ts');
+		const unhandled = vi.fn();
+		process.on('unhandledRejection', unhandled);
+		mockMediaUploadsPublish.mockRejectedValueOnce(new Error('broker down'));
+		mockUploadStatus.waitForUploadCompletion.mockImplementationOnce(() =>
+			Promise.reject(new Error('timed out')),
+		);
+
+		await expect(
+			processMediaUpload({
+				resourceType: 'posts',
+				files: [new File(['png'], 'a.png', { type: 'image/png' })],
+			}),
+		).rejects.toThrow('broker down');
+		await new Promise((resolve) => setTimeout(resolve, 10));
+		process.off('unhandledRejection', unhandled);
+
+		expect(unhandled).not.toHaveBeenCalled();
+		expect(expireUploadAttempt).toHaveBeenCalledTimes(1);
 	});
 });

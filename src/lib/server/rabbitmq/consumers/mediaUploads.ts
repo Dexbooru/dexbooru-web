@@ -28,6 +28,7 @@ import { processVideo } from '../../helpers/videos';
 import logger from '../../logging/logger';
 import type { TImageData } from '../../types/images';
 import type { TMediaUploadJob } from '../../types/upload';
+import { claimUploadResult, isUploadAttemptExpired } from '../../uploads/attemptLedger';
 import { getMediaUploadStrategy } from '../../uploads/strategies';
 import { leaveUploadQueue } from '../../uploads/uploadQueueLedger';
 import { imageTransformPool } from '../../workers/imageTransformPool';
@@ -38,6 +39,7 @@ const isMediaUploadJob = (value: unknown): value is TMediaUploadJob => {
 	const job = value as TMediaUploadJob;
 	return (
 		typeof job.uploadId === 'string' &&
+		typeof job.attemptId === 'string' &&
 		typeof job.resourceType === 'string' &&
 		typeof job.isNsfw === 'boolean' &&
 		Array.isArray(job.images)
@@ -76,11 +78,16 @@ export class MediaUploadsConsumer extends BaseConsumer {
 				uploadId: job.uploadId,
 				resourceType: job.resourceType,
 			});
-			await emitUploadFailure(job.uploadId, USER_SAFE_UPLOAD_FAILURE_MESSAGE, 'UNKNOWN_RESOURCE');
+			await emitUploadFailure(
+				job.uploadId,
+				USER_SAFE_UPLOAD_FAILURE_MESSAGE,
+				'UNKNOWN_RESOURCE',
+				job.attemptId,
+			);
 			return ConsumerStatus.DROP;
 		}
 
-		const { uploadId, isNsfw, images, resourceType } = job;
+		const { uploadId, attemptId, isNsfw, images, resourceType } = job;
 		let finalImageUrls: string[] = [];
 		let finalObjectKeys: string[] = [];
 
@@ -93,6 +100,9 @@ export class MediaUploadsConsumer extends BaseConsumer {
 			});
 
 			await leaveUploadQueue(uploadId);
+			if (await isUploadAttemptExpired(attemptId)) {
+				throw new Error('The upload request expired before processing started');
+			}
 
 			if (strategy.emitProgress) {
 				await emitUploadProgress(uploadId, 'Processing files...');
@@ -158,16 +168,17 @@ export class MediaUploadsConsumer extends BaseConsumer {
 			finalImageUrls = [...uploaded.imageUrls, ...(uploaded.videoUrls ?? [])];
 			finalObjectKeys = uploaded.finalObjectKeys;
 
-			await emitUploadCompleted(
-				uploadId,
-				strategy.toCompletionResult({
-					imageUrls: uploaded.imageUrls,
-					imageWidths: uploaded.imageWidths,
-					imageHeights: uploaded.imageHeights,
-					imageHashes: rawHashes,
-					videoUrls: uploaded.videoUrls,
-				}),
-			);
+			const result = strategy.toCompletionResult({
+				imageUrls: uploaded.imageUrls,
+				imageWidths: uploaded.imageWidths,
+				imageHeights: uploaded.imageHeights,
+				imageHashes: rawHashes,
+				videoUrls: uploaded.videoUrls,
+			});
+			if (!(await claimUploadResult(attemptId, result))) {
+				throw new Error('The upload request expired before processing finished');
+			}
+			await emitUploadCompleted(uploadId, attemptId, result);
 
 			logger.info('Media upload job completed', {
 				uploadId,
@@ -205,11 +216,16 @@ export class MediaUploadsConsumer extends BaseConsumer {
 				}
 			}
 
-			await deleteTempArtifactsByUploadId(resourceType, uploadId);
+			await deleteTempArtifactsByUploadId(resourceType, attemptId);
 			if (error instanceof Error && error.cause === MEDIA_REJECTED_ERROR_CODE) {
-				await emitUploadFailure(uploadId, error.message, MEDIA_REJECTED_ERROR_CODE);
+				await emitUploadFailure(uploadId, error.message, MEDIA_REJECTED_ERROR_CODE, attemptId);
 			} else {
-				await emitUploadFailure(uploadId, USER_SAFE_UPLOAD_FAILURE_MESSAGE, 'TRANSFORM_FAILED');
+				await emitUploadFailure(
+					uploadId,
+					USER_SAFE_UPLOAD_FAILURE_MESSAGE,
+					'TRANSFORM_FAILED',
+					attemptId,
+				);
 			}
 			return ConsumerStatus.DROP;
 		}

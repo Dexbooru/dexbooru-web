@@ -20,6 +20,7 @@ import {
 	PutObjectCommand,
 	type DeleteObjectCommandOutput,
 } from '@aws-sdk/client-s3';
+import { settleAll } from '../../helpers/promises';
 import logger from '../../logging/logger';
 import awsS3 from '../s3';
 
@@ -112,7 +113,7 @@ export async function uploadBatchToBucket(
 	contentType: string = 'webp',
 	objectIds: string[] = [],
 ): Promise<string[]> {
-	const objectUrls = await Promise.all(
+	const objectUrls = await settleAll(
 		fileBuffers.map((fileBuffer, index) =>
 			uploadToBucket(bucketName, objectSource, fileBuffer, contentType, objectIds[index]),
 		),

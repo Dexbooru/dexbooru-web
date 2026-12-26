@@ -151,7 +151,7 @@ const buildPosterArgs = (videoPath: string, posterPath: string): string[] => [
 	'-i',
 	videoPath,
 	'-vf',
-	'thumbnail=30',
+	'thumbnail=30,scale=trunc(iw*sar/2)*2:ih,setsar=1',
 	'-frames:v',
 	'1',
 	'-c:v',
@@ -163,8 +163,8 @@ const buildPosterArgs = (videoPath: string, posterPath: string): string[] => [
 	posterPath,
 ];
 
-const isMissingBinaryError = (error: unknown) =>
-	error instanceof Error && 'code' in error && error.code === 'ENOENT';
+const isToolFailure = (error: unknown) =>
+	error instanceof Error && 'code' in error && typeof error.code !== 'number';
 
 const probeMedia = async (inputPath: string): Promise<TMediaProbe> => {
 	try {
@@ -184,7 +184,7 @@ const probeMedia = async (inputPath: string): Promise<TMediaProbe> => {
 		);
 		return parseProbe(JSON.parse(stdout) as TRawProbe);
 	} catch (error) {
-		if (isMissingBinaryError(error)) throw error;
+		if (isToolFailure(error)) throw error;
 	}
 	throw new Error('The uploaded file is not a valid MP4 file.', {
 		cause: MEDIA_REJECTED_ERROR_CODE,
@@ -222,16 +222,18 @@ export const processVideo = async (
 };
 
 export const assertVideoToolsAvailable = async (): Promise<void> => {
-	try {
-		await Promise.all(
-			[FFMPEG_COMMAND, FFPROBE_COMMAND].map((command) =>
-				execFileAsync(command, ['-version'], { timeout: VIDEO_PROBE_TIMEOUT_MS }),
-			),
-		);
-	} catch (error) {
-		throw new Error(
-			`Video uploads require ${FFMPEG_COMMAND} and ${FFPROBE_COMMAND} on PATH. Install them, or set "allowVideoUploads" to false.`,
-			{ cause: error },
-		);
+	for (const command of [FFMPEG_COMMAND, FFPROBE_COMMAND]) {
+		try {
+			await execFileAsync(command, ['-version'], { timeout: VIDEO_PROBE_TIMEOUT_MS });
+		} catch (error) {
+			const isMissing = error instanceof Error && 'code' in error && error.code === 'ENOENT';
+			const reason = isMissing
+				? 'was not found on PATH'
+				: `could not be run (${error instanceof Error ? error.message : String(error)})`;
+			throw new Error(
+				`Video uploads require ${command}, which ${reason}. Fix this, or set "allowVideoUploads" to false.`,
+				{ cause: error },
+			);
+		}
 	}
 };
