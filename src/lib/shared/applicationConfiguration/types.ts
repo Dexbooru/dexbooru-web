@@ -43,6 +43,11 @@ export type TApplicationConfigurationSection = {
 		| 'maximumPostImageUploadSizeMb'
 		| 'maximumProfilePictureImageUploadSizeMb'
 		| 'maximumCollectionThumbnailSizeMb'
+		| 'imageCompressionQuality'
+	>;
+	videos: Pick<
+		TCoreApplicationConfiguration,
+		'maximumVideoUploadSizeMb' | 'maximumVideoDurationSeconds' | 'videoCompressionQuality'
 	>;
 	comments: Pick<
 		TCoreApplicationConfiguration,

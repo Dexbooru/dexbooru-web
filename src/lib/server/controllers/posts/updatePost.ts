@@ -7,6 +7,7 @@ import {
 import { deleteBatchFromBucket } from '../../aws/actions/s3';
 import { AWS_POST_PICTURE_BUCKET_NAME } from '../../constants/aws';
 import { getApplicationConfiguration } from '#lib/server/applicationConfiguration/index.ts';
+import { getMediaGroupId } from '#lib/shared/helpers/media.ts';
 import { base64ToFile } from '../../helpers/images';
 import { invalidateCacheRemotely } from '../../helpers/sessions';
 import { getCacheKeyForIndividualPost } from '../cache-strategies/posts';
@@ -37,6 +38,7 @@ export const handleUpdatePost = async (event: RequestEvent) => {
 					imageUrls: true,
 					imageWidths: true,
 					imageHeights: true,
+					videoUrls: true,
 				});
 				if (!currentPost) {
 					return createErrorResponse(
@@ -69,6 +71,7 @@ export const handleUpdatePost = async (event: RequestEvent) => {
 					imageHeights: finalPostImageHeights,
 					imageWidths: finalPostImageWidths,
 				} = currentPost;
+				let finalPostVideoUrls = currentPost.videoUrls ?? [];
 
 				if (deletionPostImageUrls.length > 0) {
 					const deletionResponses = await deleteBatchFromBucket(
@@ -80,13 +83,22 @@ export const handleUpdatePost = async (event: RequestEvent) => {
 					);
 
 					const deletionSet = new Set(successfullyDeleted);
-					finalPostImageUrls = finalPostImageUrls.filter((url) => !deletionSet.has(url));
-					finalPostImageHeights = finalPostImageHeights.filter(
-						(_, index) => index < finalPostImageUrls.length,
+					const isRetained = (_: unknown, index: number) =>
+						!deletionSet.has(currentPost.imageUrls[index] ?? '');
+					finalPostImageUrls = finalPostImageUrls.filter(isRetained);
+					finalPostImageHeights = finalPostImageHeights.filter(isRetained);
+					finalPostImageWidths = finalPostImageWidths.filter(isRetained);
+
+					const remainingGroupIds = new Set(finalPostImageUrls.map(getMediaGroupId));
+					const orphanedVideoUrls = finalPostVideoUrls.filter(
+						(videoUrl) => !remainingGroupIds.has(getMediaGroupId(videoUrl)),
 					);
-					finalPostImageWidths = finalPostImageWidths.filter(
-						(_, index) => index < finalPostImageUrls.length,
-					);
+					if (orphanedVideoUrls.length > 0) {
+						await deleteBatchFromBucket(AWS_POST_PICTURE_BUCKET_NAME, orphanedVideoUrls);
+						finalPostVideoUrls = finalPostVideoUrls.filter(
+							(videoUrl) => !orphanedVideoUrls.includes(videoUrl),
+						);
+					}
 
 					totalImagesInPost = finalPostImageUrls.length;
 				}
@@ -122,6 +134,7 @@ export const handleUpdatePost = async (event: RequestEvent) => {
 						imageUrls: finalPostImageUrls,
 						imageHeights: finalPostImageHeights,
 						imageWidths: finalPostImageWidths,
+						videoUrls: finalPostVideoUrls,
 					});
 					return createSuccessResponse(
 						'api-route',

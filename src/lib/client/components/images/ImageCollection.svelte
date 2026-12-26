@@ -8,18 +8,21 @@
 		computeDownScaledImageRatios,
 		transformImageDimensions,
 	} from '#lib/client/helpers/images.ts';
+	import { findVideoUrlForImage } from '#lib/shared/helpers/media.ts';
 	import Alert from 'flowbite-svelte/Alert.svelte';
 	import Button from 'flowbite-svelte/Button.svelte';
 	import Img from 'flowbite-svelte/Img.svelte';
 	import { onMount, untrack } from 'svelte';
+	import MediaPlayer from './MediaPlayer.svelte';
 
 	type Props = {
 		imageUrls: string[];
+		videoUrls?: string[];
 		imageDimensions: { imageWidth: number; imageHeight: number }[];
 		imagesAlt: string;
 	};
 
-	let { imageUrls, imageDimensions, imagesAlt }: Props = $props();
+	let { imageUrls, videoUrls = [], imageDimensions, imagesAlt }: Props = $props();
 
 	let screenWidth: number = $state(0);
 	let screenHeight: number = $state(0);
@@ -112,18 +115,29 @@
 	</Alert>
 {/if}
 <div class="flex flex-col gap-3">
-	{#each Object.entries(imageUrls) as [index, imageUrl] (imageUrl)}
-		<Img
-			width={transformedImageDimensions && imageUrls.length > 0
-				? transformedImageDimensions[Number(index)]?.imageWidth || undefined
-				: undefined}
-			height={transformedImageDimensions && imageUrls.length > 0
-				? transformedImageDimensions[Number(index)]?.imageHeight || undefined
-				: undefined}
-			class="whole-post-image {imagesScaledDown ? 'visible' : 'invisible'} block h-auto max-w-full"
-			src={imageUrl}
-			alt={imagesAlt}
-			onerror={onImageError}
-		/>
+	{#each imageUrls as imageUrl, index (imageUrl)}
+		{@const videoUrl = findVideoUrlForImage(imageUrl, videoUrls)}
+		{@const width = transformedImageDimensions[index]?.imageWidth || undefined}
+		{@const height = transformedImageDimensions[index]?.imageHeight || undefined}
+		{@const mediaClass = `whole-post-image ${imagesScaledDown ? 'visible' : 'invisible'} block h-auto max-w-full`}
+		{#if videoUrl}
+			<MediaPlayer
+				src={videoUrl}
+				poster={imageUrl}
+				label={imagesAlt}
+				{width}
+				{height}
+				class={mediaClass}
+			/>
+		{:else}
+			<Img
+				{width}
+				{height}
+				class={mediaClass}
+				src={imageUrl}
+				alt={imagesAlt}
+				onerror={onImageError}
+			/>
+		{/if}
 	{/each}
 </div>

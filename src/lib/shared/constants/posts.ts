@@ -22,6 +22,7 @@ export const EMPTY_POST: TPost = {
 	imageUrls: [],
 	imageHeights: [],
 	imageWidths: [],
+	videoUrls: [],
 	artists: [],
 	tags: [],
 	isNsfw: false,

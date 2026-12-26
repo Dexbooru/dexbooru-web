@@ -12,11 +12,13 @@
 		IMAGE_FILTER_EXCLUSION_BASE_URLS,
 		ORIGINAL_IMAGE_SUFFIX,
 	} from '#lib/shared/constants/images.ts';
+	import { findVideoUrlForImage } from '#lib/shared/helpers/media.ts';
 	import type { TPost } from '#lib/shared/types/posts.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import Badge from 'flowbite-svelte/Badge.svelte';
 	import Button from 'flowbite-svelte/Button.svelte';
 	import Modal from 'flowbite-svelte/Modal.svelte';
+	import MediaPlayer from '../images/MediaPlayer.svelte';
 	import OwnerAmendModerationModal from './OwnerAmendModerationModal.svelte';
 
 	type Props = {
@@ -104,12 +106,23 @@
 			>
 				{#if imageUrls.length > 0}
 					{#each imageUrls as imageUrl, index (imageUrl)}
-						<img
-							src={imageUrl}
-							alt={`${post.description || 'Post image'} (${index + 1} of ${imageUrls.length})`}
-							loading={index === 0 ? 'eager' : 'lazy'}
-							class="min-h-full w-full snap-start snap-always object-contain"
-						/>
+						{@const videoUrl = findVideoUrlForImage(imageUrl, post.videoUrls)}
+						{@const label = `${post.description || 'Post image'} (${index + 1} of ${imageUrls.length})`}
+						{#if videoUrl}
+							<MediaPlayer
+								src={videoUrl}
+								poster={imageUrl}
+								{label}
+								class="w-full snap-start snap-always object-contain"
+							/>
+						{:else}
+							<img
+								src={imageUrl}
+								alt={label}
+								loading={index === 0 ? 'eager' : 'lazy'}
+								class="min-h-full w-full snap-start snap-always object-contain"
+							/>
+						{/if}
 					{/each}
 				{:else}
 					<div class="flex h-64 w-full items-center justify-center bg-gray-100 dark:bg-gray-800">

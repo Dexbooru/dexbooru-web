@@ -82,4 +82,17 @@ describe('validateApplicationConfigurationUpdate', () => {
 			),
 		).resolves.toBeUndefined();
 	});
+
+	it.each(['imageCompressionQuality', 'videoCompressionQuality'] as const)(
+		'keeps %s within 1..100',
+		async (key) => {
+			const current = buildDefaultApplicationConfiguration();
+			await expect(validateApplicationConfigurationUpdate({ [key]: 0 }, current)).rejects.toThrow(
+				`"${key}" must be greater than or equal to 1.`,
+			);
+			await expect(validateApplicationConfigurationUpdate({ [key]: 101 }, current)).rejects.toThrow(
+				`"${key}" must be less than or equal to 100.`,
+			);
+		},
+	);
 });

@@ -13,6 +13,8 @@ export type TMediaUploadResult = {
 	imageWidths: number[];
 	imageHeights: number[];
 	imageHashes: string[];
+	/** Only set by resource types that accept videos. */
+	videoUrls?: string[];
 };
 
 /** @deprecated Prefer {@link TMediaUploadResult}; kept for createPost field mapping. */
@@ -21,6 +23,7 @@ export type TUploadCompletedResult = {
 	postImageWidths: number[];
 	postImageHeights: number[];
 	postImageHashes: string[];
+	postVideoUrls: string[];
 };
 
 export type TUploadCompletedEvent = {
@@ -60,4 +63,5 @@ export const toPostUploadCompletedResult = (
 	postImageWidths: result.imageWidths,
 	postImageHeights: result.imageHeights,
 	postImageHashes: result.imageHashes,
+	postVideoUrls: result.videoUrls ?? [],
 });

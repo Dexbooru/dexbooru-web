@@ -24,6 +24,11 @@ model ApplicationConfiguration {
   maximumPostImageUploadSizeMb              Float @default(3.5)
   maximumProfilePictureImageUploadSizeMb    Float @default(1.75)
   maximumCollectionThumbnailSizeMb          Float @default(3.5)
+  imageCompressionQuality                   Int   @default(100)
+
+  maximumVideoUploadSizeMb    Float @default(25)
+  maximumVideoDurationSeconds Int   @default(60)
+  videoCompressionQuality     Int   @default(75)
 
   maximumCommentContentLength Int @default(1500)
   maximumCommentsPerPage      Int @default(35)

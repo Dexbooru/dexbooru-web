@@ -3,6 +3,7 @@ import {
 	ORIGINAL_IMAGE_SUFFIX,
 	PREVIEW_IMAGE_SUFFIX,
 } from '#lib/shared/constants/images.ts';
+import { VIDEO_MEDIA_SUFFIX } from '#lib/shared/constants/media.ts';
 import crypto from 'node:crypto';
 import type { TImageData } from '../types/images';
 import { transformPostImageFromFile } from './images/presets';
@@ -33,6 +34,7 @@ export function flattenImageBuffers(bufferMaps: TImageData[]) {
 	const imageWidths: number[] = [];
 	const imageHeights: number[] = [];
 	const imageHashes: string[] = [];
+	const videoObjects: { objectId: string; buffer: Buffer }[] = [];
 
 	for (const bufferMap of bufferMaps) {
 		const bufferMapObjectId = crypto.randomUUID();
@@ -68,6 +70,13 @@ export function flattenImageBuffers(bufferMaps: TImageData[]) {
 			fileBuffers.push(imageBuffer);
 			fileObjectIds.push(fileObjectId);
 		}
+
+		if (bufferMap.video) {
+			videoObjects.push({
+				objectId: bufferMapObjectId + VIDEO_MEDIA_SUFFIX,
+				buffer: bufferMap.video,
+			});
+		}
 	}
 
 	return {
@@ -76,6 +85,7 @@ export function flattenImageBuffers(bufferMaps: TImageData[]) {
 		imageWidths,
 		imageHeights,
 		imageHashes,
+		videoObjects,
 	};
 }
 

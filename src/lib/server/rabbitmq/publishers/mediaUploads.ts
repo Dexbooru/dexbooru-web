@@ -1,9 +1,14 @@
-import { MEDIA_UPLOADS_ROUTING_KEY, UPLOAD_EVENTS_EXCHANGE } from '../../constants/rabbitmq';
+import {
+	MEDIA_UPLOADS_ROUTING_KEY,
+	UPLOAD_EVENTS_EXCHANGE,
+	VIDEO_UPLOADS_ROUTING_KEY,
+} from '../../constants/rabbitmq';
 import type { TMediaUploadJob } from '../../types/upload';
 import { BasePublisher } from '../basePublisher';
 
 export class MediaUploadsPublisher extends BasePublisher<TMediaUploadJob> {
 	public static ROUTING_KEY = MEDIA_UPLOADS_ROUTING_KEY;
+	public static VIDEO_ROUTING_KEY = VIDEO_UPLOADS_ROUTING_KEY;
 
 	public toMessageDto(data: unknown): TMediaUploadJob {
 		const job = data as TMediaUploadJob;

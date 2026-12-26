@@ -1,14 +1,12 @@
 <script lang="ts">
 	import { IMAGE_PREVIEW_MODAL_NAME } from '#lib/client/constants/layout.ts';
 	import { FAILURE_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
-	import { getActiveModal } from '#lib/client/helpers/context.ts';
-	import { filesToBase64Strings } from '#lib/client/helpers/images.ts';
-	import {
-		FILE_IMAGE_ACCEPT,
-		MAXIMUM_IMAGES_PER_POST,
-		MAXIMUM_POST_IMAGE_UPLOAD_SIZE_MB,
-	} from '#lib/shared/constants/images.ts';
-	import { isFileImage, isFileImageSmall } from '#lib/shared/helpers/images.ts';
+	import { getActiveModal, getApplicationConfiguration } from '#lib/client/helpers/context.ts';
+	import { createUploadPreviews, type TUploadFilePreview } from '#lib/client/helpers/media.ts';
+	import { FILE_IMAGE_ACCEPT } from '#lib/shared/constants/images.ts';
+	import { FILE_POST_MEDIA_ACCEPT } from '#lib/shared/constants/media.ts';
+	import { isFileImage } from '#lib/shared/helpers/images.ts';
+	import { getPostMediaFileError } from '#lib/shared/helpers/media.ts';
 	import { toast } from '@zerodevx/svelte-toast';
 	import Button from 'flowbite-svelte/Button.svelte';
 	import Fileupload from 'flowbite-svelte/Fileupload.svelte';
@@ -19,17 +17,23 @@
 
 	type Props = {
 		maximumImagesAllowed?: number;
-		images?: { id: string; imageBase64: string; file: File }[];
+		allowVideos?: boolean;
+		images?: TUploadFilePreview[];
 		loadingPictures?: boolean;
 	};
 
 	let {
 		images = $bindable([]),
 		loadingPictures = $bindable(false),
-		maximumImagesAllowed = MAXIMUM_IMAGES_PER_POST,
+		maximumImagesAllowed,
+		allowVideos = false,
 	}: Props = $props();
 
 	const activeModal = getActiveModal();
+	const applicationConfiguration = getApplicationConfiguration();
+	const maximumFiles = $derived(
+		maximumImagesAllowed ?? $applicationConfiguration.maximumImagesPerPost,
+	);
 
 	const resetFileUploadState = (
 		target: HTMLInputElement,
@@ -57,58 +61,43 @@
 		}
 
 		if (files.length === 0) {
-			toast.push('There were no image files selected!', FAILURE_TOAST_OPTIONS);
+			toast.push('There were no files selected!', FAILURE_TOAST_OPTIONS);
 			resetFileUploadState(target);
 			return;
 		}
 
-		if (files.length > maximumImagesAllowed) {
-			toast.push(
-				`Cannot upload more than ${MAXIMUM_IMAGES_PER_POST} files per post`,
-				FAILURE_TOAST_OPTIONS,
-			);
+		if (files.length > maximumFiles) {
+			toast.push(`Cannot upload more than ${maximumFiles} files`, FAILURE_TOAST_OPTIONS);
 			resetFileUploadState(target);
 			return;
 		}
 
-		if (files.find((file) => file.size === 0)) {
-			toast.push('At least one of the files contained empty data', FAILURE_TOAST_OPTIONS);
+		if (!allowVideos && files.some((file) => !isFileImage(file))) {
+			toast.push('Only image files can be added here', FAILURE_TOAST_OPTIONS);
 			resetFileUploadState(target);
 			return;
 		}
 
-		if (files.find((file) => !isFileImageSmall(file, 'post'))) {
-			toast.push(
-				`At least one of the image files exceeded the maximum upload size of ${MAXIMUM_POST_IMAGE_UPLOAD_SIZE_MB} MB`,
-				FAILURE_TOAST_OPTIONS,
-			);
+		const fileError = files
+			.map((file) => getPostMediaFileError(file, $applicationConfiguration))
+			.find((error) => error !== null);
+		if (fileError) {
+			toast.push(fileError, FAILURE_TOAST_OPTIONS);
 			resetFileUploadState(target);
 			return;
 		}
 
-		if (files.find((file) => !isFileImage(file))) {
-			toast.push(
-				'At least one of the image files was not a proper image format',
-				FAILURE_TOAST_OPTIONS,
-			);
+		const { errors, previews } = await createUploadPreviews(
+			files,
+			$applicationConfiguration.maximumVideoDurationSeconds,
+		);
+		if (errors.length > 0) {
+			toast.push(errors.join(', '), FAILURE_TOAST_OPTIONS);
 			resetFileUploadState(target);
 			return;
 		}
 
-		const { failedFiles, results } = await filesToBase64Strings(files);
-		if (failedFiles.length > 0) {
-			toast.push(failedFiles.join(', '), FAILURE_TOAST_OPTIONS);
-			resetFileUploadState(target);
-			return;
-		}
-
-		const uniqueResults = results
-			.filter(
-				(img, index, self) => index === self.findIndex((t) => t.imageBase64 === img.imageBase64),
-			)
-			.map((img) => ({ ...img, id: crypto.randomUUID() }));
-
-		images = uniqueResults;
+		images = previews;
 		loadingPictures = false;
 	};
 
@@ -125,13 +114,19 @@
 
 <Label class="space-y-2 ">
 	<span>
-		Upload up to {maximumImagesAllowed} images, each of which should not exceed {MAXIMUM_POST_IMAGE_UPLOAD_SIZE_MB}
-		MB:
+		{#if allowVideos}
+			Upload up to {maximumFiles} files. Images can be up to {$applicationConfiguration.maximumPostImageUploadSizeMb}
+			MB, and MP4 videos up to {$applicationConfiguration.maximumVideoUploadSizeMb} MB and
+			{$applicationConfiguration.maximumVideoDurationSeconds} seconds long:
+		{:else}
+			Upload up to {maximumFiles} images, each of which should not exceed {$applicationConfiguration.maximumPostImageUploadSizeMb}
+			MB:
+		{/if}
 	</span>
 	<Fileupload
 		id="postPicturesInput"
 		name="postPictures"
-		accept={FILE_IMAGE_ACCEPT.join(',')}
+		accept={(allowVideos ? FILE_POST_MEDIA_ACCEPT : FILE_IMAGE_ACCEPT).join(',')}
 		multiple
 		onchange={onFileChange}
 	/>
@@ -140,20 +135,31 @@
 {#if loadingPictures}
 	<Spinner class="mr-auto ml-auto block" size="10" />
 {:else if images.length > 0}
-	<P size="2xl" class="mt-5 text-center">Images Preview</P>
+	<P size="2xl" class="mt-5 text-center">{allowVideos ? 'Files' : 'Images'} Preview</P>
 	<div class="flex flex-wrap space-x-3">
 		{#each images as { id, imageBase64, file } (id)}
-			<Button
-				color="alternative"
-				class="h-[200px] w-[200px] bg-cover bg-center bg-no-repeat"
-				style="background-image: url({imageBase64});"
-				onclick={() =>
-					activeModal.set({
-						isOpen: true,
-						focusedModalName: IMAGE_PREVIEW_MODAL_NAME,
-						modalData: { imageBase64, imageFile: file },
-					})}
-			/>
+			{#if isFileImage(file)}
+				<Button
+					color="alternative"
+					class="h-[200px] w-[200px] bg-cover bg-center bg-no-repeat"
+					style="background-image: url({imageBase64});"
+					onclick={() =>
+						activeModal.set({
+							isOpen: true,
+							focusedModalName: IMAGE_PREVIEW_MODAL_NAME,
+							modalData: { imageBase64, imageFile: file },
+						})}
+				/>
+			{:else}
+				<div
+					class="flex h-[200px] w-[200px] items-end overflow-hidden rounded-lg border border-gray-200 bg-gray-100 bg-cover bg-center bg-no-repeat dark:border-gray-600 dark:bg-gray-700"
+					style={imageBase64 ? `background-image: url(${imageBase64});` : undefined}
+				>
+					<span class="w-full truncate bg-black/60 px-2 py-1 text-xs text-white" title={file.name}>
+						Video: {file.name}
+					</span>
+				</div>
+			{/if}
 		{/each}
 	</div>
 {/if}

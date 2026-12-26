@@ -4,7 +4,7 @@
  * so only bare npm imports (sharp) are safe here.
  */
 import { parentPort } from 'node:worker_threads';
-import sharp, { type ResizeOptions } from 'sharp';
+import sharp, { type ResizeOptions, type WebpOptions } from 'sharp';
 
 type TImageTransformPreset = 'post' | 'collection' | 'profile';
 
@@ -13,6 +13,7 @@ type TImageTransformWorkerRequest = {
 	buffer: Uint8Array;
 	isNsfw: boolean;
 	preset: TImageTransformPreset;
+	webpOptions: WebpOptions;
 };
 
 type TTransformedResult = {
@@ -30,11 +31,6 @@ type TTransformedResult = {
 
 type TImageTransformWorkerResponse =
 	{ id: string; ok: true; result: TTransformedResult } | { id: string; ok: false; error: string };
-
-const WEBP_OPTIONS = {
-	quality: 95,
-	lossless: true,
-} as const;
 
 const PRESET_DIMENSIONS: Record<
 	Exclude<TImageTransformPreset, 'profile'>,
@@ -61,8 +57,9 @@ async function transformVariantImage(
 	isNsfw: boolean,
 	width: number,
 	height: number,
+	webpOptions: WebpOptions,
 ): Promise<TTransformedResult> {
-	const base = sharp(input).webp(WEBP_OPTIONS);
+	const base = sharp(input).webp(webpOptions);
 	const original = await base.clone().toBuffer({ resolveWithObject: true });
 	const previewPipeline = base.clone().resize(getResizeOptions(width, height));
 	const preview = await previewPipeline.toBuffer({ resolveWithObject: true });
@@ -99,9 +96,12 @@ async function transformVariantImage(
 	return result;
 }
 
-async function transformProfileImage(input: Buffer): Promise<TTransformedResult> {
+async function transformProfileImage(
+	input: Buffer,
+	webpOptions: WebpOptions,
+): Promise<TTransformedResult> {
 	const { data, info } = await sharp(input)
-		.webp(WEBP_OPTIONS)
+		.webp(webpOptions)
 		.resize(getResizeOptions(PROFILE_DIMENSIONS.width, PROFILE_DIMENSIONS.height))
 		.toBuffer({ resolveWithObject: true });
 
@@ -122,12 +122,13 @@ async function transformByPreset(
 	input: Buffer,
 	isNsfw: boolean,
 	preset: TImageTransformPreset,
+	webpOptions: WebpOptions,
 ): Promise<TTransformedResult> {
 	if (preset === 'profile') {
-		return transformProfileImage(input);
+		return transformProfileImage(input, webpOptions);
 	}
 	const dimensions = PRESET_DIMENSIONS[preset];
-	return transformVariantImage(input, isNsfw, dimensions.width, dimensions.height);
+	return transformVariantImage(input, isNsfw, dimensions.width, dimensions.height, webpOptions);
 }
 
 if (!parentPort) {
@@ -140,6 +141,7 @@ parentPort.on('message', async (message: TImageTransformWorkerRequest) => {
 			Buffer.from(message.buffer),
 			message.isNsfw,
 			message.preset,
+			message.webpOptions,
 		);
 		const response: TImageTransformWorkerResponse = {
 			id: message.id,

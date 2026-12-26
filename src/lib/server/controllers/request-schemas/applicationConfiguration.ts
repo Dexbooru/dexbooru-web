@@ -2,6 +2,7 @@ import type { TRequestSchema } from '#lib/server/types/controllers.ts';
 import { z } from 'zod';
 
 const OptionalNumber = z.number().finite().positive();
+const CompressionQuality = z.number().int().min(1).max(100);
 
 const ApplicationConfigurationUpdateSchema = {
 	body: z
@@ -27,6 +28,10 @@ const ApplicationConfigurationUpdateSchema = {
 			maximumPostImageUploadSizeMb: OptionalNumber.optional(),
 			maximumProfilePictureImageUploadSizeMb: OptionalNumber.optional(),
 			maximumCollectionThumbnailSizeMb: OptionalNumber.optional(),
+			imageCompressionQuality: CompressionQuality.optional(),
+			maximumVideoUploadSizeMb: OptionalNumber.optional(),
+			maximumVideoDurationSeconds: z.number().int().positive().optional(),
+			videoCompressionQuality: CompressionQuality.optional(),
 			maximumCommentContentLength: OptionalNumber.optional(),
 			maximumCommentsPerPage: OptionalNumber.optional(),
 			maximumCollectionTitleLength: OptionalNumber.optional(),

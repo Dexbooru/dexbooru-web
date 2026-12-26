@@ -1,4 +1,6 @@
 import { ConsumerStatus, type AsyncMessage } from 'rabbitmq-client';
+import { getApplicationConfiguration } from '#lib/server/applicationConfiguration/index.ts';
+import { isVideoContentType } from '#lib/shared/helpers/media.ts';
 import {
 	deleteBatchFromBucket,
 	deleteObjectsByKeys,
@@ -10,6 +12,8 @@ import {
 	MEDIA_UPLOADS_QUEUE,
 	MEDIA_UPLOADS_ROUTING_KEY,
 	UPLOAD_EVENTS_EXCHANGE,
+	VIDEO_UPLOADS_QUEUE,
+	VIDEO_UPLOADS_ROUTING_KEY,
 } from '../../constants/rabbitmq';
 import { USER_SAFE_UPLOAD_FAILURE_MESSAGE } from '../../constants/upload';
 import {
@@ -17,8 +21,11 @@ import {
 	emitUploadFailure,
 	emitUploadProgress,
 } from '../../events/uploadStatus';
+import { processVideo } from '../../helpers/videos';
 import logger from '../../logging/logger';
+import type { TImageData } from '../../types/images';
 import type { TMediaUploadJob } from '../../types/upload';
+import { MEDIA_REJECTED_ERROR_CODE, MediaRejectedError } from '../../uploads/errors';
 import { getMediaUploadStrategy } from '../../uploads/strategies';
 import { leaveUploadQueue } from '../../uploads/uploadQueueLedger';
 import { imageTransformPool } from '../../workers/imageTransformPool';
@@ -36,11 +43,11 @@ const isMediaUploadJob = (value: unknown): value is TMediaUploadJob => {
 };
 
 export class MediaUploadsConsumer extends BaseConsumer {
-	constructor() {
+	constructor(queue: string = MEDIA_UPLOADS_QUEUE, routingKey: string = MEDIA_UPLOADS_ROUTING_KEY) {
 		super({
 			exchange: UPLOAD_EVENTS_EXCHANGE,
-			routingKey: MEDIA_UPLOADS_ROUTING_KEY,
-			queue: MEDIA_UPLOADS_QUEUE,
+			routingKey,
+			queue,
 			prefetchCount: 1,
 			concurrency: 1,
 			requeue: false,
@@ -86,10 +93,11 @@ export class MediaUploadsConsumer extends BaseConsumer {
 			await leaveUploadQueue(uploadId);
 
 			if (strategy.emitProgress) {
-				await emitUploadProgress(uploadId, 'Processing images...');
+				await emitUploadProgress(uploadId, 'Processing files...');
 			}
 
-			const transformed = [];
+			const configuration = await getApplicationConfiguration();
+			const transformed: TImageData[] = [];
 			const rawHashes: string[] = [];
 
 			for (const image of images.sort((a, b) => a.index - b.index)) {
@@ -105,6 +113,26 @@ export class MediaUploadsConsumer extends BaseConsumer {
 				);
 				rawHashes.push(image.sha256);
 
+				let imageBuffer = rawBuffer;
+				let video: TImageData['video'];
+				if (isVideoContentType(image.contentType)) {
+					if (strategy.emitProgress) {
+						await emitUploadProgress(uploadId, 'Compressing video...');
+					}
+					const processed = await processVideo(rawBuffer, {
+						compressionQuality: configuration.videoCompressionQuality,
+						maximumDurationSeconds: configuration.maximumVideoDurationSeconds,
+					});
+					imageBuffer = processed.poster;
+					video = processed.video;
+					logger.info('Compressed video', {
+						uploadId,
+						index: image.index,
+						originalBytes: rawBuffer.byteLength,
+						compressedBytes: video.byteLength,
+					});
+				}
+
 				logger.info('Transforming image in worker thread', {
 					uploadId,
 					resourceType,
@@ -112,19 +140,20 @@ export class MediaUploadsConsumer extends BaseConsumer {
 					index: image.index,
 				});
 				const imageData = await imageTransformPool.transform(
-					rawBuffer,
+					imageBuffer,
 					isNsfw,
 					strategy.transformPreset,
+					configuration.imageCompressionQuality,
 				);
-				transformed.push(imageData);
+				transformed.push(video ? { ...imageData, video } : imageData);
 			}
 
 			if (strategy.emitProgress) {
-				await emitUploadProgress(uploadId, 'Uploading images to server...');
+				await emitUploadProgress(uploadId, 'Uploading files to server...');
 			}
 
 			const uploaded = await strategy.uploadFinals(transformed);
-			finalImageUrls = uploaded.imageUrls;
+			finalImageUrls = [...uploaded.imageUrls, ...(uploaded.videoUrls ?? [])];
 			finalObjectKeys = uploaded.finalObjectKeys;
 
 			await emitUploadCompleted(
@@ -134,6 +163,7 @@ export class MediaUploadsConsumer extends BaseConsumer {
 					imageWidths: uploaded.imageWidths,
 					imageHeights: uploaded.imageHeights,
 					imageHashes: rawHashes,
+					videoUrls: uploaded.videoUrls,
 				}),
 			);
 
@@ -174,22 +204,28 @@ export class MediaUploadsConsumer extends BaseConsumer {
 			}
 
 			await deleteTempArtifactsByUploadId(resourceType, uploadId);
-			await emitUploadFailure(uploadId, USER_SAFE_UPLOAD_FAILURE_MESSAGE, 'TRANSFORM_FAILED');
+			if (error instanceof MediaRejectedError) {
+				await emitUploadFailure(uploadId, error.message, MEDIA_REJECTED_ERROR_CODE);
+			} else {
+				await emitUploadFailure(uploadId, USER_SAFE_UPLOAD_FAILURE_MESSAGE, 'TRANSFORM_FAILED');
+			}
 			return ConsumerStatus.DROP;
 		}
 	}
 }
 
-let mediaUploadsConsumer: MediaUploadsConsumer | null = null;
+let mediaUploadsConsumers: MediaUploadsConsumer[] = [];
 
 export const startMediaUploadsConsumer = () => {
-	if (mediaUploadsConsumer) return;
-	mediaUploadsConsumer = new MediaUploadsConsumer();
-	mediaUploadsConsumer.start();
+	if (mediaUploadsConsumers.length > 0) return;
+	mediaUploadsConsumers = [
+		new MediaUploadsConsumer(),
+		new MediaUploadsConsumer(VIDEO_UPLOADS_QUEUE, VIDEO_UPLOADS_ROUTING_KEY),
+	];
+	mediaUploadsConsumers.forEach((consumer) => consumer.start());
 };
 
 export const stopMediaUploadsConsumer = async () => {
-	if (!mediaUploadsConsumer) return;
-	await mediaUploadsConsumer.close();
-	mediaUploadsConsumer = null;
+	await Promise.all(mediaUploadsConsumers.map((consumer) => consumer.close()));
+	mediaUploadsConsumers = [];
 };

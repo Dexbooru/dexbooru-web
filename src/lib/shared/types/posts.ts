@@ -47,6 +47,7 @@ const PUBLIC_POST_SELECT = {
 	imageUrls: true,
 	imageHeights: true,
 	imageWidths: true,
+	videoUrls: true,
 	likes: true,
 	views: true,
 	commentCount: true,
@@ -153,7 +154,7 @@ export type TPostDetailPageData = {
 
 export type TPostCard = Pick<
 	TPageLoadPost,
-	'id' | 'imageUrls' | 'isNsfw' | 'moderationStatus' | 'tags' | 'artists'
+	'id' | 'imageUrls' | 'videoUrls' | 'isNsfw' | 'moderationStatus' | 'tags' | 'artists'
 >;
 
 export type THiddenPagePostData = {

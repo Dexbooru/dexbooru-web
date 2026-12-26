@@ -53,6 +53,7 @@ const postFactory = (overrides: Partial<Post> = {}): Post => {
 		views: faker.number.int(10000),
 		moderationStatus: 'PENDING' as PostModerationStatus,
 		imageHashes: [],
+		videoUrls: [],
 		imageUrls: [faker.image.url()],
 		imageWidths: [faker.number.int({ min: 200, max: 1200 })],
 		imageHeights: [faker.number.int({ min: 200, max: 1200 })],

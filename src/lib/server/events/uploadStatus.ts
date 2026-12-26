@@ -5,6 +5,7 @@ import {
 	USER_SAFE_UPLOAD_FAILURE_MESSAGE,
 } from '../constants/upload';
 import redis from '../db/redis';
+import { MEDIA_REJECTED_ERROR_CODE, MediaRejectedError } from '../uploads/errors';
 import logger from '../logging/logger';
 import type {
 	TMediaUploadResult,
@@ -45,7 +46,7 @@ export const emitUploadProgress = async (uploadId: string, message: string) => {
 export const emitUploadCompleted = async (
 	uploadId: string,
 	result: TMediaUploadResult,
-	message: string = 'Images processed successfully',
+	message: string = 'Media processed successfully',
 ) => {
 	logger.info('Upload completed', { uploadId, imageUrlCount: result.imageUrls.length });
 	await publishUploadStatus({
@@ -86,13 +87,18 @@ export const waitForUploadCompletion = (
 
 			if (event.kind === 'failed') {
 				cleanup();
-				reject(new Error(event.message || USER_SAFE_UPLOAD_FAILURE_MESSAGE));
+				const message = event.message || USER_SAFE_UPLOAD_FAILURE_MESSAGE;
+				reject(
+					event.errorCode === MEDIA_REJECTED_ERROR_CODE
+						? new MediaRejectedError(message)
+						: new Error(message),
+				);
 			}
 		};
 
 		const timeout = setTimeout(() => {
 			cleanup();
-			reject(new Error('Image processing timed out. Please try again.'));
+			reject(new Error('Media processing timed out. Please try again.'));
 		}, timeoutMs);
 
 		const cleanup = () => {

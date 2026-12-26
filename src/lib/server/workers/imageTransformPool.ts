@@ -1,5 +1,6 @@
 import { Worker } from 'node:worker_threads';
 import { dev } from '$app/env';
+import { getWebpOptions, LOSSLESS_COMPRESSION_QUALITY } from '../constants/images';
 import logger from '../logging/logger';
 import type { TImageData } from '../types/images';
 import type { TImageTransformPreset } from '../types/upload';
@@ -143,6 +144,7 @@ class ImageTransformPool {
 		buffer: Buffer,
 		isNsfw: boolean,
 		preset: TImageTransformPreset = 'post',
+		compressionQuality: number = LOSSLESS_COMPRESSION_QUALITY,
 	): Promise<TImageData> {
 		const id = String(++this.nextId);
 		const request: TImageTransformWorkerRequest = {
@@ -150,6 +152,7 @@ class ImageTransformPool {
 			buffer: new Uint8Array(buffer),
 			isNsfw,
 			preset,
+			webpOptions: getWebpOptions(compressionQuality),
 		};
 
 		return new Promise<TImageData>((resolve, reject) => {

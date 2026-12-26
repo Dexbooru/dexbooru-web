@@ -11,16 +11,20 @@
 	import UploadStatusModal from '#lib/client/components/posts/upload/UploadStatusModal.svelte';
 	import { FAILURE_TOAST_OPTIONS, SUCCESS_TOAST_OPTIONS } from '#lib/client/constants/toasts.ts';
 	import { readApiJson } from '#lib/client/helpers/apiJson.ts';
-	import { getAuthenticatedUser } from '#lib/client/helpers/context.ts';
+	import {
+		getApplicationConfiguration,
+		getAuthenticatedUser,
+	} from '#lib/client/helpers/context.ts';
 	import type { TApiResponse } from '#lib/shared/types/api.ts';
 	import { clearPostDraft, loadPostDraft, savePostDraft } from '#lib/client/helpers/drafts.ts';
 	import { calculateHash } from '#lib/client/helpers/hashing.ts';
-	import { filesToBase64Strings } from '#lib/client/helpers/images.ts';
 	import {
-		MAXIMUM_IMAGES_PER_POST,
-		MAXIMUM_POST_IMAGE_UPLOAD_SIZE_MB,
-	} from '#lib/shared/constants/images.ts';
-	import { isFileImage, isFileImageSmall } from '#lib/shared/helpers/images.ts';
+		createUploadPreviews,
+		getPreviewKey,
+		type TUploadFilePreview,
+	} from '#lib/client/helpers/media.ts';
+	import { isFileImage } from '#lib/shared/helpers/images.ts';
+	import { getPostMediaFileError } from '#lib/shared/helpers/media.ts';
 	import { isLabelAppropriate } from '#lib/shared/helpers/labels.ts';
 	import { isExplicitTagRating, isNsfwTagRating } from '#lib/shared/helpers/tagRating.ts';
 	import type { TagRatingPredictionResponse } from '#lib/shared/types/tagRating.ts';
@@ -46,6 +50,7 @@
 	let { form }: Props = $props();
 
 	const user = getAuthenticatedUser();
+	const applicationConfiguration = getApplicationConfiguration();
 	let isNsfw = $state(false);
 	let tags = $state<string[]>([]);
 	let artists = $state<string[]>([]);
@@ -58,11 +63,8 @@
 	let hasLoaded = $state(false);
 	let shouldShowDraftToast = true;
 
-	let postImages: {
-		id: string;
-		imageBase64: string;
-		file: File;
-	}[] = $state([]);
+	let postImages: TUploadFilePreview[] = $state([]);
+	const stillImages = $derived(postImages.filter(({ file }) => isFileImage(file)));
 	let loadingPostPictures = $state(false);
 	let statusMessage = $state('Uploading post... Please wait.');
 	let showStatusModal = $state(false);
@@ -206,9 +208,7 @@
 			postImages.length > 0 &&
 			!tags.some((tag) => !isLabelAppropriate(tag, 'tag')) &&
 			!artists.some((artist) => !isLabelAppropriate(artist, 'artist')) &&
-			!postImages.some(
-				(postImage) => !isFileImage(postImage.file) || !isFileImageSmall(postImage.file, 'post'),
-			);
+			!postImages.some(({ file }) => getPostMediaFileError(file, $applicationConfiguration));
 		return !isValidForm;
 	});
 
@@ -361,58 +361,42 @@
 
 		if (pastedFiles.length === 0) return;
 
-		for (const file of pastedFiles) {
-			if (file.size === 0) {
-				toast.push('At least one of the files contained empty data', FAILURE_TOAST_OPTIONS);
-				return;
-			}
-
-			if (!isFileImageSmall(file, 'post')) {
-				toast.push(
-					`At least one of the image files exceeded the maximum upload size of ${MAXIMUM_POST_IMAGE_UPLOAD_SIZE_MB} MB`,
-					FAILURE_TOAST_OPTIONS,
-				);
-				return;
-			}
-
-			if (!isFileImage(file)) {
-				toast.push(
-					'At least one of the image files was not a proper image format',
-					FAILURE_TOAST_OPTIONS,
-				);
-				return;
-			}
+		const fileError = pastedFiles
+			.map((file) => getPostMediaFileError(file, $applicationConfiguration))
+			.find((error) => error !== null);
+		if (fileError) {
+			toast.push(fileError, FAILURE_TOAST_OPTIONS);
+			return;
 		}
 
 		loadingPostPictures = true;
-		const { failedFiles, results } = await filesToBase64Strings(pastedFiles);
-		if (failedFiles.length > 0) {
-			toast.push(failedFiles.join(', '), FAILURE_TOAST_OPTIONS);
+		const { errors, previews } = await createUploadPreviews(
+			pastedFiles,
+			$applicationConfiguration.maximumVideoDurationSeconds,
+		);
+		if (errors.length > 0) {
+			toast.push(errors.join(', '), FAILURE_TOAST_OPTIONS);
 		} else {
-			const uniqueResults = results
-				.filter(
-					(img, index, self) => index === self.findIndex((t) => t.imageBase64 === img.imageBase64),
-				)
-				.filter((newImg) => !postImages.some((oldImg) => oldImg.imageBase64 === newImg.imageBase64))
-				.map((img) => ({ ...img, id: crypto.randomUUID() }));
+			const existingKeys = new Set(postImages.map(getPreviewKey));
+			const newPreviews = previews.filter((preview) => !existingKeys.has(getPreviewKey(preview)));
 
-			if (uniqueResults.length === 0) {
+			if (newPreviews.length === 0) {
 				toast.push('The images you are trying to paste are already added', FAILURE_TOAST_OPTIONS);
 				loadingPostPictures = false;
 				return;
 			}
 
-			const totalCount = postImages.length + uniqueResults.length;
-			if (totalCount > MAXIMUM_IMAGES_PER_POST) {
+			const { maximumImagesPerPost } = $applicationConfiguration;
+			if (postImages.length + newPreviews.length > maximumImagesPerPost) {
 				toast.push(
-					`Cannot upload more than ${MAXIMUM_IMAGES_PER_POST} files per post`,
+					`Cannot upload more than ${maximumImagesPerPost} files per post`,
 					FAILURE_TOAST_OPTIONS,
 				);
 				loadingPostPictures = false;
 				return;
 			}
 
-			postImages = [...postImages, ...uniqueResults];
+			postImages = [...postImages, ...newPreviews];
 		}
 		loadingPostPictures = false;
 	};
@@ -506,10 +490,14 @@
 
 					<PostSourceSection bind:characterName bind:sourceTitle bind:sourceType {detectedSource} />
 
-					<PostPictureUpload bind:loadingPictures={loadingPostPictures} bind:images={postImages} />
+					<PostPictureUpload
+						allowVideos
+						bind:loadingPictures={loadingPostPictures}
+						bind:images={postImages}
+					/>
 
 					<SourceSuggestions
-						images={postImages}
+						images={stillImages}
 						bind:artists
 						bind:sourceLink
 						bind:characterName

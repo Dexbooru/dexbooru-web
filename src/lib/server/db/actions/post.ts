@@ -226,6 +226,7 @@ export async function createPost(
 	imageHeights: number[],
 	imageHashes: string[],
 	authorId: string,
+	videoUrls: string[] = [],
 ) {
 	const newPost = await prisma.post.create({
 		data: {
@@ -236,6 +237,7 @@ export async function createPost(
 			imageHashes,
 			imageHeights,
 			imageWidths,
+			videoUrls,
 			isNsfw,
 			artists: {
 				connectOrCreate: artists.map((artist) => {
