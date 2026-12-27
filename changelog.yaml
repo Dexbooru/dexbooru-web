@@ -1,5 +1,15 @@
 repositoryUrl: https://github.com/Dexbooru/dexbooru-web
 releases:
+  - version: 1.1.2
+    date: 2026-12-27
+    title: 'Two-Factor Login Hardening'
+    summary: 'Hardens two-factor login against account takeover and gives each account its own 2FA secret.'
+    entries:
+      - category: security
+        audience: admin
+        description: 'Fixed a two-factor login flaw where a user who could complete any 2FA challenge could obtain a session for another account, and replaced the single shared TOTP secret with a per-account secret that is encrypted at rest. Existing 2FA users must re-enrol: their next login returns to the sign-in page until they set up two-factor authentication again.'
+        commit: 6f54e7b
+        pr: 43
   - version: 1.1.1
     date: 2026-12-26
     title: 'Safer, Structured Logs'
