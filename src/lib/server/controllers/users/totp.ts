@@ -35,7 +35,7 @@ export const handleProcessUserTotp = async (event: RequestEvent) => {
 		UserProcessTotpSchema,
 		async (data) => {
 			const { challengeId } = data.pathParams;
-			const { username, rememberMe, otpCode } = data.form;
+			const { otpCode } = data.form;
 
 			try {
 				const totpChallenge = await getTotpChallenge(challengeId);
@@ -47,6 +47,13 @@ export const handleProcessUserTotp = async (event: RequestEvent) => {
 				if (ipAddress !== totpChallenge.ipAddress) {
 					redirect(HttpStatus.Found, '/login');
 				}
+
+				// The account being authenticated is taken from the challenge, which was
+				// created only after the password check in `handleUserAuthFlowForm`. It must
+				// never come from the submitted form: otherwise a caller who can complete any
+				// TOTP challenge (e.g. on their own 2FA-enabled account) could name a different
+				// username here and have a session minted for that victim instead.
+				const { username, rememberMe } = totpChallenge;
 
 				const user = await findUserByName(username, PUBLIC_USER_SELECTORS);
 				if (!user) {

@@ -10,7 +10,6 @@
 	let { form, data }: Props = $props();
 
 	let username: string = $derived(data.challengeData.username);
-	let rememberMe: boolean = $derived(data.challengeData.rememberMe);
 </script>
 
 <svelte:head>
@@ -18,5 +17,5 @@
 </svelte:head>
 
 <main class="flex items-center justify-center px-3">
-	<TotpForm {form} {rememberMe} {username} />
+	<TotpForm {form} {username} />
 </main>

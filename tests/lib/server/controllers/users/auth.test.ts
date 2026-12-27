@@ -7,6 +7,7 @@ import {
 	mockPasswordHelpers,
 	mockTotpHelpers,
 	mockPreferenceActions,
+	mockSessionHelpers,
 } from '../../../../mocks';
 import { redirect } from '@sveltejs/kit';
 import type { RequestEvent } from '@sveltejs/kit';
@@ -90,9 +91,10 @@ describe('auth and totp controllers', () => {
 	});
 
 	describe('handleProcessUserTotp', () => {
+		// The form only carries the OTP code; the account is resolved from the challenge.
 		const totpForm = {
 			pathParams: { challengeId: 'c1' },
-			form: { username: 'testuser', rememberMe: true, otpCode: '123456' },
+			form: { otpCode: '123456' },
 		};
 
 		beforeEach(() => {
@@ -104,7 +106,11 @@ describe('auth and totp controllers', () => {
 		});
 
 		it('should successfully authenticate with valid TOTP', async () => {
-			mockTotpHelpers.getTotpChallenge.mockResolvedValue({ ipAddress: '127.0.0.1' });
+			mockTotpHelpers.getTotpChallenge.mockResolvedValue({
+				username: 'testuser',
+				ipAddress: '127.0.0.1',
+				rememberMe: true,
+			});
 			mockUserActions.findUserByName.mockResolvedValue({
 				id: 'u1',
 				username: 'testuser',
@@ -121,8 +127,54 @@ describe('auth and totp controllers', () => {
 			expect(redirect).toHaveBeenCalledWith(302, '/posts');
 		});
 
+		// Regression test for the 2FA account-takeover fix: the handler must resolve the
+		// account from the stored challenge, never from any attacker-supplied form field.
+		it('authenticates as the challenge account, not any form-supplied username', async () => {
+			// Challenge was minted for the attacker's own account after their password check.
+			mockTotpHelpers.getTotpChallenge.mockResolvedValue({
+				username: 'mallory',
+				ipAddress: '127.0.0.1',
+				rememberMe: true,
+			});
+			// Attacker attempts to smuggle a victim username through the form body.
+			mockControllerHelpers.validateAndHandleRequest.mockImplementationOnce(
+				async (event, handlerType, schema, callback) => {
+					return await callback({
+						pathParams: { challengeId: 'c1' },
+						form: { otpCode: '123456', username: 'victim_anna' },
+					});
+				},
+			);
+			mockUserActions.findUserByName.mockResolvedValue({
+				id: 'mallory-id',
+				username: 'mallory',
+			} as TUser);
+			mockTotpHelpers.isValidOtpCode.mockReturnValue(true);
+			vi.mocked(redirect).mockImplementation(() => {
+				throw { status: 302 };
+			});
+
+			await expect(handleProcessUserTotp(mockEvent)).rejects.toEqual({ status: 302 });
+
+			// The lookup and minted session use the challenge identity (mallory), never the
+			// victim smuggled in the form.
+			expect(mockUserActions.findUserByName).toHaveBeenCalledWith('mallory', expect.anything());
+			expect(mockUserActions.findUserByName).not.toHaveBeenCalledWith(
+				'victim_anna',
+				expect.anything(),
+			);
+			expect(mockSessionHelpers.generateEncodedUserTokenFromRecord).toHaveBeenCalledWith(
+				expect.objectContaining({ id: 'mallory-id', username: 'mallory' }),
+				true,
+			);
+		});
+
 		it('should return a form error when the OTP code is invalid', async () => {
-			mockTotpHelpers.getTotpChallenge.mockResolvedValue({ ipAddress: '127.0.0.1' });
+			mockTotpHelpers.getTotpChallenge.mockResolvedValue({
+				username: 'testuser',
+				ipAddress: '127.0.0.1',
+				rememberMe: true,
+			});
 			mockUserActions.findUserByName.mockResolvedValue({
 				id: 'u1',
 				username: 'testuser',
