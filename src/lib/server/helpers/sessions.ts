@@ -8,6 +8,7 @@ import {
 } from '../constants/cookies';
 import { JWT_USER_SELECTORS } from '../constants/users';
 import redis from '../db/redis';
+import logger from '../logging/logger';
 import type { TSetHeadersFunction } from '../types/sessions';
 
 const generateUserClaims = (userRecord: Partial<TUser>): Record<keyof TUser, unknown> => {
@@ -72,11 +73,19 @@ export const getRemoteAssociatedKeys = async (key: string) => {
 };
 
 export const invalidateCacheRemotely = async (key: string) => {
-	await redis.del(key);
+	try {
+		await redis.del(key);
+	} catch (error) {
+		logger.error('Failed to invalidate cache entry', { key, error });
+	}
 };
 
 export const invalidateMultipleCachesRemotely = async (keys: string[]) => {
-	await Promise.all(keys.map((key) => redis.del(key)));
+	try {
+		await Promise.all(keys.map((key) => redis.del(key)));
+	} catch (error) {
+		logger.error('Failed to invalidate cache entries', { keys, error });
+	}
 };
 
 export const cacheToCollectionRemotely = async (key: string, newValue: string) => {
