@@ -142,7 +142,7 @@ Controllers under `getPosts`, search, tags/artists indexes:
 
 ## Phase 4 — Infrastructure Awareness
 
-Local dev uses Docker Compose (postgres, redis, localstack). Performance findings should note:
+Local dev uses Docker Compose (postgres, redis, rabbitmq, localstack). Performance findings should note:
 
 - Dev DB size ≠ production — flag algorithmic complexity, not just constant factors
 - Redis unavailable → rate limit fail-open (availability over strict limiting)

@@ -48,7 +48,7 @@ pnpm lint             # prettier + eslint
 pnpm lint:fix         # auto-fix
 pnpm changelog:render   # regenerate CHANGELOG.md from changelog.yaml
 pnpm changelog:validate # validate changelog.yaml, package.json version parity, and CHANGELOG.md sync
-pnpm release:prepare    # draft next SemVer release from first-parent commits on main
+pnpm release:prepare    # draft next SemVer release from the current branch's first-parent commits
 pnpm branch:validate    # validate current branch name against prefix conventions
 ```
 
@@ -425,7 +425,7 @@ All working branches must match `<prefix>/<kebab-case-slug>` (validated by `pnpm
 
 Exempt branches: `main`, `develop`, `dependabot/*`, `release/vX.Y.Z`.
 
-Prefer Conventional Commit prefixes on squash-merge PR titles (`feat:`, `fix:`, `security:`, `perf:`, `chore:`, `feat!:`) so release drafting infers SemVer bumps and categories automatically.
+Prefer Conventional Commit prefixes on commits and PR titles (`feat:`, `fix:`, `security:`, `perf:`, `chore:`, `feat!:`) so release drafting infers SemVer bumps and categories automatically.
 
 ### Changelog Architecture & SemVer Rules
 
@@ -436,9 +436,9 @@ Prefer Conventional Commit prefixes on squash-merge PR titles (`feat:`, `fix:`, 
   - `category`: `'feature' | 'fix' | 'patch' | 'security' | 'breaking'`
   - `audience`: `'all' | 'moderator' | 'admin'` (defaults to `'all'`; role-filtered for in-app UI presentation so admin-only releases do not trigger empty modals for normal users — note that `changelog.yaml`, `CHANGELOG.md`, and GitHub Releases remain repository-readable, so never put secrets or sensitive operational details in entries)
   - `description`: plain text (no raw HTML)
-  - `commit`: 7–40 char lowercase hex SHA of the merge/squash commit on `main`
+  - `commit`: 7–40 char lowercase hex SHA of the real commit that made the change (it must stay reachable from `main` after the merge)
   - `pr` (optional): positive integer PR number
-- **Merge-commit workflow**: never invent unmerged commit SHAs inside a feature PR. Releases are drafted on `main` after PRs merge using `pnpm release:prepare --bump=auto|patch|minor|major` (which reads `git log <lastTag>..HEAD --first-parent`), curated in `changelog.yaml`, rendered with `pnpm changelog:render`, validated with `pnpm changelog:validate`, committed as `chore(release): vX.Y.Z`, and tagged `vX.Y.Z`.
+- **Same-branch workflow**: the changelog entry, `package.json` bump and rendered `CHANGELOG.md` ship in the same branch and PR as the change. Commit the change first, then draft with `pnpm release:prepare --bump=auto|patch|minor|major --since=origin/main` (reads `git log <since>..HEAD --first-parent`), curate `changelog.yaml`, run `pnpm changelog:render` and `pnpm changelog:validate`, and commit as `chore(release): vX.Y.Z`. Never invent commit SHAs. Merge the PR with a merge commit: squash or rebase merging drops the referenced SHAs from `main`, and release validation checks that they exist. Tag `vX.Y.Z` on `main` after the merge.
 - **UI & Read-State Tracking**:
   - Authenticated users persist `UserPreference.lastSeenChangelogVersion` via `POST /api/users/self/changelog-seen` (monotonic forward-only SemVer update).
   - Guests fall back to `localStorage` (`dexbooru:lastSeenChangelogVersion`).
@@ -457,7 +457,7 @@ Specialized review agents and workflow skills live in `.agents/subagents/` and `
 |----------|---------|-------------|
 | `security-audit` | Dependency vulnerabilities + app-level security | Before merging auth, crypto, or API changes |
 | `code-performance` | Indexes, rate limits, memory/CPU tradeoffs | Before merging DB queries, list endpoints, or hot paths |
-| `release-changelog` | SemVer bumping, `changelog.yaml` curation, `CHANGELOG.md` rendering, and tagging | Cutting a release or updating changelog entries on `main` |
+| `release-changelog` | SemVer bumping, `changelog.yaml` curation, `CHANGELOG.md` rendering, and tagging | Cutting a release or updating changelog entries |
 
 **Default scope:** staged changes (`git diff --cached`). User may request branch diff or full codebase scan explicitly.
 
