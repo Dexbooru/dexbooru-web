@@ -2,8 +2,8 @@ import { vi } from 'vitest';
 
 export const mockS3Actions = {
 	uploadToBucket: vi.fn(),
-	deleteFromBucket: vi.fn(),
-	deleteBatchFromBucket: vi.fn(),
+	deleteFromBucket: vi.fn().mockResolvedValue(undefined),
+	deleteBatchFromBucket: vi.fn().mockResolvedValue(undefined),
 	uploadBatchToBucket: vi.fn(),
 	buildObjectUrl: vi.fn(),
 	extractObjectIdFromUrl: vi.fn(),

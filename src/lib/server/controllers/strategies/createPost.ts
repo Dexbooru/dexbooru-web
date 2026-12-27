@@ -140,7 +140,7 @@ export const createPostStrategy: TCreatePostStrategy = {
 				uploadId,
 				postId: post.id,
 			});
-			enqueueBatchUploadedPostImages(post);
+			await enqueueBatchUploadedPostImages(post);
 		}
 
 		const authorId = post.author?.id;

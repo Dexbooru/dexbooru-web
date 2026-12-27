@@ -72,11 +72,15 @@ export const handleCreateCollection = async (
 				logger.error(error);
 
 				if (finalThumbnailImageUrls.length > 0) {
-					deleteBatchFromBucket(AWS_COLLECTION_PICTURE_BUCKET_NAME, finalThumbnailImageUrls);
+					deleteBatchFromBucket(AWS_COLLECTION_PICTURE_BUCKET_NAME, finalThumbnailImageUrls).catch(
+						(err) => logger.error('Failed to delete collection thumbnails during rollback', err),
+					);
 				}
 
 				if (finalCollectionId) {
-					deleteCollectionById(finalCollectionId, event.locals.user.id);
+					deleteCollectionById(finalCollectionId, event.locals.user.id).catch((err) =>
+						logger.error('Failed to delete collection during rollback', err),
+					);
 				}
 
 				const message = 'An unexpected error occurred while creating the collection';
