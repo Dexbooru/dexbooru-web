@@ -4,7 +4,7 @@ import { isRedirect, redirect, type RequestEvent } from '@sveltejs/kit';
 import type { CookieSerializeOptions } from '../../constants/cookies';
 import { AUTH_USER_SELECTORS, PUBLIC_USER_SELECTORS } from '../../constants/users';
 import { findUserById, findUserByName } from '../../db/actions/user';
-import { updateUserPreferences } from '../../db/actions/preference';
+import { findUserPreferences, updateUserPreferences } from '../../db/actions/preference';
 import {
 	createErrorResponse,
 	createSuccessResponse,
@@ -12,10 +12,13 @@ import {
 } from '../../helpers/controllers';
 import { buildCookieOptions } from '../../helpers/cookies';
 import { doPasswordsMatch } from '../../helpers/password';
-import { cacheResponse, generateEncodedUserTokenFromRecord } from '../../helpers/sessions';
+import { generateEncodedUserTokenFromRecord } from '../../helpers/sessions';
 import {
+	decryptTotpSecret,
 	deleteTotpChallenge,
+	encryptTotpSecret,
 	generateTotpDataUri,
+	generateTotpSecret,
 	getTotpChallenge,
 	isValidOtpCode,
 } from '../../helpers/totp';
@@ -60,7 +63,24 @@ export const handleProcessUserTotp = async (event: RequestEvent) => {
 					redirect(HttpStatus.Found, '/login');
 				}
 
-				const isTotpCodeValid = isValidOtpCode(user.username, otpCode);
+				// Validate the code against this specific user's own stored secret. If 2FA is
+				// enabled there must be a secret; a missing/corrupt one means the challenge
+				// cannot be satisfied, so send the user back to log in again.
+				const preferences = await findUserPreferences(user.id);
+				if (!preferences.totpSecret) {
+					redirect(HttpStatus.Found, '/login');
+				}
+
+				let isTotpCodeValid = false;
+				try {
+					isTotpCodeValid = isValidOtpCode(decryptTotpSecret(preferences.totpSecret), otpCode);
+				} catch (decryptError) {
+					logger.error('Failed to decrypt stored TOTP secret', {
+						userId: user.id,
+						error: decryptError,
+					});
+					redirect(HttpStatus.Found, '/login');
+				}
 				if (!isTotpCodeValid) {
 					return createErrorResponse(
 						'form-action',
@@ -186,10 +206,18 @@ export const handleGenerateUserTotpData = async (event: RequestEvent) => {
 					);
 				}
 
-				const totpUri = await generateTotpDataUri(user.username);
+				// Mint a brand-new per-user secret and persist it (encrypted) as the pending
+				// enrolment secret. It only becomes the active factor once the user confirms a
+				// code against it via handleToggleUserTwoFactorAuthentication.
+				const secret = generateTotpSecret();
+				await updateUserPreferences(event.locals.user.id, {
+					totpSecret: encryptTotpSecret(secret),
+					updatedAt: new Date(),
+				});
 
-				cacheResponse(event.setHeaders, 10);
+				const totpUri = await generateTotpDataUri(secret, user.username);
 
+				// Deliberately not cached: the response embeds the provisioning secret.
 				return createSuccessResponse(
 					'api-route',
 					'Successfully generated TOTP data uri for the user',
@@ -223,7 +251,20 @@ export const handleToggleUserTwoFactorAuthentication = async (event: RequestEven
 				let twoFactorEnabled = false;
 
 				if (otpCode) {
-					const isValidCode = isValidOtpCode(event.locals.user.email, otpCode);
+					// Confirm the code against the pending secret stored when the QR was generated.
+					const preferences = await findUserPreferences(event.locals.user.id);
+					if (!preferences.totpSecret) {
+						return createErrorResponse(
+							'form-action',
+							HttpStatus.BadRequest,
+							'Generate and scan a new 2FA secret before enabling two factor authentication',
+							{
+								message: 'Generate and scan a new 2FA secret before enabling it',
+							},
+						);
+					}
+
+					const isValidCode = isValidOtpCode(decryptTotpSecret(preferences.totpSecret), otpCode);
 					if (!isValidCode) {
 						return createErrorResponse(
 							'form-action',
@@ -258,6 +299,8 @@ export const handleToggleUserTwoFactorAuthentication = async (event: RequestEven
 
 				await updateUserPreferences(event.locals.user.id, {
 					twoFactorAuthenticationEnabled: twoFactorEnabled,
+					// Clear the secret when disabling so re-enabling always provisions a fresh one.
+					...(twoFactorEnabled ? {} : { totpSecret: null }),
 				});
 
 				logger.info(

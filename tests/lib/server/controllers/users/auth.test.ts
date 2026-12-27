@@ -1,6 +1,11 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { handleUserAuthFlowForm } from '#lib/server/controllers/users/authentication.ts';
-import { handleGetUserTotp, handleProcessUserTotp } from '#lib/server/controllers/users/totp.ts';
+import {
+	handleGenerateUserTotpData,
+	handleGetUserTotp,
+	handleProcessUserTotp,
+	handleToggleUserTwoFactorAuthentication,
+} from '#lib/server/controllers/users/totp.ts';
 import {
 	mockUserActions,
 	mockControllerHelpers,
@@ -103,6 +108,11 @@ describe('auth and totp controllers', () => {
 					return await callback(totpForm);
 				},
 			);
+			// The account being verified has a stored, encrypted per-user secret.
+			mockPreferenceActions.findUserPreferences.mockResolvedValue({
+				totpSecret: 'enc:secret',
+			} as never);
+			mockTotpHelpers.decryptTotpSecret.mockReturnValue('PLAINTEXTBASE32SECRET');
 		});
 
 		it('should successfully authenticate with valid TOTP', async () => {
@@ -122,9 +132,34 @@ describe('auth and totp controllers', () => {
 
 			await expect(handleProcessUserTotp(mockEvent)).rejects.toEqual({ status: 302 });
 
+			// The code is validated against this user's own decrypted secret.
+			expect(mockTotpHelpers.isValidOtpCode).toHaveBeenCalledWith(
+				'PLAINTEXTBASE32SECRET',
+				'123456',
+			);
 			expect(mockEvent.cookies.set).toHaveBeenCalled();
 			expect(mockTotpHelpers.deleteTotpChallenge).toHaveBeenCalledWith('c1');
 			expect(redirect).toHaveBeenCalledWith(302, '/posts');
+		});
+
+		it('redirects to login when the account has no stored TOTP secret', async () => {
+			mockTotpHelpers.getTotpChallenge.mockResolvedValue({
+				username: 'testuser',
+				ipAddress: '127.0.0.1',
+				rememberMe: true,
+			});
+			mockUserActions.findUserByName.mockResolvedValue({
+				id: 'u1',
+				username: 'testuser',
+			} as TUser);
+			mockPreferenceActions.findUserPreferences.mockResolvedValue({ totpSecret: null } as never);
+			vi.mocked(redirect).mockImplementation(() => {
+				throw { status: 302 };
+			});
+
+			await expect(handleProcessUserTotp(mockEvent)).rejects.toEqual({ status: 302 });
+			expect(mockTotpHelpers.isValidOtpCode).not.toHaveBeenCalled();
+			expect(redirect).toHaveBeenCalledWith(302, '/login');
 		});
 
 		// Regression test for the 2FA account-takeover fix: the handler must resolve the
@@ -311,6 +346,108 @@ describe('auth and totp controllers', () => {
 
 			await expect(handleGetUserTotp(mockEvent)).rejects.toEqual({ status: 302 });
 			expect(redirect).toHaveBeenCalledWith(302, '/login');
+		});
+	});
+
+	describe('handleGenerateUserTotpData', () => {
+		beforeEach(() => {
+			mockControllerHelpers.validateAndHandleRequest.mockImplementation(
+				async (event, handlerType, schema, callback) => {
+					return await callback({ body: { password: 'password' } });
+				},
+			);
+			mockUserActions.findUserById.mockResolvedValue({
+				id: 'u1',
+				username: 'testuser',
+				password: 'hashed_password',
+			} as TUser);
+			mockPasswordHelpers.doPasswordsMatch.mockResolvedValue(true);
+		});
+
+		it('mints and persists a fresh encrypted per-user secret, then returns its QR', async () => {
+			mockTotpHelpers.generateTotpSecret.mockReturnValue('FRESHBASE32SECRET');
+			mockTotpHelpers.encryptTotpSecret.mockReturnValue('enc:fresh');
+			mockTotpHelpers.generateTotpDataUri.mockResolvedValue('data:image/png;base64,QR');
+
+			await handleGenerateUserTotpData(mockEvent);
+
+			// A new secret is generated and stored encrypted; 2FA stays off until confirmed.
+			expect(mockTotpHelpers.encryptTotpSecret).toHaveBeenCalledWith('FRESHBASE32SECRET');
+			expect(mockPreferenceActions.updateUserPreferences).toHaveBeenCalledWith(
+				'u1',
+				expect.objectContaining({ totpSecret: 'enc:fresh' }),
+			);
+			// The QR is built from the plaintext secret, not any shared/global value.
+			expect(mockTotpHelpers.generateTotpDataUri).toHaveBeenCalledWith(
+				'FRESHBASE32SECRET',
+				'testuser',
+			);
+		});
+	});
+
+	describe('handleToggleUserTwoFactorAuthentication', () => {
+		it('enables 2FA only after confirming a code against the stored secret', async () => {
+			mockControllerHelpers.validateAndHandleRequest.mockImplementation(
+				async (event, handlerType, schema, callback) => {
+					return await callback({ form: { otpCode: '123456' } });
+				},
+			);
+			mockPreferenceActions.findUserPreferences.mockResolvedValue({
+				totpSecret: 'enc:secret',
+			} as never);
+			mockTotpHelpers.decryptTotpSecret.mockReturnValue('PLAINTEXTBASE32SECRET');
+			mockTotpHelpers.isValidOtpCode.mockReturnValue(true);
+
+			await handleToggleUserTwoFactorAuthentication(mockEvent);
+
+			expect(mockTotpHelpers.isValidOtpCode).toHaveBeenCalledWith(
+				'PLAINTEXTBASE32SECRET',
+				'123456',
+			);
+			expect(mockPreferenceActions.updateUserPreferences).toHaveBeenCalledWith(
+				'u1',
+				expect.objectContaining({ twoFactorAuthenticationEnabled: true }),
+			);
+		});
+
+		it('refuses to enable when no secret has been provisioned', async () => {
+			mockControllerHelpers.validateAndHandleRequest.mockImplementation(
+				async (event, handlerType, schema, callback) => {
+					return await callback({ form: { otpCode: '123456' } });
+				},
+			);
+			mockPreferenceActions.findUserPreferences.mockResolvedValue({ totpSecret: null } as never);
+
+			await handleToggleUserTwoFactorAuthentication(mockEvent);
+
+			expect(mockTotpHelpers.isValidOtpCode).not.toHaveBeenCalled();
+			expect(mockControllerHelpers.createErrorResponse).toHaveBeenCalledWith(
+				'form-action',
+				400,
+				expect.stringContaining('Generate and scan a new 2FA secret'),
+				expect.anything(),
+			);
+			expect(mockPreferenceActions.updateUserPreferences).not.toHaveBeenCalled();
+		});
+
+		it('clears the stored secret when disabling via password', async () => {
+			mockControllerHelpers.validateAndHandleRequest.mockImplementation(
+				async (event, handlerType, schema, callback) => {
+					return await callback({ form: { password: 'password' } });
+				},
+			);
+			mockUserActions.findUserById.mockResolvedValue({
+				id: 'u1',
+				password: 'hashed_password',
+			} as TUser);
+			mockPasswordHelpers.doPasswordsMatch.mockResolvedValue(true);
+
+			await handleToggleUserTwoFactorAuthentication(mockEvent);
+
+			expect(mockPreferenceActions.updateUserPreferences).toHaveBeenCalledWith(
+				'u1',
+				expect.objectContaining({ twoFactorAuthenticationEnabled: false, totpSecret: null }),
+			);
 		});
 	});
 });
