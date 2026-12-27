@@ -57,7 +57,7 @@
 	</h3>
 	<form
 		use:enhance={async ({ cancel }) => {
-			if (totpUri.length === 0) {
+			if (!$userPreferences.twoFactorAuthenticationEnabled && totpUri.length === 0) {
 				handleTotpGeneration();
 				cancel();
 			}

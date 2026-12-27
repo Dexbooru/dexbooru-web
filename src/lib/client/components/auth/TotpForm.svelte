@@ -12,10 +12,9 @@
 	type Props = {
 		form: ActionData;
 		username: string;
-		rememberMe: boolean;
 	};
 
-	let { form, username, rememberMe }: Props = $props();
+	let { form, username }: Props = $props();
 
 	let otpErrorReason = $derived(form?.reason ?? null);
 	let otpCode: string = $state('');
@@ -64,9 +63,6 @@
 				required
 			/>
 		</Label>
-
-		<input type="hidden" name="username" value={username} />
-		<input type="hidden" name="rememberMe" value={rememberMe} />
 
 		<Button
 			disabled={otpFormButtonDisabled}

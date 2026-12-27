@@ -49,6 +49,7 @@ export const NULLABLE_USER: TUser = {
 export const NULLABLE_USER_USER_PREFERENCES: UserPreference = {
 	userId: NONEXISTENT_USER_ID,
 	twoFactorAuthenticationEnabled: false,
+	totpSecret: null,
 	autoBlurNsfw: true,
 	browseInSafeMode: false,
 	customSideWideCss: '',

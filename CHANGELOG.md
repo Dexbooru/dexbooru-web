@@ -4,6 +4,14 @@
 
 All notable changes to Dexbooru Web are documented here. This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.2] - 2026-12-27 — Two-Factor Login Hardening
+
+Hardens two-factor login against account takeover and gives each account its own 2FA secret.
+
+### Security
+
+- **[Admin]** Fixed a two-factor login flaw where a user who could complete any 2FA challenge could obtain a session for another account, and replaced the single shared TOTP secret with a per-account secret that is encrypted at rest. The upgrade turns 2FA off for existing users, since their old shared secret is not carried over; they sign in with their password and can re-enable 2FA from account settings. Set OTP\_PRIVATE\_KEY to a non-empty secret before enabling 2FA. ([`6f54e7b`](https://github.com/Dexbooru/dexbooru-web/commit/6f54e7b)) ([#43](https://github.com/Dexbooru/dexbooru-web/pull/43))
+
 ## [1.1.1] - 2026-12-26 — Safer, Structured Logs
 
 Server logs no longer record secrets from request URLs, and are easier to search and trace.

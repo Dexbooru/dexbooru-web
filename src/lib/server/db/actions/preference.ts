@@ -43,6 +43,24 @@ export const updateUserPreferences = async (
 	});
 };
 
+export const enableTwoFactorAuthenticationForSecret = async (
+	userId: string,
+	expectedTotpSecret: string,
+): Promise<boolean> => {
+	const result = await prisma.userPreference.updateMany({
+		where: {
+			userId,
+			totpSecret: expectedTotpSecret,
+		},
+		data: {
+			twoFactorAuthenticationEnabled: true,
+			updatedAt: new Date(),
+		},
+	});
+
+	return result.count > 0;
+};
+
 export const advanceLastSeenChangelogVersion = async (
 	userId: string,
 	requestedVersion: string,

@@ -4,6 +4,7 @@ export const mockPreferenceActions = {
 	findUserPreferences: vi.fn(),
 	updateUserPreferences: vi.fn(),
 	createUserPreferences: vi.fn(),
+	enableTwoFactorAuthenticationForSecret: vi.fn(),
 	advanceLastSeenChangelogVersion: vi.fn(),
 };
 

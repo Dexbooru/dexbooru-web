@@ -100,8 +100,6 @@ const UserProcessTotpSchema = {
 		otpCode: z.string().length(TOTP_CODE_LENGTH, {
 			message: `The OTP code needs to be exactly ${TOTP_CODE_LENGTH} numeric digits long`,
 		}),
-		username: z.string().min(1, 'The username cannot be empty'),
-		rememberMe: BoolStrSchema,
 	}),
 	pathParams: z.object({
 		challengeId: z.string().uuid(),

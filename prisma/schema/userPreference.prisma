@@ -1,5 +1,6 @@
 model UserPreference {
   twoFactorAuthenticationEnabled  Boolean  @default(false)
+  totpSecret                      String?  @db.Text
   browseInSafeMode                Boolean  @default(false)
   autoBlurNsfw                    Boolean  @default(true)
   blacklistedTags                 String[] @default([]) @db.Text

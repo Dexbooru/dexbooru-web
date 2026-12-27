@@ -4,7 +4,11 @@ import { isRedirect, redirect, type RequestEvent } from '@sveltejs/kit';
 import type { CookieSerializeOptions } from '../../constants/cookies';
 import { AUTH_USER_SELECTORS, PUBLIC_USER_SELECTORS } from '../../constants/users';
 import { findUserById, findUserByName } from '../../db/actions/user';
-import { updateUserPreferences } from '../../db/actions/preference';
+import {
+	enableTwoFactorAuthenticationForSecret,
+	findUserPreferences,
+	updateUserPreferences,
+} from '../../db/actions/preference';
 import {
 	createErrorResponse,
 	createSuccessResponse,
@@ -12,10 +16,13 @@ import {
 } from '../../helpers/controllers';
 import { buildCookieOptions } from '../../helpers/cookies';
 import { doPasswordsMatch } from '../../helpers/password';
-import { cacheResponse, generateEncodedUserTokenFromRecord } from '../../helpers/sessions';
+import { generateEncodedUserTokenFromRecord } from '../../helpers/sessions';
 import {
+	decryptTotpSecret,
 	deleteTotpChallenge,
+	encryptTotpSecret,
 	generateTotpDataUri,
+	generateTotpSecret,
 	getTotpChallenge,
 	isValidOtpCode,
 } from '../../helpers/totp';
@@ -35,7 +42,7 @@ export const handleProcessUserTotp = async (event: RequestEvent) => {
 		UserProcessTotpSchema,
 		async (data) => {
 			const { challengeId } = data.pathParams;
-			const { username, rememberMe, otpCode } = data.form;
+			const { otpCode } = data.form;
 
 			try {
 				const totpChallenge = await getTotpChallenge(challengeId);
@@ -48,12 +55,28 @@ export const handleProcessUserTotp = async (event: RequestEvent) => {
 					redirect(HttpStatus.Found, '/login');
 				}
 
+				const { username, rememberMe } = totpChallenge;
+
 				const user = await findUserByName(username, PUBLIC_USER_SELECTORS);
 				if (!user) {
 					redirect(HttpStatus.Found, '/login');
 				}
 
-				const isTotpCodeValid = isValidOtpCode(user.username, otpCode);
+				const preferences = await findUserPreferences(user.id);
+				if (!preferences.totpSecret) {
+					redirect(HttpStatus.Found, '/login');
+				}
+
+				let isTotpCodeValid = false;
+				try {
+					isTotpCodeValid = isValidOtpCode(decryptTotpSecret(preferences.totpSecret), otpCode);
+				} catch (decryptError) {
+					logger.error('Failed to decrypt stored TOTP secret', {
+						userId: user.id,
+						error: decryptError,
+					});
+					redirect(HttpStatus.Found, '/login');
+				}
 				if (!isTotpCodeValid) {
 					return createErrorResponse(
 						'form-action',
@@ -179,9 +202,22 @@ export const handleGenerateUserTotpData = async (event: RequestEvent) => {
 					);
 				}
 
-				const totpUri = await generateTotpDataUri(user.username);
+				const preferences = await findUserPreferences(event.locals.user.id);
+				if (preferences.twoFactorAuthenticationEnabled) {
+					return createErrorResponse(
+						'api-route',
+						HttpStatus.Conflict,
+						'Two factor authentication is already enabled; disable it before generating a new secret',
+					);
+				}
 
-				cacheResponse(event.setHeaders, 10);
+				const secret = generateTotpSecret();
+				await updateUserPreferences(event.locals.user.id, {
+					totpSecret: encryptTotpSecret(secret),
+					updatedAt: new Date(),
+				});
+
+				const totpUri = await generateTotpDataUri(secret, user.username);
 
 				return createSuccessResponse(
 					'api-route',
@@ -213,10 +249,20 @@ export const handleToggleUserTwoFactorAuthentication = async (event: RequestEven
 			const { otpCode, password } = data.form;
 
 			try {
-				let twoFactorEnabled = false;
-
 				if (otpCode) {
-					const isValidCode = isValidOtpCode(event.locals.user.email, otpCode);
+					const preferences = await findUserPreferences(event.locals.user.id);
+					if (!preferences.totpSecret) {
+						return createErrorResponse(
+							'form-action',
+							HttpStatus.BadRequest,
+							'Generate and scan a new 2FA secret before enabling two factor authentication',
+							{
+								message: 'Generate and scan a new 2FA secret before enabling it',
+							},
+						);
+					}
+
+					const isValidCode = isValidOtpCode(decryptTotpSecret(preferences.totpSecret), otpCode);
 					if (!isValidCode) {
 						return createErrorResponse(
 							'form-action',
@@ -228,7 +274,20 @@ export const handleToggleUserTwoFactorAuthentication = async (event: RequestEven
 						);
 					}
 
-					twoFactorEnabled = true;
+					const enabled = await enableTwoFactorAuthenticationForSecret(
+						event.locals.user.id,
+						preferences.totpSecret,
+					);
+					if (!enabled) {
+						return createErrorResponse(
+							'form-action',
+							HttpStatus.Conflict,
+							'The 2FA secret changed before it could be confirmed; generate a new code and try again',
+							{
+								message: 'Please scan the latest QR code and enter a fresh code',
+							},
+						);
+					}
 				} else {
 					const user = await findUserById(event.locals.user.id, { password: true });
 					if (!user) {
@@ -247,14 +306,15 @@ export const handleToggleUserTwoFactorAuthentication = async (event: RequestEven
 							`The provided password for was incorrect`,
 						);
 					}
+
+					await updateUserPreferences(event.locals.user.id, {
+						twoFactorAuthenticationEnabled: false,
+						totpSecret: null,
+					});
 				}
 
-				await updateUserPreferences(event.locals.user.id, {
-					twoFactorAuthenticationEnabled: twoFactorEnabled,
-				});
-
 				logger.info(
-					`User ${event.locals.user.username} has ${twoFactorEnabled ? 'enabled' : 'disabled'} two factor authentication`,
+					`User ${event.locals.user.username} has ${otpCode ? 'enabled' : 'disabled'} two factor authentication`,
 				);
 
 				return createSuccessResponse(
