@@ -56,7 +56,9 @@ export const handleChangeProfilePicture = async (event: RequestEvent) => {
 				}
 
 				if (typeof user.profilePictureUrl === 'string' && user.profilePictureUrl.length > 0) {
-					deleteFromBucket(AWS_PROFILE_PICTURE_BUCKET_NAME, user.profilePictureUrl);
+					deleteFromBucket(AWS_PROFILE_PICTURE_BUCKET_NAME, user.profilePictureUrl).catch((err) =>
+						logger.error('Failed to delete previous profile picture', err),
+					);
 				}
 
 				let updatedProfilePictureObjectUrl: string;
