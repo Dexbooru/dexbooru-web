@@ -353,6 +353,10 @@ describe('auth and totp controllers', () => {
 				password: 'hashed_password',
 			} as TUser);
 			mockPasswordHelpers.doPasswordsMatch.mockResolvedValue(true);
+			mockPreferenceActions.findUserPreferences.mockResolvedValue({
+				twoFactorAuthenticationEnabled: false,
+				totpSecret: null,
+			} as never);
 		});
 
 		it('mints and persists a fresh encrypted per-user secret, then returns its QR', async () => {
@@ -372,6 +376,23 @@ describe('auth and totp controllers', () => {
 				'testuser',
 			);
 		});
+
+		it('refuses to overwrite the active secret when 2FA is already enabled', async () => {
+			mockPreferenceActions.findUserPreferences.mockResolvedValue({
+				twoFactorAuthenticationEnabled: true,
+				totpSecret: 'enc:active',
+			} as never);
+
+			await handleGenerateUserTotpData(mockEvent);
+
+			expect(mockTotpHelpers.generateTotpSecret).not.toHaveBeenCalled();
+			expect(mockPreferenceActions.updateUserPreferences).not.toHaveBeenCalled();
+			expect(mockControllerHelpers.createErrorResponse).toHaveBeenCalledWith(
+				'api-route',
+				409,
+				expect.stringContaining('already enabled'),
+			);
+		});
 	});
 
 	describe('handleToggleUserTwoFactorAuthentication', () => {
@@ -386,6 +407,7 @@ describe('auth and totp controllers', () => {
 			} as never);
 			mockTotpHelpers.decryptTotpSecret.mockReturnValue('PLAINTEXTBASE32SECRET');
 			mockTotpHelpers.isValidOtpCode.mockReturnValue(true);
+			mockPreferenceActions.enableTwoFactorAuthenticationForSecret.mockResolvedValue(true);
 
 			await handleToggleUserTwoFactorAuthentication(mockEvent);
 
@@ -393,9 +415,33 @@ describe('auth and totp controllers', () => {
 				'PLAINTEXTBASE32SECRET',
 				'123456',
 			);
-			expect(mockPreferenceActions.updateUserPreferences).toHaveBeenCalledWith(
+			expect(mockPreferenceActions.enableTwoFactorAuthenticationForSecret).toHaveBeenCalledWith(
 				'u1',
-				expect.objectContaining({ twoFactorAuthenticationEnabled: true }),
+				'enc:secret',
+			);
+			expect(mockPreferenceActions.updateUserPreferences).not.toHaveBeenCalled();
+		});
+
+		it('rejects enable when the stored secret changed before confirmation', async () => {
+			mockControllerHelpers.validateAndHandleRequest.mockImplementation(
+				async (event, handlerType, schema, callback) => {
+					return await callback({ form: { otpCode: '123456' } });
+				},
+			);
+			mockPreferenceActions.findUserPreferences.mockResolvedValue({
+				totpSecret: 'enc:secret',
+			} as never);
+			mockTotpHelpers.decryptTotpSecret.mockReturnValue('PLAINTEXTBASE32SECRET');
+			mockTotpHelpers.isValidOtpCode.mockReturnValue(true);
+			mockPreferenceActions.enableTwoFactorAuthenticationForSecret.mockResolvedValue(false);
+
+			await handleToggleUserTwoFactorAuthentication(mockEvent);
+
+			expect(mockControllerHelpers.createErrorResponse).toHaveBeenCalledWith(
+				'form-action',
+				409,
+				expect.stringContaining('changed'),
+				expect.anything(),
 			);
 		});
 

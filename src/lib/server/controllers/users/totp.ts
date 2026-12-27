@@ -4,7 +4,11 @@ import { isRedirect, redirect, type RequestEvent } from '@sveltejs/kit';
 import type { CookieSerializeOptions } from '../../constants/cookies';
 import { AUTH_USER_SELECTORS, PUBLIC_USER_SELECTORS } from '../../constants/users';
 import { findUserById, findUserByName } from '../../db/actions/user';
-import { findUserPreferences, updateUserPreferences } from '../../db/actions/preference';
+import {
+	enableTwoFactorAuthenticationForSecret,
+	findUserPreferences,
+	updateUserPreferences,
+} from '../../db/actions/preference';
 import {
 	createErrorResponse,
 	createSuccessResponse,
@@ -198,6 +202,15 @@ export const handleGenerateUserTotpData = async (event: RequestEvent) => {
 					);
 				}
 
+				const preferences = await findUserPreferences(event.locals.user.id);
+				if (preferences.twoFactorAuthenticationEnabled) {
+					return createErrorResponse(
+						'api-route',
+						HttpStatus.Conflict,
+						'Two factor authentication is already enabled; disable it before generating a new secret',
+					);
+				}
+
 				const secret = generateTotpSecret();
 				await updateUserPreferences(event.locals.user.id, {
 					totpSecret: encryptTotpSecret(secret),
@@ -236,8 +249,6 @@ export const handleToggleUserTwoFactorAuthentication = async (event: RequestEven
 			const { otpCode, password } = data.form;
 
 			try {
-				let twoFactorEnabled = false;
-
 				if (otpCode) {
 					const preferences = await findUserPreferences(event.locals.user.id);
 					if (!preferences.totpSecret) {
@@ -263,7 +274,20 @@ export const handleToggleUserTwoFactorAuthentication = async (event: RequestEven
 						);
 					}
 
-					twoFactorEnabled = true;
+					const enabled = await enableTwoFactorAuthenticationForSecret(
+						event.locals.user.id,
+						preferences.totpSecret,
+					);
+					if (!enabled) {
+						return createErrorResponse(
+							'form-action',
+							HttpStatus.Conflict,
+							'The 2FA secret changed before it could be confirmed; generate a new code and try again',
+							{
+								message: 'Please scan the latest QR code and enter a fresh code',
+							},
+						);
+					}
 				} else {
 					const user = await findUserById(event.locals.user.id, { password: true });
 					if (!user) {
@@ -282,15 +306,15 @@ export const handleToggleUserTwoFactorAuthentication = async (event: RequestEven
 							`The provided password for was incorrect`,
 						);
 					}
+
+					await updateUserPreferences(event.locals.user.id, {
+						twoFactorAuthenticationEnabled: false,
+						totpSecret: null,
+					});
 				}
 
-				await updateUserPreferences(event.locals.user.id, {
-					twoFactorAuthenticationEnabled: twoFactorEnabled,
-					...(twoFactorEnabled ? {} : { totpSecret: null }),
-				});
-
 				logger.info(
-					`User ${event.locals.user.username} has ${twoFactorEnabled ? 'enabled' : 'disabled'} two factor authentication`,
+					`User ${event.locals.user.username} has ${otpCode ? 'enabled' : 'disabled'} two factor authentication`,
 				);
 
 				return createSuccessResponse(

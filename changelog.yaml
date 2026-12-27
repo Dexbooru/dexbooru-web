@@ -7,7 +7,7 @@ releases:
     entries:
       - category: security
         audience: admin
-        description: 'Fixed a two-factor login flaw where a user who could complete any 2FA challenge could obtain a session for another account, and replaced the single shared TOTP secret with a per-account secret that is encrypted at rest. Existing 2FA users must re-enrol: their next login returns to the sign-in page until they set up two-factor authentication again.'
+        description: 'Fixed a two-factor login flaw where a user who could complete any 2FA challenge could obtain a session for another account, and replaced the single shared TOTP secret with a per-account secret that is encrypted at rest. The upgrade turns 2FA off for existing users, since their old shared secret is not carried over; they sign in with their password and can re-enable 2FA from account settings. Set OTP_PRIVATE_KEY to a non-empty secret before enabling 2FA.'
         commit: 6f54e7b
         pr: 43
   - version: 1.1.1

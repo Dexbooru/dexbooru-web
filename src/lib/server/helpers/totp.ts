@@ -15,7 +15,14 @@ import {
 } from '../constants/totp';
 import redis from '../db/redis';
 
-const TOTP_SECRET_ENCRYPTION_KEY = crypto.createHash('sha256').update(OTP_PRIVATE_KEY).digest();
+const getTotpSecretEncryptionKey = (): Buffer => {
+	if (!OTP_PRIVATE_KEY) {
+		throw new Error(
+			'OTP_PRIVATE_KEY must be set to a non-empty value to use TOTP two-factor authentication',
+		);
+	}
+	return crypto.createHash('sha256').update(OTP_PRIVATE_KEY).digest();
+};
 
 export const generateTotpSecret = (): string => {
 	return new OTPAuth.Secret({ size: TOTP_SECRET_BYTE_LENGTH }).base32;
@@ -23,7 +30,7 @@ export const generateTotpSecret = (): string => {
 
 export const encryptTotpSecret = (secretBase32: string): string => {
 	const iv = crypto.randomBytes(12);
-	const cipher = crypto.createCipheriv('aes-256-gcm', TOTP_SECRET_ENCRYPTION_KEY, iv);
+	const cipher = crypto.createCipheriv('aes-256-gcm', getTotpSecretEncryptionKey(), iv);
 	const ciphertext = Buffer.concat([cipher.update(secretBase32, 'utf8'), cipher.final()]);
 	const authTag = cipher.getAuthTag();
 	return [
@@ -41,7 +48,7 @@ export const decryptTotpSecret = (stored: string): string => {
 	}
 	const decipher = crypto.createDecipheriv(
 		'aes-256-gcm',
-		TOTP_SECRET_ENCRYPTION_KEY,
+		getTotpSecretEncryptionKey(),
 		Buffer.from(ivB64, 'base64'),
 	);
 	decipher.setAuthTag(Buffer.from(tagB64, 'base64'));
