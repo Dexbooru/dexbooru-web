@@ -95,7 +95,7 @@ export const handleProcessUserTotp = async (event: RequestEvent) => {
 					buildCookieOptions(rememberMe) as CookieSerializeOptions & { path: string },
 				);
 
-				deleteTotpChallenge(challengeId);
+				await deleteTotpChallenge(challengeId);
 
 				redirect(HttpStatus.Found, `/posts`);
 			} catch (error) {

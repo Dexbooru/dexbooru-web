@@ -104,7 +104,7 @@ export const handlePasswordUpdateAccountRecovery = async (event: RequestEvent) =
 					);
 				}
 
-				deletePasswordRecoveryAttempt(passwordRecoveryAttemptId);
+				await deletePasswordRecoveryAttempt(passwordRecoveryAttemptId);
 
 				return createSuccessResponse('form-action', 'The password was updated successfully', {
 					message: 'The password was updated successfully',
