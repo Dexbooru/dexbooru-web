@@ -1,6 +1,9 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { handleCreateUser } from '#lib/server/controllers/users/userLifecycle.ts';
-import { handleChangeUsername } from '#lib/server/controllers/users/userProfile.ts';
+import {
+	handleChangePassword,
+	handleChangeUsername,
+} from '#lib/server/controllers/users/userProfile.ts';
 import { handleUpdateUserRole } from '#lib/server/controllers/users/userRole.ts';
 import {
 	mockUserActions,
@@ -169,6 +172,58 @@ describe('user profile and lifecycle controllers', () => {
 			await handleUpdateUserRole(mockEvent);
 
 			expect(mockUserActions.updateUserRoleByUsername).toHaveBeenCalledWith('target', 'MODERATOR');
+			expect(mockControllerHelpers.createSuccessResponse).toHaveBeenCalled();
+		});
+	});
+
+	describe('handleChangePassword', () => {
+		const callWith = (form: Record<string, string>) => {
+			mockControllerHelpers.validateAndHandleRequest.mockImplementation(
+				async (event, handlerType, schema, callback) => {
+					return await callback({ form });
+				},
+			);
+			return handleChangePassword(mockEvent);
+		};
+
+		beforeEach(() => {
+			mockUserActions.findUserById.mockResolvedValue({
+				id: 'u1',
+				password: 'current-hash',
+			} as TUser);
+			mockUserActions.updatePasswordByUserId.mockResolvedValue(true);
+			mockPasswordHelpers.hashPassword.mockResolvedValue('new-hash');
+		});
+
+		it('rejects the change when the old password does not match', async () => {
+			mockPasswordHelpers.doPasswordsMatch.mockResolvedValue(false);
+
+			await callWith({
+				oldPassword: 'wrong',
+				newPassword: 'NewPassw0rd!',
+				confirmedNewPassword: 'NewPassw0rd!',
+			});
+
+			expect(mockPasswordHelpers.doPasswordsMatch).toHaveBeenCalledWith('wrong', 'current-hash');
+			expect(mockUserActions.updatePasswordByUserId).not.toHaveBeenCalled();
+			expect(mockControllerHelpers.createErrorResponse).toHaveBeenCalledWith(
+				'form-action',
+				401,
+				expect.stringContaining('old password'),
+				expect.anything(),
+			);
+		});
+
+		it('updates the password when the old password matches', async () => {
+			mockPasswordHelpers.doPasswordsMatch.mockResolvedValue(true);
+
+			await callWith({
+				oldPassword: 'correct',
+				newPassword: 'NewPassw0rd!',
+				confirmedNewPassword: 'NewPassw0rd!',
+			});
+
+			expect(mockUserActions.updatePasswordByUserId).toHaveBeenCalledWith('u1', 'new-hash');
 			expect(mockControllerHelpers.createSuccessResponse).toHaveBeenCalled();
 		});
 	});

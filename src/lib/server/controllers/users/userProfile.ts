@@ -139,7 +139,8 @@ export const handleChangePassword = async (event: RequestEvent) => {
 					);
 				}
 
-				if (!doPasswordsMatch(oldPassword, user.password)) {
+				const passwordsMatch = await doPasswordsMatch(oldPassword, user.password);
+				if (!passwordsMatch) {
 					return createErrorResponse(
 						'form-action',
 						HttpStatus.Unauthorized,
