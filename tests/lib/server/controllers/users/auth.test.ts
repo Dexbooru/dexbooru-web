@@ -96,7 +96,6 @@ describe('auth and totp controllers', () => {
 	});
 
 	describe('handleProcessUserTotp', () => {
-		// The form only carries the OTP code; the account is resolved from the challenge.
 		const totpForm = {
 			pathParams: { challengeId: 'c1' },
 			form: { otpCode: '123456' },
@@ -108,7 +107,6 @@ describe('auth and totp controllers', () => {
 					return await callback(totpForm);
 				},
 			);
-			// The account being verified has a stored, encrypted per-user secret.
 			mockPreferenceActions.findUserPreferences.mockResolvedValue({
 				totpSecret: 'enc:secret',
 			} as never);
@@ -132,7 +130,6 @@ describe('auth and totp controllers', () => {
 
 			await expect(handleProcessUserTotp(mockEvent)).rejects.toEqual({ status: 302 });
 
-			// The code is validated against this user's own decrypted secret.
 			expect(mockTotpHelpers.isValidOtpCode).toHaveBeenCalledWith(
 				'PLAINTEXTBASE32SECRET',
 				'123456',
@@ -162,16 +159,12 @@ describe('auth and totp controllers', () => {
 			expect(redirect).toHaveBeenCalledWith(302, '/login');
 		});
 
-		// Regression test for the 2FA account-takeover fix: the handler must resolve the
-		// account from the stored challenge, never from any attacker-supplied form field.
 		it('authenticates as the challenge account, not any form-supplied username', async () => {
-			// Challenge was minted for the attacker's own account after their password check.
 			mockTotpHelpers.getTotpChallenge.mockResolvedValue({
 				username: 'mallory',
 				ipAddress: '127.0.0.1',
 				rememberMe: true,
 			});
-			// Attacker attempts to smuggle a victim username through the form body.
 			mockControllerHelpers.validateAndHandleRequest.mockImplementationOnce(
 				async (event, handlerType, schema, callback) => {
 					return await callback({
@@ -191,8 +184,6 @@ describe('auth and totp controllers', () => {
 
 			await expect(handleProcessUserTotp(mockEvent)).rejects.toEqual({ status: 302 });
 
-			// The lookup and minted session use the challenge identity (mallory), never the
-			// victim smuggled in the form.
 			expect(mockUserActions.findUserByName).toHaveBeenCalledWith('mallory', expect.anything());
 			expect(mockUserActions.findUserByName).not.toHaveBeenCalledWith(
 				'victim_anna',
@@ -371,13 +362,11 @@ describe('auth and totp controllers', () => {
 
 			await handleGenerateUserTotpData(mockEvent);
 
-			// A new secret is generated and stored encrypted; 2FA stays off until confirmed.
 			expect(mockTotpHelpers.encryptTotpSecret).toHaveBeenCalledWith('FRESHBASE32SECRET');
 			expect(mockPreferenceActions.updateUserPreferences).toHaveBeenCalledWith(
 				'u1',
 				expect.objectContaining({ totpSecret: 'enc:fresh' }),
 			);
-			// The QR is built from the plaintext secret, not any shared/global value.
 			expect(mockTotpHelpers.generateTotpDataUri).toHaveBeenCalledWith(
 				'FRESHBASE32SECRET',
 				'testuser',

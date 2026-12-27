@@ -1,8 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-// Exercise the real TOTP helper (the suite mocks it globally in tests/setup.ts).
 vi.unmock('#lib/server/helpers/totp.ts');
-// Provide a deterministic key source without loading the SvelteKit private-env module.
 vi.mock('#lib/server/runtimeEnv.ts', () => ({
 	OTP_PRIVATE_KEY: '00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff',
 }));
@@ -19,7 +17,7 @@ describe('per-user TOTP secret helpers', () => {
 		const a = generateTotpSecret();
 		const b = generateTotpSecret();
 
-		expect(a).toMatch(/^[A-Z2-7]+$/); // base32
+		expect(a).toMatch(/^[A-Z2-7]+$/);
 		expect(a.length).toBeGreaterThanOrEqual(16);
 		expect(a).not.toEqual(b);
 	});
@@ -31,7 +29,7 @@ describe('per-user TOTP secret helpers', () => {
 		const stored = encryptTotpSecret(secret);
 
 		expect(stored.startsWith('v1:')).toBe(true);
-		expect(stored).not.toContain(secret); // plaintext never stored
+		expect(stored).not.toContain(secret);
 		expect(stored.split(':')).toHaveLength(4);
 		expect(decryptTotpSecret(stored)).toEqual(secret);
 	});
@@ -76,8 +74,6 @@ describe('per-user TOTP secret helpers', () => {
 			algorithm: 'SHA1',
 		}).generate();
 
-		// A code valid for one user's secret must not validate against a different secret —
-		// this is the property that was missing when every account shared one global secret.
 		let ownSecret = generateTotpSecret();
 		while (ownSecret === otherSecret) ownSecret = generateTotpSecret();
 

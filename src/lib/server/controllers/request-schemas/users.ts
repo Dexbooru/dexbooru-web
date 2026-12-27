@@ -96,8 +96,6 @@ const UserGetTotpSchema = {
 } satisfies TRequestSchema;
 
 const UserProcessTotpSchema = {
-	// The username and rememberMe are resolved server-side from the stored TOTP
-	// challenge, not from the form, so the client only submits the OTP code.
 	form: z.object({
 		otpCode: z.string().length(TOTP_CODE_LENGTH, {
 			message: `The OTP code needs to be exactly ${TOTP_CODE_LENGTH} numeric digits long`,

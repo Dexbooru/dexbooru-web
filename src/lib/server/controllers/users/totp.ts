@@ -51,11 +51,6 @@ export const handleProcessUserTotp = async (event: RequestEvent) => {
 					redirect(HttpStatus.Found, '/login');
 				}
 
-				// The account being authenticated is taken from the challenge, which was
-				// created only after the password check in `handleUserAuthFlowForm`. It must
-				// never come from the submitted form: otherwise a caller who can complete any
-				// TOTP challenge (e.g. on their own 2FA-enabled account) could name a different
-				// username here and have a session minted for that victim instead.
 				const { username, rememberMe } = totpChallenge;
 
 				const user = await findUserByName(username, PUBLIC_USER_SELECTORS);
@@ -63,9 +58,6 @@ export const handleProcessUserTotp = async (event: RequestEvent) => {
 					redirect(HttpStatus.Found, '/login');
 				}
 
-				// Validate the code against this specific user's own stored secret. If 2FA is
-				// enabled there must be a secret; a missing/corrupt one means the challenge
-				// cannot be satisfied, so send the user back to log in again.
 				const preferences = await findUserPreferences(user.id);
 				if (!preferences.totpSecret) {
 					redirect(HttpStatus.Found, '/login');
@@ -206,9 +198,6 @@ export const handleGenerateUserTotpData = async (event: RequestEvent) => {
 					);
 				}
 
-				// Mint a brand-new per-user secret and persist it (encrypted) as the pending
-				// enrolment secret. It only becomes the active factor once the user confirms a
-				// code against it via handleToggleUserTwoFactorAuthentication.
 				const secret = generateTotpSecret();
 				await updateUserPreferences(event.locals.user.id, {
 					totpSecret: encryptTotpSecret(secret),
@@ -217,7 +206,6 @@ export const handleGenerateUserTotpData = async (event: RequestEvent) => {
 
 				const totpUri = await generateTotpDataUri(secret, user.username);
 
-				// Deliberately not cached: the response embeds the provisioning secret.
 				return createSuccessResponse(
 					'api-route',
 					'Successfully generated TOTP data uri for the user',
@@ -251,7 +239,6 @@ export const handleToggleUserTwoFactorAuthentication = async (event: RequestEven
 				let twoFactorEnabled = false;
 
 				if (otpCode) {
-					// Confirm the code against the pending secret stored when the QR was generated.
 					const preferences = await findUserPreferences(event.locals.user.id);
 					if (!preferences.totpSecret) {
 						return createErrorResponse(
@@ -299,7 +286,6 @@ export const handleToggleUserTwoFactorAuthentication = async (event: RequestEven
 
 				await updateUserPreferences(event.locals.user.id, {
 					twoFactorAuthenticationEnabled: twoFactorEnabled,
-					// Clear the secret when disabling so re-enabling always provisions a fresh one.
 					...(twoFactorEnabled ? {} : { totpSecret: null }),
 				});
 

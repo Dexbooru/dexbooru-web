@@ -15,16 +15,12 @@ import {
 } from '../constants/totp';
 import redis from '../db/redis';
 
-// Secrets are stored encrypted at rest with AES-256-GCM. The key is derived from
-// OTP_PRIVATE_KEY so no new environment variable is required.
 const TOTP_SECRET_ENCRYPTION_KEY = crypto.createHash('sha256').update(OTP_PRIVATE_KEY).digest();
 
-/** Create a fresh, random per-user TOTP secret (base32), to be shown once as a QR. */
 export const generateTotpSecret = (): string => {
 	return new OTPAuth.Secret({ size: TOTP_SECRET_BYTE_LENGTH }).base32;
 };
 
-/** Encrypt a base32 TOTP secret for storage. Format: `v1:ivB64:tagB64:cipherB64`. */
 export const encryptTotpSecret = (secretBase32: string): string => {
 	const iv = crypto.randomBytes(12);
 	const cipher = crypto.createCipheriv('aes-256-gcm', TOTP_SECRET_ENCRYPTION_KEY, iv);
@@ -38,7 +34,6 @@ export const encryptTotpSecret = (secretBase32: string): string => {
 	].join(':');
 };
 
-/** Decrypt a stored TOTP secret back to its base32 form. Throws if tampered/malformed. */
 export const decryptTotpSecret = (stored: string): string => {
 	const [version, ivB64, tagB64, cipherB64] = stored.split(':');
 	if (version !== TOTP_SECRET_ENCRYPTION_VERSION || !ivB64 || !tagB64 || !cipherB64) {
